@@ -15,7 +15,8 @@
    Nap bang <script src="assets/sv-lessons.js"> TRUOC script chinh; dinh nghia
    o top-level (var) de script chinh doc qua scope chain. SV1 (r_o5gRWkkaA)
    va SV2 (mKPRQF70PvA) KHONG co trong file nay — 2 bai mau cu da bo.
-   Tao boi extract-kaneko.py (wave 1) + merge-kaneko-wave2.js (wave 2) + merge-kaneko-wave3.js (wave 3). */
+   Tao boi extract-kaneko.py (wave 1) + merge-kaneko-wave2.js (wave 2) + merge-kaneko-wave3.js (wave 3).
+   Riki sample (2026-11-29): them SV196 十年後の私へ (Unlisted iathELcOWhI) vao tab Podcast. */
 
   var SV_VIDEOS = [
     {id: "oQjcJBGIFsA", cat: "karaoke", series: "Bài hát tiếng Nhật", channel: "YG ENTERTAINMENT",
@@ -777,7 +778,12 @@
     {id: "icC5o_MgyuM", cat: "jlpt", series: "Luyện nghe JLPT N2", channel: "The Nihongo Nook",
      name: "Đề N2 2026 — Hội thảo việc làm, bóng đá và chợ phiên", level: "", lines: 265, dur: "37:43",
      thumb: "https://i.ytimg.com/vi/icC5o_MgyuM/mqdefault.jpg",
-     alt: "Ảnh xem trước video Đề N2 2026 — Hội thảo việc làm, bóng đá và chợ phiên của kênh The Nihongo Nook"}
+     alt: "Ảnh xem trước video Đề N2 2026 — Hội thảo việc làm, bóng đá và chợ phiên của kênh The Nihongo Nook"},
+    {id: "iathELcOWhI", cat: "podcast", series: "Riki Nihongo Podcast", channel: "Riki Nihongo",
+     name: "十年後の私へ — Riki Nihongo Podcast", level: "", lines: 8, dur: "0:44",
+     thumb: "https://i.ytimg.com/vi/iathELcOWhI/mqdefault.jpg",
+     alt: "Ảnh xem trước video 十年後の私へ của kênh Riki Nihongo"},
+
   ];
 
   var SVU_DATA = {};
@@ -31352,4 +31358,44 @@
   facadeAlt: "Cha mẹ trả nợ mua nhà 30 năm — My Parents Are Paying Off a 30-Year Mortgage",
   facadeLabel: "Cha mẹ trả nợ mua nhà 30 năm — My Parents Are Paying Off a 30-Year Mortgage",
   wide: true
+  };
+
+  /* ---------- Bài 196: 十年後の私へ — Riki Nihongo Podcast (sample, Podcast tab) ----------
+     Video DOC 576x1024 (Shorts), ID iathELcOWhI, 0:44, UNLISTED, kenh Riki Nihongo.
+     8 cau lay DUNG tu phu de chay san trong video (doi chieu tung khung hinh);
+     Whisper base + small deu nghe sai 2 cho, da sua theo phu de goc:
+     生き抜いてみせます (not 生きないと見せます), 十年後の私は (not 私が).
+     Khong watermark (user quyet 29/11 21:01: chi nhung vao app, khong gan ban quyen).
+     Bai Riki dau tien; 88 clip con lai up ~10/ngay sau khi mau duoc duyet. */
+  /* 十年後の私へ — Riki Nihongo Podcast (sample, Podcast tab).
+     Video UNLISTED, ID iathELcOWhI (uploaded 2026-11-29 07:51 JST). 44s, 8 lines. JP + VI taken verbatim
+     from the burned-in subs in the video (checked frame by frame); Whisper
+     base + small both misheard 2 spots, fixed per the burned-in subs:
+     生き抜いてみせます (not 生きないと見せます), 十年後の私は (not 私が).
+     wt: align.py char (7 lines) + density (line 8, hand-anchored to measured
+     whisper word starts — see riki-sample-wt.json). */
+  var SV196_ID = "iathELcOWhI";
+  var SV196_DUR = 44.21;
+  var SV196_SUBS = [
+    {t:0, e:1.16, ja:"十年後の私へ", fj:"十[じゅう]年[ねん]後[ご]の私[わたし]へ", furi:"じゅうねんごのわたしへ", romaji:"juu-nen-go no watashi e", vi:"Gửi tôi của 10 năm sau", wt:[0.0,0.28,0.48,0.68,0.84,1.0]},
+    {t:3.46, e:6.58, ja:"まずは生きてますか", fj:"まずは生き[いき]てますか", furi:"まずはいきてますか", romaji:"mazuha ikitemasu ka", vi:"Trước hết, cậu vẫn đang sống chứ?", wt:[3.58,4.52,5.52]},
+    {t:7.26, e:8.66, ja:"幸せですか", fj:"幸せ[しあわせ]ですか", furi:"しあわせですか", romaji:"shiawase desu ka", vi:"Có hạnh phúc không?", wt:[7.4,8.24]},
+    {t:10.7, e:13.7, ja:"どんな大人になりましたか", fj:"どんな大人[おとな]になりましたか", furi:"どんなおとなになりましたか", romaji:"donna otona ni narimashita ka", vi:"Đã trở thành một người lớn như thế nào rồi?", wt:[10.7,11.46,11.76,13.27]},
+    {t:16.82, e:25.06, ja:"今の私は、心も体も正直、もう限界なのかもしれません", fj:"今[いま]の私[わたし]は、心[こころ]も体[からだ]も正直[しょうじき]、もう限界[げんかい]なのかもしれません", furi:"いまのわたしは、こころもからだもしょうじき、もうげんかいなのかもしれません", romaji:"ima no watashi wa, kokoro mo karada mo shoujiki, mou genkai na no kamo shiremasen", vi:"Còn tôi của hiện tại, cả tinh thần lẫn thể xác đều rất mệt mỏi, có lẽ đã gần đến giới hạn rồi.", wt:[16.82,17.38,17.58,17.94,19.08,19.64,19.9,20.16,21.34,22.84,22.84,23.12,23.56,23.96,24.89]},
+    {t:27.56, e:31.14, ja:"ですが、私には夢があります", fj:"ですが、私[わたし]には夢[ゆめ]があります", furi:"ですが、わたしにはゆめがあります", romaji:"desuga, watashi ni wa yume ga arimasu", vi:"Nhưng tôi vẫn có một ước mơ", wt:[27.66,29.01,29.01,29.24,29.58,30.48]},
+    {t:34.26, e:39.2, ja:"その夢を十年後の私は叶えられるように", fj:"その夢[ゆめ]を十[じゅう]年[ねん]後[ご]の私[わたし]は叶え[かなえ]られるように", furi:"そのゆめをじゅうねんごのわたしはかなえられるように", romaji:"sono yume wo juu-nen-go no watashi wa kanae rareru you ni", vi:"Để 10 năm sau, cậu có thể thực hiện được ước mơ đó", wt:[34.3,34.76,35.04,35.58,36.12,36.3,36.48,36.62,37.15,37.68,38.28,39.0]},
+    {t:39.88, e:43.1, ja:"今を精一杯生き抜いてみせます", fj:"今[いま]を精一杯[せいいっぱい]生き抜い[いきぬい]てみせます", furi:"いまをせいいっぱいいきぬいてみせます", romaji:"ima wo seiippai ikinuite misemasu", vi:"Tôi sẽ cố gắng sống hết mình ở hiện tại", wt:[39.94,40.4,40.56,41.8,42.38,42.52]}
+  ];
+  var SV196_WIN = SV196_SUBS.map(function(s){ return {start: s.t, end: s.e}; });
+  SVU_DATA[SV196_ID] = {
+    id: SV196_ID, dur: SV196_DUR, subs: SV196_SUBS, win: SV196_WIN,
+    practice: SV196_SUBS.slice(),
+    fill: SV196_SUBS.filter(function(s){ return !!s.blank; }),
+    headTitle: "Shadowing · Hội thoại",
+    headSub: "十年後の私へ — Riki Nihongo Podcast - Học tiếng Nhật qua podcast (Vietsub + Romaji)",
+    srcNote: "Lời thoại và bản dịch tiếng Việt đã đối chiếu từng khung hình với phụ đề trong video · video gốc của kênh Riki Nihongo.",
+    facadeImg: "https://i.ytimg.com/vi/iathELcOWhI/mqdefault.jpg",
+    facadeAlt: "Ảnh xem trước video 十年後の私へ của kênh Riki Nihongo",
+    facadeLabel: "Phát video 十年後の私へ — Riki Nihongo Podcast",
+    wide: true
   };
