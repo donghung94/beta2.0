@@ -2648,6 +2648,9 @@
   #loginSheet #loginEmailLink:disabled{opacity:.6; cursor:wait;}
   .sturow{padding:12px 0; border-bottom:1px solid var(--line);}
   .sturow:last-child{border-bottom:none;}
+  .stu-detail{margin:8px 0 2px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font-size:13.5px;line-height:1.7;}
+  .stu-detail b{word-break:break-all;}
+  .sturow{cursor:pointer;}
   .stu-top{display:flex; align-items:center; gap:11px;}
   .stu-av{width:40px; height:40px; flex:0 0 auto; border-radius:50%; background:var(--red-soft); color:var(--red); display:flex; align-items:center; justify-content:center; font-weight:800; font-size:15px;}
   .stu-main{flex:1; min-width:0;}
@@ -5216,6 +5219,7 @@ Bấm một chủ đề gợi ý bên dưới, hoặc tự gõ câu hỏi của 
         <div class="balstrip" style="grid-template-columns:1fr 1fr;">
           <div class="stat clickable" id="admUsersCard" role="button" tabindex="0" aria-label="Tổng học viên — bấm để xem danh sách học viên"><b id="admUsers">…</b><span>TỔNG HỌC VIÊN</span><i>Bấm để xem danh sách</i></div>
           <div class="stat"><b id="admPremYear">…</b><span>PREMIUM NĂM</span></div>
+          <div class="stat"><b id="admPremMonth">…</b><span>PREMIUM THÁNG</span></div>
           <div class="stat"><b id="admPremLife">…</b><span>PREMIUM TRỌN ĐỜI</span></div>
           <div class="stat"><b id="admRevenue">…</b><span>DOANH THU (Đ)</span></div>
           <div class="stat"><b id="admPending">…</b><span>ĐƠN CHỜ XỬ LÝ</span></div>
@@ -21254,17 +21258,18 @@ function cjAccepts(q, formIdx, val){
     });
   }
   function renderAdminStats(){
-    var ids = ["admUsers", "admPremYear", "admPremLife", "admRevenue", "admPending", "admOrdersTotal", "admPremActive", "admPerDayN", "admPerWeekN", "admPerMonthN"];
+    var ids = ["admUsers", "admPremYear", "admPremMonth", "admPremLife", "admRevenue", "admPending", "admOrdersTotal", "admPremActive", "admPerDayN", "admPerWeekN", "admPerMonthN"];
     if(!admLoaded){
       ids.forEach(function(id){ setTxt(id, "…"); });
       ["admPerDayR", "admPerWeekR", "admPerMonthR"].forEach(function(id){ setTxt(id, ""); });
       return;
     }
-    var y = 0, l = 0;
+    var y = 0, m = 0, l = 0;
     admStudents.forEach(function(s){
       if(s.premium && premiumIsActive(s.premium)){
         if(s.premium.plan === "lifetime") l++;
         else if(s.premium.plan === "year") y++;
+        else if(s.premium.plan === "month") m++;
       }
     });
     var rev = 0, pend = 0;
@@ -21276,8 +21281,9 @@ function cjAccepts(q, formIdx, val){
     else if(typeof admTotalUsers === "number") setTxt("admUsers", fmtN(admTotalUsers));
     else setTxt("admUsers", "…"); /* count() đang tải */
     setTxt("admPremYear", fmtN(y));
+    setTxt("admPremMonth", fmtN(m));
     setTxt("admPremLife", fmtN(l));
-    setTxt("admPremActive", fmtN(y + l));
+    setTxt("admPremActive", fmtN(y + m + l));
     setTxt("admRevenue", fmtN(rev));
     setTxt("admPending", fmtN(pend));
     setTxt("admOrdersTotal", fmtN(admOrders.length));
@@ -21578,6 +21584,28 @@ function cjAccepts(q, formIdx, val){
         '<span class="stu-main"><b>' + esc(s.name || admShortUid(s.uid)) + '</b>' +
         '<span>' + esc(bits.join(" · ")) + '</span></span>' + badge + '</div>' +
         '<div class="stu-actions"><button class="admbtn" data-admgrant="' + esc(s.uid) + '">Cấp Premium</button></div>';
+      /* Chi tiết mở rộng khi bấm vào dòng: email đầy đủ (join từ đơn hàng
+         gần nhất — kanji_progress không lưu email) + UID đầy đủ + gói/hạn.
+         Chưa từng đặt hàng thì ghi rõ, không bịa. */
+      var det = document.createElement("div");
+      det.className = "stu-detail";
+      det.hidden = true;
+      var planTxt = (s.premium && premiumIsActive(s.premium)) ? admPlanLabel(s.premium.plan)
+        : (s.premium && s.premium.plan ? admPlanLabel(s.premium.plan) + " (đã hết hạn)" : "Miễn phí");
+      det.innerHTML = '<div>Email: <b>' + (s.email ? esc(s.email) : "Chưa có email — tài khoản chưa từng đặt hàng") + '</b></div>' +
+        '<div>UID: ' + esc(s.uid) + '</div>' +
+        '<div>Gói: ' + esc(planTxt) +
+        ((s.premium && premiumIsActive(s.premium) && s.premium.plan !== "lifetime" && s.premium.until) ? " · Hết hạn: " + esc(admFmtDate(premiumTsToMs(s.premium.until))) : "") + '</div>';
+      row.appendChild(det);
+      row.setAttribute("role", "button");
+      row.setAttribute("tabindex", "0");
+      row.addEventListener("click", function(e){
+        if(e.target && e.target.closest && e.target.closest("[data-admgrant]")) return;
+        det.hidden = !det.hidden;
+      });
+      row.addEventListener("keydown", function(e){
+        if(e.key === "Enter" || e.key === " "){ e.preventDefault(); det.hidden = !det.hidden; }
+      });
       list.appendChild(row);
     });
     if(!filtered.length){
