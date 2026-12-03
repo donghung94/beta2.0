@@ -4197,7 +4197,6 @@ Bấm một chủ đề gợi ý bên dưới, hoặc tự gõ câu hỏi của 
               <li>Đề thi JLPT N3–N1 Test 1–9, chấm /180</li>
               <li>Luyện nghe + video Shadowing (xem trọn vẹn)</li>
               <li>Đọc hiểu N3–N1</li>
-              <li>Tokutei xây dựng 730 câu</li>
               <li>Đồng bộ web và app điện thoại</li>
             </ul>
             <button class="cta pw-buy" id="pwBuyMonth" type="button" data-pkg="month">Mua Gói Tháng</button>
@@ -4887,7 +4886,7 @@ Bấm một chủ đề gợi ý bên dưới, hoặc tự gõ câu hỏi của 
       </div>
       <div class="detailbody">
         <h3 class="wvsec">Chọn ngành Tokutei</h3>
-        <p class="wvinfo">Mục ôn thi Tokutei (kỹ năng đặc định) chia theo 14 ngành nghề. Ngành Xây dựng đã có đủ 730 câu hỏi ôn thi Tokutei Gino 2 (Premium); các ngành còn lại đang được biên soạn từ tài liệu chính thức của ngành.</p>
+        <p class="wvinfo">Mục ôn thi Tokutei (kỹ năng đặc định) chia theo 14 ngành nghề. Ngành Xây dựng đã có đủ 730 câu hỏi ôn thi Tokutei Gino 2 (chỉ Gói Năm/Trọn đời); các ngành còn lại đang được biên soạn từ tài liệu chính thức của ngành.</p>
         <div class="tk-tabs" id="tkTabs" role="tablist" aria-label="Chọn ngành Tokutei"></div>
         <div class="tk-panel" id="tkPanel"></div>
         <div class="wv-endpad" aria-hidden="true"></div>
@@ -5764,7 +5763,7 @@ Bấm một chủ đề gợi ý bên dưới, hoặc tự gõ câu hỏi của 
             <li><b>Gói Năm:</b> mở toàn bộ nội dung N3–N1 trong 12 tháng kể từ ngày kích hoạt.</li>
             <li><b>Gói Trọn đời:</b> mở toàn bộ nội dung N3–N1 không giới hạn thời gian.</li>
           </ul>
-          <p>Giá gói theo bảng giá tại thời điểm mua (giá hiện tại: Gói Tháng 59.000đ, Gói Năm 360.000đ, Gói Trọn đời 999.000đ). SoraKanji có thể điều chỉnh bảng giá; giá đã thanh toán không thay đổi.</p>
+          <p>Giá gói theo bảng giá tại thời điểm mua. SoraKanji có thể điều chỉnh bảng giá; giá đã thanh toán không thay đổi.</p>
           <h3>4. Thanh toán và kích hoạt</h3>
           <ul>
             <li>Thanh toán bằng chuyển khoản ngân hàng thủ công theo hướng dẫn hiển thị tại trang thanh toán (số tiền, nội dung chuyển khoản và mã đơn hàng riêng cho mỗi đơn).</li>
@@ -6075,6 +6074,38 @@ KanjiCanvas.refPatterns = [["一",1,[[[19,131],[38,126],[78,127],[118,131],[156,
      thanh toán của chính tài khoản này thì mở lại trang thanh toán thay
      vì trang gói (như bản web), tránh tạo trùng đơn; native thì không
      có đơn chờ (không có VietQR) nên bỏ qua bước này. */
+/* Giá thẻ Premium mobile — 02/12/2026: thẻ .pw-plan trong #pwPlansOverlay đang là
+   HTML tĩnh ghi cứng giá sale (59k/360k/999k) trong khi skPrice() đã tính đúng
+   theo ngày (sale đến 06/12/2026 23:59:59+07:00, sau đó về giá gốc 69k/449k/
+   1.199k). Hàm này vẽ lại thẻ mỗi lần mở trang gói, dùng chung SK_PACKAGES +
+   skSaleActive() + skFmtVND() đã có sẵn trong mobile. Đặt ngay trước
+   function openPwPlans(){ — gọi 1 dòng trong openPwPlans() trước showOv(ov). */
+function skRefreshPwPlanPrices(){
+  var ov = document.getElementById("pwPlansOverlay");
+  if(!ov) return;
+  var sale = skSaleActive();
+  var pkgs = ["month", "year", "lifetime"];
+  var days = {month: 30, year: 365};
+  var plans = ov.querySelectorAll(".pw-plan");
+  plans.forEach(function(card, i){
+    var p = SK_PACKAGES[pkgs[i]];
+    if(!p) return;
+    var price = card.querySelector(".pw-price");
+    if(price) price.textContent = skFmtVND(skPrice(pkgs[i]));
+    var old = card.querySelector(".pw-old");
+    if(old){ old.textContent = skFmtVND(p.full); old.style.display = sale ? "" : "none"; }
+    var save = card.querySelector(".pw-save");
+    if(save){ save.textContent = "Tiết kiệm " + skFmtVND(p.save); save.style.display = sale ? "" : "none"; }
+    var per = card.querySelector(".pw-per");
+    if(per && days[pkgs[i]]){
+      var d = Math.round(skPrice(pkgs[i]) / days[pkgs[i]] / 10) * 10;
+      per.textContent = "Chỉ ~" + skFmtVND(d).replace("đ", "") + "đ/ngày";
+    }
+  });
+  var banner = ov.querySelector(".pw-sale");
+  if(banner) banner.style.display = sale ? "" : "none";
+}
+
   function openPwPlans(){
     closePremiumPrompt();
     if(!skIsNativeApp()){
@@ -6090,6 +6121,7 @@ KanjiCanvas.refPatterns = [["一",1,[[[19,131],[38,126],[78,127],[118,131],[156,
          lại sẽ thấy tiếp (đúng luật web). */
     }
     skClearPlansMsg();
+    skRefreshPwPlanPrices();
     var ov = document.getElementById("pwPlansOverlay");
     if(!ov) return;
     var body = ov.querySelector(".detailbody");
@@ -6154,10 +6186,19 @@ KanjiCanvas.refPatterns = [["一",1,[[[19,131],[38,126],[78,127],[118,131],[156,
   function svPreviewOnly(id){
     return svIsCurated(id) && !isPremium() && svFreeIds().indexOf(id) < 0;
   }
-  /* Gate cho ôn thi Tokutei xây dựng: toàn bộ nội dung cần Premium. */
+  /* Gate cho ôn thi Tokutei xây dựng: chỉ Gói Năm / Gói Trọn đời đang hoạt
+     động mới mở được (quy tắc 02/12). Gói Tháng đang hoạt động cũng bị chặn
+     như miễn phí. Plan đọc từ cache Premium (premiumApplyDocData lưu
+     {plan, since, until}); fallback package/pkg như skAdminPremiumInfo. */
+  function premiumHasTokutei(){
+    if(!isPremium()) return false;
+    var p = (typeof premiumCacheLoad === "function") ? premiumCacheLoad() : null;
+    var plan = p && (p.plan || p.package || p.pkg);
+    return plan === "year" || plan === "lifetime";
+  }
   function premiumGateTokutei(){
-    if(isPremium()) return true;
-    return showPremiumPrompt();
+    if(premiumHasTokutei()) return true;
+    return showPremiumPrompt("Ôn thi Tokutei xây dựng chỉ mở cho Gói Năm và Gói Trọn đời.");
   }
   /* Cập nhật ổ khóa trên các nút chọn cấp + vẽ lại TẤT CẢ danh sách có
      khóa (kể cả overlay đang đóng — lần mở sau khỏi thấy khóa cũ) +
@@ -19198,15 +19239,15 @@ function cjAccepts(q, formIdx, val){
   document.getElementById("closeGrDetail").addEventListener("click", function(){ hideOv(grDetailOverlay); });
   /* ---------- Tokutei (kỹ năng đặc định): tab chọn ngành ----------
      Danh sách ngành lấy chung SPEC_FIELDS với mục Từ vựng → Chuyên ngành (14 ngành).
-     Ngành Xây dựng (hàng đầu) đã có đủ 730 câu ôn thi Tokutei Gino 2 — KHÓA PREMIUM
-     (user miễn phí thấy hàng 🔒 + thẻ khóa; user Premium thấy danh sách bộ).
+     Ngành Xây dựng (hàng đầu) đã có đủ 730 câu ôn thi Tokutei Gino 2 — KHÓA THEO GÓI
+     (chỉ Gói Năm/Trọn đời đang hoạt động thấy danh sách bộ; miễn phí và Gói Tháng thấy hàng 🔒 + thẻ khóa).
      13 ngành còn lại vẫn là trang chờ “Đang biên soạn”, không bịa nội dung học. */
   var tokuteiOverlay = document.getElementById("tokuteiOverlay");
   var tkTabsEl = document.getElementById("tkTabs");
   var tkPanelEl = document.getElementById("tkPanel");
   var tkCur = 0;
   function tkRender(){
-    var prem = isPremium();
+    var prem = premiumHasTokutei();
     tkTabsEl.innerHTML = "";
     SPEC_FIELDS.forEach(function(f, i){
       var b = document.createElement("button");
@@ -19217,12 +19258,12 @@ function cjAccepts(q, formIdx, val){
       b.appendChild(document.createTextNode(f.name));
       var todo = document.createElement("span");
       todo.className = "tk-todo";
-      /* Xây dựng (hàng đầu) đã có nội dung: miễn phí thấy 🔒, Premium thấy số câu.
+      /* Xây dựng (hàng đầu) đã có nội dung: miễn phí và Gói Tháng thấy 🔒, Gói Năm/Trọn đời thấy số câu.
          13 ngành còn lại vẫn "(đang biên soạn)". */
       todo.textContent = (i === 0) ? (prem ? "(730 câu)" : "🔒 Premium") : "(đang biên soạn)";
       b.appendChild(todo);
       b.addEventListener("click", function(){
-        if(i === 0 && !isPremium()){ showPremiumPrompt(); return; }
+        if(i === 0 && !premiumHasTokutei()){ showPremiumPrompt("Ôn thi Tokutei xây dựng chỉ mở cho Gói Năm và Gói Trọn đời."); return; }
         tkCur = i; tkRender();
       });
       tkTabsEl.appendChild(b);
@@ -19245,7 +19286,7 @@ function cjAccepts(q, formIdx, val){
           '<div class="tk-lockcard"><span class="tk-glyph jp">' + f.glyph + '</span>' +
           '<h3 style="margin:0 0 6px; font-size:16px;">' + f.name + ' · <span class="jp">' + f.jp + '</span></h3>' +
           '<p>730 câu hỏi ôn thi Tokutei Gino 2 ngành xây dựng: lý thuyết chung (9 bộ) + thực hành 3 nhóm (15 bộ), kèm giải thích tiếng Việt và mẹo nhớ từng câu.</p>' +
-          '<p><b>🔒 Nội dung Premium</b> — nâng cấp để mở toàn bộ đề luyện.</p>' +
+          '<p><b>🔒 Nội dung dành cho Gói Năm / Gói Trọn đời</b> — nâng cấp gói để mở toàn bộ đề luyện.</p>' +
           '<button class="cta" id="tkGoPremium" type="button" style="max-width:280px;">Nâng cấp Premium</button></div>';
         var gp = document.getElementById("tkGoPremium");
         if(gp) gp.addEventListener("click", function(){ openPwPlans(); });
@@ -19273,7 +19314,7 @@ function cjAccepts(q, formIdx, val){
      bắt đầu làm bài lần đầu; user miễn phí không tải được data (gate ở
      tkStartQuiz). Player port từ exam.js của app Tokutei gốc: chấm ngay từng
      câu, giải thích ngay, nộp bài → điểm + làm lại câu sai. Toàn bộ nội dung
-     Tokutei xây dựng KHÓA PREMIUM (premiumGateTokutei). */
+     Tokutei xây dựng chỉ mở cho Gói Năm/Trọn đời (premiumGateTokutei). */
   var TK_DATA_FILES = ["assets/tokutei-theory.js", "assets/tokutei-g1.js", "assets/tokutei-g2.js", "assets/tokutei-g3.js"];
   var TK_SET_META = [
     {key:"t1", group:"theory", title:"Lý thuyết chung – (問1〜問30)", count:30},
@@ -21126,6 +21167,7 @@ function cjAccepts(q, formIdx, val){
         if(o.uid && o.email && !emailByUid[o.uid]) emailByUid[o.uid] = o.email;
       });
       admStudents.forEach(function(s){ s.email = emailByUid[s.uid] || ""; });
+      try{ window.SKAdminStudents = admStudents.map(function(s){ return {uid: s.uid, name: s.name || "", email: s.email || ""}; }); }catch(_){}
       admStudentsPage = 1; /* dữ liệu mới → về trang đầu */
       admLoaded = true;
       admLoading = false;
@@ -21241,7 +21283,7 @@ function cjAccepts(q, formIdx, val){
     renderAdminChatInbox();
     ensureAdminInbox().then(function(){
       var box = document.getElementById("admChatInbox");
-      if(box && window.SKAdminInbox) window.SKAdminInbox.mountList(box, {db: db});
+      if(box && window.SKAdminInbox) window.SKAdminInbox.mountList(box, {db: db, getStudents: function(){ return (admStudents || []).map(function(s){ return {uid: s.uid, name: s.name || "", email: s.email || ""}; }); }});
       /* Admin nhận push trên điện thoại: mở hộp thư lần đầu → đăng ký FCM
          (module tự bỏ qua trên web; lỗi push không gãy hộp thư). */
       if(window.SKAdminInbox && window.SKAdminInbox.ensureAdminPush) window.SKAdminInbox.ensureAdminPush();
@@ -21626,7 +21668,7 @@ function cjAccepts(q, formIdx, val){
       row.innerHTML = '<div class="stu-top"><span class="stu-av">' + esc(av) + '</span>' +
         '<span class="stu-main"><b>' + esc(s.name || admShortUid(s.uid)) + '</b>' +
         '<span>' + esc(bits.join(" · ")) + '</span></span>' + badge + '</div>' +
-        '<div class="stu-actions"><button class="admbtn" data-admgrant="' + esc(s.uid) + '">Cấp Premium</button></div>';
+        '<div class="stu-actions"><button class="admbtn" data-admgrant="' + esc(s.uid) + '">Cấp Premium</button><button class="admbtn" data-admmsg="' + esc(s.uid) + '">Nhắn tin</button></div>';
       /* Chi tiết mở rộng khi bấm vào dòng: email đầy đủ (join từ đơn hàng
          gần nhất — kanji_progress không lưu email) + UID đầy đủ + gói/hạn.
          Chưa từng đặt hàng thì ghi rõ, không bịa. */
@@ -21643,7 +21685,7 @@ function cjAccepts(q, formIdx, val){
       row.setAttribute("role", "button");
       row.setAttribute("tabindex", "0");
       row.addEventListener("click", function(e){
-        if(e.target && e.target.closest && e.target.closest("[data-admgrant]")) return;
+        if(e.target && e.target.closest && (e.target.closest("[data-admgrant]") || e.target.closest("[data-admmsg]"))) return;
         det.hidden = !det.hidden;
       });
       row.addEventListener("keydown", function(e){
@@ -21663,6 +21705,17 @@ function cjAccepts(q, formIdx, val){
         admMsg("Đã điền UID — chọn gói rồi bấm Cấp Premium.");
         var g = document.getElementById("admGrant");
         if(g && g.scrollIntoView) g.scrollIntoView({behavior: "smooth", block: "center"});
+      });
+    });
+    list.querySelectorAll("[data-admmsg]").forEach(function(b){
+      b.addEventListener("click", function(){
+        var uid = b.getAttribute("data-admmsg");
+        var s = null;
+        (admStudents || []).forEach(function(st){ if(st.uid === uid) s = st; });
+        if(!s) return;
+        ensureAdminInbox().then(function(){
+          if(window.SKAdminInbox && window.SKAdminInbox.openThread) SKAdminInbox.openThread(uid, s.name, s.email);
+        }).catch(function(){ /* module chưa tải: bỏ qua êm, không gãy dashboard */ });
       });
     });
     renderAdminInbox();
@@ -26154,7 +26207,7 @@ function cjAccepts(q, formIdx, val){
       actions:[{label:"Khai trình độ ngay", action:"path"},{label:"Mở Bảng kana", action:"kana"},{label:"Về Home", action:"home"}] },
     { id:"premium", label:"Gói miễn phí có gì? Premium là gì?",
       keywords:["goi mien phi","mien phi","premium","goi tra phi","nang cap","mua goi","gia goi","xem thu","goi nam","goi tron doi"],
-      answer:"Gói miễn phí gồm toàn bộ nội dung N5–N4 ở mọi mục, 1 video Shadowing đầu tiên mỗi mục (xem trọn vẹn) và 1 video tự tạo bằng cách dán link YouTube; các video Shadowing còn lại chỉ xem thử 30 giây rồi app mời nâng cấp.\n\nGói Premium mở toàn bộ nội dung N3–N1, ôn thi Tokutei xây dựng, xem trọn vẹn mọi video Shadowing và tạo video không giới hạn: Gói Tháng 59.000đ (giá gốc 69.000đ, dùng 1 tháng), Gói Năm 360.000đ (giá gốc 449.000đ, dùng 12 tháng), Gói Trọn đời 999.000đ (giá gốc 1.199.000đ, dùng vĩnh viễn). Giá giảm đến 06/12/2026.\n\nCách mua: mở trình duyệt Chrome trên điện thoại, đăng nhập tài khoản SoraKanji tại sorakanji.com, chọn gói và thanh toán bằng VND. Premium mở sau khi chuyển khoản thành công — thường trong vài phút, tối đa 24 giờ.",
+      answer:"Gói miễn phí gồm toàn bộ nội dung N5–N4 ở mọi mục, 1 video Shadowing đầu tiên mỗi mục (xem trọn vẹn) và 1 video tự tạo bằng cách dán link YouTube; các video Shadowing còn lại chỉ xem thử 30 giây rồi app mời nâng cấp.\n\nGói Premium mở toàn bộ nội dung N3–N1, xem trọn vẹn mọi video Shadowing và tạo video không giới hạn. Ôn thi Tokutei xây dựng chỉ có ở Gói Năm và Gói Trọn đời (không có ở Gói Tháng): Gói Tháng 59.000đ (giá gốc 69.000đ, dùng 1 tháng), Gói Năm 360.000đ (giá gốc 449.000đ, dùng 12 tháng), Gói Trọn đời 999.000đ (giá gốc 1.199.000đ, dùng vĩnh viễn). Giá giảm đến 06/12/2026.\n\nCách mua: mở trình duyệt Chrome trên điện thoại, đăng nhập tài khoản SoraKanji tại sorakanji.com, chọn gói và thanh toán bằng VND. Premium mở sau khi chuyển khoản thành công — thường trong vài phút, tối đa 24 giờ.",
       actions:[] }
   ];
   var FALLBACK = {
