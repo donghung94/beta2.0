@@ -811,6 +811,8 @@ header.site{position:fixed; top:0; left:0; right:0; height:50px; background:#fff
   border-radius:99px; background:#d93025; color:#fff; border:2px solid #fff;
   font-size:11px; font-weight:800; display:flex; align-items:center; justify-content:center;
 }
+.sk-ac-badge{display:inline-flex; vertical-align:middle; margin-left:8px; min-width:19px; height:19px; padding:0 5px; border-radius:99px; background:#d93025; color:#fff; font-size:11px; font-weight:800; align-items:center; justify-content:center;}
+.sk-ac-badge[hidden]{display:none;}
 .hdr-pop-wrap{position:relative; flex:none}
 .hdr-panel{
   position:absolute; right:0; top:calc(100% + 9px); width:332px; max-width:calc(100vw - 20px);
@@ -1033,6 +1035,66 @@ footer.site .fb b i{color:var(--blue)}
 #soraPanel p{margin:0 0 10px; font-size:13.5px; color:var(--muted)}
 #soraPanel a{display:block; padding:7px 10px; border-radius:8px; font-weight:700; font-size:14px}
 #soraPanel a:hover{background:var(--blue-soft); text-decoration:none}
+/* Icon nổi "Nhắn admin" + khung chat 1:1 phía học viên (web, 03/12/2026).
+   Icon nằm trên #soraFab (bottom 90px); panel chat kiểu Messenger nổi ở
+   góc phải dưới, trên cả 2 fab (bottom 160px). */
+#adminChatFabWrap{position:fixed; right:20px; bottom:90px; z-index:90; width:58px; height:58px; touch-action:none; user-select:none; -webkit-user-select:none}
+#adminChatFab{
+  position:absolute; inset:0; width:100%; height:100%; border-radius:50%;
+  background:var(--red); border:3px solid #fff; box-shadow:0 8px 22px rgba(192,39,45,.4);
+  color:#fff; display:flex; align-items:center; justify-content:center; cursor:grab; padding:0;
+}
+#adminChatFab:active{cursor:grabbing}
+#adminChatFab svg{width:26px; height:26px; pointer-events:none}
+#adminChatFab .ac-fab-badge{
+  position:absolute; top:-5px; right:-5px; min-width:20px; height:20px; padding:0 5px; border-radius:99px;
+  background:#fff; color:var(--red); border:2px solid var(--red);
+  font-size:11px; font-weight:800; display:flex; align-items:center; justify-content:center; pointer-events:none;
+}
+#adminChatFab .ac-fab-badge[hidden]{display:none}
+#adminChatFabWrap .ac-fab-hide{
+  position:absolute; top:-7px; left:-7px; width:19px; height:19px; border-radius:50%;
+  background:#21242c; color:#fff; border:2px solid #fff; font-size:11px; line-height:1;
+  display:flex; align-items:center; justify-content:center; cursor:pointer; padding:0; z-index:2;
+}
+#adminChatOverlay{
+  position:fixed; right:20px; bottom:160px; z-index:95; width:360px; max-width:calc(100vw - 40px);
+  max-height:min(560px, calc(100vh - 180px));
+  background:#fff; border:1px solid var(--line); border-radius:14px; box-shadow:0 16px 44px rgba(20,60,110,.25);
+  display:none; flex-direction:column; overflow:hidden;
+}
+#adminChatOverlay.open{display:flex}
+#adminChatOverlay .detailhead{flex:0 0 auto; display:flex; align-items:center; gap:10px; padding:12px 14px; border-bottom:1px solid var(--line)}
+#adminChatOverlay .detailhead h2{margin:0; font-size:16px; font-weight:800}
+#adminChatOverlay .detailhead span{font-size:12.5px; color:var(--muted); font-weight:600; display:block}
+#adminChatOverlay .detailhead .grow{flex:1; min-width:0}
+#adminChatOverlay .iconbtn{
+  width:38px; height:38px; border-radius:50%; border:1px solid var(--line); background:var(--card);
+  display:flex; align-items:center; justify-content:center; cursor:pointer; color:var(--ink); flex:0 0 auto; font-size:16px; padding:0;
+}
+#adminChatOverlay .detailbody{flex:1 1 auto; overflow-y:auto; padding:12px 14px; min-height:0}
+#adminChatOverlay .detailfoot{flex:0 0 auto; padding:10px 12px 12px; background:var(--card); border-top:1px solid var(--line)}
+#adminChatOverlay .chatlist{display:flex; flex-direction:column; gap:10px}
+#adminChatOverlay .chatmsg{display:flex; gap:9px; align-items:flex-start}
+#adminChatOverlay .chatmsg .c-av{width:32px; height:32px; flex:0 0 auto; border-radius:50%; background:var(--blue-soft); color:var(--blue-dark); display:flex; align-items:center; justify-content:center; font-weight:800; font-size:12px}
+#adminChatOverlay .chatmsg .c-bub{background:var(--card2); border:1px solid var(--line); border-radius:4px 14px 14px 14px; padding:8px 12px; max-width:82%}
+#adminChatOverlay .chatmsg .c-bub b{display:block; font-size:12px; color:var(--blue-dark); margin-bottom:2px}
+#adminChatOverlay .chatmsg .c-bub p{margin:0; font-size:14px; line-height:1.5; word-break:break-word}
+#adminChatOverlay .chatmsg.mine{flex-direction:row-reverse}
+#adminChatOverlay .chatmsg.mine .c-av{background:var(--red); color:#fff}
+#adminChatOverlay .chatmsg.mine .c-bub{background:var(--red); color:#fff; border-color:var(--red); border-radius:14px 4px 14px 14px}
+#adminChatOverlay .chatmsg.mine .c-bub b{color:rgba(255,255,255,.75)}
+#adminChatOverlay .chatbar{display:flex; gap:8px; background:var(--card); border:1.5px solid var(--line); border-radius:999px; padding:4px 4px 4px 15px; align-items:center}
+#adminChatOverlay .chatbar textarea{flex:1; min-width:0; border:none; outline:none; background:none; color:var(--ink); font-family:inherit; font-size:15px; line-height:1.45; padding:9px 0; min-height:40px; max-height:127px; resize:none; overflow-y:auto}
+#adminChatOverlay .chatbar textarea::placeholder{color:var(--muted)}
+#adminChatOverlay .chatsend{width:42px; height:42px; border-radius:50%; border:none; background:var(--red); color:#fff; cursor:pointer; display:flex; align-items:center; justify-content:center; flex:0 0 auto; padding:0}
+#adminChatOverlay .chatsend svg{width:19px; height:19px}
+#adminChatOverlay .ac-foot-in{flex:1; min-width:0}
+#adminChatOverlay .ac-status{font-size:13px; color:var(--muted); text-align:center; margin:12px 0 0}
+#adminChatOverlay .ac-error{font-size:13px; color:var(--red); text-align:center; margin:12px 0 0}
+#adminChatOverlay .ac-error[hidden]{display:none}
+#adminChatOverlay .ac-error button{margin-left:6px; border:1.5px solid var(--red); background:none; color:var(--red); border-radius:999px; padding:4px 12px; font:inherit; font-weight:700; cursor:pointer}
+#adminChatOverlay .ac-hint{font-size:12.5px; color:var(--muted); text-align:center; min-height:18px; margin:8px 0 0}
 /* Chi tiết kanji 3 cột */
 .kd3{display:grid; grid-template-columns:250px minmax(0,1fr) minmax(0,1.25fr); gap:20px; align-items:start; padding:20px 0 36px}
 @media (max-width:1080px){ .kd3{grid-template-columns:1fr 1fr} .kd3 .kd3-right{grid-column:1/-1} }
@@ -2749,6 +2811,38 @@ Bấm một chủ đề gợi ý bên dưới, hoặc tự gõ câu hỏi của 
     <button type="submit">Gửi</button>
   </form>
   <p class="sora-note">Sora trả lời ngay trong máy theo đúng tính năng có sẵn của trang, không cần mạng.</p>
+</div>
+<!-- Icon nổi "Nhắn admin" + khung chat 1:1 phía học viên (web, 03/12/2026).
+     Các id trong panel khớp module dùng chung mobile/assets/admin-chat.js
+     (adminChatOverlay/acChatList/acChatInput/acChatSend/...). -->
+<div id="adminChatFabWrap">
+  <button id="adminChatFab" type="button" aria-label="Nhắn admin — chat 1:1 với đội ngũ SoraKanji">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+    <span class="ac-fab-badge" id="acWebFabBadge" hidden></span>
+  </button>
+  <button id="acFabHide" class="ac-fab-hide" type="button" aria-label="Ẩn nút nhắn admin">✕</button>
+</div>
+<div id="adminChatOverlay" aria-hidden="true" role="dialog" aria-label="Nhắn tin cho admin">
+  <div class="detailhead">
+    <div class="grow"><h2>Nhắn tin cho admin</h2><span>Đội ngũ SoraKanji sẽ trả lời bạn</span></div>
+    <button class="iconbtn" id="closeAdminChat" type="button" aria-label="Đóng khung chat">✕</button>
+  </div>
+  <div class="detailbody">
+    <p class="ac-status" id="acChatStatus">Đang tải…</p>
+    <div class="ac-error" id="acChatError" hidden><span id="acChatErrorTxt"></span><button id="acChatRetry" type="button">Thử lại</button></div>
+    <div class="chatlist" id="acChatList"></div>
+  </div>
+  <div class="detailfoot ac-foot">
+    <div class="ac-foot-in">
+      <div class="chatbar">
+        <textarea id="acChatInput" rows="1" maxlength="1000" placeholder="Nhắn cho admin…" autocomplete="off" aria-label="Nhắn tin cho admin"></textarea>
+        <button class="chatsend" id="acChatSend" type="button" aria-label="Gửi tin nhắn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4Z"/></svg>
+        </button>
+      </div>
+      <p class="ac-hint" id="acChatHint"></p>
+    </div>
+  </div>
 </div>
 <footer class="site">
   <div style="padding:0 26px">
@@ -7698,6 +7792,13 @@ function ensureAdminInbox(){
   }
   return _adminInboxPromise;
 }
+/* Badge tổng chat admin (web): số học viên có tin chưa đọc (kiểu Facebook). */
+function skAdmSetChatBadge(n){
+  var el = document.getElementById("admChatInboxBadge");
+  if(!el) return;
+  el.textContent = (n > 99) ? "99+" : String(n);
+  el.hidden = !(n > 0);
+}
 var skAdmChatInboxErr = "";
 function skAdminRenderChatInbox(){
   var el = document.getElementById("admChatInboxList");
@@ -7712,12 +7813,16 @@ function skAdminRenderChatInbox(){
   }
   if(window.SKAdminInbox){
     window.SKAdminInbox.mountList(el, {db: skDb(), initial: SK_ADM.chats || []});
+    if(window.SKAdminInbox.watchUnread){ try{ window.SKAdminInbox.watchUnread(skDb(), skAdmSetChatBadge); }catch(_){} }
     return;
   }
   el.innerHTML = '<p class="adm-note" style="margin:0">Đang tải hộp thư chat…</p>';
   ensureAdminInbox().then(function(){
     var box = document.getElementById("admChatInboxList");
-    if(box && window.SKAdminInbox) window.SKAdminInbox.mountList(box, {db: skDb(), initial: SK_ADM.chats || []});
+    if(box && window.SKAdminInbox){
+      window.SKAdminInbox.mountList(box, {db: skDb(), initial: SK_ADM.chats || []});
+      if(window.SKAdminInbox.watchUnread){ try{ window.SKAdminInbox.watchUnread(skDb(), skAdmSetChatBadge); }catch(_){} }
+    }
   }).catch(function(){
     skAdmChatInboxErr = "Không tải được hộp thư chat — kiểm tra mạng rồi tải lại trang nhé.";
     var box2 = document.getElementById("admChatInboxList");
@@ -12807,6 +12912,208 @@ function applySoraVisibility(){
     if(panel) panel.classList.add("hidden");
   }
 }
+/* ============ CHAT 1:1 ADMIN PHÍA HỌC VIÊN (WEB, 03/12/2026) ============
+   Icon nổi "Nhắn admin" nằm trên #soraFab + khung chat học viên — web trước
+   đây chưa có (chỉ có hộp thư phía admin). Dùng chung module
+   mobile/assets/admin-chat.js (tải lười như ensureAdminInbox) — module chỉ
+   cần đúng các id DOM (adminChatOverlay/acChatList/acChatInput/...) và tự lo
+   gửi/nhận/đánh dấu đã đọc; file này KHÔNG sửa module.
+   - Badge trên icon = số NGƯỜI GỬI (phía học viên chỉ có admin → 1 khi có
+     tin admin chưa đọc, ẩn khi không có): nghe riêng doc sk_chats/{uid}
+     (listener riêng của web, không chạm setBadges trong module).
+   - Kéo icon: pointer events, phân biệt kéo (>6px) với bấm; vị trí lưu
+     localStorage "sk_adminchat_fab_pos". Ẩn icon: nút × + công tắc ở Cài đặt
+     (mẫu A-20 của Sora: localStorage "sk_adminchat_fab").
+   - Tài khoản admin bấm icon → vào #/admin (hộp thư chat ở đó), không mở
+     khung học viên (module cũng chặn admin gửi từ khung này).
+   - Khung nhập là <textarea rows="1"> theo chùm tự giãn (bản mobile đã đổi
+     sang textarea; growAcInput trong module lo giãn khi đã gộp — hàm
+     acWebGrowInput dưới đây lo giãn ngay cả khi chạy với module baseline,
+     cùng phép tính nên gộp xong vẫn đúng). */
+var ADMINCHAT_FAB_ON = true; try{ ADMINCHAT_FAB_ON = localStorage.getItem("sk_adminchat_fab") !== "0"; }catch(e){}
+var _adminChatPromise = null, _acFabUnsub = null, _acFabUid = null, _acFabAuthBound = false;
+function applyAdminChatFabVisibility(){
+  var wrap = document.getElementById("adminChatFabWrap");
+  if(wrap) wrap.style.display = ADMINCHAT_FAB_ON ? "" : "none";
+  if(!ADMINCHAT_FAB_ON) acWebHideChat();
+}
+function acWebHideChat(){
+  var ov = document.getElementById("adminChatOverlay");
+  if(ov){ ov.classList.remove("open"); ov.setAttribute("aria-hidden", "true"); }
+  if(window.SKAdminChat){ try{ window.SKAdminChat.close(); }catch(_){} }
+}
+function ensureAdminChat(){
+  if(window.SKAdminChat) return Promise.resolve(true);
+  window.SKAdminChatNoPush = true; /* web không có SW: module đừng hỏi quyền Notification sau tin đầu */
+  if(!_adminChatPromise){
+    _adminChatPromise = loadJS("mobile/assets/admin-chat.js").then(function(){
+      if(!window.SKAdminChat){ delete _jsCache["mobile/assets/admin-chat.js"]; throw new Error("admin-chat.js không có SKAdminChat"); }
+      return true;
+    }).catch(function(err){ _adminChatPromise = null; throw err; });
+  }
+  return _adminChatPromise;
+}
+function acWebIsAdminUid(uid){
+  try{
+    if(typeof SK_ADMIN_UIDS !== "undefined" && SK_ADMIN_UIDS && SK_ADMIN_UIDS.indexOf(uid) >= 0) return true;
+    if(typeof ADMIN_UIDS !== "undefined" && ADMIN_UIDS && ADMIN_UIDS.indexOf(uid) >= 0) return true;
+  }catch(_){}
+  return false;
+}
+function openWebAdminChat(){
+  var u = skAuthUser();
+  if(!u){ openAuthModalContinue(openWebAdminChat); return; }
+  if(acWebIsAdminUid(u.uid)){ goHash("#/admin"); return; }
+  var sp = document.getElementById("soraPanel");
+  if(sp) sp.classList.add("hidden");
+  ensureAdminChat().then(function(){
+    if(window.SKAdminChat) window.SKAdminChat.open();
+  }).catch(function(){
+    var ov = document.getElementById("adminChatOverlay");
+    var st = document.getElementById("acChatStatus");
+    var er = document.getElementById("acChatError");
+    if(st) st.textContent = "";
+    if(er){
+      var tx = document.getElementById("acChatErrorTxt");
+      if(tx) tx.textContent = "Không tải được khung chat — kiểm tra mạng rồi thử lại nhé.";
+      er.hidden = false;
+    }
+    var rt = document.getElementById("acChatRetry");
+    if(rt) rt.onclick = function(){ acWebHideChat(); openWebAdminChat(); };
+    if(ov){ ov.classList.add("open"); ov.setAttribute("aria-hidden", "false"); }
+  });
+}
+/* Badge icon: 1 khi có tin admin chưa đọc, ẩn khi không có. */
+function acFabSetBadge(n){
+  var b = document.getElementById("acWebFabBadge");
+  if(!b) return;
+  b.textContent = n > 0 ? "1" : "";
+  b.hidden = !(n > 0);
+}
+function acFabWatchStop(){
+  try{ if(_acFabUnsub) _acFabUnsub(); }catch(_){}
+  _acFabUnsub = null; _acFabUid = null;
+}
+function acFabWatchStart(){
+  var u = skAuthUser(), db = null;
+  try{ db = skDb(); }catch(_){}
+  if(!u || !db || acWebIsAdminUid(u.uid)){ acFabWatchStop(); acFabSetBadge(0); return; }
+  if(_acFabUnsub && _acFabUid === u.uid) return;
+  acFabWatchStop();
+  _acFabUid = u.uid;
+  try{
+    _acFabUnsub = db.collection("sk_chats").doc(u.uid).onSnapshot(function(snap){
+      var d = (snap && snap.exists) ? snap.data() : null;
+      acFabSetBadge(d ? (d.unreadUser || 0) : 0);
+    }, function(){});
+  }catch(_){ _acFabUnsub = null; }
+}
+/* Tự giãn khung nhập (mirror growAcInput trong admin-chat.js — chạy được
+   ngay với module baseline; khi đã gộp bản tự giãn thì module cũng giãn,
+   cùng phép tính nên không xung đột). */
+function acWebGrowInput(el){
+  if(!el || el.tagName !== "TEXTAREA") return;
+  var max = 127;
+  try{ var cs = window.getComputedStyle(el); var m = cs ? parseFloat(cs.maxHeight) : NaN; if(m && !isNaN(m)) max = m; }catch(_){}
+  el.style.height = "auto";
+  var h = el.scrollHeight;
+  el.style.height = Math.min(h, max) + "px";
+  el.style.overflowY = h > max ? "auto" : "hidden";
+}
+function acFabSetPos(x, y){
+  var wrap = document.getElementById("adminChatFabWrap");
+  if(!wrap) return;
+  wrap.style.left = x + "px";
+  wrap.style.top = y + "px";
+  wrap.style.right = "auto";
+  wrap.style.bottom = "auto";
+}
+function initAdminChatFab(){
+  var wrap = document.getElementById("adminChatFabWrap");
+  var fab = document.getElementById("adminChatFab");
+  if(!wrap || !fab) return;
+  /* Vị trí đã kéo trước đây. */
+  try{
+    var pos = JSON.parse(localStorage.getItem("sk_adminchat_fab_pos") || "null");
+    if(pos && typeof pos.x === "number" && typeof pos.y === "number") acFabSetPos(pos.x, pos.y);
+  }catch(_){}
+  /* Mở Sora thì đóng khung chat để 2 panel không chồng nhau. */
+  var soraFab = document.getElementById("soraFab");
+  if(soraFab) soraFab.addEventListener("click", function(){
+    var sp = document.getElementById("soraPanel");
+    if(sp && !sp.classList.contains("hidden")) acWebHideChat();
+  });
+  /* Nút ×: ẩn icon (mở lại bằng công tắc ở Cài đặt). */
+  var hide = document.getElementById("acFabHide");
+  if(hide) hide.addEventListener("click", function(e){
+    e.stopPropagation();
+    ADMINCHAT_FAB_ON = false;
+    try{ localStorage.setItem("sk_adminchat_fab", "0"); }catch(_){}
+    applyAdminChatFabVisibility();
+  });
+  /* Kéo di chuyển: pointerdown/move/up trên wrap; >6px mới tính là kéo
+     (bấm thường vẫn mở chat). Click gắn trên wrap vì setPointerCapture
+     chuyển đích click về wrap. */
+  var drag = null;
+  wrap.addEventListener("pointerdown", function(e){
+    if(e.target && e.target.closest && e.target.closest("#acFabHide")) return;
+    var r = wrap.getBoundingClientRect();
+    drag = {x0: e.clientX, y0: e.clientY, moved: false, left: r.left, top: r.top, w: r.width, h: r.height};
+    try{ wrap.setPointerCapture(e.pointerId); }catch(_){}
+  });
+  wrap.addEventListener("pointermove", function(e){
+    if(!drag) return;
+    var dx = e.clientX - drag.x0, dy = e.clientY - drag.y0;
+    if(!drag.moved && Math.abs(dx) + Math.abs(dy) > 6) drag.moved = true;
+    if(drag.moved){
+      var nx = Math.max(0, Math.min(window.innerWidth - drag.w, drag.left + dx));
+      var ny = Math.max(0, Math.min(window.innerHeight - drag.h, drag.top + dy));
+      acFabSetPos(nx, ny);
+    }
+  });
+  function endDrag(){
+    if(!drag) return;
+    var wasDrag = drag.moved;
+    drag = null;
+    if(wasDrag){
+      try{
+        var r2 = wrap.getBoundingClientRect();
+        localStorage.setItem("sk_adminchat_fab_pos", JSON.stringify({x: r2.left, y: r2.top}));
+      }catch(_){}
+      wrap.dataset.justDragged = "1";
+      setTimeout(function(){ delete wrap.dataset.justDragged; }, 0);
+    }
+  }
+  wrap.addEventListener("pointerup", endDrag);
+  wrap.addEventListener("pointercancel", function(){ drag = null; });
+  wrap.addEventListener("click", function(){
+    if(wrap.dataset.justDragged) return;
+    openWebAdminChat();
+  });
+  var cb = document.getElementById("closeAdminChat");
+  if(cb) cb.addEventListener("click", function(){
+    if(window.SKAdminChat) window.SKAdminChat.close();
+    else acWebHideChat();
+  });
+  var inp = document.getElementById("acChatInput");
+  if(inp){
+    inp.addEventListener("input", function(){ acWebGrowInput(inp); });
+    acWebGrowInput(inp);
+  }
+  /* Theo dõi đăng nhập để bật/tắt badge. */
+  if(!_acFabAuthBound){
+    _acFabAuthBound = true;
+    try{
+      var auth = skAuth();
+      if(auth && auth.onAuthStateChanged) auth.onAuthStateChanged(function(user){
+        if(user) acFabWatchStart();
+        else { acFabWatchStop(); acFabSetBadge(0); }
+      });
+    }catch(_){}
+  }
+  acFabWatchStart();
+  applyAdminChatFabVisibility();
+}
 /* ================= XÓA TÀI KHOẢN (#/caidat → Tài khoản) =================
    Apple (Guideline 5.1.1) bắt buộc app có đăng nhập phải cho xóa tài khoản
    trong app. Luồng: xác nhận (showModal) → xóa dữ liệu Firestore →
@@ -12968,6 +13275,8 @@ function renderSettingsPage(){
     '<span class="switch' + (SET_SOUND ? " on" : "") + '" id="swSound"></span></button>' +
     '<button class="setrow" id="setSora"><span class="grow">Hiện nút trợ lý Sora<span class="sub">Nút tròn chibi ở góc phải dưới — bấm để hỏi cách dùng trang</span></span>' +
     '<span class="switch' + (SORA_ON ? " on" : "") + '" id="swSora"></span></button>' +
+    '<button class="setrow" id="setAdminChatFab"><span class="grow">Hiện nút nhắn admin<span class="sub">Nút tròn đỏ ở góc phải dưới, trên nút trợ lý Sora — bấm để nhắn tin cho admin</span></span>' +
+    '<span class="switch' + (ADMINCHAT_FAB_ON ? " on" : "") + '" id="swAdminChatFab"></span></button>' +
     '<button class="setrow" id="setSync"><span class="grow">Đồng bộ tiến độ<span class="sub">Tiến độ học đồng bộ giữa web và bản di động khi đăng nhập — tắt thì mỗi máy học riêng</span></span>' +
     '<span class="switch' + (skSyncEnabled() ? " on" : "") + '" id="swSync"></span></button>' +
     '<h2 class="secttl">Khác</h2>' +
@@ -12996,6 +13305,13 @@ function renderSettingsPage(){
     document.getElementById("swSora").classList.toggle("on", SORA_ON);
     applySoraVisibility();
     msg.textContent = SORA_ON ? "Đã hiện nút trợ lý Sora." : "Đã ẩn nút trợ lý Sora — bật lại ở đây khi cần.";
+  });
+  document.getElementById("setAdminChatFab").addEventListener("click", function(){
+    ADMINCHAT_FAB_ON = !ADMINCHAT_FAB_ON;
+    try{ localStorage.setItem("sk_adminchat_fab", ADMINCHAT_FAB_ON ? "1" : "0"); }catch(e){} /* mẫu A-20 của Sora */
+    document.getElementById("swAdminChatFab").classList.toggle("on", ADMINCHAT_FAB_ON);
+    applyAdminChatFabVisibility();
+    msg.textContent = ADMINCHAT_FAB_ON ? "Đã hiện nút nhắn admin." : "Đã ẩn nút nhắn admin — bật lại ở đây khi cần.";
   });
   document.getElementById("setSync").addEventListener("click", function(){
     var on = skSyncSetEnabled(!skSyncEnabled());
@@ -13683,7 +13999,7 @@ function skAdminRenderShell(){
     '<div class="card"><div id="admReportList"></div><p class="adm-note" style="margin:10px 0 0">Hiển thị tối đa 50 báo cáo mới nhất (cả ẩn danh). Báo cáo lưu ở collection sk_reports.</p></div>' +
     '<h2 class="secttl">Thư góp ý</h2>' +
     '<div class="card"><div id="admFeedbackList"></div><p class="adm-note" style="margin:10px 0 0">Hiển thị tối đa 50 góp ý mới nhất (cả ẩn danh). Góp ý lưu ở collection sk_feedback — học viên gửi từ khung góp ý trong app di động.</p></div>' +
-    '<h2 class="secttl">Hộp thư chat</h2>' +
+    '<h2 class="secttl">Hộp thư chat<span class="sk-ac-badge" id="admChatInboxBadge" hidden></span></h2>' +
     '<div class="card"><div id="admChatInboxList"></div><p class="adm-note" style="margin:10px 0 0">Tin nhắn 1:1 từ học viên — cuộc trò chuyện có tin chưa đọc xếp trên cùng, tối đa 50 cuộc. Bấm vào một dòng để mở và trả lời.</p></div>' +
     '<h2 class="secttl">Học viên</h2>' +
     '<div class="card" id="admStudentCard"><label class="auth-field" style="margin-top:0">Tìm kiếm<input id="admSearch" type="text" autocomplete="off" placeholder="Tìm theo tên, email hoặc UID"></label>' +
@@ -15743,6 +16059,7 @@ function initSkSync(){
   initSkSync();
   initWebAuth();
   initSora();
+  initAdminChatFab();
   route();
 })();
 </script>
