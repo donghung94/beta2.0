@@ -28,6 +28,7 @@
   var msgUnsub = null, msgUid = null, threadUnsub = null, threadUid = null;
   var firstSnapshot = false, sending = false, lastSendAt = 0;
   var lastMarkedMsgAt = 0, unreadCount = 0, msgListenerFailed = false;
+  var seenByAdminAtMs = 0; /* mốc admin đã đọc tới (ms) — doc thread seenByAdminAt; 0 = chưa có */
   var lastMsgDocs = []; /* cache snapshot tin nhắn — vẽ lại khi xoá lỗi */
   var deleteBound = false, deleteMenuNode = null, deleteMsgId = null;
   var suppressClickUntil = 0, menuOpenedAt = 0;
@@ -95,7 +96,13 @@
       var d = (snap && snap.exists) ? snap.data() : null;
       unreadCount = d ? (d.unreadUser || 0) : 0;
       setBadges(unreadCount);
-      if(isOpen && unreadCount > 0) markRead();
+      var seen = d ? (typeof d.seenByAdminAt === "number" ? d.seenByAdminAt : 0) : 0;
+      if(seen !== seenByAdminAtMs){ seenByAdminAtMs = seen; updateSeenLabel(); }
+      /* F2 (03/12): thread listener CHỈ là dự phòng khi messages listener
+         không chạy (msgUnsub == null) hoặc đã lỗi — khi messages listener
+         đang chạy khỏe thì maybeMarkRead đã mark tin mới, gọi thêm ở đây
+         thành 2 lần/tin. */
+      if(isOpen && unreadCount > 0 && (msgUnsub == null || msgListenerFailed)) markRead();
     }, function(){ /* lỗi listener badge: im lặng, refreshBadge lần sau thử lại */ });
   }
   function stopThreadListener(){
@@ -115,6 +122,7 @@
       uid = u;
       lastMarkedMsgAt = 0;
       unreadCount = 0;
+      seenByAdminAtMs = 0;
     }
     bindAuthWatcher();
     startThreadListener();
@@ -214,6 +222,40 @@
     });
     if(first || nearBottom) scrollListBottom();
     if(!deleteBound){ deleteBound = true; bindDeleteMenu(); }
+    updateSeenLabel();
+  }
+
+  /* ---------- "Đã xem" (phía học viên) ----------
+     Chỉ hiện dưới tin CUỐI CÙNG do mình gửi, và chỉ khi tin cuối toàn khung
+     cũng là của mình (tin cuối là của admin → không hiện), khi
+     seenByAdminAt >= createdAt của tin đó. Cập nhật bằng thao tác DOM trực
+     tiếp — KHÔNG render lại danh sách, KHÔNG chạm scrollTop. Nhãn là con
+     của row (.chatmsg là flex-row nên cần flex-wrap:wrap + flex-basis 100%
+     để nhãn xuống dòng dưới bong bóng, căn phải). */
+  function updateSeenLabel(){
+    var list = $("acChatList");
+    if(!list) return;
+    var olds = list.querySelectorAll(".c-seen");
+    for(var i = 0; i < olds.length; i++){
+      if(olds[i].parentNode) olds[i].parentNode.removeChild(olds[i]);
+    }
+    var rows = list.querySelectorAll(".chatmsg.mine");
+    for(var j = 0; j < rows.length; j++){ rows[j].style.flexWrap = ""; }
+    if(!lastMsgDocs || !lastMsgDocs.length) return;
+    var last = lastMsgDocs[lastMsgDocs.length - 1];
+    var lm = (last && last.data) ? last.data() : null;
+    if(!lm || lm.from !== "user") return; /* tin cuối là của admin → không hiện */
+    var at = (lm.createdAt && lm.createdAt.toMillis) ? lm.createdAt.toMillis() : 0;
+    if(!at || seenByAdminAtMs < at) return;
+    if(!rows.length) return;
+    var row = rows[rows.length - 1];
+    if(last.id && row.getAttribute("data-msg-id") !== last.id) return;
+    var el = document.createElement("div");
+    el.className = "c-seen";
+    el.style.cssText = "display:block; flex:0 0 100%; font-size:11.5px; opacity:.7; text-align:right; margin-top:2px;";
+    el.textContent = "Đã xem";
+    row.style.flexWrap = "wrap";
+    row.appendChild(el);
   }
 
   /* ---------- Xoá tin nhắn (nhấn giữ / chuột phải / bấm vào tin mình gửi) ---------- */
@@ -355,7 +397,7 @@
     if(!uid) return;
     try{
       var fn = firebase.app().functions("asia-northeast1").httpsCallable("markAdminChatRead");
-      fn({uid: uid, lastSeenAt: Date.now()}).catch(function(){ /* best-effort */ });
+      fn({uid: uid, lastSeenAt: Math.max(Date.now(), lastMarkedMsgAt)}).catch(function(){ /* best-effort */ });
     }catch(_){}
   }
   function maybeMarkRead(docs){
@@ -559,6 +601,7 @@
       uid = u;
       lastMarkedMsgAt = 0;
       unreadCount = 0;
+      seenByAdminAtMs = 0;
     }
     isOpen = true;
     bindEvents();

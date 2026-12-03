@@ -172,6 +172,7 @@ function ensureCss(){
     ".skaci-retry{font:inherit; font-size:13.5px; font-weight:700; color:var(--red,#C8102E);",
     " background:none; border:1.5px solid var(--red,#C8102E); border-radius:999px; padding:8px 16px; cursor:pointer;}",
     ".skaci-mtime{display:block; font-size:11.5px; opacity:.7; margin-top:3px;}",
+    ".skaci-seen{display:block; font-size:11.5px; opacity:.7; text-align:right; margin-top:2px;}",
     ".skaci-status{font-size:13px; color:var(--ink-2,var(--muted,#6b655c)); line-height:1.5; margin:8px 0; min-height:0;}",
     ".skaci-status:empty{display:none;}",
     "#skAdminChatThread .skaci-threadhead{margin:2px 0 14px;}",
@@ -233,9 +234,13 @@ function callFn(name, args){
     return firebase.app().functions("asia-northeast1").httpsCallable(name)(args);
   });
 }
-function markRead(uid){
+function markRead(uid, seenMs){
   if(!uid) return;
-  callFn("markAdminChatRead", {uid: uid, lastSeenAt: Date.now()}).catch(function(){ /* im lặng */ });
+  /* Chống lệch đồng hồ 2 máy: lastSeenAt không được nhỏ hơn giờ tin user
+     mới nhất mà admin đã thấy (seenMs, nếu có). */
+  var lastSeenAt = Date.now();
+  if(typeof seenMs === "number" && seenMs > lastSeenAt) lastSeenAt = seenMs;
+  callFn("markAdminChatRead", {uid: uid, lastSeenAt: lastSeenAt}).catch(function(){ /* im lặng */ });
 }
 function sendErrText(err){
   var code = (err && err.code) || "";
@@ -367,6 +372,8 @@ var threadUnsub = null, threadEl = null;
 var threadFailed = false, threadLoaded = false, threadSending = false;
 var threadMsgs = [];
 var lastMarkedMsgId = "";
+var seenByUserAtMs = 0; /* mốc học viên đã đọc tới (doc sk_chats/{uid}.seenByUserAt, ms) */
+var threadSeenUnsub = null;
 var threadFirstSnap = true;
 var deleteListEl = null, deleteMenuNode = null, deleteMsgId = null;
 var deleteDocBound = false, suppressClickUntil = 0, menuOpenedAt = 0;
@@ -407,24 +414,90 @@ function renderThreadMsgs(){
     return;
   }
   var html = "";
+  /* "Đã xem": chỉ dưới tin own CUỐI CÙNG, khi học viên đã đọc tới nó —
+     và chỉ khi tin đó cũng là tin cuối cùng của thread (tin cuối là của
+     học viên thì không hiện). */
+  var seenTarget = seenTargetMsg();
+  var showSeen = !!seenTarget;
   threadMsgs.forEach(function(m){
     var mine = m.from === "admin";
     var who = mine ? "Admin" : threadName;
     var initial = mine ? "A" : (threadName ? threadName.charAt(0) : "H");
+    var seenTag = (showSeen && seenTarget && m.id === seenTarget.id)
+      ? '<span class="skaci-seen">Đã xem</span>' : "";
     if(IS_WEB){
       html += '<div class="skaci-msg' + (mine ? " skaci-mine" : "") +
         '" data-msg-id="' + escHtml(m.id) + '" data-ac-del="1">' +
         '<div class="skaci-bub"><b>' + escHtml(who) + '</b><p>' + nl2br(m.text) +
-        '</p><span class="skaci-mtime">' + escHtml(fmtTime(m.createdAtMs)) + '</span></div></div>';
+        '</p><span class="skaci-mtime">' + escHtml(fmtTime(m.createdAtMs)) + '</span>' + seenTag + '</div></div>';
     } else {
       html += '<div class="chatmsg' + (mine ? " mine" : "") +
         '" data-msg-id="' + escHtml(m.id) + '" data-ac-del="1">' +
         '<span class="c-av">' + escHtml(initial) + '</span>' +
         '<div class="c-bub"><b>' + escHtml(who) + '</b><p>' + nl2br(m.text) +
-        '</p><span class="skaci-mtime">' + escHtml(fmtTime(m.createdAtMs)) + '</span></div></div>';
+        '</p><span class="skaci-mtime">' + escHtml(fmtTime(m.createdAtMs)) + '</span>' + seenTag + '</div></div>';
     }
   });
   list.innerHTML = html;
+}
+
+/* ---------- "Đã xem" (seenByUserAt trên doc thread) ----------
+   Listener doc riêng trong subscribeThread (không dựa vào mountList):
+   khung chat tự cập nhật kể cả khi danh sách chưa mount. */
+/* Tin được gắn "Đã xem": tin cuối cùng của thread, nếu là của admin và
+   học viên đã đọc tới nó (seenByUserAt >= giờ tin). null = không gắn. */
+function seenTargetMsg(){
+  var n = threadMsgs.length;
+  if(!n) return null;
+  var last = threadMsgs[n - 1];
+  if(last.from !== "admin") return null;
+  if(!(last.createdAtMs > 0 && seenByUserAtMs >= last.createdAtMs)) return null;
+  return last;
+}
+function lastOwnSeen(){
+  return !!seenTargetMsg();
+}
+/* Cập nhật nhãn trực tiếp trên DOM (không render lại toàn bộ, không nhảy cuộn). */
+function refreshSeenLabel(){
+  var list = document.getElementById("skaciList");
+  if(!list) return;
+  var olds = list.querySelectorAll(".skaci-seen");
+  for(var i = 0; i < olds.length; i++){
+    if(olds[i].parentNode) olds[i].parentNode.removeChild(olds[i]);
+  }
+  if(!lastOwnSeen()) return;
+  var last = seenTargetMsg();
+  if(!last) return;
+  var row = null;
+  var rows = list.querySelectorAll("[data-msg-id]");
+  for(var j = 0; j < rows.length; j++){
+    if(rows[j].getAttribute("data-msg-id") === last.id){ row = rows[j]; break; }
+  }
+  if(!row) return;
+  var bub = row.querySelector(".skaci-bub") || row.querySelector(".c-bub");
+  if(!bub) return;
+  var sp = document.createElement("span");
+  sp.className = "skaci-seen";
+  sp.textContent = "Đã xem";
+  bub.appendChild(sp);
+}
+function stopThreadSeen(){
+  if(threadSeenUnsub){ try{ threadSeenUnsub(); }catch(_){} threadSeenUnsub = null; }
+}
+function subscribeThreadSeen(){
+  stopThreadSeen(); /* retry cũng không đăng ký trùng */
+  if(!threadUid || !threadDb) return;
+  try{
+    threadSeenUnsub = threadDb.collection("sk_chats").doc(threadUid).onSnapshot(function(snap){
+      if(!threadUid) return;
+      var d = null;
+      try{ d = (snap && snap.data) ? snap.data() : null; }catch(_){ d = null; }
+      var v = d ? tsMs(d.seenByUserAt) : 0;
+      if(v === seenByUserAtMs) return;
+      seenByUserAtMs = v;
+      refreshSeenLabel();
+    }, function(){ /* lỗi listener: giữ mốc cũ, snapshot sau thử lại */ });
+  }catch(_){ threadSeenUnsub = null; }
 }
 
 /* ---------- Xoá tin nhắn (admin: xoá được tin cả 2 phía) ---------- */
@@ -563,6 +636,7 @@ function subscribeThread(){
   threadFailed = false;
   threadLoaded = false;
   renderThreadMsgs();
+  subscribeThreadSeen();
   try{
     threadUnsub = threadDb.collection("sk_chats").doc(threadUid).collection("messages")
       .orderBy("createdAt", "desc").limit(MSG_LIMIT)
@@ -585,7 +659,7 @@ function subscribeThread(){
         var newest = threadMsgs[threadMsgs.length - 1];
         if(newest && newest.from === "user" && newest.id !== lastMarkedMsgId){
           lastMarkedMsgId = newest.id;
-          markRead(threadUid);
+          markRead(threadUid, newest.createdAtMs);
         }
       }, function(){
         threadUnsub = null;
@@ -711,6 +785,7 @@ function openThread(uid, name){
   threadLoaded = false;
   threadSending = false;
   lastMarkedMsgId = "";
+  seenByUserAtMs = 0;
   threadFirstSnap = true;
   ensureCss();
   threadEl = IS_WEB ? buildWebThread() : buildMobileThread();
@@ -750,6 +825,7 @@ function openThread(uid, name){
 
 function closeThread(){
   if(threadUnsub){ try{ threadUnsub(); }catch(_){} threadUnsub = null; }
+  stopThreadSeen();
   if(IS_WEB) window.removeEventListener("hashchange", onWebHashChange);
   if(threadEl && threadEl.parentNode) threadEl.parentNode.removeChild(threadEl);
   threadEl = null;
@@ -762,6 +838,7 @@ function closeThread(){
   threadLoaded = false;
   threadSending = false;
   lastMarkedMsgId = "";
+  seenByUserAtMs = 0;
   threadFirstSnap = true;
 }
 
