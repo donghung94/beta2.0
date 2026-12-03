@@ -2311,7 +2311,8 @@
     border-radius:999px; padding:4px 4px 4px 15px; align-items:center;
   }
   .chatbar input{flex:1; min-width:0; border:none; outline:none; background:none; color:var(--ink); font-family:inherit; font-size:15px; min-height:40px;}
-  .chatbar input::placeholder{color:var(--ink-3);}
+  .chatbar textarea{flex:1; min-width:0; border:none; outline:none; background:none; color:var(--ink); font-family:inherit; font-size:15px; line-height:1.45; padding:9px 0; min-height:40px; max-height:127px; resize:none; overflow-y:auto;}
+  .chatbar input::placeholder,.chatbar textarea::placeholder{color:var(--ink-3);}
   .chatsend{
     width:42px; height:42px; border-radius:50%; border:none; background:var(--red); color:#fff; cursor:pointer;
     display:flex; align-items:center; justify-content:center; flex:0 0 auto;
@@ -2324,6 +2325,8 @@
   .ac-badge[hidden]{display:none;}
   .appicon .ac-badge{position:absolute; top:-6px; right:-6px;}
   .mrow .ac-badge{position:static; flex:0 0 auto;}
+  .secttl .ac-badge{display:inline-flex; vertical-align:middle; margin-left:6px;}
+  .secttl .ac-badge[hidden]{display:none;}
   .ac-status{font-size:13px; color:var(--ink-3); text-align:center; margin:16px 0 0;}
   .ac-error{font-size:13px; color:var(--red); text-align:center; margin:12px 0 0;}
   .ac-error[hidden]{display:none;}
@@ -3429,7 +3432,7 @@
             <span class="a-ic jp" aria-hidden="true">💬<span class="ac-badge" id="acTileBadge" hidden></span></span><span>Nhắn admin</span>
           </button>
           <button class="appicon" data-app="admin" id="gridAdminCell" hidden>
-            <span class="a-ic"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#ic-admin"></use></svg></span><span>Quản trị</span>
+            <span class="a-ic"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#ic-admin"></use></svg><span class="ac-badge" id="acAdmTileBadge" hidden></span></span><span>Quản trị</span>
           </button>
         </div>
 
@@ -3808,7 +3811,7 @@
           <div class="chatmsg mine"><span class="c-av">B</span><span class="c-bub"><b>Bạn · <span id="chatMyRealm"><svg class="ins" viewBox="0 0 24 24" aria-hidden="true"><use href="#rk1"></use></svg>Binh nhì</span></b><p>Cảm ơn cả nhà, để mình ghi vào flashcard ôn luôn.</p></span></div>
         </div>
         <div class="chatbar">
-          <input id="chatInput" type="text" maxlength="500" placeholder="Nhắn cho các bạn học…" aria-label="Nhắn tin phòng chat" />
+          <textarea id="chatInput" rows="1" maxlength="500" placeholder="Nhắn cho các bạn học…" aria-label="Nhắn tin phòng chat"></textarea>
           <button class="chatsend" id="chatSend" aria-label="Gửi tin nhắn">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4Z"/></svg>
           </button>
@@ -5293,7 +5296,7 @@ Bấm một chủ đề gợi ý bên dưới, hoặc tự gõ câu hỏi của 
         <h2 class="secttl">Báo lỗi câu hỏi</h2>
         <div class="card shopcard" id="admReports" style="margin-top:0;"></div>
         <p style="font-size:12.5px;color:var(--ink-3);line-height:1.55;margin:14px 2px 0;">Báo lỗi do học viên gửi từ nút “Báo lỗi” ở mỗi câu hỏi đề thi (trong lúc làm bài và màn xem lại) — mới nhất xếp trên cùng, tối đa 50 báo cáo.</p>
-        <h2 class="secttl">Hộp thư chat</h2>
+        <h2 class="secttl">Hộp thư chat <span class="ac-badge" id="acAdmInboxBadge" hidden></span></h2>
         <div class="card shopcard" id="admChatInbox" style="margin-top:0;"></div>
         <p style="font-size:12.5px;color:var(--ink-3);line-height:1.55;margin:14px 2px 0;">Tin nhắn 1:1 từ học viên — cuộc trò chuyện có tin chưa đọc xếp trên cùng, tối đa 50 cuộc. Bấm vào một dòng để mở và trả lời.</p>
         </div>
@@ -5717,12 +5720,13 @@ Bấm một chủ đề gợi ý bên dưới, hoặc tự gõ câu hỏi của 
         <p class="ac-status" id="acChatStatus">Đang tải…</p>
         <div class="ac-error" id="acChatError" hidden><span id="acChatErrorTxt"></span><button id="acChatRetry" type="button">Thử lại</button></div>
         <div class="chatlist" id="acChatList"></div>
+        <div id="acAdminInboxList" hidden></div>
         <div class="wv-endpad" aria-hidden="true"></div>
       </div>
       <div class="detailfoot ac-foot">
         <div class="ac-foot-in">
           <div class="chatbar">
-            <input id="acChatInput" type="text" maxlength="1000" placeholder="Nhắn cho admin…" autocomplete="off" aria-label="Nhắn tin cho admin" />
+            <textarea id="acChatInput" rows="1" maxlength="1000" placeholder="Nhắn cho admin…" autocomplete="off" aria-label="Nhắn tin cho admin"></textarea>
             <button class="chatsend" id="acChatSend" type="button" aria-label="Gửi tin nhắn">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4Z"/></svg>
             </button>
@@ -21207,6 +21211,30 @@ function cjAccepts(q, formIdx, val){
     }
     return _adminInboxPromise;
   }
+  /* Badge tổng chat admin: số HỌC VIÊN có tin chưa đọc (kiểu Facebook) —
+     hiện trên ô Quản trị ở Home + tiêu đề mục Hộp thư chat trong dashboard. */
+  function setAdmChatBadges(n){
+    var t = (n > 99) ? "99+" : String(n);
+    var a = document.getElementById("acAdmTileBadge"), b = document.getElementById("acAdmInboxBadge");
+    if(a){ a.textContent = t; a.hidden = !(n > 0); }
+    if(b){ b.textContent = t; b.hidden = !(n > 0); }
+  }
+  var _admChatWatchOn = false;
+  function startAdmChatWatch(){
+    if(!isAdminAccount || _admChatWatchOn) return;
+    var db = admDb();
+    if(!db) return;
+    ensureAdminInbox().then(function(){
+      if(!window.SKAdminInbox || !SKAdminInbox.watchUnread) return;
+      _admChatWatchOn = true;
+      SKAdminInbox.watchUnread(db, setAdmChatBadges);
+    }).catch(function(){ /* module chưa tải: badge ẩn, hộp thư tự tải khi mở dashboard */ });
+  }
+  function stopAdmChatWatch(){
+    _admChatWatchOn = false;
+    try{ if(window.SKAdminInbox && SKAdminInbox.unwatchUnread) SKAdminInbox.unwatchUnread(setAdmChatBadges); }catch(_){}
+    setAdmChatBadges(0);
+  }
   var admChatInboxErr = "";
   function admLoadChatInbox(db){
     admChatInboxErr = "";
@@ -21788,6 +21816,9 @@ function cjAccepts(q, formIdx, val){
     if(delRow) delRow.hidden = !signedInUid;
     var syncRow = document.querySelector('[data-key="sync"]');
     if(syncRow) syncRow.hidden = !signedInUid;
+    /* Badge tổng chat admin: admin đăng nhập → bắt đầu watcher số học viên
+       có tin chưa đọc; hết phiên admin → dừng + xóa badge. */
+    if(isAdminAccount) startAdmChatWatch(); else stopAdmChatWatch();
     renderAccount();
   }
   function setSignedInEmail(email){
@@ -22658,6 +22689,10 @@ function cjAccepts(q, formIdx, val){
       signedInName = user.displayName || em || "Tài khoản Google";
       setSignedInEmail(em);
       setGooglePhotoURL(user.photoURL || "");
+      /* Badge chat học viên từ lúc đăng nhập (không cần mở chat trước):
+         tải lười module rồi bắt đầu listener doc thread (1/0 theo người gửi). */
+      if(window.SKAdminChat && SKAdminChat.startBadge){ try{ SKAdminChat.startBadge(); }catch(_){} }
+      else ensureAdminChat().then(function(){ if(window.SKAdminChat && SKAdminChat.startBadge){ try{ SKAdminChat.startBadge(); }catch(_){} } }).catch(function(){});
       /* Đồng bộ tiến độ khi đăng nhập thành công (kéo dữ liệu của tài
          khoản này về + đẩy thay đổi local chưa kịp đẩy). */
       skSyncOnLogin(user.uid);
@@ -23148,7 +23183,22 @@ function cjAccepts(q, formIdx, val){
   var chatInput = document.getElementById("chatInput");
   var lastChatAt = 0;
   function updChatCount(){ setTxt("chatCount", (chatInput.value || "").length + "/500"); }
+  /* Khung nhập tự giãn cao theo nội dung (tối đa ~5 dòng rồi cuộn trong):
+     đặt height = auto rồi = scrollHeight, kẹp bằng max-height trong CSS. */
+  function growChatInput(el){
+    if(!el) return;
+    var cs = null;
+    try{ cs = window.getComputedStyle(el); }catch(_){}
+    var max = cs ? parseFloat(cs.maxHeight) : NaN;
+    if(!max || isNaN(max)) max = 127;
+    el.style.height = "auto";
+    var h = el.scrollHeight;
+    el.style.height = Math.min(h, max) + "px";
+    el.style.overflowY = h > max ? "auto" : "hidden";
+  }
   chatInput.addEventListener("input", updChatCount);
+  chatInput.addEventListener("input", function(){ growChatInput(chatInput); });
+  growChatInput(chatInput);
   function sendChat(){
     var t = (chatInput.value || "").trim();
     if(!t) return;
@@ -23178,12 +23228,13 @@ function cjAccepts(q, formIdx, val){
     wrap.appendChild(av); wrap.appendChild(bub);
     chatList.appendChild(wrap);
     chatInput.value = "";
+    growChatInput(chatInput);
     updChatCount();
     var scr = document.getElementById("scr-chat");
     scr.scrollTop = scr.scrollHeight;
   }
   document.getElementById("chatSend").addEventListener("click", sendChat);
-  chatInput.addEventListener("keydown", function(e){ if(e.key === "Enter") sendChat(); });
+  chatInput.addEventListener("keydown", function(e){ if(e.key === "Enter" && !e.shiftKey){ e.preventDefault(); sendChat(); } });
 
   /* ---------- Đếm ngược JLPT + lộ trình ôn ----------
      Kỳ thi JLPT: Chủ nhật đầu tiên của tháng 7 và tháng 12 hằng năm — ngày thi
