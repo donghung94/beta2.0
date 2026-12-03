@@ -5,8 +5,11 @@
      {mountList, openThread, closeThread, unmountList, ensureAdminPush, isMounted}
    - mountList(containerEl, {db, initial, force}): danh sách sk_chats
      orderBy updatedAt desc limit 50 + listener realtime; sort client:
-     unreadAdmin > 0 lên đầu rồi lastAt desc.
-   - openThread(uid, name): overlay riêng, listener messages orderBy
+     unreadAdmin > 0 lên đầu rồi lastAt desc. mountList còn xây 1 lần cho
+     mỗi container 1 header "Tin nhắn mới" (nút + ô tìm học viên theo
+     tên/email/UID) và 1 rows div riêng — renderList chỉ viết vào rows div
+     nên ô tìm kiếm + trạng thái gõ không bị vẽ lại mất.
+   - openThread(uid, name, email): overlay riêng, listener messages orderBy
      createdAt desc limit 100 (đảo ngược khi vẽ), gửi qua callable
      sendAdminChatMessage, mark read qua callable markAdminChatRead.
    - Web chưa tải firebase-functions-compat ở startup → module tự loadJS
@@ -205,7 +208,22 @@ function ensureCss(){
     " border:1.5px solid var(--line-strong,#d8d0c6); border-radius:10px; background:#fff; color:var(--ink,#241f1a);",
     " resize:none; overflow-y:auto; min-height:43px; max-height:127px;}",
     ".skaci-bar textarea:focus{outline:none; border-color:var(--blue,#1e88e5);}",
-    ".skaci-bar textarea:disabled,.skaci-bar button:disabled{opacity:.6;}"
+    ".skaci-bar textarea:disabled,.skaci-bar button:disabled{opacity:.6;}",
+    ".skaci-listhead{margin:0 0 12px;}",
+    ".skaci-newbtn{display:block; width:100%; font:inherit; font-size:14px; font-weight:700; color:#fff;",
+    " background:var(--red,#C8102E); border:none; border-radius:999px; padding:10px 16px; cursor:pointer;}",
+    ".skaci-searchpanel{margin-top:8px;}",
+    ".skaci-searchinput{width:100%; box-sizing:border-box; font:inherit; font-size:14px; padding:10px 12px;",
+    " border:1.5px solid var(--line-strong,#d8d0c6); border-radius:10px; background:#fff; color:var(--ink,#241f1a);}",
+    ".skaci-searchinput:focus{outline:none; border-color:var(--blue,#1e88e5);}",
+    ".skaci-searchhint{font-size:12.5px; color:var(--ink-2,var(--muted,#6b655c)); margin:6px 2px; line-height:1.45;}",
+    ".skaci-searchhint:empty{display:none;}",
+    ".skaci-searchresults{margin-top:4px;}",
+    ".skaci-searchresult{display:block; width:100%; text-align:left; font:inherit; color:var(--ink,#241f1a);",
+    " background:var(--card,#fff); border:1px solid var(--line,#e8e2da); border-radius:10px;",
+    " padding:9px 12px; margin:0 0 6px; cursor:pointer;}",
+    ".skaci-searchname{display:block; font-weight:700; font-size:13.5px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}",
+    ".skaci-searchemail{display:block; font-size:12.5px; color:var(--ink-2,var(--muted,#6b655c)); overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}"
   ].join("\n");
   var st = document.createElement("style");
   st.id = CSS_ID;
@@ -256,29 +274,38 @@ var listEl = null, listDb = null, listUnsub = null;
 var listFailed = false, listErrMsg = "", listLoaded = false;
 var threads = [];
 
+/* "Tin nhắn mới" (03/12): header (nút + panel tìm kiếm) và rows div được
+   mountList xây 1 lần cho mỗi container; renderList CHỈ viết vào rows div
+   nên ô tìm kiếm + trạng thái gõ không bị snapshot vẽ lại mất. */
+var listHeaderEl = null, listRowsEl = null, listStudentsOpt = null;
+var searchPanelEl = null, searchInputEl = null, searchHintEl = null, searchResultsEl = null;
+var searchStudents = null, searchLoading = false, searchNoSource = false, searchQuery = "";
+
 function renderList(){
-  if(!listEl) return;
+  var target = listRowsEl || listEl;
+  if(!target) return;
   ensureCss();
   if(!listLoaded && !listFailed){
-    listEl.innerHTML = '<p class="skaci-empty">Đang tải hộp thư chat…</p>';
+    target.innerHTML = '<p class="skaci-empty">Đang tải hộp thư chat…</p>';
     return;
   }
   if(listFailed){
-    listEl.innerHTML = '<p class="skaci-empty">' + escHtml(listErrMsg) + '</p>' +
+    target.innerHTML = '<p class="skaci-empty">' + escHtml(listErrMsg) + '</p>' +
       '<p style="margin:10px 0 0;"><button type="button" class="skaci-retry">Thử lại</button></p>';
-    var rb = listEl.querySelector(".skaci-retry");
+    var rb = target.querySelector(".skaci-retry");
     if(rb) rb.addEventListener("click", function(){ mountList(listEl, {db: listDb, force: true}); });
     return;
   }
   if(!threads.length){
-    listEl.innerHTML = '<p class="skaci-empty">Chưa có cuộc trò chuyện nào.</p>';
+    target.innerHTML = '<p class="skaci-empty">Chưa có cuộc trò chuyện nào.</p>';
     return;
   }
   var html = "";
   threads.forEach(function(t){
     var unread = t.unreadAdmin > 0;
     html += '<button type="button" class="skaci-row' + (unread ? " unread" : "") +
-      '" data-skaci-uid="' + escHtml(t.uid) + '" data-skaci-name="' + escHtml(t.name) + '">' +
+      '" data-skaci-uid="' + escHtml(t.uid) + '" data-skaci-name="' + escHtml(t.name) +
+      '" data-skaci-email="' + escHtml(t.email || "") + '">' +
       '<span class="skaci-rowtop"><span class="skaci-name">' + escHtml(t.name) +
       '</span><span class="skaci-time">' + escHtml(fmtTime(t.lastAtMs)) + '</span></span>' +
       '<span class="skaci-rowsub"><span class="skaci-snip">' +
@@ -286,11 +313,12 @@ function renderList(){
       '</span>' + (unread ? '<span class="skaci-badge">' + t.unreadAdmin + '</span>' : '') +
       '</span></button>';
   });
-  listEl.innerHTML = html;
-  var rows = listEl.querySelectorAll("[data-skaci-uid]");
+  target.innerHTML = html;
+  var rows = target.querySelectorAll("[data-skaci-uid]");
   for(var i = 0; i < rows.length; i++){
     rows[i].addEventListener("click", function(){
-      openThread(this.getAttribute("data-skaci-uid"), this.getAttribute("data-skaci-name"));
+      openThread(this.getAttribute("data-skaci-uid"), this.getAttribute("data-skaci-name"),
+        this.getAttribute("data-skaci-email"));
     });
   }
 }
@@ -298,6 +326,10 @@ function renderList(){
 function mountList(containerEl, opts){
   opts = opts || {};
   if(!containerEl) return;
+  /* Nguồn danh sách học viên cho "Tin nhắn mới": mảng [{uid,name,email}]
+     hoặc function trả mảng/Promise mảng. Không truyền thì đọc global
+     window.SKAdminStudents lúc bấm nút (dashboard set sau). */
+  if(opts.getStudents !== undefined) listStudentsOpt = opts.getStudents;
   /* Guard đăng ký trùng: đã gắn cùng container thì chỉ vẽ lại từ cache. */
   if(listEl === containerEl && (listUnsub || listFailed) && !opts.force){
     renderList();
@@ -305,6 +337,7 @@ function mountList(containerEl, opts){
   }
   if(listEl && listEl !== containerEl) unmountList();
   listEl = containerEl;
+  ensureListShell(containerEl); /* header "Tin nhắn mới" + rows div riêng, xây 1 lần */
   if(opts.db) listDb = opts.db;
   if(opts.initial && opts.initial.length){
     threads = opts.initial.map(function(it){ return threadFromDoc(it.id || it.uid, it); });
@@ -352,8 +385,187 @@ function mountList(containerEl, opts){
   }
 }
 
+/* ---------------- "Tin nhắn mới" — tìm học viên để nhắn trước ---------------- */
+/* Shell: header (nút + panel tìm kiếm) + rows div riêng. Xây 1 lần cho mỗi
+   container; mountList force trên cùng container GIỮ nguyên shell (không
+   mất chữ đang gõ); đổi container thì xây lại từ đầu. */
+function ensureListShell(containerEl){
+  if(listHeaderEl && listRowsEl && containerEl.contains(listHeaderEl) && containerEl.contains(listRowsEl)) return;
+  while(containerEl.firstChild) containerEl.removeChild(containerEl.firstChild);
+  ensureCss();
+  var head = document.createElement("div");
+  head.className = "skaci-listhead";
+  var btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "skaci-newbtn";
+  btn.textContent = "Tin nhắn mới";
+  var panel = document.createElement("div");
+  panel.className = "skaci-searchpanel";
+  panel.hidden = true;
+  var input = document.createElement("input");
+  input.type = "search";
+  input.className = "skaci-searchinput";
+  input.setAttribute("placeholder", "Tìm theo tên, email hoặc UID…");
+  input.setAttribute("aria-label", "Tìm học viên theo tên, email hoặc UID");
+  input.autocomplete = "off";
+  var hint = document.createElement("p");
+  hint.className = "skaci-searchhint";
+  var results = document.createElement("div");
+  results.className = "skaci-searchresults";
+  panel.appendChild(input);
+  panel.appendChild(hint);
+  panel.appendChild(results);
+  head.appendChild(btn);
+  head.appendChild(panel);
+  var rows = document.createElement("div");
+  rows.className = "skaci-rows";
+  containerEl.appendChild(head);
+  containerEl.appendChild(rows);
+  listHeaderEl = head;
+  listRowsEl = rows;
+  searchPanelEl = panel;
+  searchInputEl = input;
+  searchHintEl = hint;
+  searchResultsEl = results;
+  searchQuery = "";
+  searchStudents = null;
+  searchLoading = false;
+  searchNoSource = false;
+  btn.addEventListener("click", function(){ toggleSearchPanel(); });
+  input.addEventListener("input", function(){ onSearchInput(input.value); });
+}
+
+function setSearchHint(t){ if(searchHintEl) searchHintEl.textContent = t || ""; }
+
+/* Nguồn danh sách học viên, theo thứ tự: opts.getStudents (đã lưu lúc
+   mountList) → global window.SKAdminStudents (dashboard set sau, đọc lúc
+   bấm nút). Trả Promise: null = không có nguồn nào; [] = có nguồn nhưng
+   rỗng/lỗi đọc (không crash). */
+function resolveStudents(){
+  var src = (listStudentsOpt !== null && listStudentsOpt !== undefined) ? listStudentsOpt : null;
+  if(src === null && typeof window !== "undefined") src = window.SKAdminStudents || null;
+  if(src === null || src === undefined) return Promise.resolve(null);
+  try{
+    var v = (typeof src === "function") ? src() : src;
+    if(v && typeof v.then === "function"){
+      return v.then(function(a){ return Array.isArray(a) ? a : []; }).catch(function(){ return []; });
+    }
+    return Promise.resolve(Array.isArray(v) ? v : []);
+  }catch(_){ return Promise.resolve([]); }
+}
+
+function loadStudents(){
+  searchLoading = true;
+  searchNoSource = false;
+  setSearchHint("Đang tải danh sách học viên…");
+  renderSearchResults();
+  resolveStudents().then(function(list){
+    searchLoading = false;
+    if(list === null){
+      searchStudents = null;
+      searchNoSource = true;
+      setSearchHint("Mở Bảng điều khiển để tải danh sách học viên.");
+      renderSearchResults();
+      return;
+    }
+    searchStudents = list;
+    if(!searchQuery) setSearchHint("Nhập tên, email hoặc UID để tìm học viên.");
+    renderSearchResults();
+  });
+}
+
+function toggleSearchPanel(){
+  if(!searchPanelEl) return;
+  if(searchPanelEl.hidden) openSearchPanel();
+  else collapseSearchPanel();
+}
+function openSearchPanel(){
+  if(!searchPanelEl) return;
+  searchPanelEl.hidden = false;
+  /* Mở lại thì tải mới (dashboard có thể vừa set global sau lần mở trước). */
+  searchStudents = null;
+  searchNoSource = false;
+  if(searchInputEl) searchInputEl.focus();
+  loadStudents();
+}
+function collapseSearchPanel(){
+  if(searchPanelEl) searchPanelEl.hidden = true;
+  if(searchInputEl) searchInputEl.value = "";
+  searchQuery = "";
+  renderSearchResults();
+}
+function onSearchInput(value){
+  searchQuery = String(value == null ? "" : value).trim();
+  if(searchStudents === null && !searchLoading && !searchNoSource) loadStudents();
+  else renderSearchResults();
+}
+
+function renderSearchResults(){
+  if(!searchResultsEl) return;
+  ensureCss();
+  var q = (searchQuery || "").toLowerCase();
+  if(!q){
+    searchResultsEl.innerHTML = "";
+    if(searchStudents && !searchLoading) setSearchHint("Nhập tên, email hoặc UID để tìm học viên.");
+    return;
+  }
+  if(searchLoading || searchStudents === null || searchNoSource){
+    searchResultsEl.innerHTML = "";
+    return;
+  }
+  var matches = [];
+  for(var i = 0; i < searchStudents.length; i++){
+    var s = searchStudents[i] || {};
+    var hay = String(s.name || "") + " " + String(s.email || "") + " " + String(s.uid || s.id || "");
+    if(hay.toLowerCase().indexOf(q) >= 0) matches.push(s);
+    if(matches.length >= 20) break;
+  }
+  if(!matches.length){
+    searchResultsEl.innerHTML = '<p class="skaci-empty">Không tìm thấy học viên nào khớp.</p>';
+    setSearchHint("");
+    return;
+  }
+  setSearchHint("");
+  var html = "";
+  matches.forEach(function(s){
+    var uid = String(s.uid || s.id || "");
+    var name = String(s.name || s.email || uid);
+    var email = String(s.email || "");
+    html += '<button type="button" class="skaci-searchresult" data-skaci-uid="' + escHtml(uid) +
+      '" data-skaci-name="' + escHtml(name) + '" data-skaci-email="' + escHtml(email) + '">' +
+      '<span class="skaci-searchname">' + escHtml(name) + '</span>' +
+      (email ? '<span class="skaci-searchemail">' + escHtml(email) + '</span>' : '') +
+      '</button>';
+  });
+  searchResultsEl.innerHTML = html;
+  var rows = searchResultsEl.querySelectorAll("[data-skaci-uid]");
+  for(var j = 0; j < rows.length; j++){
+    rows[j].addEventListener("click", function(){
+      var uid2 = this.getAttribute("data-skaci-uid");
+      var name2 = this.getAttribute("data-skaci-name");
+      var email2 = this.getAttribute("data-skaci-email");
+      collapseSearchPanel();
+      openThread(uid2, name2, email2);
+    });
+  }
+}
+
 function unmountList(){
   if(listUnsub){ try{ listUnsub(); }catch(_){} listUnsub = null; }
+  /* Dọn cả header tìm kiếm (DOM + state) để mount sau xây lại sạch. */
+  if(listHeaderEl && listHeaderEl.parentNode) listHeaderEl.parentNode.removeChild(listHeaderEl);
+  if(listRowsEl && listRowsEl.parentNode) listRowsEl.parentNode.removeChild(listRowsEl);
+  listHeaderEl = null;
+  listRowsEl = null;
+  listStudentsOpt = null;
+  searchPanelEl = null;
+  searchInputEl = null;
+  searchHintEl = null;
+  searchResultsEl = null;
+  searchStudents = null;
+  searchLoading = false;
+  searchNoSource = false;
+  searchQuery = "";
   listEl = null;
   listDb = null;
   listFailed = false;
@@ -762,7 +974,7 @@ function buildWebThread(){
 
 function onWebHashChange(){ closeThread(); }
 
-function openThread(uid, name){
+function openThread(uid, name, email){
   if(!uid) return;
   if(threadUid === uid && threadEl && document.contains(threadEl)){
     if(!IS_WEB){ threadEl.classList.add("open"); threadEl.setAttribute("aria-hidden", "false"); }
@@ -773,7 +985,10 @@ function openThread(uid, name){
   for(var i = 0; i < threads.length; i++){ if(threads[i].uid === uid){ meta = threads[i]; break; } }
   threadUid = uid;
   threadName = name || (meta ? meta.name : "Học viên");
-  threadEmail = meta ? meta.email : "";
+  /* Luồng đã có: email lấy từ meta (giữ hành vi cũ). Luồng chưa có (meta
+     null — nhắn trước cho học viên mới): dùng email truyền vào để tiêu đề/
+     phụ đề không mất email; không có cả 2 thì để trống, tiêu đề vẫn hiện UID. */
+  threadEmail = meta ? meta.email : (email || "");
   threadDb = listDb;
   if(!threadDb){
     try{

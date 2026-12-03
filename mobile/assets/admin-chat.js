@@ -126,6 +126,7 @@
     }
     bindAuthWatcher();
     startThreadListener();
+    askPushEarly();
     return true;
   }
 
@@ -711,6 +712,26 @@
     if(!("Notification" in window)) return Promise.resolve(false);
     if(Notification.permission !== "granted") return Promise.resolve(false);
     return registerPush();
+  }
+  /* Hỏi quyền push SỚM cho học viên (03/12): gọi từ startBadge() lúc đăng
+     nhập/mở app, trước khi gửi tin đầu tiên — để tin trả lời từ admin tới
+     được cả khi học viên chưa từng mở khung chat. Dùng chung cờ
+     sk_ac_push_asked với askPushAfterFirstSend nên chỉ hỏi 1 lần duy nhất:
+     đã hỏi sớm thì hỏi-sau-tin-đầu thành no-op.
+     GIỚI HẠN NỀN TẢNG: lời gọi này không gắn với user gesture nên iOS có
+     thể chặn prompt (permission vẫn "default", không lỗi) — khi đó badge
+     trong app vẫn làm fallback; KHÔNG có cách lách phía client. */
+  function askPushEarly(){
+    try{
+      if(window.SKAdminChatNoPush) return; /* web: không có SW nên không hỏi quyền push */
+      if(isAdminUid(currentUid())) return; /* admin nhận push qua đường hộp thư, không hỏi ở đây */
+      if(!("Notification" in window) || !("serviceWorker" in navigator)) return;
+      if(Notification.permission !== "default") return;
+      if(window.localStorage.getItem(PUSH_ASKED_KEY)) return;
+      window.localStorage.setItem(PUSH_ASKED_KEY, "1");
+      var pr = Notification.requestPermission();
+      if(pr && pr.then) pr.then(function(p){ if(p === "granted") registerPush(); }).catch(function(){});
+    }catch(_){}
   }
   function askPushAfterFirstSend(){
     try{
