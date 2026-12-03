@@ -6429,13 +6429,28 @@ KanjiCanvas.refPatterns = [["一",1,[[[19,131],[38,126],[78,127],[118,131],[156,
      firebase.auth().currentUser — cùng luật skAuthUser của web (cần cho
      đường "đăng nhập xong mua ngay": onAuthStateChanged có thể chưa kịp
      chạy khi callback tiếp tục được gọi). */
+  /* Email thật của tài khoản: Firebase không phải lúc nào cũng copy email của
+     nhà cung cấp (Google) vào user.email — tài khoản Google mới đăng nhập vẫn
+     có thể trống email ở đây dù Google đã trả email trong providerData
+     (xác minh 03/12: tài khoản mới 10:27 có provider email nongaphao1@gmail.com
+     nhưng user.email trống → checkout chặn mua). Lấy email từ providerData
+     khi user.email trống. */
+  function skUserEmail(fu){
+    if(!fu) return "";
+    if(fu.email) return fu.email;
+    var pd = fu.providerData || [];
+    for(var i = 0; i < pd.length; i++){
+      if(pd[i] && pd[i].email) return pd[i].email;
+    }
+    return "";
+  }
   function skCheckoutUser(){
     try{
       var u = window.SK_USER;
       if(u && u.uid) return {uid: u.uid, email: u.email || "", displayName: u.displayName || "", name: u.name || ""};
       var auth = skAuth();
       var fu = auth && auth.currentUser;
-      if(fu) return {uid: fu.uid, email: fu.email || "", displayName: fu.displayName || "", name: fu.displayName || "Học viên"};
+      if(fu) return {uid: fu.uid, email: skUserEmail(fu), displayName: fu.displayName || "", name: fu.displayName || "Học viên"};
     }catch(_){}
     return null;
   }
@@ -22630,17 +22645,18 @@ function cjAccepts(q, formIdx, val){
        chặn SDK (nếu đang hiện). Lũy đẳng — gọi thừa vô hại. */
     skAuthGateHide();
     if(user){
+      var em = skUserEmail(user);
       window.SK_USER = {
         uid: user.uid,
-        email: user.email || "",
-        name: user.displayName || (user.email ? user.email.split("@")[0] : "Học viên"),
+        email: em,
+        name: user.displayName || (em ? em.split("@")[0] : "Học viên"),
         displayName: user.displayName || "",
         photoURL: user.photoURL || "",
-        isAdmin: (ADMIN_UIDS.indexOf(user.uid) >= 0) || ((user.email || "").toLowerCase() === SK_ADMIN_EMAIL)
+        isAdmin: (ADMIN_UIDS.indexOf(user.uid) >= 0) || (em.toLowerCase() === SK_ADMIN_EMAIL)
       };
       signedInUid = user.uid || "";
-      signedInName = user.displayName || user.email || "Tài khoản Google";
-      setSignedInEmail(user.email || "");
+      signedInName = user.displayName || em || "Tài khoản Google";
+      setSignedInEmail(em);
       setGooglePhotoURL(user.photoURL || "");
       /* Đồng bộ tiến độ khi đăng nhập thành công (kéo dữ liệu của tài
          khoản này về + đẩy thay đổi local chưa kịp đẩy). */
