@@ -12063,13 +12063,28 @@ function skDb(){
 /* User hiện tại: ưu tiên window.SK_USER, dự phòng firebase.auth().currentUser
    (cần cho đường "đăng nhập xong mua ngay": onAuthStateChanged có thể chưa
    kịp chạy khi callback tiếp tục được gọi). */
+/* Email thật của tài khoản: Firebase không phải lúc nào cũng copy email của
+   nhà cung cấp (Google) vào user.email — tài khoản Google mới đăng nhập vẫn
+   có thể trống email ở đây dù Google đã trả email trong providerData
+   (xác minh 03/12: tài khoản mới 10:27 có provider email nongaphao1@gmail.com
+   nhưng user.email trống → checkout chặn mua). Lấy email từ providerData
+   khi user.email trống. */
+function skUserEmail(fu){
+  if(!fu) return "";
+  if(fu.email) return fu.email;
+  var pd = fu.providerData || [];
+  for(var i = 0; i < pd.length; i++){
+    if(pd[i] && pd[i].email) return pd[i].email;
+  }
+  return "";
+}
 function skAuthUser(){
   var u = webCurrentUser();
   if(u) return u;
   try{
     var auth = skAuth();
     var fu = auth && auth.currentUser;
-    if(fu) return {uid: fu.uid, email: fu.email || "", displayName: fu.displayName || "", name: fu.displayName || "Học viên"};
+    if(fu) return {uid: fu.uid, email: skUserEmail(fu), displayName: fu.displayName || "", name: fu.displayName || "Học viên"};
   }catch(e){}
   return null;
 }
@@ -14889,13 +14904,14 @@ function initWebAuth(){
   }catch(e){}
   auth.onAuthStateChanged(function(user){
     if(user){
+      var em = skUserEmail(user);
       window.SK_USER = {
         uid: user.uid,
-        email: user.email || "",
-        name: user.displayName || (user.email ? user.email.split("@")[0] : "Học viên"),
+        email: em,
+        name: user.displayName || (em ? em.split("@")[0] : "Học viên"),
         displayName: user.displayName || "",
         photoURL: user.photoURL || "",
-        isAdmin: (user.email || "").toLowerCase() === SK_ADMIN_EMAIL || SK_ADMIN_UIDS.indexOf(user.uid) >= 0
+        isAdmin: em.toLowerCase() === SK_ADMIN_EMAIL || SK_ADMIN_UIDS.indexOf(user.uid) >= 0
       };
       skSessionStart(user.uid); /* phiên 2 thiết bị: claim session (admin miễn, lỗi mạng fail-open) */
     }else{
