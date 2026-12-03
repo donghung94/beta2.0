@@ -92,6 +92,48 @@ function sortThreads(){
   });
 }
 
+/* ---------- Badge tổng: số HỌC VIÊN có tin chưa đọc (kiểu Facebook) ----------
+   Watcher chạy độc lập với danh sách (bắt đầu khi admin đăng nhập, dừng khi
+   đăng xuất) để badge trên điểm vào hộp thư cập nhật realtime cả khi chưa mở
+   dashboard. mountList cũng báo số này sau mỗi snapshot nên badge trong
+   dashboard luôn đồng bộ với danh sách. */
+var watchUnsub = null, watchDb = null, watchCbs = [], watchCount = 0;
+function countUnreadSenders(list){
+  var n = 0;
+  for(var i = 0; i < list.length; i++){ if(list[i] && list[i].unreadAdmin > 0) n++; }
+  return n;
+}
+function notifyWatchers(c){
+  watchCount = c;
+  for(var i = 0; i < watchCbs.length; i++){ try{ watchCbs[i](c); }catch(_){} }
+}
+function watchUnread(db, cb){
+  if(typeof cb === "function" && watchCbs.indexOf(cb) < 0) watchCbs.push(cb);
+  if(!db) return false;
+  if(watchUnsub && watchDb === db){ try{ cb(watchCount); }catch(_){} return true; }
+  stopWatchUnread();
+  watchDb = db;
+  try{
+    watchUnsub = db.collection("sk_chats").orderBy("updatedAt", "desc").limit(LIST_LIMIT)
+      .onSnapshot(function(snap){
+        var list = [];
+        snap.forEach(function(doc){ list.push(threadFromDoc(doc.id, doc.data() || {})); });
+        notifyWatchers(countUnreadSenders(list));
+      }, function(){ /* lỗi listener: giữ số cũ, snapshot sau thử lại */ });
+  }catch(_){ watchUnsub = null; }
+  try{ cb(watchCount); }catch(_){}
+  return true;
+}
+function stopWatchUnread(){
+  try{ if(watchUnsub) watchUnsub(); }catch(_){}
+  watchUnsub = null; watchDb = null; watchCount = 0;
+}
+function unwatchUnread(cb){
+  var i = watchCbs.indexOf(cb);
+  if(i >= 0) watchCbs.splice(i, 1);
+  if(!watchCbs.length) stopWatchUnread();
+}
+
 /* Loader riêng (promise-cache, mẫu loadJS của index — mobile loadJS nằm
    trong IIFE nên module không gọi được). */
 var _cache = {};
@@ -158,10 +200,11 @@ function ensureCss(){
     ".skaci-msg.skaci-mine .skaci-bub b{color:rgba(255,255,255,.75);}",
     ".skaci-panel .skaci-status{padding:0 18px;}",
     ".skaci-bar{display:flex; gap:8px; padding:12px 18px 16px; border-top:1px solid var(--line,#e8e2da);}",
-    ".skaci-bar input{flex:1; min-width:0; font:inherit; font-size:14.5px; padding:11px 12px;",
-    " border:1.5px solid var(--line-strong,#d8d0c6); border-radius:10px; background:#fff; color:var(--ink,#241f1a);}",
-    ".skaci-bar input:focus{outline:none; border-color:var(--blue,#1e88e5);}",
-    ".skaci-bar input:disabled,.skaci-bar button:disabled{opacity:.6;}"
+    ".skaci-bar textarea{flex:1; min-width:0; font:inherit; font-size:14.5px; line-height:1.45; padding:11px 12px;",
+    " border:1.5px solid var(--line-strong,#d8d0c6); border-radius:10px; background:#fff; color:var(--ink,#241f1a);",
+    " resize:none; overflow-y:auto; min-height:43px; max-height:127px;}",
+    ".skaci-bar textarea:focus{outline:none; border-color:var(--blue,#1e88e5);}",
+    ".skaci-bar textarea:disabled,.skaci-bar button:disabled{opacity:.6;}"
   ].join("\n");
   var st = document.createElement("style");
   st.id = CSS_ID;
@@ -288,6 +331,7 @@ function mountList(containerEl, opts){
         sortThreads();
         listLoaded = true;
         renderList();
+        notifyWatchers(countUnreadSenders(threads));
       }, function(err){
         listUnsub = null;
         listFailed = true;
@@ -324,6 +368,8 @@ var threadFailed = false, threadLoaded = false, threadSending = false;
 var threadMsgs = [];
 var lastMarkedMsgId = "";
 var threadFirstSnap = true;
+var deleteListEl = null, deleteMenuNode = null, deleteMsgId = null;
+var deleteDocBound = false, suppressClickUntil = 0, menuOpenedAt = 0;
 
 function threadScroller(){
   if(!threadEl) return null;
@@ -343,6 +389,7 @@ function threadScrollBottom(){
 function renderThreadMsgs(){
   var list = document.getElementById("skaciList");
   if(!list) return;
+  if(list !== deleteListEl){ deleteListEl = list; bindDeleteMenuOn(list); }
   ensureCss();
   if(threadFailed){
     list.innerHTML = '<p class="skaci-empty">Không tải được tin nhắn — kiểm tra mạng rồi thử lại nhé.</p>' +
@@ -365,17 +412,144 @@ function renderThreadMsgs(){
     var who = mine ? "Admin" : threadName;
     var initial = mine ? "A" : (threadName ? threadName.charAt(0) : "H");
     if(IS_WEB){
-      html += '<div class="skaci-msg' + (mine ? " skaci-mine" : "") + '">' +
+      html += '<div class="skaci-msg' + (mine ? " skaci-mine" : "") +
+        '" data-msg-id="' + escHtml(m.id) + '" data-ac-del="1">' +
         '<div class="skaci-bub"><b>' + escHtml(who) + '</b><p>' + nl2br(m.text) +
         '</p><span class="skaci-mtime">' + escHtml(fmtTime(m.createdAtMs)) + '</span></div></div>';
     } else {
-      html += '<div class="chatmsg' + (mine ? " mine" : "") + '">' +
+      html += '<div class="chatmsg' + (mine ? " mine" : "") +
+        '" data-msg-id="' + escHtml(m.id) + '" data-ac-del="1">' +
         '<span class="c-av">' + escHtml(initial) + '</span>' +
         '<div class="c-bub"><b>' + escHtml(who) + '</b><p>' + nl2br(m.text) +
         '</p><span class="skaci-mtime">' + escHtml(fmtTime(m.createdAtMs)) + '</span></div></div>';
     }
   });
   list.innerHTML = html;
+}
+
+/* ---------- Xoá tin nhắn (admin: xoá được tin cả 2 phía) ---------- */
+/* Menu xoá: 1 div dùng chung, gắn vào body (không nằm trong #skaciList
+   vì renderThreadMsgs vẽ lại toàn bộ danh sách mỗi snapshot). */
+function getDeleteMenu(){
+  if(deleteMenuNode) return deleteMenuNode;
+  var m = document.createElement("div");
+  m.id = "skaciDelMenu";
+  m.style.cssText = "position:fixed; z-index:999; display:none; min-width:170px; background:var(--card,#fff); border:1px solid var(--line,#e8e2da); border-radius:12px; box-shadow:0 10px 30px rgba(0,0,0,.25); padding:6px;";
+  var del = document.createElement("button");
+  del.type = "button";
+  del.setAttribute("data-act", "del");
+  del.style.cssText = "display:block; width:100%; text-align:left; font:inherit; font-size:14.5px; font-weight:700; color:#d32f2f; background:none; border:none; padding:10px 12px; cursor:pointer;";
+  del.textContent = "Xoá tin nhắn";
+  var cancel = document.createElement("button");
+  cancel.type = "button";
+  cancel.setAttribute("data-act", "cancel");
+  cancel.style.cssText = "display:block; width:100%; text-align:left; font:inherit; font-size:14.5px; color:var(--ink,#241f1a); background:none; border:none; padding:10px 12px; cursor:pointer;";
+  cancel.textContent = "Huỷ";
+  del.addEventListener("click", function(){ var msgId = deleteMsgId; hideDeleteMenu(); confirmDeleteMessage(msgId); });
+  cancel.addEventListener("click", function(){ hideDeleteMenu(); });
+  m.appendChild(del);
+  m.appendChild(cancel);
+  document.body.appendChild(m);
+  deleteMenuNode = m;
+  return m;
+}
+function showDeleteMenu(msgId, x, y){
+  if(!msgId) return;
+  deleteMsgId = msgId;
+  menuOpenedAt = Date.now();
+  var m = getDeleteMenu();
+  m.style.display = "block";
+  var w = m.offsetWidth || 180, h = m.offsetHeight || 90;
+  var left = Math.max(8, Math.min(x, window.innerWidth - w - 8));
+  var top = Math.max(8, Math.min(y, window.innerHeight - h - 8));
+  m.style.left = left + "px";
+  m.style.top = top + "px";
+}
+function hideDeleteMenu(){
+  if(deleteMenuNode) deleteMenuNode.style.display = "none";
+  deleteMsgId = null;
+}
+function confirmDeleteMessage(msgId){
+  if(!msgId) return;
+  if(!window.confirm("Xoá tin nhắn này? Tin đã xoá sẽ biến mất ở cả 2 phía.")) return;
+  deleteThreadMessage(msgId);
+}
+function deleteThreadMessage(msgId){
+  if(!threadUid || !msgId) return;
+  var idx = -1, removed = null;
+  for(var i = 0; i < threadMsgs.length; i++){
+    if(threadMsgs[i].id === msgId){ idx = i; removed = threadMsgs[i]; break; }
+  }
+  /* Xoá lạc quan khỏi khung chat; snapshot sẽ xác nhận. Lỗi thì trả tin lại. */
+  if(idx >= 0){ threadMsgs.splice(idx, 1); renderThreadMsgs(); }
+  callFn("deleteAdminChatMessage", {uid: threadUid, msgId: msgId}).then(function(){
+    /* snapshot vẽ lại không còn tin này */
+  }).catch(function(err){
+    if(idx >= 0 && removed){ threadMsgs.splice(idx, 0, removed); renderThreadMsgs(); }
+    var code = (err && err.code) || "";
+    if(code === "permission-denied") setThreadStatus("Không xoá được tin này.");
+    else if(code === "not-found") setThreadStatus("Tin nhắn này không còn nữa.");
+    else if(code === "unauthenticated") setThreadStatus("Phiên đăng nhập đã hết — đăng nhập lại rồi thử lại nhé.");
+    else setThreadStatus("Chưa xoá được — kiểm tra mạng rồi thử lại nhé.");
+  });
+}
+function deletableRowOf(target){
+  if(!target || !target.closest) return null;
+  var row = target.closest("[data-msg-id]");
+  if(!row) return null;
+  if(!row.getAttribute("data-ac-del")) return null;
+  return row;
+}
+function bindDeleteMenuOn(list){
+  if(!list) return;
+  /* Chuột phải: mở menu ngay tại điểm bấm. */
+  list.addEventListener("contextmenu", function(e){
+    var row = deletableRowOf(e.target);
+    if(!row) return;
+    e.preventDefault();
+    showDeleteMenu(row.getAttribute("data-msg-id"), e.clientX, e.clientY);
+  });
+  /* Nhấn giữ (chuột / chạm): giữ ~550ms thì mở menu; nhả/trượt thì huỷ. */
+  var pressTimer = null, pressX = 0, pressY = 0;
+  function pressStart(e){
+    var row = deletableRowOf(e.target);
+    if(!row) return;
+    var p = (e.touches && e.touches[0]) || e;
+    pressX = p.clientX || 0; pressY = p.clientY || 0;
+    var id = row.getAttribute("data-msg-id");
+    if(pressTimer) clearTimeout(pressTimer);
+    pressTimer = setTimeout(function(){
+      pressTimer = null;
+      suppressClickUntil = Date.now() + 700;
+      showDeleteMenu(id, pressX, pressY);
+    }, 550);
+  }
+  function pressCancel(){
+    if(pressTimer){ clearTimeout(pressTimer); pressTimer = null; }
+  }
+  list.addEventListener("mousedown", pressStart);
+  list.addEventListener("touchstart", pressStart, {passive: true});
+  list.addEventListener("mouseup", pressCancel);
+  list.addEventListener("mouseleave", pressCancel);
+  list.addEventListener("touchend", pressCancel);
+  list.addEventListener("touchmove", pressCancel);
+  /* Bấm vào tin nhắn: mở menu (nhấn giữ vừa mở xong thì bỏ qua click này). */
+  list.addEventListener("click", function(e){
+    if(Date.now() < suppressClickUntil) return;
+    var row = deletableRowOf(e.target);
+    if(!row) return;
+    showDeleteMenu(row.getAttribute("data-msg-id"), e.clientX, e.clientY);
+  });
+  /* Bấm ra ngoài menu thì đóng menu (1 handler duy nhất cho cả module). */
+  if(!deleteDocBound){
+    deleteDocBound = true;
+    document.addEventListener("click", function(e){
+      if(!deleteMenuNode || deleteMenuNode.style.display === "none") return;
+      if(Date.now() - menuOpenedAt < 300) return;
+      if(deleteMenuNode.contains(e.target)) return;
+      hideDeleteMenu();
+    });
+  }
 }
 
 function setThreadStatus(t){
@@ -424,6 +598,20 @@ function subscribeThread(){
   }
 }
 
+/* Khung nhập tự giãn cao theo nội dung (tối đa ~5 dòng rồi cuộn trong):
+   đặt height = auto rồi = scrollHeight, kẹp bằng max-height trong CSS. */
+function growSkaciInput(el){
+  if(!el) return;
+  var cs = null;
+  try{ cs = window.getComputedStyle(el); }catch(_){}
+  var max = cs ? parseFloat(cs.maxHeight) : NaN;
+  if(!max || isNaN(max)) max = 127;
+  el.style.height = "auto";
+  var h = el.scrollHeight;
+  el.style.height = Math.min(h, max) + "px";
+  el.style.overflowY = h > max ? "auto" : "hidden";
+}
+
 function sendThread(){
   if(threadSending || !threadUid) return;
   var input = document.getElementById("skaciInput");
@@ -441,6 +629,7 @@ function sendThread(){
   setThreadStatus("Đang gửi…");
   callFn("sendAdminChatMessage", {toUid: threadUid, text: text}).then(function(){
     input.value = "";
+    growSkaciInput(input);
     setThreadStatus("");
   }).catch(function(err){
     setThreadStatus(sendErrText(err)); /* giữ text trong input để thử lại */
@@ -469,7 +658,7 @@ function buildMobileThread(){
       '<p class="skaci-status" id="skaciStatus" role="status"></p>' +
     '</div>' +
     '<div class="detailfoot skaci-foot">' +
-      '<div class="chatbar skaci-bar"><input id="skaciInput" type="text" maxlength="1000" placeholder="Nhắn cho học viên…" autocomplete="off" aria-label="Nhắn cho học viên">' +
+      '<div class="chatbar skaci-bar"><textarea id="skaciInput" rows="1" maxlength="1000" placeholder="Nhắn cho học viên…" autocomplete="off" aria-label="Nhắn cho học viên"></textarea>' +
       '<button class="chatsend" type="button" id="skaciSend" aria-label="Gửi tin nhắn">' + SEND_SVG + '</button></div>' +
     '</div>';
   var adminOv = document.getElementById("adminOverlay");
@@ -490,7 +679,7 @@ function buildWebThread(){
       '<button class="auth-x" type="button" id="skaciBack" aria-label="Đóng">×</button></div>' +
       '<div class="skaci-list" id="skaciList"></div>' +
       '<p class="skaci-status" id="skaciStatus" role="status"></p>' +
-      '<div class="skaci-bar"><input id="skaciInput" type="text" maxlength="1000" placeholder="Nhắn cho học viên…" autocomplete="off" aria-label="Nhắn cho học viên">' +
+      '<div class="skaci-bar"><textarea id="skaciInput" rows="1" maxlength="1000" placeholder="Nhắn cho học viên…" autocomplete="off" aria-label="Nhắn cho học viên"></textarea>' +
       '<button class="btn" type="button" id="skaciSend">Gửi</button></div>' +
     '</div>';
   root.appendChild(bg);
@@ -534,9 +723,13 @@ function openThread(uid, name){
   var sendBtn = document.getElementById("skaciSend");
   if(sendBtn) sendBtn.addEventListener("click", sendThread);
   var input = document.getElementById("skaciInput");
-  if(input) input.addEventListener("keydown", function(e){
-    if(e.key === "Enter"){ e.preventDefault(); sendThread(); }
-  });
+  if(input){
+    input.addEventListener("keydown", function(e){
+      if(e.key === "Enter" && !e.shiftKey){ e.preventDefault(); sendThread(); }
+    });
+    input.addEventListener("input", function(){ growSkaciInput(input); });
+    growSkaciInput(input);
+  }
   if(IS_WEB){
     threadEl.addEventListener("click", function(e){ if(e.target === threadEl) closeThread(); });
     window.addEventListener("hashchange", onWebHashChange);
@@ -613,6 +806,9 @@ window.SKAdminInbox = {
   closeThread: closeThread,
   unmountList: unmountList,
   ensureAdminPush: ensureAdminPush,
-  isMounted: isMounted
+  isMounted: isMounted,
+  watchUnread: watchUnread,
+  unwatchUnread: unwatchUnread,
+  getUnreadSenders: function(){ return watchCount; }
 };
 })();

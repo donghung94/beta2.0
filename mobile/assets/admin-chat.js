@@ -5,14 +5,18 @@
    showOv/hideOv của app được truyền vào qua open({showOv, hideOv});
    không có hook thì tự đóng/mở overlay bằng class (dự phòng).
    Collection/function/hằng số theo DESIGN.md (đóng băng 22/11/2026).
-   22/11 18:38 (user duyệt): tài khoản admin mở khung học viên → hiện
-   hướng dẫn + nút mở Hộp thư chat, không cho gửi (server bắt admin phải
-   có toUid nên gửi từ khung này luôn lỗi invalid-argument). */
+   03/12 13:19 (user đổi quyết định 22/11 18:38): tài khoản admin mở "Nhắn
+   admin" thì hiện THẲNG danh sách cuộc trò chuyện (tên học viên + tin cuối +
+   badge chưa đọc, chưa đọc lên đầu — dùng lại SKAdminInbox.mountList), bấm
+   vào từng người mới mở khung chat của người đó. Admin vẫn không gửi được
+   từ khung học viên (server bắt admin phải có toUid) nên khung chat học viên
+   không dùng cho admin nữa. */
 (function(){
   "use strict";
 
   var VAPID_PUBLIC_KEY = "BPICdAcAQrh5USYs7EUC5XUW4YUpmUa-JUBcuSEZwxGAiHDHjO_fI39UVI4obh9nC290SdphngpjEARS0pcJLKA";
   var MESSAGING_URL = "https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging-compat.js";
+  var INBOX_URL = "assets/admin-chat-inbox.js"; /* danh sách hộp thư admin — cùng đường tương đối như index ensureAdminInbox */
   var SW_URL = "firebase-messaging-sw.js"; /* cạnh mobile/index.html → scope /mobile/ */
   var DEVICE_KEY = "sk_device_id";
   var PUSH_ASKED_KEY = "sk_ac_push_asked";
@@ -20,10 +24,13 @@
   var ADMIN_UIDS = ["xSqrzV8AKHdi8yNs0mlcw885N492", "kymtRAzDs9RefxtoREh5sa6fE142"]; /* khớp ADMIN_UIDS trong index + rules isAdmin() */
 
   var uid = null, hooks = null, isOpen = false;
-  var adminView = false; /* đang mở khung với tài khoản admin → chỉ hiện hướng dẫn sang hộp thư */
+  var adminView = false; /* đang mở HỘP THƯ (danh sách cuộc trò chuyện) với tài khoản admin — không có khung gửi */
   var msgUnsub = null, msgUid = null, threadUnsub = null, threadUid = null;
   var firstSnapshot = false, sending = false, lastSendAt = 0;
   var lastMarkedMsgAt = 0, unreadCount = 0, msgListenerFailed = false;
+  var lastMsgDocs = []; /* cache snapshot tin nhắn — vẽ lại khi xoá lỗi */
+  var deleteBound = false, deleteMenuNode = null, deleteMsgId = null;
+  var suppressClickUntil = 0, menuOpenedAt = 0;
   var messagingReady = null, messagingBound = false, authBound = false, eventsBound = false;
 
   function $(id){ return document.getElementById(id); }
@@ -66,9 +73,12 @@
     else { ov.classList.remove("open"); ov.setAttribute("aria-hidden", "true"); }
   }
 
-  /* ---------- Badge chưa đọc (tile Home + hàng Cá nhân) ---------- */
+  /* ---------- Badge chưa đọc (tile Home + hàng Cá nhân): số NGƯỜI GỬI
+     (kiểu Facebook) — phía học viên chỉ có 1 người gửi là admin nên badge
+     chỉ hiện 1 khi có tin chưa đọc, ẩn khi không có (không hiện số tin). */
   function setBadges(n){
-    var t = (n > 99) ? "99+" : String(n);
+    n = (n > 0) ? 1 : 0;
+    var t = String(n);
     var a = $("acTileBadge"), b = $("acMeBadge");
     if(a){ a.textContent = t; a.hidden = !(n > 0); }
     if(b){ b.textContent = t; b.hidden = !(n > 0); }
@@ -91,6 +101,24 @@
   function stopThreadListener(){
     try{ if(threadUnsub) threadUnsub(); }catch(_){}
     threadUnsub = null; threadUid = null;
+  }
+
+  /* Badge từ lúc đăng nhập (không cần mở chat trước): bắt đầu listener doc
+     thread để badge 1/0 cập nhật realtime khi có tin mới. Lũy đẳng — gọi
+     thừa vô hại; đăng xuất thì bindAuthWatcher tự dừng + xóa badge. */
+  function startBadge(){
+    var u = currentUid();
+    if(!u) return false;
+    if(u !== uid){
+      stopMsgListener();
+      stopThreadListener();
+      uid = u;
+      lastMarkedMsgAt = 0;
+      unreadCount = 0;
+    }
+    bindAuthWatcher();
+    startThreadListener();
+    return true;
   }
 
   /* ---------- Trạng thái trong overlay ---------- */
@@ -155,6 +183,7 @@
   function renderMessages(docs){
     var list = $("acChatList");
     if(!list) return;
+    lastMsgDocs = docs;
     var box = scrollBox();
     var nearBottom = true;
     if(box) nearBottom = (box.scrollHeight - box.scrollTop - box.clientHeight) < 140;
@@ -165,6 +194,8 @@
       var mine = (m.from === "user");
       var row = document.createElement("div");
       row.className = "chatmsg" + (mine ? " mine" : "");
+      row.setAttribute("data-msg-id", doc.id);
+      if(mine) row.setAttribute("data-ac-del", "1"); /* học viên chỉ xoá được tin mình gửi */
       var av = document.createElement("span");
       av.className = "c-av";
       av.textContent = mine ? "Bạn" : "SK";
@@ -182,6 +213,141 @@
       list.appendChild(row);
     });
     if(first || nearBottom) scrollListBottom();
+    if(!deleteBound){ deleteBound = true; bindDeleteMenu(); }
+  }
+
+  /* ---------- Xoá tin nhắn (nhấn giữ / chuột phải / bấm vào tin mình gửi) ---------- */
+  /* Menu xoá: 1 div dùng chung, gắn vào body (không nằm trong #acChatList
+     vì renderMessages vẽ lại toàn bộ danh sách mỗi snapshot). */
+  function getDeleteMenu(){
+    if(deleteMenuNode) return deleteMenuNode;
+    var m = document.createElement("div");
+    m.id = "acDelMenu";
+    m.style.cssText = "position:fixed; z-index:999; display:none; min-width:170px; background:var(--card,#fff); border:1px solid var(--line,#e8e2da); border-radius:12px; box-shadow:0 10px 30px rgba(0,0,0,.25); padding:6px;";
+    var del = document.createElement("button");
+    del.type = "button";
+    del.setAttribute("data-act", "del");
+    del.style.cssText = "display:block; width:100%; text-align:left; font:inherit; font-size:14.5px; font-weight:700; color:#d32f2f; background:none; border:none; padding:10px 12px; cursor:pointer;";
+    del.textContent = "Xoá tin nhắn";
+    var cancel = document.createElement("button");
+    cancel.type = "button";
+    cancel.setAttribute("data-act", "cancel");
+    cancel.style.cssText = "display:block; width:100%; text-align:left; font:inherit; font-size:14.5px; color:var(--ink,#241f1a); background:none; border:none; padding:10px 12px; cursor:pointer;";
+    cancel.textContent = "Huỷ";
+    del.addEventListener("click", function(){ var msgId = deleteMsgId; hideDeleteMenu(); confirmDeleteMessage(msgId); });
+    cancel.addEventListener("click", function(){ hideDeleteMenu(); });
+    m.appendChild(del);
+    m.appendChild(cancel);
+    document.body.appendChild(m);
+    deleteMenuNode = m;
+    return m;
+  }
+  function showDeleteMenu(msgId, x, y){
+    if(!msgId) return;
+    deleteMsgId = msgId;
+    menuOpenedAt = Date.now();
+    var m = getDeleteMenu();
+    m.style.display = "block";
+    var w = m.offsetWidth || 180, h = m.offsetHeight || 90;
+    var left = Math.max(8, Math.min(x, window.innerWidth - w - 8));
+    var top = Math.max(8, Math.min(y, window.innerHeight - h - 8));
+    m.style.left = left + "px";
+    m.style.top = top + "px";
+  }
+  function hideDeleteMenu(){
+    if(deleteMenuNode) deleteMenuNode.style.display = "none";
+    deleteMsgId = null;
+  }
+  function deleteRowEl(msgId){
+    var list = $("acChatList");
+    if(!list || !msgId) return null;
+    var rows = list.querySelectorAll("[data-msg-id]");
+    for(var i = 0; i < rows.length; i++){
+      if(rows[i].getAttribute("data-msg-id") === msgId) return rows[i];
+    }
+    return null;
+  }
+  function confirmDeleteMessage(msgId){
+    if(!msgId) return;
+    if(!window.confirm("Xoá tin nhắn này? Tin đã xoá sẽ biến mất ở cả 2 phía.")) return;
+    deleteMessage(msgId);
+  }
+  function deleteMessage(msgId){
+    if(!uid || !msgId) return;
+    var call;
+    try{
+      call = firebase.app().functions("asia-northeast1").httpsCallable("deleteAdminChatMessage")({uid: uid, msgId: msgId});
+    }catch(_){
+      setHint("Chưa xoá được — thử lại nhé.");
+      return;
+    }
+    /* Xoá lạc quan khỏi khung chat; snapshot sẽ xác nhận. Lỗi thì vẽ lại từ cache. */
+    var row = deleteRowEl(msgId);
+    if(row && row.parentNode) row.parentNode.removeChild(row);
+    call.then(function(){ /* snapshot vẽ lại không còn tin này */ }).catch(function(err){
+      var code = (err && err.code) || "";
+      if(code === "permission-denied") setHint("Bạn chỉ xoá được tin do mình gửi.");
+      else if(code === "not-found") setHint("Tin nhắn này không còn nữa.");
+      else if(code === "unauthenticated") setHint("Phiên đăng nhập hết hạn — đăng nhập lại rồi thử lại nhé.");
+      else setHint("Chưa xoá được — kiểm tra mạng rồi thử lại nhé.");
+      renderMessages(lastMsgDocs);
+    });
+  }
+  function deletableRowOf(target){
+    if(!target || !target.closest) return null;
+    var row = target.closest("[data-msg-id]");
+    if(!row) return null;
+    if(!row.getAttribute("data-ac-del")) return null;
+    return row;
+  }
+  function bindDeleteMenu(){
+    var list = $("acChatList");
+    if(!list) return;
+    /* Chuột phải: mở menu ngay tại điểm bấm. */
+    list.addEventListener("contextmenu", function(e){
+      var row = deletableRowOf(e.target);
+      if(!row) return;
+      e.preventDefault();
+      showDeleteMenu(row.getAttribute("data-msg-id"), e.clientX, e.clientY);
+    });
+    /* Nhấn giữ (chuột / chạm): giữ ~550ms thì mở menu; nhả/trượt thì huỷ. */
+    var pressTimer = null, pressX = 0, pressY = 0;
+    function pressStart(e){
+      var row = deletableRowOf(e.target);
+      if(!row) return;
+      var p = (e.touches && e.touches[0]) || e;
+      pressX = p.clientX || 0; pressY = p.clientY || 0;
+      var id = row.getAttribute("data-msg-id");
+      if(pressTimer) clearTimeout(pressTimer);
+      pressTimer = setTimeout(function(){
+        pressTimer = null;
+        suppressClickUntil = Date.now() + 700;
+        showDeleteMenu(id, pressX, pressY);
+      }, 550);
+    }
+    function pressCancel(){
+      if(pressTimer){ clearTimeout(pressTimer); pressTimer = null; }
+    }
+    list.addEventListener("mousedown", pressStart);
+    list.addEventListener("touchstart", pressStart, {passive: true});
+    list.addEventListener("mouseup", pressCancel);
+    list.addEventListener("mouseleave", pressCancel);
+    list.addEventListener("touchend", pressCancel);
+    list.addEventListener("touchmove", pressCancel);
+    /* Bấm vào tin mình gửi: mở menu (nhấn giữ vừa mở xong thì bỏ qua click này). */
+    list.addEventListener("click", function(e){
+      if(Date.now() < suppressClickUntil) return;
+      var row = deletableRowOf(e.target);
+      if(!row) return;
+      showDeleteMenu(row.getAttribute("data-msg-id"), e.clientX, e.clientY);
+    });
+    /* Bấm ra ngoài menu thì đóng menu (bỏ qua click vừa mở menu). */
+    document.addEventListener("click", function(e){
+      if(!deleteMenuNode || deleteMenuNode.style.display === "none") return;
+      if(Date.now() - menuOpenedAt < 300) return;
+      if(deleteMenuNode.contains(e.target)) return;
+      hideDeleteMenu();
+    });
   }
 
   /* ---------- Đánh dấu đã đọc ---------- */
@@ -205,6 +371,19 @@
   }
 
   /* ---------- Gửi tin ---------- */
+  /* Khung nhập tự giãn cao theo nội dung (tối đa ~5 dòng rồi cuộn trong):
+     đặt height = auto rồi = scrollHeight, kẹp bằng max-height trong CSS. */
+  function growAcInput(el){
+    if(!el) return;
+    var cs = null;
+    try{ cs = window.getComputedStyle(el); }catch(_){}
+    var max = cs ? parseFloat(cs.maxHeight) : NaN;
+    if(!max || isNaN(max)) max = 127;
+    el.style.height = "auto";
+    var h = el.scrollHeight;
+    el.style.height = Math.min(h, max) + "px";
+    el.style.overflowY = h > max ? "auto" : "hidden";
+  }
   function setSending(on){
     sending = on;
     var inp = $("acChatInput"), btn = $("acChatSend");
@@ -238,6 +417,7 @@
     }
     call.then(function(){
       inp.value = "";
+      growAcInput(inp);
       setSending(false);
       askPushAfterFirstSend();
     }).catch(function(err){
@@ -257,9 +437,13 @@
     eventsBound = true;
     var send = $("acChatSend"), inp = $("acChatInput"), retry = $("acChatRetry");
     if(send) send.addEventListener("click", sendMessage);
-    if(inp) inp.addEventListener("keydown", function(e){
-      if(e.key === "Enter"){ e.preventDefault(); sendMessage(); }
-    });
+    if(inp){
+      inp.addEventListener("keydown", function(e){
+        if(e.key === "Enter" && !e.shiftKey){ e.preventDefault(); sendMessage(); }
+      });
+      inp.addEventListener("input", function(){ growAcInput(inp); });
+      growAcInput(inp);
+    }
     if(retry) retry.addEventListener("click", function(){
       showError("");
       if(msgListenerFailed){ msgListenerFailed = false; startMsgListener(); }
@@ -284,11 +468,15 @@
     }catch(_){}
   }
 
-  /* ---------- Chế độ xem admin: tài khoản admin mở khung học viên thì
-     KHÔNG cho gửi (server bắt admin phải có toUid) — ẩn khung gửi, hiện
-     hướng dẫn + nút mở Hộp thư chat. Nút bấm vào đúng lối vào dashboard
-     của app (meAdminRow, dự phòng gridAdminCell) nên hộp thư tự tải theo
-     đường mở dashboard thường lệ (openAdmin → admLoadDashboard). */
+  /* ---------- Chế độ xem admin (quyết 03/12 13:19, thay quyết 22/11):
+     tài khoản admin mở "Nhắn admin" thì hiện THẲNG danh sách cuộc trò
+     chuyện (tên học viên + tin cuối + badge chưa đọc, chưa đọc lên đầu —
+     dùng lại SKAdminInbox.mountList, không build danh sách mới); bấm vào
+     từng người thì module hộp thư tự mở khung chat của người đó
+     (openThread). Admin KHÔNG có khung gửi ở đây (server bắt admin phải
+     có toUid). Hộp thư trong Bảng điều khiển (#admChatInbox) vẫn giữ
+     nguyên, dùng chung 1 module — mountList tự hủy listener của container
+     cũ khi đổi container. */
   function composerFoot(){
     var inp = $("acChatInput");
     if(inp && inp.closest) return inp.closest(".detailfoot");
@@ -302,33 +490,40 @@
     if(btn) btn.hidden = !vis;
     if(hint) hint.hidden = !vis;
   }
-  function adminNoticeEl(){
-    var n = $("acAdminNotice");
-    if(n) return n;
-    n = document.createElement("div");
-    n.id = "acAdminNotice";
-    n.style.cssText = "padding:18px 6px; text-align:center;";
-    var p = document.createElement("p");
-    p.style.cssText = "font-size:14.5px; line-height:1.6; color:var(--ink-2, #555); margin:0 0 14px;";
-    p.textContent = "Tài khoản admin trả lời học viên từ Hộp thư chat.";
-    var b = document.createElement("button");
-    b.type = "button";
-    b.id = "acAdminInboxBtn";
-    b.style.cssText = "background:#d32f2f; color:#fff; border:none; border-radius:10px; padding:11px 20px; font-size:15px; font-weight:600;";
-    b.textContent = "Mở Hộp thư chat";
-    b.addEventListener("click", function(){
-      close();
-      var row = document.getElementById("meAdminRow") || document.getElementById("gridAdminCell");
-      if(row && row.click) row.click();
+  function setOvTitle(isAdmin){
+    var ov = $("adminChatOverlay");
+    if(!ov) return;
+    var h = ov.querySelector(".detailhead h2");
+    var s = ov.querySelector(".detailhead span");
+    if(h) h.textContent = isAdmin ? "Hộp thư chat" : "Nhắn tin cho admin";
+    if(s) s.textContent = isAdmin ? "Tin nhắn 1:1 từ học viên" : "Đội ngũ SoraKanji sẽ trả lời bạn";
+  }
+  var _inboxPromise = null;
+  function mountAdminInbox(){
+    var box = $("acAdminInboxList");
+    if(!box) return;
+    if(window.SKAdminInbox){ mountAdminInboxNow(box); return; }
+    if(!_inboxPromise){
+      _inboxPromise = loadScript(INBOX_URL).then(function(){
+        if(!window.SKAdminInbox) throw new Error("admin-chat-inbox.js không có SKAdminInbox");
+        return true;
+      }).catch(function(err){ _inboxPromise = null; throw err; });
+    }
+    _inboxPromise.then(function(){ mountAdminInboxNow(box); }).catch(function(){
+      showError("Không tải được hộp thư chat — kiểm tra mạng rồi thử lại nhé.");
+      var rt = $("acChatRetry");
+      if(rt) rt.onclick = function(){ showError(""); mountAdminInbox(); };
     });
-    n.appendChild(p);
-    n.appendChild(b);
-    var host = null;
-    var st = $("acChatStatus");
-    if(st && st.parentNode) host = st.parentNode;
-    if(!host) host = $("adminChatOverlay");
-    if(host) host.appendChild(n);
-    return n;
+  }
+  function mountAdminInboxNow(box){
+    if(!window.SKAdminInbox || !box || !adminView) return;
+    window.SKAdminInbox.mountList(box, {db: db()});
+    /* Admin nhận push trên điện thoại: mở hộp thư lần đầu → đăng ký FCM
+       (module tự bỏ qua trên web; lỗi push không gãy hộp thư). */
+    try{ if(window.SKAdminInbox.ensureAdminPush) window.SKAdminInbox.ensureAdminPush(); }catch(_){}
+  }
+  function unmountAdminInbox(){
+    try{ if(window.SKAdminInbox && window.SKAdminInbox.unmountList) window.SKAdminInbox.unmountList(); }catch(_){}
   }
   function showAdminView(){
     adminView = true;
@@ -337,13 +532,17 @@
     setComposerVisible(false);
     showStatus("");
     showError("");
-    var n = adminNoticeEl();
-    if(n) n.hidden = false;
+    setOvTitle(true);
+    var box = $("acAdminInboxList");
+    if(box) box.hidden = false;
+    mountAdminInbox();
   }
   function hideAdminView(){
     adminView = false;
-    var n = $("acAdminNotice");
-    if(n) n.hidden = true;
+    setOvTitle(false);
+    unmountAdminInbox();
+    var box = $("acAdminInboxList");
+    if(box) box.hidden = true;
     var list = $("acChatList");
     if(list) list.hidden = false;
     setComposerVisible(true);
@@ -382,6 +581,7 @@
   function close(){
     isOpen = false;
     stopMsgListener(); /* badge vẫn nghe qua thread listener */
+    unmountAdminInbox(); /* dừng listener sk_chats của danh sách hộp thư */
     hideOverlay();
   }
 
@@ -471,6 +671,7 @@
   }
   function askPushAfterFirstSend(){
     try{
+      if(window.SKAdminChatNoPush) return; /* web: không có SW nên không hỏi quyền push */
       if(window.localStorage.getItem(PUSH_ASKED_KEY)) return;
       if(!("Notification" in window) || Notification.permission !== "default") return;
       window.localStorage.setItem(PUSH_ASKED_KEY, "1");
@@ -479,5 +680,5 @@
     }catch(_){}
   }
 
-  window.SKAdminChat = {open: open, close: close, ensurePush: ensurePush, refreshBadge: refreshBadge};
+  window.SKAdminChat = {open: open, close: close, ensurePush: ensurePush, refreshBadge: refreshBadge, startBadge: startBadge};
 })();
