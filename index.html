@@ -2911,6 +2911,9 @@ Bấm một chủ đề gợi ý bên dưới, hoặc tự gõ câu hỏi của 
 </footer>
 <script src="mobile/assets/kanji-data.js"></script>
 <script src="mobile/assets/kanji-mnemonic-images.js"></script>
+<script src="mobile/assets/sk-crypto.js"></script>
+<script>/* A-17 P3 shim: sk-crypto.js lỗi tải thì SKCrypto vẫn tồn tại ở dạng khóa (không crash, không lộ dữ liệu). */
+window.SKCrypto = window.SKCrypto || {isEnvelope:function(){return false;}, skArr:function(v){return Array.isArray(v)?v:[];}, skCount:function(v){return Array.isArray(v)?v.length:(v&&v.count)||0;}, skPlainObj:function(v){return (v&&typeof v==="object"&&!Array.isArray(v)&&!v.__skenc)?v:null;}, setKeyFetcher:function(){}, ensureKey:function(){return Promise.resolve(null);}, hasKey:function(){return false;}, clearKey:function(){}, prefetchKey:function(){}, decryptEnvelope:function(){return Promise.reject(new Error("no-crypto"));}, unlockInto:function(){return Promise.resolve(false);}, unlockVocabMinna:function(){return Promise.resolve(false);}, unlockVocabN1:function(){return Promise.resolve(false);}, unlockGrammar:function(){return Promise.resolve(false);}, unlockExamBank:function(){return Promise.resolve(false);}, unlockWritten:function(){return Promise.resolve(false);}, unlockOfficialN3:function(){return Promise.resolve(false);}, unlockSvEntry:function(){return Promise.resolve(false);}, svTotalSubs:function(e){return e&&Array.isArray(e.subs)?e.subs.length:0;}, META:{vocabLessons:{N3:12,N2:12,N1:24},vocabWords:{N3:881,N2:2284,N1:4813},grammar:{N3:72,N2:72,N1:72},examBankQ:{N3:93,N2:91,N1:76}}};</script>
 <script>
 /* Link kênh chính thức của SoraKanji — nguồn chính là Firestore sk_config/social
    (admin nhập ở Bảng điều khiển #/admin, mục "Liên kết liên hệ"). 2 hằng số dưới
@@ -3266,7 +3269,7 @@ var EX_G1_LABELS = ["謙譲語","尊敬語","受身形","使役形","使役受�
     function addVocab(list){
       (list || []).forEach(function(v){ if(!v) return; addWord(v.word); addWord(v.reading); });
     }
-    if(typeof VOCAB_MINNA !== "undefined" && VOCAB_MINNA) ["N5","N4","N3","N2","N1"].forEach(function(lv){ addVocab(VOCAB_MINNA[lv]); });
+    if(typeof VOCAB_MINNA !== "undefined" && VOCAB_MINNA) ["N5","N4","N3","N2","N1"].forEach(function(lv){ addVocab(SKCrypto.skArr(VOCAB_MINNA[lv])); });
     if(typeof VOCAB_SPEC !== "undefined" && VOCAB_SPEC) Object.keys(VOCAB_SPEC).forEach(function(k){ addVocab(VOCAB_SPEC[k]); });
     if(typeof KANJI_DB !== "undefined" && KANJI_DB){
       Object.keys(KANJI_DB).forEach(function(ch){
@@ -3282,14 +3285,14 @@ var EX_G1_LABELS = ["謙譲語","尊敬語","受身形","使役形","使役受�
       });
     }
     ["N5","N4","N3","N2","N1"].forEach(function(lv){
-      var gram = (typeof GRAMMAR_DATA !== "undefined" && GRAMMAR_DATA && GRAMMAR_DATA[lv]) || [];
+      var gram = SKCrypto.skArr((typeof GRAMMAR_DATA !== "undefined" && GRAMMAR_DATA && GRAMMAR_DATA[lv]) || []);
       gram.forEach(function(g){
         exPatLits(g).forEach(add);
         var p = String((g && g.p) || "").replace(/[〜…・\[\]NVS]/g, "").replace(/[（）()]/g, " ");
         p.split(/[\/、\s]+/).forEach(function(x){ add(x); });
         (g.ex || []).forEach(function(e){ addSentTokens(e[0]); });
       });
-      var D = (typeof window !== "undefined" ? window["JLNEW_" + lv] : null) || (typeof JLNEW_ALL !== "undefined" ? JLNEW_ALL[lv] : null);
+      var D = SKCrypto.skPlainObj((typeof window !== "undefined" ? window["JLNEW_" + lv] : null) || (typeof JLNEW_ALL !== "undefined" ? JLNEW_ALL[lv] : null));
       if(D){
         Object.keys(D).forEach(function(k){
           (D[k] || []).forEach(function(it){
@@ -4734,16 +4737,23 @@ var SPEC_FIELDS = [
   {key: "lam-nghiep", name: "Lâm nghiệp", jp: "林業", glyph: "林"},
   {key: "che-bien-go", name: "Chế biến gỗ", jp: "木材産業", glyph: "木"}
 ];
-function ensureVocab(){ return window.VOCAB_MINNA ? Promise.resolve() : loadJS("mobile/assets/vocab-minna.js"); }
+function ensureVocab(){
+  /* A-17 P3: nạp xong thì thử giải mã N3/N2 (Premium + có chìa); free/không chìa thì giữ envelope, không throw. */
+  var p = window.VOCAB_MINNA ? Promise.resolve() : loadJS("mobile/assets/vocab-minna.js");
+  return p.then(function(){ return SKCrypto.unlockVocabMinna().catch(function(){ return false; }); }).then(function(){ return true; });
+}
 function ensureVocabFor(lv){
-  return lv === "N1"
-    ? (window.VOCAB_N1 ? Promise.resolve() : loadJS("mobile/assets/vocab-n1.js"))
-    : ensureVocab();
+  if(lv === "N1"){
+    var p = window.VOCAB_N1 ? Promise.resolve() : loadJS("mobile/assets/vocab-n1.js");
+    return p.then(function(){ return SKCrypto.unlockVocabN1().catch(function(){ return false; }); }).then(function(){ return true; });
+  }
+  return ensureVocab();
 }
 function ensureSpec(){ return window.VOCAB_SPEC ? Promise.resolve() : loadJS("mobile/assets/vocab-spec.js"); }
 
 function vocabLessons(lv){
-  var words = lv === "N1" ? (window.VOCAB_N1 || []) : ((window.VOCAB_MINNA || {})[lv] || []);
+  /* A-17 P3: N3/N2/N1 có thể còn là envelope khi chưa có chìa — skArr -> [] chứ không crash. */
+  var words = lv === "N1" ? SKCrypto.skArr(window.VOCAB_N1) : SKCrypto.skArr((window.VOCAB_MINNA || {})[lv]);
   var map = {}, order = [];
   words.forEach(function(w){
     if(!map[w.lesson]){ map[w.lesson] = []; order.push(w.lesson); }
@@ -4786,9 +4796,12 @@ function renderVocabHome(){
       '<div class="lesson-grid" style="padding:18px 0 38px">';
     ["N5", "N4", "N3", "N2", "N1"].forEach(function(lv){
       var lessons = vocabLessons(lv);
-      var total = lv === "N1" ? (window.VOCAB_N1 || []).length : (window.VOCAB_MINNA[lv] || []).length;
+      /* A-17 P3: cấp khóa chưa giải mã thì đếm từ envelope.count + META (số bài), không hiện 0 bài. */
+      var lvData = lv === "N1" ? window.VOCAB_N1 : (window.VOCAB_MINNA || {})[lv];
+      var total = SKCrypto.skCount(lvData);
+      var lessonCount = lessons.length || (SKCrypto.isEnvelope(lvData) ? (SKCrypto.META.vocabLessons[lv] || 0) : 0);
       var lk = skLevelLocked(lv);
-      h += '<a class="lesson-card" href="#/tuvung/' + lv + '"><b>' + (lk ? "🔒 " : "") + lv + " — " + lessons.length + (lv === "N1" ? " nhóm</b>" : " bài</b>") +
+      h += '<a class="lesson-card" href="#/tuvung/' + lv + '"><b>' + (lk ? "🔒 " : "") + lv + " — " + lessonCount + (lv === "N1" ? " nhóm</b>" : " bài</b>") +
         "<span>" + esc(VOCAB_BOOK[lv]) + " · " + total.toLocaleString("vi-VN") + " từ" + (lk ? " · Premium" : "") + "</span></a>";
     });
     h += '<a class="lesson-card" href="#/tuvung/cn"><b>Chuyên ngành Tokutei</b>' +
@@ -5435,7 +5448,7 @@ function furiBuild(){
   }
   if(window.VOCAB_MINNA){
     Object.keys(window.VOCAB_MINNA).forEach(function(lv){
-      (window.VOCAB_MINNA[lv] || []).forEach(function(v){ furiAdd(v.word, v.reading); });
+      SKCrypto.skArr(window.VOCAB_MINNA[lv]).forEach(function(v){ furiAdd(v.word, v.reading); });
     });
   }
   if(window.VOCAB_SPEC){
@@ -5549,7 +5562,11 @@ var GR_FURI_LEVELS = {N5: 1, N4: 1, N3: 1};
 function grFuri(lv, t){ return GR_FURI_LEVELS[lv] ? furiHTML(t) : esc(t); }
 
 /* ================= NGỮ PHÁP ================= */
-function ensureGrammar(){ return window.GRAMMAR_DATA ? Promise.resolve() : loadJS("mobile/assets/grammar-data.js"); }
+function ensureGrammar(){
+  /* A-17 P3: như ensureVocab — thử giải mã N3/N2/N1 sau khi nạp, lỗi thì giữ envelope. */
+  var p = window.GRAMMAR_DATA ? Promise.resolve() : loadJS("mobile/assets/grammar-data.js");
+  return p.then(function(){ return SKCrypto.unlockGrammar().catch(function(){ return false; }); }).then(function(){ return true; });
+}
 function grammarGroupOf(lv, g){
   var arr = (window.GRAMMAR_DATA || {})[lv] || [];
   var i = arr.indexOf(g);
@@ -5695,7 +5712,7 @@ function renderGrammarHome(){
     h += '<a class="lesson-card" href="#/nguphap/chia-the"><b>Cách chia thể</b><span>14 thể của động từ — quy tắc chia Nhóm I · II · III, bài tập tự chia thể và ví dụ</span></a>';
     h += '<a class="lesson-card" href="#/trongam"><b>Trọng âm</b><span>47 từ mẫu trọng âm chuẩn Tokyo có vẽ đường cao độ từng âm tiết, kèm các cặp từ đồng âm khác nhau ở trọng âm như 橋・箸・端</span></a>';
     LEVELS.forEach(function(lv){
-      var n = (window.GRAMMAR_DATA[lv] || []).length;
+      var n = SKCrypto.skCount(window.GRAMMAR_DATA[lv]); /* A-17 P3: envelope -> count, không hiện undefined */
       var note = lv === "N5" ? "Minna Sơ cấp 1 · 25 bài" : lv === "N4" ? "Minna Sơ cấp 2 · Bài 26–50" : "6 nhóm chủ đề";
       var lk = skLevelLocked(lv);
       h += '<a class="lesson-card" href="#/nguphap/' + lv + '"><b>' + (lk ? "🔒 " : "") + "Ngữ pháp " + lv + "</b><span>" + n + " mẫu · " + note + (lk ? " · Premium" : "") + "</span></a>";
@@ -5710,6 +5727,8 @@ function renderGrammarLevel(lv){
   $app.innerHTML = loadingHTML("Đang tải ngữ pháp " + lv + "…");
   Promise.all([ensureGrammar(), ensureVocab(), ensureSpec(), ensureGrammarExtra()]).then(function(){
     if(!skRenderAlive(rTok)) return;
+    /* A-17 P3: Premium nhưng chưa lấy được chìa (mất mạng, chưa cache) -> dữ liệu còn mã hóa: báo rõ, không vẽ rỗng. */
+    if(SKCrypto.isEnvelope(window.GRAMMAR_DATA[lv])){ $app.innerHTML = '<div class="empty-note" style="margin:30px 0">Chưa mở được ngữ pháp ' + esc(lv) + ' — cần mạng để lấy chìa khóa Premium. Kiểm tra kết nối rồi tải lại trang.</div>'; return; }
     var arr = window.GRAMMAR_DATA[lv] || [];
     var units = grUnitsW(lv);
     var isMinna = (lv === "N5" || lv === "N4");
@@ -5744,6 +5763,7 @@ function renderGrammarLesson(lv, segKind, key){
   $app.innerHTML = loadingHTML("Đang tải ngữ pháp " + lv + "…");
   Promise.all([ensureGrammar(), ensureVocab(), ensureSpec(), ensureGrammarExtra()]).then(function(){
     if(!skRenderAlive(rTok)) return;
+    if(SKCrypto.isEnvelope(window.GRAMMAR_DATA[lv])){ $app.innerHTML = '<div class="empty-note" style="margin:30px 0">Chưa mở được ngữ pháp ' + esc(lv) + ' — cần mạng để lấy chìa khóa Premium. Kiểm tra kết nối rồi tải lại trang.</div>'; return; }
     var arr = window.GRAMMAR_DATA[lv] || [];
     var units = grUnitsW(lv);
     var unit = null;
@@ -5878,6 +5898,7 @@ function renderGrammarDetail(lv, idx){
   $app.innerHTML = loadingHTML("Đang tải mẫu ngữ pháp…");
   Promise.all([ensureGrammar(), ensureVocab(), ensureSpec(), ensureGrammarExtra()]).then(function(){
     if(!skRenderAlive(rTok)) return;
+    if(SKCrypto.isEnvelope(window.GRAMMAR_DATA[lv])){ $app.innerHTML = '<div class="empty-note" style="margin:30px 0">Chưa mở được ngữ pháp ' + esc(lv) + ' — cần mạng để lấy chìa khóa Premium. Kiểm tra kết nối rồi tải lại trang.</div>'; return; }
     var arr = window.GRAMMAR_DATA[lv] || [];
     var g = arr[idx];
     if(!g){ $app.innerHTML = '<div class="empty-note" style="margin:30px 0">Không tìm thấy mẫu ngữ pháp này.</div>'; return; }
@@ -6538,9 +6559,10 @@ var EX_SEC_BY_KEY = {yomi: "vocab", hyoki: "vocab", ctx: "vocab", syn: "vocab", 
 function buildWritten(lv, testNo){
   var spec = window.EXAM_COMP[lv];
   var FSETS = window["WRITTEN_" + lv + "_SETS"];
-  var fixed = (FSETS && FSETS[String(testNo)]) ? FSETS[String(testNo)] : null;
-  var D = window["JLNEW_" + lv] || null;
-  var gram = (window.GRAMMAR_DATA || {})[lv] || null;
+  /* A-17 P3: SET / ngân hàng đề / ngữ pháp còn là envelope (chưa có chìa) thì coi như chưa có dữ liệu, không dùng bừa. */
+  var fixed = SKCrypto.skPlainObj(FSETS && FSETS[String(testNo)]);
+  var D = SKCrypto.skPlainObj(window["JLNEW_" + lv]);
+  var gram = SKCrypto.skArr((window.GRAMMAR_DATA || {})[lv]);
   if(!fixed && !D) return {error: "nodata"};
   EX_RNG = mulberry32(seedFor(lv, testNo));
   var qs = [], usedAns = {}, usedEx = {};
@@ -6854,7 +6876,7 @@ function buildListening(lv, testNo){
    về đúng dạng bộ đề cố định mà buildWritten đọc được. Nội dung câu hỏi, đáp án đúng
    và giải thích giữ nguyên văn; chỉ đổi cách đóng gói từng dạng câu. --- */
 function officialN3Set(){
-  var W = window.JLNEW_N3_OFFICIAL_WRITTEN || [];
+  var W = SKCrypto.skArr(window.JLNEW_N3_OFFICIAL_WRITTEN); /* A-17 P3: envelope -> [] */
   function by(sp){ return W.filter(function(it){ return it.subpart === sp; }); }
   function copy(it){
     var o = {};
@@ -6899,13 +6921,14 @@ function ensureOfficialN3(){
   var jobs = [ensureExamSpec(), loadJS("mobile/assets/written-n3-x9.js")];
   if(!window.JLNEW_N3_OFFICIAL_WRITTEN) jobs.push(loadJS("mobile/assets/exam-n3-official.js"));
   if(!window.LISTEN_EXAM_N3) jobs.push(loadJS("mobile/assets/listening-exam-n3.js"));
-  return Promise.all(jobs).then(function(){ registerOfficialN3(); });
+  /* A-17 P3: nạp xong mới giải mã (SET3-9 + đề chuẩn viết + đề chuẩn nghe). */
+  return Promise.all(jobs).then(function(){ return SKCrypto.unlockWritten("N3").catch(function(){ return false; }); }).then(function(){ return SKCrypto.unlockOfficialN3().catch(function(){ return false; }); }).then(function(){ registerOfficialN3(); });
 }
 
 function ensureExamData(lv){
   var jobs = [ensureExamSpec()];
   if(lv === "N3" || lv === "N2" || lv === "N1"){
-    jobs.push(loadJS("mobile/assets/written-" + LV_LOWER[lv] + "-x9.js"));
+    jobs.push(loadJS("mobile/assets/written-" + LV_LOWER[lv] + "-x9.js").then(function(){ return SKCrypto.unlockWritten(lv).catch(function(){ return false; }); }));
   } else {
     jobs.push(loadJS("mobile/assets/exam-bank-" + LV_LOWER[lv] + ".js"));
     jobs.push(ensureGrammar()); jobs.push(ensureVocab()); jobs.push(ensureSpec());
@@ -8494,6 +8517,7 @@ function sv2SeekPlay(t){
 }
 /* Phát đúng đoạn của 1 câu trong video (mốc câu này → mốc câu sau), theo tốc độ đang chọn */
 function sv2PlaySeg(s){
+  if(!s) return; /* A-17 P3: không có câu (bài khóa head rỗng) thì không phát đoạn */
   sv2SegStart = s.t; sv2SegEnd = sv2EndOf(s);
   sv2LoadPlayer(false);
   /* A-10 (23/11): nhu sv2SeekPlay — vong lap chet khi doi bai/dong player hoac sau 10s. */
@@ -9133,6 +9157,23 @@ var sv2Audio = new Audio();
 function sv2Status(t){ document.getElementById("sv2Status").textContent = t; }
 function sv2RenderSh(){
   var s = SV2_PRACTICE[sv2ShIdx];
+  if(!s){
+    /* A-17 P3: bài khóa chưa giải mã mà 30 giây đầu không có câu nào
+       (12 bài head rỗng) — báo rõ thay vì crash ở sv2Ruby(s.fj). */
+    document.getElementById("sv2Count").textContent = "Chưa có câu shadowing";
+    document.getElementById("sv2Prog").style.width = "0%";
+    document.getElementById("sv2Ja").innerHTML = "30 giây đầu của bài này chưa có câu nào.";
+    document.getElementById("sv2Romaji").textContent = "";
+    document.getElementById("sv2Vi").textContent = "Toàn bộ câu của bài này là nội dung Premium — nâng cấp Premium để xem và luyện toàn bộ bài nhé.";
+    document.getElementById("sv2Mine").disabled = true;
+    document.getElementById("sv2Score").innerHTML = "";
+    document.getElementById("sv2ShPrev").disabled = true;
+    document.getElementById("sv2ShNext").disabled = true;
+    var sp = document.getElementById("sv2SegPlay"); if(sp) sp.disabled = true;
+    var rc = document.getElementById("sv2Rec"); if(rc) rc.disabled = true;
+    sv2Status("30 giây đầu chưa có câu nào — toàn bộ bài là nội dung Premium.");
+    return;
+  }
   document.getElementById("sv2Count").textContent = "Câu " + (sv2ShIdx + 1) + " / " + SV2_PRACTICE.length;
   document.getElementById("sv2Prog").style.width = Math.round((sv2ShIdx + 1) / SV2_PRACTICE.length * 100) + "%";
   document.getElementById("sv2Ja").innerHTML = sv2Ruby(s.fj);
@@ -9142,6 +9183,8 @@ function sv2RenderSh(){
   document.getElementById("sv2Score").innerHTML = sv2Scores[sv2ShIdx] || "";
   document.getElementById("sv2ShPrev").disabled = sv2ShIdx <= 0;
   document.getElementById("sv2ShNext").disabled = sv2ShIdx >= SV2_PRACTICE.length - 1;
+  var sp2 = document.getElementById("sv2SegPlay"); if(sp2) sp2.disabled = false;
+  var rc2 = document.getElementById("sv2Rec"); if(rc2) rc2.disabled = false;
   sv2Status("Bấm nút phát để nghe đúng đoạn câu này trong video, rồi bấm “Ghi âm” và nói đuổi theo. Dừng ghi âm là app chấm điểm phát âm ngay.");
 }
 function sv2StopTracks(){ if(sv2Stream){ sv2Stream.getTracks().forEach(function(tr){ tr.stop(); }); sv2Stream = null; } }
@@ -9158,6 +9201,7 @@ function sv2ShowScore(st, s, idx){
 }
 function sv2StartRec(){
   if(sv2RecStarting) return; /* A-08 (23/11): dang cho quyen micro — bo qua lan bam thu 2 */
+  if(!SV2_PRACTICE[sv2ShIdx]) return; /* A-17 P3: không có câu thì không ghi âm (tránh crash lúc chấm điểm) */
   if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !("MediaRecorder" in window)){
     sv2Status("Trình duyệt này chưa hỗ trợ ghi âm trong trang. Bạn thử mở app bằng Chrome hoặc Safari mới nhất nhé.");
     return;
@@ -9215,6 +9259,20 @@ function sv2StopRecIfAny(){
 /* ----- Tab Chính tả ----- */
 var sv2DictIdx = 0;
 function sv2RenderDict(){
+  if(!SV2_PRACTICE.length){
+    /* A-17 P3: như sv2RenderSh — không có câu thì khóa nút nghe/kiểm tra thay vì để crash ở sv2DictCheck. */
+    document.getElementById("sv2DictCount").textContent = "Chưa có câu chính tả";
+    document.getElementById("sv2DictPrev").disabled = true;
+    document.getElementById("sv2DictNext").disabled = true;
+    document.getElementById("sv2DictPlay").disabled = true;
+    document.getElementById("sv2DictCheck").disabled = true;
+    document.getElementById("sv2DictInput").value = "";
+    var r = document.getElementById("sv2DictResult");
+    r.className = "sv2-result"; r.innerHTML = "";
+    return;
+  }
+  document.getElementById("sv2DictPlay").disabled = false;
+  document.getElementById("sv2DictCheck").disabled = false;
   document.getElementById("sv2DictCount").textContent = "Câu " + (sv2DictIdx + 1) + " / " + SV2_PRACTICE.length;
   document.getElementById("sv2DictPrev").disabled = sv2DictIdx <= 0;
   document.getElementById("sv2DictNext").disabled = sv2DictIdx >= SV2_PRACTICE.length - 1;
@@ -9226,6 +9284,11 @@ function sv2DictCheck(){
   var s = SV2_PRACTICE[sv2DictIdx];
   var typed = document.getElementById("sv2DictInput").value;
   var box = document.getElementById("sv2DictResult");
+  if(!s){
+    box.className = "sv2-result ng show";
+    box.innerHTML = "<b>Chưa có câu để kiểm tra</b><p>Bài này chưa có câu trong 30 giây đầu — toàn bộ câu là nội dung Premium.</p>";
+    return;
+  }
   if(!scNorm(typed)){
     box.className = "sv2-result ng show";
     box.innerHTML = "<b>Bạn chưa gõ gì cả</b><p>Nghe đoạn câu trong video rồi gõ lại những gì nghe được vào ô trống nhé.</p>";
@@ -9905,7 +9968,7 @@ function svuActivate(d){
   /* Don bai cu TRUOC ca nhanh loi: neu khong, timer cua bai cu van chay
      trong khi $app da bi thay bang trang loi -> sv2Tick cham vao DOM da mat. */
   sv2Teardown();
-  if(!d || !d.subs || !d.subs.length){
+  if(!d || !d.subs || (!d.subs.length && !d.enc)){ /* A-17 P3: head rỗng + còn enc = bài khóa chưa giải, vẫn mở player xem thử */
     document.title = "Video shadowing | SoraKanji";
     $app.innerHTML = '<div class="page-head"><div class="crumb"><a href="#/">Trang chủ</a> / <a href="#/nghe">Luyện nghe</a> / Video shadowing</div>' +
       '<h1>Chưa mở được bài học này</h1></div>' +
@@ -9963,7 +10026,8 @@ function renderSvVideoPage(vid){
     if(!skRenderAlive(rTok)) return;
     var data = (window.SVU_DATA || {})[vid];
     if(data){
-      svuActivate(data);
+      /* A-17 P3: bài khóa -> giải tail (t>=30) trước khi mở player; free/không chìa thì giữ head (xem thử 30s). */
+      SKCrypto.unlockSvEntry(data).then(function(){ if(!skRenderAlive(rTok)) return; svuActivate(data); });
       return;
     }
     var mine = (typeof svMineLoad === "function") ? svMineLoad() : [];
@@ -11780,7 +11844,7 @@ function buildPlan30(lv){
       vCnt.push(cnt);
     });
   } else {
-    var vTot = lv === "N1" ? (window.VOCAB_N1 || []).length : ((window.VOCAB_MINNA || {})[lv] || []).length;
+    var vTot = lv === "N1" ? SKCrypto.skCount(window.VOCAB_N1) : SKCrypto.skCount((window.VOCAB_MINNA || {})[lv]);
     planQuarters(vTot).forEach(function(r){ vLbl.push(r[0] + "–" + r[1]); vCnt.push(r[1] - r[0] + 1); });
   }
   function rng(r){ return r[0] + "–" + r[1]; }
@@ -12286,9 +12350,32 @@ function skParsePremium(p){
    lần đọc trùng trạng thái không vẽ lại, tránh nháy trang. Mọi đường phát
    hiện Premium đổi (get 1 lần, listener onSnapshot, poll trang thanh toán)
    đều đi qua đây. Trả về true khi có đổi trạng thái. */
+/* A-17 P3 — lấy chìa giải mã từ server (function getPremiumDataKey, chỉ Premium
+   đang hoạt động). Mẫu svuFetchFn: ID token + POST {"data":{}}; chưa đăng nhập
+   thì trả null im lặng, KHÔNG mở bảng đăng nhập (mở mục khóa mới cần chìa). */
+var SK_DATA_KEY_URL = "https://asia-northeast1-donghung-3208d.cloudfunctions.net/getPremiumDataKey";
+function skDataKeyFetchFn(){
+  var fu = null;
+  try{ fu = (typeof firebase !== "undefined" && firebase.auth) ? firebase.auth().currentUser : null; }catch(e){ fu = null; }
+  if(!fu || typeof fu.getIdToken !== "function") return Promise.resolve(null);
+  return fu.getIdToken().then(function(tok){
+    return fetch(SK_DATA_KEY_URL, {
+      method: "POST",
+      headers: {"Content-Type": "application/json", "Authorization": "Bearer " + tok},
+      body: JSON.stringify({data: {}})
+    });
+  }).then(function(r){ return r.json(); }).then(function(j){
+    if(j && j.result && j.result.key) return j.result;
+    return null;
+  }).catch(function(){ return null; });
+}
+if(window.SKCrypto) SKCrypto.setKeyFetcher(skDataKeyFetchFn);
 function skApplyPremiumState(next){
   var prev = !!SK_PREMIUM.active;
   SK_PREMIUM = next;
+  /* A-17 P3: lên Premium -> lấy chìa nền 1 lần; mất Premium (hết hạn/đăng xuất) -> xóa chìa trên máy. */
+  if(!!next.active && !prev) SKCrypto.prefetchKey();
+  if(!next.active && prev) SKCrypto.clearKey();
   if(prev === !!next.active) return false;
   skRefreshPremiumUI();
   return true;
@@ -12357,6 +12444,7 @@ function skUnlockPremiumUI(){
 function skLoadPremium(force){
   var u = webCurrentUser();
   if(!u){
+    SKCrypto.clearKey(); /* A-17 P3: đăng xuất thì xóa chìa trên máy */
     SK_PREMIUM = {loaded: true, active: false, until: null, pkg: null};
     return Promise.resolve(SK_PREMIUM);
   }
