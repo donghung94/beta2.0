@@ -232,6 +232,35 @@ section.blk{padding:34px 0 6px}
 .draw-box::before{left:50%; top:0; bottom:0; width:1px}
 .draw-box::after{top:50%; left:0; right:0; height:1px}
 .draw-box canvas{position:absolute; inset:0; border-radius:12px; touch-action:none; cursor:crosshair}
+/* ===== Bảng chữ cái Hiragana/Katakana — web (05/12/2026) =====
+   Mẫu y hệt mobile (kanagrid/kanacell/kanatab/wv-flashbtn); --ink-3 của
+   mobile đổi thành --faint (web không có --ink-3). */
+.kanatools{display:flex; gap:8px; margin-bottom:12px; flex-wrap:wrap}
+.kanagrid{display:grid; grid-template-columns:repeat(5,1fr); gap:8px}
+.kanacell-wrap{position:relative; display:block}
+.kanacell{width:100%; min-height:62px; border-radius:13px; border:1px solid var(--line); background:var(--card); cursor:pointer; font-family:inherit; color:var(--ink); display:flex; flex-direction:column; align-items:center; justify-content:center; padding:6px 4px}
+.kanacell .kc{font-size:24px; line-height:1.2}
+.kanacell .kr{font-size:10.5px; color:var(--faint); font-weight:700}
+.kanacell.blank{visibility:hidden}
+.kanacell:active{border-color:var(--red); background:var(--red-soft)}
+.kanacell.playing{border-color:var(--red); background:var(--red-soft); box-shadow:0 0 0 2px var(--red-soft)}
+.kanacell.playing .kc{color:var(--red)}
+.kwrite{position:absolute; top:4px; right:4px; width:22px; height:22px; border-radius:50%; border:1px solid var(--line); background:var(--card2); color:var(--muted); font-size:11px; line-height:1; display:flex; align-items:center; justify-content:center; padding:0; z-index:2}
+.kwrite:hover{border-color:var(--red); color:var(--red); background:var(--red-soft)}
+.kanatab{min-height:44px; padding:0 18px; border-radius:999px; border:1.5px solid var(--line); background:var(--card); color:var(--ink); font-family:inherit; font-size:15px; font-weight:700; cursor:pointer; text-decoration:none; display:inline-flex; align-items:center}
+.kanatab.on{background:var(--red); border-color:var(--red); color:#fff}
+.kanatab:hover{text-decoration:none}
+.wv-flashbtn{flex:0 0 auto; display:flex; align-items:center; gap:7px; min-height:42px; padding:0 15px; border:none; border-radius:999px; background:var(--red); color:#fff; font-family:inherit; font-size:14px; font-weight:800; cursor:pointer; margin-top:2px; text-decoration:none}
+.wv-flashbtn svg{width:18px; height:18px}
+.wv-flashbtn:hover{background:var(--red-dark); text-decoration:none}
+/* Khung luyện viết kana — tô theo chữ mẫu (mẫu .drawbox/.ghostch mobile) */
+.kana-drawbox{position:relative; border:1.5px solid var(--line); border-radius:18px; background:var(--card); aspect-ratio:1/1.04; overflow:hidden; touch-action:none; background-image:linear-gradient(to right, transparent calc(50% - .75px), var(--line) calc(50% - .75px), var(--line) calc(50% + .75px), transparent calc(50% + .75px)), linear-gradient(to bottom, transparent calc(50% - .75px), var(--line) calc(50% - .75px), var(--line) calc(50% + .75px), transparent calc(50% + .75px))}
+.kana-drawbox canvas{position:absolute; inset:0; width:100%; height:100%; display:block; cursor:crosshair; touch-action:none}
+.kana-ghost{position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-size:250px; line-height:1; color:var(--ink); opacity:.13; pointer-events:none}
+.kana-drawtools{position:absolute; top:10px; right:10px; z-index:3; display:flex; gap:8px}
+.kana-drawtool{width:38px; height:38px; border-radius:50%; border:1.5px solid var(--line); padding:0; background:var(--card); color:var(--muted); cursor:pointer; opacity:.94; display:flex; align-items:center; justify-content:center}
+.kana-drawtool svg{width:19px; height:19px}
+.kana-drawtool:hover{border-color:var(--red); color:var(--red); background:var(--red-soft)}
 .draw-side{flex:1; min-width:210px}
 .draw-btns{display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px}
 .cands{display:flex; gap:8px; flex-wrap:wrap}
@@ -2553,7 +2582,7 @@ body.sk-is-home{ background-color:var(--aio-bg, var(--bg)); }
 .aio-sec-head p::before{ content:"—  "; color:#CBB98A; }
 .aio-sec-head-sm{ margin-top:16px; }
 /* --- 7 the pastel chinh + 6 the phu --- */
-.aio-cards{ display:grid; grid-template-columns:repeat(7,1fr); gap:10px; }
+.aio-cards{ display:grid; grid-template-columns:repeat(9,1fr); gap:10px; }
 .aio-cards-more{ display:grid; grid-template-columns:repeat(6,1fr); gap:10px; }
 .aio-card{
   border-radius:20px; padding:26px 12px 14px; position:relative; overflow:hidden;
@@ -3772,7 +3801,7 @@ function renderHome(){
       '<p>Xem lại toàn bộ lộ trình hoặc khai cấp cao hơn để học tiếp.</p></div>' +
       '<a class="aio-cta" href="#/canhan">Xem lộ trình →</a></div>';
   }
-  /* 3. Hôm nay học gì? — 7 thẻ pastel chính (số thật, đã kiểm chứng; xem REPORT).
+  /* 3. Hôm nay học gì? — 9 thẻ pastel chính (số thật, đã kiểm chứng; xem REPORT).
      Kanji = totalKanji() tính lúc chạy. Từ vựng 10.608 = Minna 10.533 +
      bài mở đầu 75 (tile cũ ghi 10.605 là số cũ, lệch 3). Đọc hiểu 200 bài
      JLPT (+50 bài AI ở #/dokkai, link từ #/doc). Đề thi 46 = 45 Test 1–9
@@ -3782,6 +3811,8 @@ function renderHome(){
     return '<a class="aio-card ' + cls + '" href="' + href + '"><span class="aio-tape"></span><span class="aio-count">' + count + '</span><h3>' + name + '</h3><p>' + sub + '</p><div class="aio-illus"><div class="aio-bubble">' + illus + '</div></div></a>';
   }
   h += '<section class="aio-cards">' +
+    aioCard("#/kana/hira", "c-mint", "107 CHỮ", "Hiragana", "Bảng chữ mềm · bấm chữ để nghe, luyện viết từng chữ", '<span class="aio-big-kanji">あいう</span>') +
+    aioCard("#/kana/kata", "c-peach", "107 CHỮ", "Katakana", "Bảng chữ cứng · bấm chữ để nghe, luyện viết từng chữ", '<span class="aio-big-kanji">アイウ</span>') +
     aioCard("#/kanji", "c-blue", totalKanji.toLocaleString("vi-VN") + " CHỮ", "Kanji", "Học chữ Hán theo cấp độ, có mẹo nhớ &amp; nét viết", '<span class="aio-big-kanji">日月火</span>') +
     aioCard("#/tuvung", "c-lav", "10.608 TỪ", "Từ vựng", "Minna no Nihongo · N5–N1, kèm hình minh họa", "🗂️") +
     aioCard("#/nguphap", "c-peach", "375 MẪU", "Ngữ pháp", "Học từng bước, đủ mọi cấp N5 → N1", "✅📝") +
@@ -4951,6 +4982,7 @@ function buildDeck(opts){
     title: opts.title, words: opts.words, lv: opts.lv || null,
     order: opts.words.map(function(_, i){ return i; }), ix: 0,
     flipped: false, cardMode: "word", dir: "jpvi",
+    kana: !!opts.kana,
     progKey: opts.progKey || null,
     status: opts.progKey ? vocabProgLoad(opts.progKey) : {},
     favs: saved0.favs || {}, review: saved0.review || [], viewAll: true,
@@ -4977,7 +5009,7 @@ function buildDeck(opts){
       '<button type="button" class="fc-arrow next" id="fcNextA" aria-label="Thẻ tiếp theo">' + FC_NEXT + "</button>" +
       '<div class="fc-keys">Phím tắt: <kbd>Space</kbd> lật <kbd>Z</kbd> biết <kbd>X</kbd> chưa biết <kbd>C</kbd> thêm deck <kbd>R</kbd> nghe audio</div>' +
       '<div class="fc-bar">' +
-        '<div class="fc-seg"><button type="button" id="fcModeWord" class="on">Từ đơn</button><button type="button" id="fcModeEx">Ví dụ</button></div>' +
+        (opts.kana ? "" : '<div class="fc-seg"><button type="button" id="fcModeWord" class="on">Từ đơn</button><button type="button" id="fcModeEx">Ví dụ</button></div>') +
         '<div class="fc-mark"><button type="button" class="fc-x" id="fcNo" title="Chưa biết (phím X)" aria-label="Chưa biết">✕</button>' +
         '<span class="fc-count" id="fcCount">0 / 0</span>' +
         '<button type="button" class="fc-v" id="fcYes" title="Đã biết (phím Z)" aria-label="Đã biết">✓</button></div>' +
@@ -4992,7 +5024,7 @@ function buildDeck(opts){
       '<div class="fc-prog"><i id="fcProgFill"></i></div>' +
     "</div>" +
     '<div class="fc-note">ⓘ Mẹo: bấm vào thẻ hoặc phím Space để lật thẻ. Đánh dấu ✓ khi đã thuộc, ✕ khi chưa thuộc; phím C thêm từ đang học vào deck ôn riêng để xem lại nhanh.</div>' +
-    '<div class="wl-head"><h2>Danh sách từ của bài</h2>' +
+    '<div class="wl-head"><h2>' + (opts.kana ? "Danh sách chữ của bảng" : "Danh sách từ của bài") + '</h2>' +
       '<span class="fc-stats" id="fcStats"></span>' +
       '<button type="button" class="btn ghost sm" id="fcViewBtn">Xem deck ôn (0)</button></div>' +
     '<div class="card wl-card" id="wordList"></div>' +
@@ -5058,6 +5090,16 @@ function cardFaceHTML(w){
       return '<div class="fc-exitem"><div class="fc-ex jp">' + wvExFuri(deck.lv, p.jp) + "</div>" +
         (p.vi ? '<div class="fc-exvi">' + esc(p.vi) + "</div>" : "") + "</div>";
     }).join("") + "</div>";
+  }
+  if(deck.kana){
+    /* Flashcard bảng chữ cái: mặt trước chữ, lật xem cách đọc (romaji).
+       Kana không có nghĩa tiếng Việt / câu ví dụ nên không dùng nhánh từ vựng. */
+    if(deck.dir === "vijp"){
+      if(!deck.flipped) return '<div class="fc-in"><div class="fc-mean big jp">' + esc(w.reading) + '</div><div class="fc-hint">BẤM VÀO THẺ ĐỂ XEM CHỮ</div></div>';
+      return '<div class="fc-in"><div class="fc-word jp">' + esc(w.word) + '</div><div class="fc-read jp">' + esc(w.reading) + "</div>" + fcSpeakBtn(w.word, "Nghe đọc " + w.word) + "</div>";
+    }
+    if(!deck.flipped) return '<div class="fc-in"><div class="fc-word jp">' + esc(w.word) + "</div>" + fcSpeakBtn(w.word, "Nghe đọc " + w.word) + '<div class="fc-hint">BẤM VÀO THẺ ĐỂ XEM CÁCH ĐỌC</div></div>';
+    return '<div class="fc-in"><div class="fc-mean big jp">' + esc(w.reading) + '</div><div class="fc-word small jp">' + esc(w.word) + "</div>" + fcSpeakBtn(w.word, "Nghe đọc " + w.word) + "</div>";
   }
   if(deck.cardMode === "example"){
     if(!deck.flipped){
@@ -14330,6 +14372,12 @@ function route(){
     else renderReadHome();
     return;
   }
+  if(seg === "kana"){
+    if(segs[1] === "flash" && (segs[2] === "hira" || segs[2] === "kata")) renderKanaFlash(segs[2]);
+    else if(segs[1] === "hira" || segs[1] === "kata") renderKanaPage(segs[1]);
+    else renderKanaPage("hira");
+    return;
+  }
   if(seg === "canhan"){ renderPersonalPage(); return; }
   if(seg === "daluu"){ renderSavedPage(); return; }
   if(seg === "trondoi"){ renderTrondoiPage(); return; }
@@ -14414,7 +14462,7 @@ var SORA_TOPICS = [
     actions:[{label:"Mở Từ vựng", action:"vocab"},{label:"Mở Ngữ pháp", action:"grammar"},{label:"Mở Kanji", action:"kanji"}] },
   { id:"write", label:"Luyện viết, vẽ kanji ở đâu?",
     keywords:["luyen viet","ve kanji","nhan dien","bang kana","hiragana","katakana","phieu luyen viet","to chu"],
-    answer:"Ở trang chủ có mục “Hoặc vẽ Kanji”: vẽ chữ vào khung 4 ô rồi bấm “Nhận diện” — ứng viên hiện ra bên cạnh, bấm vào 1 chữ để mở trang chi tiết của chữ đó (có sơ đồ thứ tự nét để tập viết theo).\n\nBảng kana và phiếu luyện viết để in hiện có trong ứng dụng di động SoraKanji.",
+    answer:"Ở trang chủ có mục “Hoặc vẽ Kanji”: vẽ chữ vào khung 4 ô rồi bấm “Nhận diện” — ứng viên hiện ra bên cạnh, bấm vào 1 chữ để mở trang chi tiết của chữ đó (có sơ đồ thứ tự nét để tập viết theo).\n\nBảng chữ cái Hiragana/Katakana đã có trên web: mở thẻ Hiragana hoặc Katakana ở trang chủ — bấm 1 chữ để nghe cách đọc, bấm ✏️ trên chữ để luyện viết tô theo chữ mẫu, nút Flashcard để ôn 107 thẻ của bảng đang xem. Phiếu luyện viết để in vẫn chỉ có trong ứng dụng di động SoraKanji.",
     actions:[{label:"Tới khung vẽ kanji", action:"draw"}] },
   { id:"shadow", label:"Shadowing luyện thế nào?",
     keywords:["noi duoi","ghi am","luyen noi","phat am"],
@@ -16434,6 +16482,184 @@ function initSkSync(){
     init();
   }
 })();
+</script>
+
+<script>
+/* ================= BẢNG CHỮ CÁI HIRAGANA/KATAKANA — WEB (05/12/2026) ================
+   Dữ liệu + hành vi y hệt mobile (mobile/index.html: KANA/KANA_D/KANA_Y,
+   fillKana/renderKana/setKanaMode/kanaFlashDeck; live mobile từ 21/11 commit
+   a518e77). Dữ liệu dưới đây trích NGUYÊN VĂN từ mobile, chỉ đổi tên biến.
+   Khác mobile: bảng kana là trang route #/kana/hira|kata (không phải overlay);
+   TTS dùng speechSynthesis của web (hàm speak); flashcard dùng chung player
+   buildDeck của web (progKey sk_kana_prog_HIRA/KATA — riêng từng bảng, không
+   lẫn từ vựng, không đồng bộ server: skSyncPushVocab bỏ qua khóa không có tiền
+   tố sk_vocab_prog_); luyện viết dùng sẵn thư viện KanjiCanvas của web (khung
+   "Hoặc vẽ Kanji" ở trang chủ dùng chung thư viện này). */
+var KANA_W = [
+    ["あ","ア","a"],["い","イ","i"],["う","ウ","u"],["え","エ","e"],["お","オ","o"],
+    ["か","カ","ka"],["き","キ","ki"],["く","ク","ku"],["け","ケ","ke"],["こ","コ","ko"],
+    ["さ","サ","sa"],["し","シ","shi"],["す","ス","su"],["せ","セ","se"],["そ","ソ","so"],
+    ["た","タ","ta"],["ち","チ","chi"],["つ","ツ","tsu"],["て","テ","te"],["と","ト","to"],
+    ["な","ナ","na"],["に","ニ","ni"],["ぬ","ヌ","nu"],["ね","ネ","ne"],["の","ノ","no"],
+    ["は","ハ","ha"],["ひ","ヒ","hi"],["ふ","フ","fu"],["へ","ヘ","he"],["ほ","ホ","ho"],
+    ["ま","マ","ma"],["み","ミ","mi"],["む","ム","mu"],["め","メ","me"],["も","モ","mo"],
+    ["や","ヤ","ya"],null,["ゆ","ユ","yu"],null,["よ","ヨ","yo"],
+    ["ら","ラ","ra"],["り","リ","ri"],["る","ル","ru"],["れ","レ","re"],["ろ","ロ","ro"],
+    ["わ","ワ","wa"],null,null,null,["を","ヲ","wo"],
+    ["ん","ン","n"]
+  ];
+var KANA_WD = [
+    ["が","ガ","ga"],["ぎ","ギ","gi"],["ぐ","グ","gu"],["げ","ゲ","ge"],["ご","ゴ","go"],
+    ["ざ","ザ","za"],["じ","ジ","ji"],["ず","ズ","zu"],["ぜ","ゼ","ze"],["ぞ","ゾ","zo"],
+    ["だ","ダ","da"],["ぢ","ヂ","ji"],["づ","ヅ","zu"],["で","デ","de"],["ど","ド","do"],
+    ["ば","バ","ba"],["び","ビ","bi"],["ぶ","ブ","bu"],["べ","ベ","be"],["ぼ","ボ","bo"],
+    ["ぱ","パ","pa"],["ぴ","ピ","pi"],["ぷ","プ","pu"],["ぺ","ペ","pe"],["ぽ","ポ","po"]
+  ];
+var KANA_WY = [
+    ["きゃ","キャ","kya"],["きゅ","キュ","kyu"],["きょ","キョ","kyo"],
+    ["ぎゃ","ギャ","gya"],["ぎゅ","ギュ","gyu"],["ぎょ","ギョ","gyo"],
+    ["しゃ","シャ","sha"],["しゅ","シュ","shu"],["しょ","ショ","sho"],
+    ["じゃ","ジャ","ja"],["じゅ","ジュ","ju"],["じょ","ジョ","jo"],
+    ["ちゃ","チャ","cha"],["ちゅ","チュ","chu"],["ちょ","チョ","cho"],
+    ["ぢゃ","ヂャ","ja"],["ぢゅ","ヂュ","ju"],["ぢょ","ヂョ","jo"],
+    ["にゃ","ニャ","nya"],["にゅ","ニュ","nyu"],["にょ","ニョ","nyo"],
+    ["ひゃ","ヒャ","hya"],["ひゅ","ヒュ","hyu"],["ひょ","ヒョ","hyo"],
+    ["びゃ","ビャ","bya"],["びゅ","ビュ","byu"],["びょ","ビョ","byo"],
+    ["ぴゃ","ピャ","pya"],["ぴゅ","ピュ","pyu"],["ぴょ","ピョ","pyo"],
+    ["みゃ","ミャ","mya"],["みゅ","ミュ","myu"],["みょ","ミョ","myo"],
+    ["りゃ","リャ","rya"],["りゅ","リュ","ryu"],["りょ","リョ","ryo"]
+  ];
+  /* TTS 1 chữ kana — cùng mẫu hàm speak() của web (ja-JP, chọn giọng ja đầu
+     tiên, tôn trọng công tắc SET_SOUND), chỉ khác tốc độ 0.7 như mobile
+     (speakJP(ch, 0.7)) + callback khi đọc xong để tắt trạng thái .playing. */
+  function kanaSpeak(text, done){
+    try{
+      if(!SET_SOUND){ if(done) done(); return; }
+      if(!("speechSynthesis" in window)){ if(done) done(); return; }
+      speechSynthesis.cancel();
+      var u = new SpeechSynthesisUtterance(String(text || ""));
+      u.lang = "ja-JP"; u.rate = 0.7;
+      var vs = speechSynthesis.getVoices();
+      for(var i = 0; i < vs.length; i++){ if(/^ja/i.test(vs[i].lang)){ u.voice = vs[i]; break; } }
+      var fired = false;
+      function fin(){ if(fired) return; fired = true; if(done) done(); }
+      u.onend = fin; u.onerror = fin;
+      speechSynthesis.speak(u);
+      setTimeout(fin, 1600); /* dự phòng khi máy không bắn onend — như mobile */
+    }catch(e){ if(done) done(); }
+  }
+  function kanaFlashDeck(mode){
+    /* say = chữ kana để TTS đọc tiếng Nhật: reading là romaji nên trình phát
+       đọc say trước (say || reading || word); mặt sau thẻ vẫn hiện romaji. */
+    var mi = mode === "kata" ? 1 : 0, words = [];
+    [KANA_W, KANA_WD, KANA_WY].forEach(function(rows){
+      rows.forEach(function(c){
+        if(!c) return;
+        words.push({word:c[mi], reading:c[2], say:c[mi], hanViet:"", meaning:"", ex:null, img:null, lv:null, from:""});
+      });
+    });
+    return words;
+  }
+  function kanaGridHTML(rows, mi){
+    return rows.map(function(c){
+      if(!c) return '<span class="kanacell blank" aria-hidden="true"></span>';
+      var ch = c[mi], ro = c[2];
+      return '<span class="kanacell-wrap"><button type="button" class="kanacell" data-kana="' + esc(ch) + '" data-roma="' + esc(ro) + '" aria-label="Nghe cách đọc ' + esc(ro) + '"><span class="kc jp">' + esc(ch) + '</span><span class="kr">' + esc(ro) + '</span></button>' +
+        '<button type="button" class="kwrite" data-write="' + esc(ch) + '" data-roma="' + esc(ro) + '" aria-label="Luyện viết chữ ' + esc(ch) + '" title="Luyện viết">✏️</button></span>';
+    }).join("");
+  }
+  function renderKanaPage(mode){
+    mode = (mode === "kata") ? "kata" : "hira";
+    var mi = mode === "kata" ? 1 : 0;
+    var name = mode === "kata" ? "Katakana" : "Hiragana";
+    document.title = "Bảng chữ cái " + name + " | SoraKanji";
+    var flashSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="13" height="14" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-1"/></svg>';
+    var h = '<div class="page-head"><div class="crumb"><a href="#/">Trang chủ</a> / Bảng chữ cái</div>' +
+      "<h1>Bảng chữ cái " + name + "</h1><p>Bấm vào 1 chữ để nghe cách đọc · bấm ✏️ trên chữ để luyện viết tô theo chữ mẫu.</p></div>" +
+      '<div class="kanatools">' +
+        '<a class="kanatab' + (mode === "hira" ? " on" : "") + '" href="#/kana/hira">Hiragana</a>' +
+        '<a class="kanatab' + (mode === "kata" ? " on" : "") + '" href="#/kana/kata">Katakana</a>' +
+        '<a class="wv-flashbtn" href="#/kana/flash/' + mode + '" style="margin-left:auto">' + flashSvg + "Flashcard</a>" +
+      "</div>" +
+      '<h3 class="secttl">Seion · Âm trong (46 chữ)</h3><div class="kanagrid jp" id="kanaGrid">' + kanaGridHTML(KANA_W, mi) + "</div>" +
+      '<h3 class="secttl">Dakuon · Âm đục (25 chữ)</h3><div class="kanagrid jp" id="kanaGridD">' + kanaGridHTML(KANA_WD, mi) + "</div>" +
+      '<h3 class="secttl">Yōon · Âm ghép (36 chữ)</h3><div class="kanagrid jp" id="kanaGridY">' + kanaGridHTML(KANA_WY, mi) + "</div>" +
+      '<p style="font-size:12.5px;color:var(--muted);line-height:1.55;margin:12px 2px 30px;">Bảng đầy đủ: 46 chữ seion + 25 chữ dakuon (thêm dấu ゛/゜) + 36 chữ yōon (ghép với ゃ・ゅ・ょ nhỏ, gồm cả hàng ぢゃ・ヂャ). Thuộc lòng bảng này là bước đầu tiên trước khi học kanji.</p>';
+    $app.innerHTML = h;
+    $app.querySelectorAll(".kanacell[data-kana]").forEach(function(b){
+      b.addEventListener("click", function(){
+        $app.querySelectorAll(".kanacell.playing").forEach(function(x){ x.classList.remove("playing"); });
+        b.classList.add("playing");
+        var done = false;
+        function clearPlaying(){ if(done) return; done = true; b.classList.remove("playing"); }
+        kanaSpeak(b.getAttribute("data-kana"), clearPlaying);
+        setTimeout(clearPlaying, 1600);
+      });
+    });
+    $app.querySelectorAll("[data-write]").forEach(function(w){
+      function open(){ kanaWriteOpen(w.getAttribute("data-write"), w.getAttribute("data-roma")); }
+      w.addEventListener("click", function(e){ e.preventDefault(); e.stopPropagation(); open(); });
+      w.addEventListener("keydown", function(e){ if(e.key === "Enter" || e.key === " "){ e.preventDefault(); open(); } });
+    });
+  }
+  function renderKanaFlash(mode){
+    mode = (mode === "kata") ? "kata" : "hira";
+    var name = mode === "kata" ? "Katakana" : "Hiragana";
+    document.title = "Flashcard bảng chữ cái " + name + " | SoraKanji";
+    var tabs = ltabHTML("#/kana/hira", "Hiragana", "107 chữ", mode === "hira") +
+      ltabHTML("#/kana/kata", "Katakana", "107 chữ", mode === "kata");
+    buildDeck({
+      crumb: '<a href="#/">Trang chủ</a> / <a href="#/kana/' + mode + '">Bảng chữ cái ' + name + "</a> / Flashcard",
+      title: "Flashcard bảng chữ cái " + name,
+      sub: "107 thẻ — mặt trước chữ, lật xem cách đọc. Đánh dấu Đã biết / Chưa biết riêng cho bảng " + name + ".",
+      words: kanaFlashDeck(mode),
+      lv: null,
+      progKey: "sk_kana_prog_" + (mode === "kata" ? "KATA" : "HIRA"),
+      kana: true,
+      tabsHTML: tabs
+    });
+  }
+  /* ---------- Luyện viết kana: khung tô theo chữ mẫu ----------
+     Mẫu khung trace kanji mobile (openDraw("trace", k): drawTitle
+     "Luyện viết · <ch>", drawSub "Tô theo chữ mẫu — <stroke>"). App CHƯA có
+     dữ liệu thứ tự nét kana (mobile cũng không: 0 lần KANA_STROKE; dữ liệu
+     nét chỉ có cho 2.138 kanji) nên khung này chỉ tô theo chữ mẫu, KHÔNG có
+     sơ đồ thứ tự nét / số nét — sub ghi romaji thay cho số nét. Vẽ bằng sẵn
+     thư viện KanjiCanvas của web (khung "Hoặc vẽ Kanji" ở trang chủ dùng
+     chung); không nhận diện, không có nút tìm kiếm. */
+  var KANA_WRITE_CV = "kanaDrawCanvas";
+  function kanaWriteOpen(ch, roma){
+    var root = document.getElementById("modalRoot");
+    if(!root) return;
+    var undoSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>';
+    var clearSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16"/><path d="M9.5 7V4.8A.8.8 0 0 1 10.3 4h3.4a.8.8 0 0 1 .8.8V7"/><path d="M6.5 7l.9 12.2A1.8 1.8 0 0 0 9.2 21h5.6a1.8 1.8 0 0 0 1.8-1.8L17.5 7"/><path d="M10 11v6M14 11v6"/></svg>';
+    root.innerHTML =
+      '<div class="skrep-bg" id="kanaWriteBg"><div class="skrep-box" role="dialog" aria-modal="true" aria-label="Luyện viết chữ ' + esc(ch) + '" style="max-width:480px">' +
+        '<div class="skrep-head"><b>Luyện viết · ' + esc(ch) + '</b>' +
+        '<button type="button" class="skrep-x" id="kanaWriteX" aria-label="Đóng khung luyện viết">✕</button></div>' +
+        '<p class="skrep-meta">Tô theo chữ mẫu — ' + esc(roma) + '</p>' +
+        '<div class="kana-drawbox" id="kanaDrawBox"><div class="kana-ghost jp" id="kanaGhost">' + esc(ch) + '</div>' +
+        '<canvas id="' + KANA_WRITE_CV + '" data-stroke-numbers="false"></canvas>' +
+        '<div class="kana-drawtools">' +
+          '<button type="button" class="kana-drawtool" id="kanaWriteUndo" aria-label="Hoàn tác nét vẽ">' + undoSvg + '</button>' +
+          '<button type="button" class="kana-drawtool" id="kanaWriteClear" aria-label="Xóa hết nét vẽ">' + clearSvg + '</button>' +
+        '</div></div>' +
+        '<p style="font-size:12.5px;color:var(--muted);line-height:1.55;margin:12px 2px 0;">Tô theo chữ mẫu trong khung — vẽ to và tự nhiên, không cần đúng thứ tự nét (app chưa có dữ liệu thứ tự nét kana).</p>' +
+      '</div></div>';
+    function close(){ root.innerHTML = ""; }
+    document.getElementById("kanaWriteX").addEventListener("click", close);
+    document.getElementById("kanaWriteBg").addEventListener("click", function(e){ if(e.target === this) close(); });
+    document.getElementById("kanaWriteUndo").addEventListener("click", function(){ try{ KanjiCanvas.deleteLast(KANA_WRITE_CV); }catch(e){} });
+    document.getElementById("kanaWriteClear").addEventListener("click", function(){ try{ KanjiCanvas.erase(KANA_WRITE_CV); }catch(e){} });
+    /* Cỡ canvas theo khung hiển thị (KanjiCanvas vẽ theo pixel của canvas). */
+    var box = document.getElementById("kanaDrawBox");
+    var cv = document.getElementById(KANA_WRITE_CV);
+    var w = box.clientWidth, h = box.clientHeight;
+    if(w > 0 && h > 0){ cv.width = w; cv.height = h; }
+    try{ KanjiCanvas.init(KANA_WRITE_CV); }catch(e){}
+    /* Mở lại khung khác: canvas là node mới (node cũ đã bị gỡ cùng modalRoot)
+       nên init lại trên node mới; listener cũ chết theo node cũ. */
+  }
 </script>
 
 </body>
