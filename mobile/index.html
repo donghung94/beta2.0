@@ -5877,6 +5877,9 @@ KanjiCanvas.refPatterns = [["一",1,[[[19,131],[38,126],[78,127],[118,131],[156,
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-functions-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="assets/sk-crypto.js"></script>
+<script>/* A-17 P3 shim: sk-crypto.js lỗi tải thì SKCrypto vẫn tồn tại ở dạng khóa (không crash, không lộ dữ liệu). */
+window.SKCrypto = window.SKCrypto || {isEnvelope:function(){return false;}, skArr:function(v){return Array.isArray(v)?v:[];}, skCount:function(v){return Array.isArray(v)?v.length:(v&&v.count)||0;}, skPlainObj:function(v){return (v&&typeof v==="object"&&!Array.isArray(v)&&!v.__skenc)?v:null;}, setKeyFetcher:function(){}, ensureKey:function(){return Promise.resolve(null);}, hasKey:function(){return false;}, clearKey:function(){}, prefetchKey:function(){}, decryptEnvelope:function(){return Promise.reject(new Error("no-crypto"));}, unlockInto:function(){return Promise.resolve(false);}, unlockVocabMinna:function(){return Promise.resolve(false);}, unlockVocabN1:function(){return Promise.resolve(false);}, unlockGrammar:function(){return Promise.resolve(false);}, unlockExamBank:function(){return Promise.resolve(false);}, unlockWritten:function(){return Promise.resolve(false);}, unlockOfficialN3:function(){return Promise.resolve(false);}, unlockSvEntry:function(){return Promise.resolve(false);}, svTotalSubs:function(e){return e&&Array.isArray(e.subs)?e.subs.length:0;}, META:{vocabLessons:{N3:12,N2:12,N1:24},vocabWords:{N3:881,N2:2284,N1:4813},grammar:{N3:72,N2:72,N1:72},examBankQ:{N3:93,N2:91,N1:76}}};</script>
 <script>
 (function(){
   "use strict";
@@ -6294,6 +6297,32 @@ function skRefreshPwPlanPrices(){
      onSnapshot): lưu cache mới, và CHỈ vẽ lại UI khi trạng thái active
      ĐỔI (free → Premium hoặc ngược lại) — poll định kỳ mà vẽ lại hoài
      thì danh sách đang mở bị reset vị trí cuộn. */
+  /* A-17 P3 — lấy chìa giải mã từ server (function getPremiumDataKey, chỉ Premium
+     đang hoạt động). Chưa đăng nhập thì trả null im lặng, KHÔNG mở bảng đăng nhập. */
+  var SK_DATA_KEY_URL = "https://asia-northeast1-donghung-3208d.cloudfunctions.net/getPremiumDataKey";
+  function skDataKeyFetchFn(){
+    var auth = null;
+    try{ auth = skAuth(); }catch(_){ auth = null; }
+    var user = auth && auth.currentUser;
+    if(!user) return Promise.resolve(null);
+    return Promise.resolve().then(function(){ return user.getIdToken(); }).then(function(token){
+      return fetch(SK_DATA_KEY_URL, {
+        method: "POST",
+        headers: {"Content-Type": "application/json", "Authorization": "Bearer " + token},
+        body: JSON.stringify({data: {}})
+      });
+    }).then(function(r){ return r.json(); }).then(function(j){
+      if(j && j.result && j.result.key) return j.result;
+      return null;
+    }).catch(function(){
+      try{
+        if(typeof firebase === "undefined" || !firebase.functions) return null;
+        var fn = firebase.app().functions("asia-northeast1").httpsCallable("getPremiumDataKey");
+        return fn({}).then(function(res){ var r = res && res.data; return (r && r.key) ? r : null; }).catch(function(){ return null; });
+      }catch(e){ return null; }
+    });
+  }
+  if(window.SKCrypto) SKCrypto.setKeyFetcher(skDataKeyFetchFn);
   function premiumApplyDocData(data){
     var before = isPremium();
     var prem = data && data.premium ? data.premium : null;
@@ -6304,7 +6333,15 @@ function skRefreshPwPlanPrices(){
     }else{
       premiumCacheSave(null);
     }
-    if(isPremium() !== before) premiumApplyLocks();
+    if(isPremium() !== before){
+      premiumApplyLocks();
+      /* A-17 P3: trạng thái Premium đổi -> tính lại avail đề thi + bỏ bộ đề đã xây
+         (dữ liệu mã hóa vừa được giải hoặc vừa bị khóa lại; bộ đã xây có thể giữ nội dung đã giải mã). */
+      EX_AVAIL = {}; EX_BUILT = {}; EX_OFFICIAL_BUILT = null;
+    }
+    /* A-17 P3: lên Premium -> lấy chìa nền 1 lần; mất Premium -> xóa chìa trên máy. */
+    if(isPremium() && !before) SKCrypto.prefetchKey();
+    if(!isPremium() && before) SKCrypto.clearKey();
     skRenderMonthExpiryNote();
   }
   /* Đọc lại Premium từ Firestore (đường .get()). Chống gọi dồn 15 giây:
@@ -6381,7 +6418,7 @@ function skRefreshPwPlanPrices(){
       premiumAuthInitDone = true;
       firebase.auth().onAuthStateChanged(function(user){
         if(user){ premiumSawUser = true; premiumRefresh(); premiumWatchStart(); }
-        else if(premiumSawUser){ premiumSawUser = false; premiumWatchStop(); premiumCacheSave(null); premiumApplyLocks(); }
+        else if(premiumSawUser){ premiumSawUser = false; premiumWatchStop(); premiumCacheSave(null); SKCrypto.clearKey(); /* A-17 P3: đăng xuất thì xóa chìa */ premiumApplyLocks(); }
       });
       if(firebase.auth().currentUser){ premiumSawUser = true; premiumRefresh(); premiumWatchStart(); }
     }catch(_){}
@@ -6888,7 +6925,7 @@ function skRefreshPwPlanPrices(){
     function addVocab(list){
       (list || []).forEach(function(v){ if(!v) return; addWord(v.word); addWord(v.reading); });
     }
-    if(typeof VOCAB_MINNA !== "undefined" && VOCAB_MINNA) ["N5","N4","N3","N2","N1"].forEach(function(lv){ addVocab(VOCAB_MINNA[lv]); });
+    if(typeof VOCAB_MINNA !== "undefined" && VOCAB_MINNA) ["N5","N4","N3","N2","N1"].forEach(function(lv){ addVocab(SKCrypto.skArr(VOCAB_MINNA[lv])); });
     if(typeof VOCAB_SPEC !== "undefined" && VOCAB_SPEC) Object.keys(VOCAB_SPEC).forEach(function(k){ addVocab(VOCAB_SPEC[k]); });
     if(typeof KANJI_DB !== "undefined" && KANJI_DB){
       Object.keys(KANJI_DB).forEach(function(ch){
@@ -6904,14 +6941,14 @@ function skRefreshPwPlanPrices(){
       });
     }
     ["N5","N4","N3","N2","N1"].forEach(function(lv){
-      var gram = (typeof GRAMMAR_DATA !== "undefined" && GRAMMAR_DATA && GRAMMAR_DATA[lv]) || [];
+      var gram = SKCrypto.skArr((typeof GRAMMAR_DATA !== "undefined" && GRAMMAR_DATA && GRAMMAR_DATA[lv]) || []);
       gram.forEach(function(g){
         exPatLits(g).forEach(add);
         var p = String((g && g.p) || "").replace(/[〜…・\[\]NVS]/g, "").replace(/[（）()]/g, " ");
         p.split(/[\/、\s]+/).forEach(function(x){ add(x); });
         (g.ex || []).forEach(function(e){ addSentTokens(e[0]); });
       });
-      var D = (typeof window !== "undefined" ? window["JLNEW_" + lv] : null) || (typeof JLNEW_ALL !== "undefined" ? JLNEW_ALL[lv] : null);
+      var D = SKCrypto.skPlainObj((typeof window !== "undefined" ? window["JLNEW_" + lv] : null) || (typeof JLNEW_ALL !== "undefined" ? JLNEW_ALL[lv] : null));
       if(D){
         Object.keys(D).forEach(function(k){
           (D[k] || []).forEach(function(it){
@@ -7073,11 +7110,13 @@ function skRefreshPwPlanPrices(){
        nguyên bộ của đúng Test đó — xem exBuildWrittenFixed. Không có bộ riêng
        thì giữ engine bốc mẫu theo seed như trước. */
     var FSETS = (typeof window !== "undefined" ? window["WRITTEN_" + lv + "_SETS"] : null) || null;
-    if(testNo && FSETS && FSETS[String(testNo)]) return exBuildWrittenFixed(lv, seed, FSETS[String(testNo)]);
+    /* A-17 P3: SET còn là envelope (chưa có chìa) thì coi như chưa có bộ đề cố định. */
+    var fixedSet = SKCrypto.skPlainObj(FSETS && FSETS[String(testNo)]);
+    if(testNo && fixedSet) return exBuildWrittenFixed(lv, seed, fixedSet);
     EX_RNG = seed ? exMulberry32(seed) : Math.random;
     var spec = (typeof EXAM_COMP !== "undefined" ? EXAM_COMP : null) || (typeof window !== "undefined" ? window.EXAM_COMP : null);
-    var D = (typeof window !== "undefined" ? window["JLNEW_" + lv] : null) || (typeof JLNEW_ALL !== "undefined" ? JLNEW_ALL[lv] : null);
-    var gram = (typeof GRAMMAR_DATA !== "undefined" && GRAMMAR_DATA && GRAMMAR_DATA[lv]) || (typeof window !== "undefined" && window.GRAMMAR_DATA ? window.GRAMMAR_DATA[lv] : null);
+    var D = SKCrypto.skPlainObj((typeof window !== "undefined" ? window["JLNEW_" + lv] : null) || (typeof JLNEW_ALL !== "undefined" ? JLNEW_ALL[lv] : null));
+    var gram = SKCrypto.skArr((typeof GRAMMAR_DATA !== "undefined" && GRAMMAR_DATA && GRAMMAR_DATA[lv]) || (typeof window !== "undefined" && window.GRAMMAR_DATA ? window.GRAMMAR_DATA[lv] : null));
     if(!spec || !spec[lv] || !D || !gram || gram.length < 10) return {error: "nodata"};
     spec = spec[lv];
     var INST = (typeof window !== "undefined" && window.EXAM_INST) || {};
@@ -8589,12 +8628,14 @@ function skRefreshPwPlanPrices(){
   }
   var _examBankPromise = {};
   function ensureExamBank(lv, cb){
-    if(window["JLNEW_" + lv]){ if(cb) cb(true); return Promise.resolve(true); }
+    /* A-17 P3: bank đã nạp sẵn vẫn phải thử giải mã (user lên Premium sau lần nạp đầu). */
+    if(window["JLNEW_" + lv]){ var _up = SKCrypto.unlockExamBank(lv).catch(function(){ return false; }); if(cb){ _up.then(function(){ cb(true); }); } return _up.then(function(){ return true; }); }
     if(!_examBankPromise[lv]){
       _examBankPromise[lv] = loadJS("assets/exam-bank-" + lv.toLowerCase() + ".js").then(function(){
         if(!window["JLNEW_" + lv]){ delete _jsCache["assets/exam-bank-" + lv.toLowerCase() + ".js"]; throw new Error("exam-bank-" + lv.toLowerCase() + ".js không có JLNEW_" + lv); }
-        return true;
-      }).catch(function(err){ _examBankPromise[lv] = null; throw err; });
+        /* A-17 P3: ngân hàng N3+ mã hóa — giải sau khi nạp, lỗi thì giữ envelope (caller tự xử lý nodata). */
+        return SKCrypto.unlockExamBank(lv).catch(function(){ return false; });
+      }).then(function(){ return true; }).catch(function(err){ _examBankPromise[lv] = null; throw err; });
     }
     if(cb) _examBankPromise[lv].then(function(){ cb(true); }, function(){ cb(false); });
     return _examBankPromise[lv];
@@ -8611,7 +8652,14 @@ function skRefreshPwPlanPrices(){
      lỗi 1 bank thì reset cờ để lần thử lại nạp lại thật. */
   var _examAllBanksPromise = null;
   function ensureAllExamBanks(cb){
-    if(window.JLNEW_N5 && window.JLNEW_N4 && window.JLNEW_N3 && window.JLNEW_N2 && window.JLNEW_N1){ if(cb) cb(true); return Promise.resolve(true); }
+    /* A-17 P3: bank đã nạp sẵn vẫn phải thử giải mã lại (user lên Premium sau
+       lần nạp đầu) — như ensureExamBank đã làm; nếu không, JLNEW_N3+ giữ mãi
+       dạng envelope sau khi chìa về và đường retry ở openExam cũng vô ích. */
+    if(window.JLNEW_N5 && window.JLNEW_N4 && window.JLNEW_N3 && window.JLNEW_N2 && window.JLNEW_N1){
+      var _up = Promise.all(["N5", "N4", "N3", "N2", "N1"].map(function(l){ return SKCrypto.unlockExamBank(l).catch(function(){ return false; }); }));
+      if(cb){ _up.then(function(){ cb(true); }); }
+      return _up.then(function(){ return true; });
+    }
     if(!_examAllBanksPromise){
       _examAllBanksPromise = Promise.all(["N5", "N4", "N3", "N2", "N1"].map(function(l){ return ensureExamBank(l); })).then(function(){ return true; }).catch(function(err){ _examAllBanksPromise = null; throw err; });
     }
@@ -8724,6 +8772,15 @@ function skRefreshPwPlanPrices(){
           var all = bw.qs.concat(bl.qs);
           all.forEach(function(q, i){ q.gi = i; });
           EX_BUILT[lv + "-" + tn] = all;
+        } else {
+          /* A-17 P3 (sửa REG-1): chỉ coi là "có sẵn nhưng khóa" khi build thật sự
+             không được VÀ dữ liệu còn là envelope (chưa có chìa) — thử build
+             trước để Test 1–2 free (bộ viết riêng plaintext) vẫn build được
+             như trước; hàng hiện 🔒, gate Premium xử lý riêng. */
+          var FSETS = window["WRITTEN_" + lv + "_SETS"];
+          if((FSETS && SKCrypto.isEnvelope(FSETS[String(tn)])) || SKCrypto.isEnvelope(window["JLNEW_" + lv]) || (window.GRAMMAR_DATA && SKCrypto.isEnvelope(window.GRAMMAR_DATA[lv]))){
+            ok = true;
+          }
         }
       }
       res[tn] = ok;
@@ -8743,7 +8800,7 @@ function skRefreshPwPlanPrices(){
   var offDataState = 0; /* 0 chưa nạp · 1 đang nạp · 2 xong · 3 lỗi */
   var offDataQueue = [];
   function ensureOfficialData(cb){
-    if(window.JLNEW_N3_OFFICIAL_WRITTEN && window.LISTEN_EXAM_N3){ offDataState = 2; if(cb) cb(true); return; }
+    if(window.JLNEW_N3_OFFICIAL_WRITTEN && window.LISTEN_EXAM_N3){ offDataState = 2; if(cb){ SKCrypto.unlockOfficialN3().catch(function(){ return false; }).then(function(){ cb(true); }); } return; }
     if(offDataState === 3){ if(cb) cb(false); return; }
     if(cb) offDataQueue.push(cb);
     if(offDataState === 1) return;
@@ -8755,7 +8812,10 @@ function skRefreshPwPlanPrices(){
       var good = !failed && !!window.JLNEW_N3_OFFICIAL_WRITTEN && !!window.LISTEN_EXAM_N3;
       offDataState = good ? 2 : 3;
       var q = offDataQueue; offDataQueue = [];
-      q.forEach(function(f){ f(good); });
+      /* A-17 P3: giải mã đề chuẩn viết + nghe trước khi báo xong. */
+      SKCrypto.unlockOfficialN3().catch(function(){ return false; }).then(function(){
+        q.forEach(function(f){ f(good); });
+      });
     }
     ["assets/exam-n3-official.js", "assets/listening-exam-n3.js"].forEach(function(src){
       var s = document.createElement("script");
@@ -8767,8 +8827,8 @@ function skRefreshPwPlanPrices(){
   }
   function exBuildOfficialN3(){
     if(EX_OFFICIAL_BUILT) return EX_OFFICIAL_BUILT;
-    var W = window.JLNEW_N3_OFFICIAL_WRITTEN, L = window.LISTEN_EXAM_N3;
-    if(!W || !L) return null;
+    var W = SKCrypto.skArr(window.JLNEW_N3_OFFICIAL_WRITTEN), L = SKCrypto.skArr(window.LISTEN_EXAM_N3);
+    if(!W.length || !L.length) return null; /* A-17 P3: envelope -> [] -> coi như chưa có dữ liệu */
     var rng = exMulberry32(20180311);
     function shuf(a){ for(var i = a.length - 1; i > 0; i--){ var j = Math.floor(rng() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
     function mkOpts(correct, wrongs){ var o = wrongs.slice(0, 3); o.push(correct); shuf(o); return {opts: o, ans: o.indexOf(correct)}; }
@@ -8869,7 +8929,14 @@ function skRefreshPwPlanPrices(){
   function openOfficialExam(){
     if(!premiumGateLevel("N3")) return;
     var qs = exBuildOfficialN3();
-    if(!qs) return;
+    if(!qs){
+      /* A-17 P3: chìa có thể vừa về sau khi hàng đề vẽ xong — thử giải lại
+         1 lần rồi mở; vẫn không được thì thôi (không báo lỗi giả). */
+      SKCrypto.unlockOfficialN3().catch(function(){ return false; }).then(function(){
+        if(exBuildOfficialN3()) openOfficialExam();
+      });
+      return;
+    }
     examKind = "test";
     exStopAudio();
     var mins = (window.EXAM_MOBILE_MINUTES || {}).N3;
@@ -8971,10 +9038,13 @@ function skRefreshPwPlanPrices(){
         ensureOfficialData(function(okData){
           if(lvAtCall !== curLevel || list.querySelector(".officialrow")) return;
           var built = okData ? exBuildOfficialN3() : null;
+          /* A-17 P3: đề chuẩn còn là envelope (chưa có chìa) thì vẫn hiện hàng 🔒
+             như khi build được — gate Premium xử lý riêng ở openOfficialExam. */
+          var offLockedData = !built && (SKCrypto.isEnvelope(window.JLNEW_N3_OFFICIAL_WRITTEN) || SKCrypto.isEnvelope(window.LISTEN_EXAM_N3));
           var b = document.createElement("button");
           b.className = "testrow officialrow";
           var doneScore = best["N3-official"];
-          if(built){
+          if(built || offLockedData){
             /* Đề chuẩn không nằm trong Test 1–2 free — vẫn khóa Premium
                (gate ở openOfficialExam); hiện 🔒 cho nhất quán. */
             var offLocked = !premiumLevelOpen("N3");
@@ -9051,7 +9121,25 @@ function skRefreshPwPlanPrices(){
   function openExam(testNo){
     if(!premiumGateExam(curLevel, testNo)) return;
     var qs = EX_BUILT[curLevel + "-" + testNo];
-    if(!qs) return;
+    if(!qs){
+      /* A-17 P3: đề từng ở trạng thái khóa nên chưa build — tính lại 1 lần
+         (dữ liệu có thể vừa được giải mã sau khi danh sách đề vẽ xong). */
+      EX_AVAIL[curLevel] = null;
+      exComputeAvail(curLevel);
+      qs = EX_BUILT[curLevel + "-" + testNo];
+    }
+    if(!qs){
+      /* A-17 P3: chìa có thể vừa về sau khi danh sách vẽ xong — thử nạp/giải
+         lại 1 lần rồi mở; vẫn không được thì thôi (không báo lỗi giả). */
+      var lvAtTap = curLevel;
+      exEnsureData(curLevel, function(ok){
+        if(!ok || lvAtTap !== curLevel) return;
+        EX_AVAIL[curLevel] = null;
+        exComputeAvail(curLevel);
+        if(EX_BUILT[curLevel + "-" + testNo]) openExam(testNo);
+      });
+      return;
+    }
     examKind = "test";
     exStopAudio();
     var mins = (window.EXAM_MOBILE_MINUTES || {})[curLevel];
@@ -10870,8 +10958,8 @@ function skMatchRank(keys, qn, qk, qr){
           mean: norm(v.meaning || "")});
       });
     }
-    if(window.VOCAB_MINNA) Object.keys(window.VOCAB_MINNA).forEach(function(lv){ add(window.VOCAB_MINNA[lv]); });
-    if(window.VOCAB_N1) add(window.VOCAB_N1);
+    if(window.VOCAB_MINNA) Object.keys(window.VOCAB_MINNA).forEach(function(lv){ add(SKCrypto.skArr(window.VOCAB_MINNA[lv])); });
+    if(window.VOCAB_N1) add(SKCrypto.skArr(window.VOCAB_N1));
     searchVocabIndex = idx;
     return idx;
   }
@@ -12252,7 +12340,7 @@ function skMatchRank(keys, qn, qk, qr){
   var wrSetsLoad = {};
   function ensureWrittenSets(lv, cb){
     if(lv !== "N3" && lv !== "N2" && lv !== "N1"){ if(cb) cb(true); return; }
-    if(window["WRITTEN_" + lv + "_SETS"]){ if(cb) cb(true); return; }
+    if(window["WRITTEN_" + lv + "_SETS"]){ if(cb){ SKCrypto.unlockWritten(lv).catch(function(){ return false; }).then(function(){ cb(true); }); } return; }
     var st = wrSetsLoad[lv];
     if(!st){ st = wrSetsLoad[lv] = {state: 0, queue: []}; }
     if(st.state === 3){ if(cb) cb(false); return; }
@@ -12265,7 +12353,10 @@ function skMatchRank(keys, qn, qk, qr){
       var ok = !!window["WRITTEN_" + lv + "_SETS"];
       st.state = ok ? 2 : 3;
       var q = st.queue; st.queue = [];
-      q.forEach(function(f){ f(ok); });
+      /* A-17 P3: giải mã SET3-9 trước khi báo xong. */
+      SKCrypto.unlockWritten(lv).catch(function(){ return false; }).then(function(){
+        q.forEach(function(f){ f(ok); });
+      });
     };
     s.onerror = function(){
       st.state = 3;
@@ -12730,7 +12821,8 @@ function skMatchRank(keys, qn, qk, qr){
     /* KHÔNG gate ở đây nữa: video không free vẫn mở được, giới hạn 30s do
        sv2Tick cưỡng chế khi phát (xem svPreviewOnly + SV_PREVIEW_SECS). */
     /* MIRROR 2026-11-16: bo nhanh SV1 — bai mau SV1 da bo, mo bai qua SVU_DATA. */
-    if(typeof SVU_DATA !== "undefined" && SVU_DATA[id]){ svuActivate(SVU_DATA[id]); return; }
+    /* A-17 P3: bài khóa -> giải tail (t>=30) trước khi mở player; free/không chìa thì giữ head (xem thử 30s). */
+    if(typeof SVU_DATA !== "undefined" && SVU_DATA[id]){ var _e = SVU_DATA[id]; SKCrypto.unlockSvEntry(_e).then(function(){ svuActivate(_e); }); return; }
     /* Bài user tạo ở phiên trước: chưa có trong SVU_DATA, tải lại từ cache server. */
     svuOpenMine(id);
   }
@@ -13474,6 +13566,7 @@ function skMatchRank(keys, qn, qk, qr){
   }
   /* Phát đúng đoạn của 1 câu trong video (mốc câu này → mốc câu sau), theo tốc độ đang chọn */
   function sv2PlaySeg(s){
+    if(!s) return; /* A-17 P3: không có câu (bài khóa head rỗng) thì không phát đoạn */
     sv2SegStart = s.t; sv2SegEnd = sv2EndOf(s);
     sv2LoadPlayer(false);
     /* A-10 (23/11): nhu sv2SeekPlay — vong lap chet khi doi bai/dong player hoac sau 10s. */
@@ -14110,6 +14203,23 @@ function skMatchRank(keys, qn, qk, qr){
   function sv2Status(t){ document.getElementById("sv2Status").textContent = t; }
   function sv2RenderSh(){
     var s = SV2_PRACTICE[sv2ShIdx];
+    if(!s){
+      /* A-17 P3: bài khóa chưa giải mã mà 30 giây đầu không có câu nào
+         (12 bài head rỗng) — báo rõ thay vì crash ở sv2Ruby(s.fj). */
+      document.getElementById("sv2Count").textContent = "Chưa có câu shadowing";
+      setBar(document.getElementById("sv2Prog"), 0);
+      document.getElementById("sv2Ja").innerHTML = "30 giây đầu của bài này chưa có câu nào.";
+      document.getElementById("sv2Romaji").textContent = "";
+      document.getElementById("sv2Vi").textContent = "Toàn bộ câu của bài này là nội dung Premium — nâng cấp Premium để xem và luyện toàn bộ bài nhé.";
+      document.getElementById("sv2Mine").disabled = true;
+      document.getElementById("sv2Score").innerHTML = "";
+      document.getElementById("sv2ShPrev").disabled = true;
+      document.getElementById("sv2ShNext").disabled = true;
+      var sp = document.getElementById("sv2SegPlay"); if(sp) sp.disabled = true;
+      var rc = document.getElementById("sv2Rec"); if(rc) rc.disabled = true;
+      sv2Status("30 giây đầu chưa có câu nào — toàn bộ bài là nội dung Premium.");
+      return;
+    }
     document.getElementById("sv2Count").textContent = "Câu " + (sv2ShIdx + 1) + " / " + SV2_PRACTICE.length;
     setBar(document.getElementById("sv2Prog"), Math.round((sv2ShIdx + 1) / SV2_PRACTICE.length * 100));
     document.getElementById("sv2Ja").innerHTML = sv2Ruby(s.fj);
@@ -14119,6 +14229,8 @@ function skMatchRank(keys, qn, qk, qr){
     document.getElementById("sv2Score").innerHTML = sv2Scores[sv2ShIdx] || "";
     document.getElementById("sv2ShPrev").disabled = sv2ShIdx <= 0;
     document.getElementById("sv2ShNext").disabled = sv2ShIdx >= SV2_PRACTICE.length - 1;
+    var sp2 = document.getElementById("sv2SegPlay"); if(sp2) sp2.disabled = false;
+    var rc2 = document.getElementById("sv2Rec"); if(rc2) rc2.disabled = false;
     sv2Status("Bấm nút phát để nghe đúng đoạn câu này trong video, rồi bấm “Ghi âm” và nói đuổi theo. Dừng ghi âm là app chấm điểm phát âm ngay.");
   }
   function sv2StopTracks(){ if(sv2Stream){ sv2Stream.getTracks().forEach(function(tr){ tr.stop(); }); sv2Stream = null; } }
@@ -14135,6 +14247,7 @@ function skMatchRank(keys, qn, qk, qr){
   }
   function sv2StartRec(){
     if(sv2RecStarting) return; /* A-08 (23/11): dang cho quyen micro — bo qua lan bam thu 2 */
+    if(!SV2_PRACTICE[sv2ShIdx]) return; /* A-17 P3: không có câu thì không ghi âm (tránh crash lúc chấm điểm) */
     if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !("MediaRecorder" in window)){
       sv2Status("Trình duyệt này chưa hỗ trợ ghi âm trong trang. Bạn thử mở app bằng Chrome hoặc Safari mới nhất nhé.");
       return;
@@ -14192,6 +14305,20 @@ function skMatchRank(keys, qn, qk, qr){
   /* ----- Tab Chính tả ----- */
   var sv2DictIdx = 0;
   function sv2RenderDict(){
+    if(!SV2_PRACTICE.length){
+      /* A-17 P3: như sv2RenderSh — không có câu thì khóa nút nghe/kiểm tra thay vì để crash ở sv2DictCheck. */
+      document.getElementById("sv2DictCount").textContent = "Chưa có câu chính tả";
+      document.getElementById("sv2DictPrev").disabled = true;
+      document.getElementById("sv2DictNext").disabled = true;
+      document.getElementById("sv2DictPlay").disabled = true;
+      document.getElementById("sv2DictCheck").disabled = true;
+      document.getElementById("sv2DictInput").value = "";
+      var r = document.getElementById("sv2DictResult");
+      r.className = "sv2-result"; r.innerHTML = "";
+      return;
+    }
+    document.getElementById("sv2DictPlay").disabled = false;
+    document.getElementById("sv2DictCheck").disabled = false;
     document.getElementById("sv2DictCount").textContent = "Câu " + (sv2DictIdx + 1) + " / " + SV2_PRACTICE.length;
     document.getElementById("sv2DictPrev").disabled = sv2DictIdx <= 0;
     document.getElementById("sv2DictNext").disabled = sv2DictIdx >= SV2_PRACTICE.length - 1;
@@ -14203,6 +14330,11 @@ function skMatchRank(keys, qn, qk, qr){
     var s = SV2_PRACTICE[sv2DictIdx];
     var typed = document.getElementById("sv2DictInput").value;
     var box = document.getElementById("sv2DictResult");
+    if(!s){
+      box.className = "sv2-result ng show";
+      box.innerHTML = "<b>Chưa có câu để kiểm tra</b><p>Bài này chưa có câu trong 30 giây đầu — toàn bộ câu là nội dung Premium.</p>";
+      return;
+    }
     if(!scNorm(typed)){
       box.className = "sv2-result ng show";
       box.innerHTML = "<b>Bạn chưa gõ gì cả</b><p>Nghe đoạn câu trong video rồi gõ lại những gì nghe được vào ô trống nhé.</p>";
@@ -16165,7 +16297,8 @@ function skMatchRank(keys, qn, qk, qr){
   var minnaState = 0; /* 0 chưa nạp · 1 đang nạp · 2 xong · 3 không có file dữ liệu */
   var minnaQueue = [];
   function ensureMinnaData(cb){
-    if(window.VOCAB_MINNA){ minnaState = 2; if(cb) cb(window.VOCAB_MINNA); return; }
+    /* A-17 P3: dữ liệu đã nạp sẵn vẫn phải thử giải mã (user lên Premium sau lần nạp đầu). */
+    if(window.VOCAB_MINNA){ minnaState = 2; if(cb){ SKCrypto.unlockVocabMinna().catch(function(){ return false; }).then(function(){ cb(window.VOCAB_MINNA); }); } return; }
     if(minnaState === 3){ if(cb) cb(null); return; }
     if(cb) minnaQueue.push(cb);
     if(minnaState === 1) return;
@@ -16175,7 +16308,10 @@ function skMatchRank(keys, qn, qk, qr){
     s.onload = function(){
       minnaState = window.VOCAB_MINNA ? 2 : 3;
       var q = minnaQueue; minnaQueue = [];
-      q.forEach(function(f){ f(window.VOCAB_MINNA || null); });
+      /* A-17 P3: giải mã N3/N2 trước khi trả dữ liệu cho caller. */
+      SKCrypto.unlockVocabMinna().catch(function(){ return false; }).then(function(){
+        q.forEach(function(f){ f(window.VOCAB_MINNA || null); });
+      });
     };
     s.onerror = function(){
       minnaState = 3;
@@ -16197,7 +16333,7 @@ function skMatchRank(keys, qn, qk, qr){
   var n1State = 0; /* 0 chưa nạp · 1 đang nạp · 2 xong · 3 không có file dữ liệu */
   var n1Queue = [];
   function ensureN1Data(cb){
-    if(window.VOCAB_N1){ n1State = 2; if(cb) cb(window.VOCAB_N1); return; }
+    if(window.VOCAB_N1){ n1State = 2; if(cb){ SKCrypto.unlockVocabN1().catch(function(){ return false; }).then(function(){ cb(window.VOCAB_N1); }); } return; }
     if(n1State === 3){ if(cb) cb(null); return; }
     if(cb) n1Queue.push(cb);
     if(n1State === 1) return;
@@ -16207,7 +16343,10 @@ function skMatchRank(keys, qn, qk, qr){
     s.onload = function(){
       n1State = window.VOCAB_N1 ? 2 : 3;
       var q = n1Queue; n1Queue = [];
-      q.forEach(function(f){ f(window.VOCAB_N1 || null); });
+      /* A-17 P3: giải mã toàn bộ N1 trước khi trả dữ liệu cho caller. */
+      SKCrypto.unlockVocabN1().catch(function(){ return false; }).then(function(){
+        q.forEach(function(f){ f(window.VOCAB_N1 || null); });
+      });
     };
     s.onerror = function(){
       n1State = 3;
@@ -16334,11 +16473,14 @@ function skMatchRank(keys, qn, qk, qr){
     wvLevelsEl.innerHTML = WV_LEVELS.map(function(lv){
       var minna = wvIsMinna(lv);
       var rows = minna ? wvMinnaWords(lv) : (lv === "N1" ? wvN1Words() : (wvPools && wvPools[lv]));
-      var cnt = rows ? rows.length + " TỪ" : "ĐANG TẢI";
+      /* A-17 P3: cấp khóa chưa giải mã (envelope) thì hiện đúng số từ + số bài từ envelope.count/META, không hiện "ĐANG TẢI". */
+      var lvData = minna ? (window.VOCAB_MINNA && window.VOCAB_MINNA[lv]) : (lv === "N1" ? window.VOCAB_N1 : null);
+      var encCount = SKCrypto.isEnvelope(lvData) ? SKCrypto.skCount(lvData) : 0;
+      var cnt = rows ? rows.length + " TỪ" : (encCount ? encCount + " TỪ" : "ĐANG TẢI");
       var sub = rows ? (minna
           ? (wvLessons(lv).length + " bài · Minna no Nihongo " + WV_MINNA_BOOK[lv])
           : (wvLessons(lv).length + " nhóm ôn luyện — bấm để mở danh sách"))
-        : "Đang tải dữ liệu từ…";
+        : (encCount ? ((SKCrypto.META.vocabLessons[lv] || 0) + (minna ? " bài · Minna no Nihongo " + WV_MINNA_BOOK[lv] : " nhóm ôn luyện — bấm để mở danh sách")) : "Đang tải dữ liệu từ…");
       var wvLocked = !premiumLevelOpen(lv);
       return '<button class="testrow' + (wvLocked ? ' pw-locked' : '') + '" data-wv-level="' + lv + '">' +
         '<span class="tnum">' + lv + '</span>' +
@@ -17724,6 +17866,7 @@ function isKanjiCh(ch){ return /[一-鿿㐀-䶿々〆]/.test(ch); }
 function kata2hira(s){ return s.replace(/[ァ-ヶ]/g, function(c){ return String.fromCharCode(c.charCodeAt(0) - 0x60); }); }
 function escFuri(s){ return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
 
+// D-2 (05/12/2026): 113 muc doc so/luong tu theo ngu canh (96 theo audit Rules 1-7 + 17 cung loi ma luat quet bo sot + dokkai) — them vao FURI_SUPP, khong doi engine.
 var FURI_SUPP = {
   "私":"わたし","僕":"ぼく","今日":"きょう","明日":"あした","昨日":"きのう","一昨日":"おととい","今朝":"けさ",
   "今":"いま","今年":"ことし","今月":"こんげつ","今回":"こんかい","今度":"こんど","何":"なに","誰":"だれ",
@@ -17763,7 +17906,22 @@ var FURI_SUPP = {
 "初心者":"しょしんしゃ","以外":"いがい","同然":"どうぜん","見事":"みごと","様子":"ようす",
 "光栄":"こうえい","若輩":"わくはい","免許証":"めんきょしょう","二度":"にど","専門家":"せんもんか",
 "曲が":"きょくが","降り出す":"ふりだす","一円":"いちえん","この辺り":"このあたり","一つ":"ひとつ","一変":"いっぺん",
-"完売":"かんばい","ラテン語":"ラテンご","売り切れ":"うりきれ"
+"完売":"かんばい","ラテン語":"ラテンご","売り切れ":"うりきれ",
+  "八時":"はちじ","六時":"ろくじ","三時":"さんじ","四時":"よじ","五時":"ごじ","一時":"いちじ","二時":"にじ","十一時":"じゅういちじ","十二時":"じゅうにじ","十五時":"じゅうごじ","十四時":"じゅうよじ","十六時":"じゅうろくじ","十七時":"じゅうななじ","十八時":"じゅうはちじ","十九時":"じゅうくじ",
+  "八時半":"はちじはん","六時半":"ろくじはん","十一時半":"じゅういちじはん","一時半":"いちじはん","四時半":"よじはん","五時半":"ごじはん",
+  "一時間":"いちじかん","二時間":"にじかん","三時間":"さんじかん","二十四時間":"にじゅうよじかん",
+  "五分":"ごふん","十五分":"じゅうごふん","三十五分":"さんじゅうごふん","五十分":"ごじゅっぷん","三十分":"さんじゅっぷん",
+  "三日":"みっか","四日":"よっか","六日":"むいか","八日":"ようか","十二日":"じゅうににち","十三日":"じゅうさんにち","十四日":"じゅうよっか","十五日":"じゅうごにち","十六日":"じゅうろくにち","十七日":"じゅうしちにち","十八日":"じゅうはちにち","十九日":"じゅうくにち","二十日":"はつか","二十八日":"にじゅうはちにち","三十日":"さんじゅうにち","三十一日":"さんじゅういちにち",
+  "四日間":"よっかかん","二週間":"にしゅうかん","五十年間":"ごじゅうねんかん",
+  "一年":"いちねん","二年":"にねん","六年":"ろくねん","十年":"じゅうねん","二十年":"にじゅうねん","五十年":"ごじゅうねん","百年":"ひゃくねん","三百年":"さんびゃくねん",
+  "十一月":"じゅういちがつ","十二月":"じゅうにがつ",
+  "一回":"いっかい","四回":"よんかい","何回":"なんかい",
+  "三歳":"さんさい","五歳":"ごさい","六歳":"ろくさい","十歳":"じゅっさい","十二歳":"じゅうにさい","十七歳":"じゅうななさい","十八歳":"じゅうはっさい","七十五歳":"ななじゅうごさい","七十八歳":"ななじゅうはっさい","八十五歳":"はちじゅうごさい",
+  "五千円":"ごせんえん","千五百円":"せんごひゃくえん","千二百円":"せんにひゃくえん","二千円":"にせんえん","二百円":"にひゃくえん","八千円":"はっせんえん","九百円":"きゅうひゃくえん","九千五百円":"きゅうせんごひゃくえん","千八百円":"せんはっぴゃくえん","八万五千円":"はちまんごせんえん","二千五百円":"にせんごひゃくえん","八万円":"はちまんえん","九万円":"きゅうまんえん","百五十円":"ひゃくごじゅうえん","九百五十円":"きゅうひゃくごじゅうえん","千四十円":"せんよんじゅうえん","千六百円":"せんろっぴゃくえん","二百六十円":"にひゃくろくじゅうえん","二万二千円":"にまんにせんえん","二万八千円":"にまんはっせんえん","九百":"きゅうひゃく",
+  "三階":"さんかい","大学生":"だいがくせい","三十名":"さんじゅうめい",
+  "三さい":"さんさい","二泊":"にはく","三泊":"さんぱく","三か月":"さんかげつ","二か月":"にかげつ",
+  "第三":"だいさん","一駅":"いちえき","三代目":"さんだいめ","五百九十九":"ごひゃくきゅうじゅうきゅう","二割引":"にわりびき","一本":"いっぽん",
+  "十パーセント":"じゅっぱーせんと","十キロ":"じゅっきろ","二十分":"にじゅっぷん","四十分":"よんじゅっぷん","十七音":"じゅうしちおん","二十パーセント":"にじゅっぱーせんと"
 };
 /* Cách đọc ép cho 1 chữ Hán lẻ khi nó đứng một mình / làm hậu tố đếm —
    thắng cả khớp thân từ độ dài 1 (vd. 分 trong 30分 phải là ふん, không phải わ của 分かる) */
@@ -17938,7 +18096,7 @@ function furiHTML(text){
   function grFuri(t){ return GR_FURI_LEVELS[grLevel] ? furiHTML(t) : esc(t); }
 
   function ensureGrammarData(cb){
-    if(window.GRAMMAR_DATA){ grDataState = 2; grData = window.GRAMMAR_DATA; if(cb) cb(grData); return; }
+    if(window.GRAMMAR_DATA){ grDataState = 2; grData = window.GRAMMAR_DATA; if(cb){ SKCrypto.unlockGrammar().catch(function(){ return false; }).then(function(){ cb(grData); }); } return; }
     if(grDataState === 3){ if(cb) cb(null); return; }
     if(cb) grQueue.push(cb);
     if(grDataState === 1) return;
@@ -17949,7 +18107,10 @@ function furiHTML(text){
       grDataState = window.GRAMMAR_DATA ? 2 : 3;
       grData = window.GRAMMAR_DATA || null;
       var q = grQueue; grQueue = [];
-      q.forEach(function(f){ f(grData); });
+      /* A-17 P3: giải mã N3/N2/N1 trước khi trả dữ liệu cho caller. */
+      SKCrypto.unlockGrammar().catch(function(){ return false; }).then(function(){
+        q.forEach(function(f){ f(grData); });
+      });
     };
     s.onerror = function(){
       grDataState = 3;
@@ -18059,7 +18220,7 @@ function furiHTML(text){
   };
   function grLessons(lv){
     if(grLessonsCache[lv]) return grLessonsCache[lv];
-    var arr = (grData && grData[lv]) || [], out = [];
+    var arr = SKCrypto.skArr(grData && grData[lv]), out = []; /* A-17 P3: envelope -> [] */
     var spec = GR_MINNA[lv];
     if(lv === "N5" || lv === "N4"){
       var idxByP = {};
@@ -18111,7 +18272,7 @@ function furiHTML(text){
       });
       order.forEach(function(g){ out.push({name:g, topic:"Nhóm chủ đề " + lv + " · không theo bài Minna", pats:byG[g], kind:"group"}); });
     }
-    grLessonsCache[lv] = out;
+    if(!SKCrypto.isEnvelope(grData && grData[lv])) grLessonsCache[lv] = out; /* A-17 P3: chưa giải thì không cache rỗng */
     return out;
   }
   function grLearnedCount(lv, lesson){
@@ -18130,7 +18291,7 @@ function furiHTML(text){
       '<span class="badge">14 THỂ</span></button>';
     html += GR_LEVELS.map(function(lv){
       var arr = grData && grData[lv];
-      var cnt = arr ? arr.length + " MẪU" : "ĐANG TẢI";
+      var cnt = arr ? SKCrypto.skCount(arr) + " MẪU" : "ĐANG TẢI"; /* A-17 P3: envelope -> count */
       var sub = arr ? GR_LEVEL_DESC[lv] : "Đang tải dữ liệu ngữ pháp…";
       var grLocked = !premiumLevelOpen(lv);
       return '<button class="testrow' + (grLocked ? ' pw-locked' : '') + '" data-gr-level="' + lv + '">' +
@@ -18918,8 +19079,15 @@ function cjAccepts(q, formIdx, val){
       list.innerHTML = '<div class="wload">Đang tải danh sách bài…</div>';
       return;
     }
+    /* A-17 P3: Premium nhưng chưa có chìa -> cấp còn mã hóa: báo rõ, không vẽ rỗng. */
+    if(SKCrypto.isEnvelope(grData[grLevel])){
+      document.getElementById("grLessonsSub").textContent = "Danh sách bài";
+      info.textContent = "Chưa mở được ngữ pháp " + grLevel + " — cần mạng để lấy chìa khóa Premium. Kiểm tra kết nối rồi tải lại trang.";
+      list.innerHTML = "";
+      return;
+    }
     var lessons = grLessons(grLevel);
-    var total = (grData[grLevel] || []).length;
+    var total = SKCrypto.skCount(grData[grLevel]);
     document.getElementById("grLessonsSub").textContent = total + " mẫu · " + GR_LEVEL_SUB[grLevel];
     if(grLevel === "N5"){
       info.textContent = "N5 · Sơ cấp 1 (Bài 1–25) · " + total + " mẫu · đủ 25 bài + Ngoài Mina (2 mẫu), đúng thứ tự bài Minna — bấm 1 bài để xem các mẫu của bài.";
@@ -19003,14 +19171,14 @@ function cjAccepts(q, formIdx, val){
   }
   function grPool(){
     var out = [];
-    (grData[grLevel] || []).forEach(function(pat){
+    SKCrypto.skArr(grData[grLevel]).forEach(function(pat){ /* A-17 P3: envelope -> [] */
       (pat.ex || []).forEach(function(e){ out.push({jp:e[0], vi:e[1], p:pat.p}); });
     });
     return out;
   }
   function grBuildQuiz(type){
     var pool = grShuffle(grPool().slice());
-    var patNames = (grData[grLevel] || []).map(function(pat){ return pat.p; });
+    var patNames = SKCrypto.skArr(grData[grLevel]).map(function(pat){ return pat.p; }); /* A-17 P3: envelope -> [] */
     var qs = [], usedQ = {};
     for(var i = 0; i < pool.length && qs.length < 10; i++){
       var it = pool[i];
@@ -25471,7 +25639,7 @@ function cjAccepts(q, formIdx, val){
     // trong bài (thứ tự file — web dùng cùng file nên khớp).
     if (typeof VOCAB_MINNA !== "undefined" && VOCAB_MINNA) {
       ["N5", "N4", "N3", "N2"].forEach(function (lv) {
-        var arr = VOCAB_MINNA[lv] || [];
+        var arr = SKCrypto.skArr(VOCAB_MINNA[lv]); /* A-17 P3: envelope -> [] */
         var perLesson = {};
         arr.forEach(function (e) {
           if (!e || !e.word) return;
@@ -25485,7 +25653,7 @@ function cjAccepts(q, formIdx, val){
     // VOCAB_N1: mảng phẳng, lesson = nhóm ôn 1–24. Khóa bài web: "N1_<nhóm>".
     if (typeof VOCAB_N1 !== "undefined" && VOCAB_N1) {
       var perGroup = {};
-      VOCAB_N1.forEach(function (e) {
+      SKCrypto.skArr(VOCAB_N1).forEach(function (e) { /* A-17 P3: envelope -> [] */
         if (!e || !e.word) return;
         var les = e.lesson;
         var n = perGroup[les] || 0;
