@@ -3436,7 +3436,7 @@
           </button>
         </div>
 
-        <div class="jlptcd" id="jlptCard">
+        <div class="jlptcd" id="jlptCard" style="display:none">
           <div class="jlptcd-head">
             <div>
               <h2>Đếm ngược JLPT</h2>
@@ -4322,6 +4322,7 @@ Bấm một chủ đề gợi ý bên dưới, hoặc tự gõ câu hỏi của 
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="13" height="14" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-1"/></svg>
           Flashcard
         </button>
+        <button class="ghostbtn" id="kdReport">🚩 Báo lỗi</button>
         <button class="cta" id="kdDone">Đánh dấu đã thuộc</button>
       </div>
     </div>
@@ -4992,6 +4993,7 @@ Bấm một chủ đề gợi ý bên dưới, hoặc tự gõ câu hỏi của 
       </div>
       <div class="detailfoot">
         <button class="cta" id="vdFlash" style="flex:1;">Ôn từ này bằng flashcard</button>
+        <button class="ghostbtn" id="vdReport" style="flex:0 0 auto;">🚩 Báo lỗi</button>
       </div>
     </div>
 
@@ -5281,6 +5283,13 @@ Bấm một chủ đề gợi ý bên dưới, hoặc tự gõ câu hỏi của 
           <div style="margin-top:12px;"><button class="admbtn pri" id="admContactSaveBtn" type="button">Lưu liên kết</button></div>
           <p id="admContactMsg" style="font-size:13px; color:var(--amber); font-weight:700; min-height:20px; margin:10px 0 4px; line-height:1.5;"></p>
         </div>
+        <h2 class="secttl">Thẻ đếm ngược JLPT</h2>
+        <div class="card shopcard" id="admJlptCd" style="margin-top:0;">
+          <p style="font-size:13px;color:var(--ink-2);line-height:1.55;margin:8px 0 10px;">Bật/tắt thẻ đếm ngược JLPT ở trang chủ (cả web và app di động cùng đọc cờ này). Tắt thì thẻ ẩn hẳn; bật lại thì thẻ hiện và tự đếm tới kỳ thi tiếp theo. Đổi ở đây có hiệu lực ngay, không cần đẩy code mới.</p>
+          <label style="display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700;color:var(--ink);margin:10px 0 5px;"><input id="admJlptCdToggle" type="checkbox" style="width:18px;height:18px;" /> Hiện thẻ đếm ngược JLPT ở trang chủ</label>
+          <div style="margin-top:12px;"><button class="admbtn pri" id="admJlptCdSaveBtn" type="button">Lưu cài đặt</button></div>
+          <p id="admJlptCdMsg" style="font-size:13px; color:var(--amber); font-weight:700; min-height:20px; margin:10px 0 4px; line-height:1.5;"></p>
+        </div>
         <div class="searchbar" style="margin-top:10px;">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
           <input id="admSearch" type="text" placeholder="Tìm học viên theo tên…" autocomplete="off" aria-label="Tìm học viên" />
@@ -5433,6 +5442,7 @@ Bấm một chủ đề gợi ý bên dưới, hoặc tự gõ câu hỏi của 
       <div class="detailbody">
         <div class="flash" id="wvFlashCard" role="button" tabindex="0" aria-label="Thẻ từ vựng, bấm để lật" style="margin-top:0;">
           <button class="wv-cardspk" id="wvFlashSpeak" aria-label="Nghe cách đọc của từ" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor" stroke="none"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg></button>
+          <button class="wv-cardspk" id="wvFlashReport" style="right:64px;" aria-label="Báo lỗi từ này">🚩</button>
           <button class="wv-cardsave" id="wvFlashSave" aria-label="Lưu từ này để ôn tập"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21l-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg><span id="wvFlashSaveTx">Lưu</span></button>
           <div class="flash-inner">
             <div class="flash-face" id="wvFlashFront"></div>
@@ -5996,13 +6006,15 @@ window.SKCrypto = window.SKCrypto || {isEnvelope:function(){return false;}, skAr
      sau đăng nhập, user Premium bấm lại mục vừa bấm để mở. */
   var skPendingGate = false;
   var skPendingAdminChat = false; /* user bấm "Nhắn admin" khi chưa đăng nhập (hoặc mở deep link ?open=adminchat) — đăng nhập xong skResumePendingGate mở chat. Xóa khi user đóng bảng đăng nhập (nút × / bấm nền — cùng chỗ xóa skPendingGate). */
+  var skPendingAdminChatContext = null; /* text prefill báo lỗi chờ sau đăng nhập — cùng vòng đời skPendingAdminChat. */
   var skPendingBuyPkg = null; /* gói user định mua khi bấm mua lúc chưa đăng nhập ("month"|"year"|"lifetime") — ý định mua sống sót qua lần đăng nhập: skResumePendingGate nối tiếp bằng skStartCheckout(pkg) thay vì hiện bảng Premium (xem khối VietQR). Xóa khi user đóng bảng đăng nhập (nút × / bấm nền — cùng chỗ xóa skPendingGate). */
   function skResumePendingGate(){
     if(skPendingAdminChat){
       /* Vừa đăng nhập để nhắn admin: mở chat (openAdminChat tự kiểm
          tra đăng nhập — lúc này đã có phiên nên đi thẳng vào ensure + mở). */
       skPendingAdminChat = false;
-      openAdminChat();
+      var _ctx = skPendingAdminChatContext; skPendingAdminChatContext = null;
+      openAdminChat(_ctx);
     }
     if(!skPendingGate) return;
     skPendingGate = false;
@@ -7801,6 +7813,8 @@ function skRefreshPwPlanPrices(){
     tabShow(); tabLastY = 0; tabAcc = 0; /* doi tab: luon hien lai thanh tab (man moi dang o dau) */
     /* Lazy-load đề thi: vào tab Luyện JLPT mới tải spec + ngân hàng đề. */
     if(name === "jlpt" && typeof renderTests === "function") renderTests();
+    /* Thẻ đếm ngược: vào tab Home thì đọc lại cờ (không cache vĩnh viễn). */
+    if(name === "home" && typeof skLoadJlptCountdown === "function") skLoadJlptCountdown(true);
   }
   document.querySelectorAll(".tabbtn").forEach(function(b){
     b.addEventListener("click", function(){
@@ -8695,17 +8709,27 @@ function skRefreshPwPlanPrices(){
     }
     return _adminChatPromise;
   }
-  function openAdminChat(){
+  /* ----- Báo lỗi từng mục (05/12): prefill ô nhập chat kèm ngữ cảnh, không tự gửi ----- */
+  function skChatPrefill(text){
+    var inp = document.getElementById("acChatInput");
+    if(!inp) return false;
+    if(inp.value && inp.value.trim()) return false; /* không ghi đè text user đang gõ dở */
+    inp.value = text;
+    try{ inp.dispatchEvent(new Event("input", {bubbles: true})); }catch(_){}
+    return true;
+  }
+  function openAdminChat(ctxText){
     if(!signedInUid){
       /* Chưa đăng nhập: đặt cờ rồi mở bảng đăng nhập; đăng nhập xong
          skResumePendingGate nối tiếp mở chat (mẫu showPremiumPrompt). */
       skPendingAdminChat = true;
+      skPendingAdminChatContext = ctxText || null;
       if(!skAuth()){ skAuthGateShow(false); return; }
       openLogin();
       return;
     }
     ensureAdminChat().then(function(){
-      if(window.SKAdminChat) window.SKAdminChat.open({showOv: showOv, hideOv: hideOv});
+      if(window.SKAdminChat && window.SKAdminChat.open({showOv: showOv, hideOv: hideOv}) && ctxText) skChatPrefill(ctxText);
     }).catch(function(){
       /* Lỗi tải module: mở khung chat với thông báo lỗi + Thử lại,
          không treo (nút đóng vẫn hoạt động — xem wiring bên dưới). */
@@ -8719,7 +8743,7 @@ function skRefreshPwPlanPrices(){
         if(tx) tx.textContent = "Không tải được khung chat — kiểm tra mạng rồi thử lại nhé.";
         er.hidden = false;
       }
-      if(rt) rt.onclick = function(){ hideOv(ov); openAdminChat(); };
+      if(rt) rt.onclick = function(){ hideOv(ov); openAdminChat(ctxText); };
       if(ov) showOv(ov);
     });
   }
@@ -10244,10 +10268,84 @@ function skRefreshPwPlanPrices(){
     if(ccb) ccb.addEventListener("click", function(){ hideOv(document.getElementById("contactOverlay")); });
     var sb = document.getElementById("admContactSaveBtn");
     if(sb) sb.addEventListener("click", admSaveContactLinks);
+    var jb = document.getElementById("admJlptCdSaveBtn");
+    if(jb) jb.addEventListener("click", admSaveJlptCountdown);
   })();
   /* Icon liên hệ ở banner Home: tải 1 lần lúc mở app (force=false →
      dùng cache, không đọc Firestore thừa mỗi lần về Home). */
   skLoadSocialLinks(false).then(skRenderHeroContactIcons);
+  /* ---------- Thẻ đếm ngược JLPT: cờ bật/tắt (2026-12-06) ----------
+     Nguồn: doc Firestore sk_config/display {showJlptCountdown, updatedAt,
+     updatedBy} — đọc công khai (public read, cùng rules sk_config); chỉ
+     admin ghi được. Mặc định TẮT: doc/field chưa có, lỗi đọc, hoặc chưa
+     tải xong thì thẻ ẨN (fail-closed) — kỳ thi 06/12/2026 đã xong. */
+  var skJlptCdCache = null; /* true/false hoặc null = chưa tải */
+  /* Ẩn/hiện thẻ đếm ngược theo cờ (mặc định ẩn khi chưa tải xong). */
+  function skApplyJlptCountdown(){
+    var card = document.getElementById("jlptCard");
+    if(!card) return;
+    card.style.display = (skJlptCdCache === true) ? "" : "none";
+  }
+  /* Đọc doc sk_config/display. force=true: bỏ cache, đọc lại (khi mở tab
+     Home). Luôn resolve, không bao giờ reject. */
+  function skLoadJlptCountdown(force){
+    if(skJlptCdCache !== null && !force) return Promise.resolve(skJlptCdCache);
+    var db = skContactDb();
+    if(!db) return Promise.resolve(skJlptCdCache === true);
+    try{
+      return db.collection("sk_config").doc("display").get().then(function(snap){
+        var d = (snap && snap.exists) ? (snap.data() || {}) : {};
+        skJlptCdCache = d.showJlptCountdown === true;
+        skApplyJlptCountdown();
+        return skJlptCdCache;
+      }).catch(function(){
+        return skJlptCdCache === true;
+      });
+    }catch(_){
+      return Promise.resolve(skJlptCdCache === true);
+    }
+  }
+  function skSaveJlptCountdown(show){
+    var db = skContactDb();
+    if(!db) return Promise.reject(new Error("not-ready"));
+    var data = {showJlptCountdown: !!show, updatedBy: signedInUid || ""};
+    try{ data.updatedAt = firebase.firestore.Timestamp.now(); }catch(_){ data.updatedAt = new Date(); }
+    return db.collection("sk_config").doc("display").set(data, {merge: true}).then(function(){
+      skJlptCdCache = !!show;
+      skApplyJlptCountdown();
+    });
+  }
+  /* Điền sẵn công tắc khi Admin mở Bảng điều khiển (chỉ Admin mới thấy
+     mục này — nằm trong #admMain). Lỗi đọc → để nguyên công tắc. */
+  function admLoadJlptCountdown(){
+    if(!isAdminAccount) return;
+    skLoadJlptCountdown(true).then(function(show){
+      var el = document.getElementById("admJlptCdToggle");
+      if(el) el.checked = !!show;
+    });
+  }
+  function admSaveJlptCountdown(){
+    var msg = document.getElementById("admJlptCdMsg");
+    function cmsg(t){ if(msg) msg.textContent = t || ""; }
+    var tgl = document.getElementById("admJlptCdToggle");
+    var show = !!(tgl && tgl.checked);
+    var db = skContactDb();
+    if(!db){ cmsg("Chưa kết nối được máy chủ — kiểm tra mạng rồi thử lại."); return; }
+    var btn = document.getElementById("admJlptCdSaveBtn");
+    if(btn) btn.disabled = true;
+    cmsg("Đang lưu…");
+    skSaveJlptCountdown(show).then(function(){
+      if(btn) btn.disabled = false;
+      cmsg("Đã lưu — thẻ đếm ngược JLPT ở trang chủ đã " + (show ? "BẬT." : "TẮT."));
+    }).catch(function(err){
+      if(btn) btn.disabled = false;
+      cmsg((err && err.code === "permission-denied") ? "Không có quyền lưu (kiểm tra rules Firestore)." : "Lưu lỗi — thử lại nhé.");
+    });
+  }
+  /* Thẻ đếm ngược mặc định ẨN (display:none trong HTML) cho tới khi cờ
+     tải xong và là true — tránh chớp thẻ rồi mới ẩn. */
+  skApplyJlptCountdown();
+  skLoadJlptCountdown(false);
   document.getElementById("loginTermsLink").addEventListener("click", function(e){ e.preventDefault(); showOv(document.getElementById("termsOverlay")); });
   document.getElementById("loginPrivacyLink").addEventListener("click", function(e){ e.preventDefault(); showOv(document.getElementById("privacyOverlay")); });
 
@@ -10525,6 +10623,11 @@ function skRefreshPwPlanPrices(){
   document.getElementById("closeVocab").addEventListener("click", function(){ hideOv(vocabOverlay); });
   document.getElementById("speakVocab").addEventListener("click", function(){ if(curVocab) speakJP(curVocab.ex && curVocab.ex[0] ? curVocab.ex[0] : curVocab.w, 0.85); });
   document.getElementById("vdFlash").addEventListener("click", function(){ hideOv(vocabOverlay); goTab("review"); });
+  /* Nút báo lỗi (05/12): mở chat 1:1 admin, prefill kèm ngữ cảnh từ + cách đọc (overlay tìm kiếm không có cấp/bài). */
+  document.getElementById("vdReport").addEventListener("click", function(){
+    if(!curVocab) return;
+    openAdminChat("Báo lỗi [Từ vựng " + curVocab.w + (curVocab.r ? " (" + curVocab.r + ")" : "") + "]: ");
+  });
 
   /* ---------- Flashcard: chọn cấp N5–N1 → danh sách bài của cấp → bộ thẻ
      của bài được chọn. Thẻ lấy từ tài nguyên 2.138 kanji đã nhúng
@@ -11742,6 +11845,13 @@ function skMatchRank(keys, qn, qk, qr){
     if(drawMode !== "sheet") hideCand();
   });
   document.getElementById("kdWrite").addEventListener("click", function(){ if(currentKanji) openDraw("trace", currentKanji); });
+  /* Nút báo lỗi (05/12): mở chat 1:1 admin, prefill kèm ngữ cảnh chữ + cấp. */
+  document.getElementById("kdReport").addEventListener("click", function(){
+    if(!currentKanji) return;
+    var _lv = "";
+    try{ var _e = dbFind(currentKanji.ch); if(_e) _lv = _e.jlpt || ""; }catch(_){}
+    openAdminChat("Báo lỗi [Kanji " + currentKanji.ch + (_lv ? " " + _lv : "") + "]: ");
+  });
   /* Nut Flashcard o chan trang chi tiet kanji (20/11): mo dung bo flashcard
      chua chu dang xem, bat dau ngay tai the cua chu do — cung mau nhu
      openWvFlash(startIdx) ben tu vung. Mo tu chi tiet thi hien nut
@@ -16886,6 +16996,15 @@ function skMatchRank(keys, qn, qk, qr){
     syncSaveMarks();
     syncAddAllBtn();
   });
+  /* Nút báo lỗi (05/12): mở chat 1:1 admin, prefill kèm ngữ cảnh từ + bài/cấp. */
+  document.getElementById("wvFlashReport").addEventListener("click", function(ev){
+    ev.stopPropagation();
+    if(wvFIdx >= wvDeck.length) return;
+    var v = wvDeck[wvFIdx];
+    var t = (wvDeckSrc && wvDeckSrc.title) ? wvDeckSrc.title : "";
+    var lvPart = (wvFDeckLv && t.indexOf(wvFDeckLv) < 0) ? " " + wvFDeckLv : "";
+    openAdminChat("Báo lỗi [Từ vựng " + v.word + (v.reading ? " (" + v.reading + ")" : "") + (t ? " · " + t : "") + lvPart + "]: ");
+  });
   /* ---------- Góp ý sửa lỗi (khung trong màn flashcard + cuối trang danh sách từ) ---------- */
   var SK_FB_KEY = "sk_feedback";
   /* fbLoad chỉ còn đọc các góp ý CHƯA gửi được lên máy chủ (mất mạng /
@@ -17111,6 +17230,9 @@ function skMatchRank(keys, qn, qk, qr){
     if(fExPanel) fExPanel.style.display = (done || kanaDeck) ? "none" : "";
     var fFbPanel = document.getElementById("wvFFb");
     if(fFbPanel) fFbPanel.style.display = done ? "none" : "";
+    /* Nút báo lỗi chỉ hiện ở deck từ vựng (ẩn khi hết bài hoặc deck kana). */
+    var wvFRp = document.getElementById("wvFlashReport");
+    if(wvFRp) wvFRp.style.display = (done || kanaDeck) ? "none" : "";
     if(done){
       document.getElementById("wvFlashDoneTitle").textContent = "Đã học hết thẻ của " + wvDeckSrc.title;
       document.getElementById("wvFlashDoneNote").textContent =
@@ -19276,6 +19398,7 @@ function cjAccepts(q, formIdx, val){
     });
     if(pat.n) h += '<div class="grblk" style="margin-top:14px;"><span class="gtag">LƯU Ý</span>' + esc(pat.n) + '</div>';
     h += '<button class="grdone' + (grLearned[key] ? " on" : "") + '" id="grDoneBtn">' + (grLearned[key] ? "✓ Đã học mẫu này" : "Đánh dấu đã học") + '</button>';
+    h += '<button class="grdone" id="grReportBtn" style="margin-top:10px;">🚩 Báo lỗi mẫu này</button>';
     /* Mục gom nhiều nhóm (nếu có): mẫu liên quan chỉ lấy cùng nhóm chủ đề;
        N3/N2/N1 nay mỗi nhóm là một mục riêng nên mẫu liên quan = cùng nhóm */
     var rel = ls.grouped
@@ -19306,6 +19429,10 @@ function cjAccepts(q, formIdx, val){
       this.textContent = on ? "✓ Đã học mẫu này" : "Đánh dấu đã học";
       if(on) rotActivity("grammar");
       if(grPatternsOverlay.classList.contains("open")) renderGrPatterns();
+    });
+    /* Nút báo lỗi (05/12): mở chat 1:1 admin, prefill kèm ngữ cảnh mẫu + cấp. */
+    document.getElementById("grReportBtn").addEventListener("click", function(){
+      openAdminChat("Báo lỗi [Ngữ pháp " + pat.p + " " + grLevel + "]: ");
     });
     body.querySelectorAll("[data-gr-rel]").forEach(function(b){
       b.addEventListener("click", function(){ openGrDetail(parseInt(b.dataset.grRel, 10)); });
@@ -20228,6 +20355,9 @@ function cjAccepts(q, formIdx, val){
     /* Icon liên hệ sau pill cấp bậc (cache — không đọc Firestore thừa;
        cũng là đường retry nếu lần tải ở boot gặp lỗi). */
     skLoadSocialLinks(false).then(skRenderHeroContactIcons);
+    /* Cờ đếm ngược JLPT: đọc lại mỗi lần vẽ Home — cũng là đường retry
+       nếu lần tải lúc mở app gặp lỗi (Firebase chưa khởi tạo xong ở boot). */
+    if(typeof skLoadJlptCountdown === "function") skLoadJlptCountdown(true);
     document.getElementById("heroSub").textContent = r.course.indexOf("N") === 0
       ? "Hôm nay luyện tập tiếp " + r.course + " nhé"
       : (appliedLv >= 9 ? "Hôm nay luyện tập giữ vững đỉnh phong nhé" : "Hôm nay luyện tập nâng cao sau N1 nhé");
@@ -22051,7 +22181,7 @@ function cjAccepts(q, formIdx, val){
   function openAdmin(){
     document.getElementById("admLock").hidden = isAdminAccount;
     document.getElementById("admMain").hidden = !isAdminAccount;
-    if(isAdminAccount){ admLoadDashboard(); admLoadContactLinks(); }
+    if(isAdminAccount){ admLoadDashboard(); admLoadContactLinks(); admLoadJlptCountdown(); }
     showOv(adminOverlay);
   }
   document.getElementById("admSearch").addEventListener("input", function(){ admStudentsPage = 1; renderAdmin(); });
@@ -23135,9 +23265,9 @@ function cjAccepts(q, formIdx, val){
      bảng = từ bỏ cổng đang chờ (xóa skPendingGate + ý định mua
      skPendingBuyPkg nếu có) rồi đóng như thường. */
   var loginCloseXBtn = document.getElementById("loginCloseX");
-  if(loginCloseXBtn) loginCloseXBtn.addEventListener("click", function(){ skPendingGate = false; skPendingBuyPkg = null; skPendingAdminChat = false; closeLogin(); });
+  if(loginCloseXBtn) loginCloseXBtn.addEventListener("click", function(){ skPendingGate = false; skPendingBuyPkg = null; skPendingAdminChat = false; skPendingAdminChatContext = null; closeLogin(); });
   document.getElementById("loginLogout").addEventListener("click", doLogout);
-  if(loginScrim) loginScrim.addEventListener("click", function(){ if(loginSheet.classList.contains("open")){ skPendingGate = false; skPendingBuyPkg = null; skPendingAdminChat = false; closeLogin(); } });
+  if(loginScrim) loginScrim.addEventListener("click", function(){ if(loginSheet.classList.contains("open")){ skPendingGate = false; skPendingBuyPkg = null; skPendingAdminChat = false; skPendingAdminChatContext = null; closeLogin(); } });
 
   /* ---------- Ảnh đại diện: tự lấy ảnh Google khi đăng nhập Gmail + tự tải ảnh lên ----------
      Nguồn ảnh, theo thứ tự người dùng chọn (lưu localStorage "sk_avatar_choice"):
