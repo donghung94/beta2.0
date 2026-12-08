@@ -12270,6 +12270,8 @@ function renderChuyenAmPage(){
 var SK_SALE_END = new Date("2026-12-06T23:59:59+07:00").getTime(); /* hết 06/12/2026 */
 var SK_PACKAGES = {
   month: {label: "Gói Tháng", dur: "1 tháng", sale: 59000, full: 69000, save: 10000},
+  "3months": {label: "Gói 3 tháng", dur: "3 tháng", sale: 179000, full: 179000, save: 0},
+  "6months": {label: "Gói 6 tháng", dur: "6 tháng", sale: 299000, full: 299000, save: 0},
   year: {label: "Gói Năm", dur: "12 tháng", sale: 360000, full: 449000, save: 89000},
   lifetime: {label: "Gói Trọn đời", dur: "Mở khóa vĩnh viễn", sale: 999000, full: 1199000, save: 200000}
 };
@@ -12641,7 +12643,7 @@ function skGenOrderCode(){
   return out;
 }
 /* Tạo doc sk_orders/{code} theo hợp đồng backend:
-   {uid, email, displayName, package: "month"|"year"|"lifetime", amount, status: "pending", createdAt}.
+   {uid, email, displayName, package: "month"|"3months"|"6months"|"year"|"lifetime", amount, status: "pending", createdAt}.
    displayName để admin đối soát khi tài khoản chưa có email. Tài khoản chưa có
    email thì không tạo đơn được (lỗi "no-email") — phải đăng nhập lại Google để
    bổ sung email trước khi mua.
@@ -12742,7 +12744,7 @@ function renderPremiumStatusView(notice){
   document.title = "Premium | SoraKanji";
   var untilTxt = SK_PREMIUM.until == null ? "Trọn đời — không hết hạn" :
     "đến ngày " + new Date(SK_PREMIUM.until).toLocaleDateString("vi-VN");
-  var pkgTxt = SK_PREMIUM.pkg === "lifetime" ? "Gói Trọn đời" : SK_PREMIUM.pkg === "year" ? "Gói Năm" : SK_PREMIUM.pkg === "month" ? "Gói Tháng" : "Premium";
+  var pkgTxt = SK_PREMIUM.pkg === "lifetime" ? "Gói Trọn đời" : SK_PREMIUM.pkg === "year" ? "Gói Năm" : SK_PREMIUM.pkg === "6months" ? "Gói 6 tháng" : SK_PREMIUM.pkg === "3months" ? "Gói 3 tháng" : SK_PREMIUM.pkg === "month" ? "Gói Tháng" : "Premium";
   $app.innerHTML = '<div class="page-head"><div class="crumb"><a href="#/">Trang chủ</a> / Nâng cấp</div>' +
     "<h1>💎 Bạn đang dùng Premium</h1>" +
     "<p>Toàn bộ nội dung N3–N1 đã mở cho tài khoản của bạn.</p></div>" +
@@ -12757,22 +12759,23 @@ function pkgCardHTML(pkg, sale){
   var p = SK_PACKAGES[pkg];
   var price = sale ? p.sale : p.full;
   /* Giá mỗi ngày (làm tròn tới 10đ) — Năm 360k -> ~990đ/ngày; Tháng 59k -> ~1.970đ/ngày. */
-  var perDay = (Math.round(price / (pkg === "month" ? 30 : 365) / 10) * 10).toLocaleString("vi-VN");
+  var pkgDays = {month: 30, "3months": 90, "6months": 180, year: 365, lifetime: 365};
+  var perDay = (Math.round(price / (pkgDays[pkg] || 365) / 10) * 10).toLocaleString("vi-VN");
   var h = '<div class="pkg-card' + (pkg === "year" ? " hot" : "") + '">' +
     (pkg === "year" ? '<span class="pkg-badge">Phổ biến nhất</span>' : "") +
     "<h3>" + p.label + "</h3>" +
     '<div class="pkg-sub">' + (pkg === "lifetime" ? "Mua 1 lần, học mãi mãi" : "Chỉ ~" + perDay + "đ/ngày") + "</div>";
-  if(sale) h += '<div style="margin-top:8px"><span class="pkg-old">' + skFmtVND(p.full) + "</span></div>";
+  if(sale && p.save > 0) h += '<div style="margin-top:8px"><span class="pkg-old">' + skFmtVND(p.full) + "</span></div>";
   else h += '<div style="height:22px"></div>';
-  h += '<div class="pkg-price">' + skFmtVND(price) + "<small>" + (pkg === "year" ? "/năm" : pkg === "month" ? "/tháng" : " (mua 1 lần)") + "</small></div>";
-  if(sale) h += '<div><span class="pkg-save">Tiết kiệm ' + skFmtVND(p.save) + "</span></div>";
+  h += '<div class="pkg-price">' + skFmtVND(price) + "<small>" + (pkg === "year" ? "/năm" : pkg === "6months" ? "/6 tháng" : pkg === "3months" ? "/3 tháng" : pkg === "month" ? "/tháng" : " (mua 1 lần)") + "</small></div>";
+  if(sale && p.save > 0) h += '<div><span class="pkg-save">Tiết kiệm ' + skFmtVND(p.save) + "</span></div>";
   else h += '<div style="height:30px"></div>';
   if(pkg !== "lifetime"){
     h += "<ul><li>Mở toàn bộ N3–N1: lưới kanji theo cấp, từ vựng, ngữ pháp</li>" +
       "<li>Đề thi JLPT N3–N1 Test 1–9, chấm /180</li>" +
       "<li>Luyện nghe + video Shadowing</li>" +
       "<li>Đọc hiểu N3–N1</li>" +
-      "<li>Tokutei xây dựng 730 câu</li>" +
+      ((pkg === "3months" || pkg === "6months") ? "" : "<li>Tokutei xây dựng 730 câu</li>") +
       "<li>Đồng bộ web và app điện thoại</li></ul>";
   } else {
     h += "<ul><li>Tất cả tính năng của Gói Năm</li>" +
@@ -12780,7 +12783,7 @@ function pkgCardHTML(pkg, sale){
       "<li>Thanh toán 1 lần duy nhất</li>" +
       "<li>Dùng trọn đời trên web và app điện thoại</li></ul>";
   }
-  h += '<button class="btn" id="' + (pkg === "year" ? "buyYear" : pkg === "month" ? "buyMonth" : "buyLifetime") + '" type="button">' +
+  h += '<button class="btn" id="' + (pkg === "year" ? "buyYear" : pkg === "6months" ? "buy6Months" : pkg === "3months" ? "buy3Months" : pkg === "month" ? "buyMonth" : "buyLifetime") + '" type="button">' +
     (webCurrentUser() ? "Mua " + p.label : "Đăng nhập để mua") + "</button></div>";
   return h;
 }
@@ -12805,43 +12808,47 @@ function skStartSaleCountdown(){
   tick();
   skSaleTimer = setInterval(tick, 1000);
 }
-/* Bảng so sánh chi tiết 3 gói (trang Nâng cấp): tính năng đã có thì tick xanh
-   ở cả 3 cột (3 gói giống nhau mọi tính năng, chỉ khác thời hạn); tính năng
+/* Bảng so sánh chi tiết 5 gói (trang Nâng cấp): tính năng đã có thì tick xanh
+   ở cả 5 cột (5 gói giống nhau mọi tính năng, trừ Tokutei chỉ Năm/Trọn đời, chỉ khác thời hạn); tính năng
    roadmap chưa có thì ghi "Sắp có" ở cả 3 cột — KHÔNG tick xanh. */
 function upgradeCompareHTML(){
   var tick = '<span class="cmp-tick">✓</span>';
   var soon = '<span class="cmp-soon">Sắp có</span>';
-  function row(name, a, b, c){ return "<tr><td>" + name + "</td><td>" + a + "</td><td>" + b + "</td><td>" + c + "</td></tr>"; }
+  function row(name, a, b, c, d, e){ return "<tr><td>" + name + "</td><td>" + a + "</td><td>" + b + "</td><td>" + c + "</td><td>" + d + "</td><td>" + e + "</td></tr>"; }
   var h = '<h2 class="secttl">So sánh chi tiết các gói</h2>' +
     '<div class="cmp-wrap"><table class="cmp-table"><thead><tr><th>Tính năng</th>' +
     '<th class="cmp-month">Gói Tháng<span class="cmp-price">' + skFmtVND(skPrice("month")) + "/tháng</span></th>" +
+    '<th class="cmp-3months">Gói 3 tháng<span class="cmp-price">' + skFmtVND(skPrice("3months")) + "/3 tháng</span></th>" +
+    '<th class="cmp-6months">Gói 6 tháng<span class="cmp-price">' + skFmtVND(skPrice("6months")) + "/6 tháng</span></th>" +
     '<th class="cmp-year">Gói Năm<span class="cmp-price">' + skFmtVND(skPrice("year")) + "/năm</span></th>" +
     '<th class="cmp-life">Gói Trọn đời<span class="cmp-price">' + skFmtVND(skPrice("lifetime")) + " (mua 1 lần)</span></th>" +
     "</tr></thead><tbody>" +
-    row("Thời hạn sử dụng", '<span class="cmp-val">1 tháng</span>', '<span class="cmp-val">12 tháng</span>', '<span class="cmp-val">Mãi mãi</span>') +
-    row("Kanji N3–N1 đầy đủ", tick, tick, tick) +
-    row("Từ vựng N3–N1 đầy đủ", tick, tick, tick) +
-    row("Ngữ pháp N3–N1 đầy đủ", tick, tick, tick) +
-    row("Luyện đề JLPT Test 1–9 × 5 cấp", tick, tick, tick) +
-    row("Luyện nghe + video Shadowing", tick, tick, tick) +
-    row("Đọc hiểu N3–N1", tick, tick, tick) +
-    row("Tokutei xây dựng 730 câu", tick, tick, tick) +
-    row("Trợ từ, Cách chia thể, Trọng âm, Chuyển âm", tick, tick, tick) +
-    row("Flashcard (5 câu ví dụ mỗi từ)", tick, tick, tick) +
-    row("Lộ trình học 30 ngày", tick, tick, tick) +
-    row("Đồng bộ web và app điện thoại", tick, tick, tick) +
-    row("Đọc hiểu AI", soon, soon, soon) +
-    row("Credit AI (tra từ, hỏi đáp, chấm bài)", soon, soon, soon) +
-    row("Phân tích câu AI", soon, soon, soon) +
-    row("Kaiwa nhập vai với AI", soon, soon, soon) +
-    row("Affiliate 15% hoa hồng", soon, soon, soon) +
+    row("Thời hạn sử dụng", '<span class="cmp-val">1 tháng</span>', '<span class="cmp-val">3 tháng</span>', '<span class="cmp-val">6 tháng</span>', '<span class="cmp-val">12 tháng</span>', '<span class="cmp-val">Mãi mãi</span>') +
+    row("Kanji N3–N1 đầy đủ", tick, tick, tick, tick, tick) +
+    row("Từ vựng N3–N1 đầy đủ", tick, tick, tick, tick, tick) +
+    row("Ngữ pháp N3–N1 đầy đủ", tick, tick, tick, tick, tick) +
+    row("Luyện đề JLPT Test 1–9 × 5 cấp", tick, tick, tick, tick, tick) +
+    row("Luyện nghe + video Shadowing", tick, tick, tick, tick, tick) +
+    row("Đọc hiểu N3–N1", tick, tick, tick, tick, tick) +
+    row("Tokutei xây dựng 730 câu", tick, '<span class="cmp-val">—</span>', '<span class="cmp-val">—</span>', tick, tick) +
+    row("Trợ từ, Cách chia thể, Trọng âm, Chuyển âm", tick, tick, tick, tick, tick) +
+    row("Flashcard (5 câu ví dụ mỗi từ)", tick, tick, tick, tick, tick) +
+    row("Lộ trình học 30 ngày", tick, tick, tick, tick, tick) +
+    row("Đồng bộ web và app điện thoại", tick, tick, tick, tick, tick) +
+    row("Đọc hiểu AI", soon, soon, soon, soon, soon) +
+    row("Credit AI (tra từ, hỏi đáp, chấm bài)", soon, soon, soon, soon, soon) +
+    row("Phân tích câu AI", soon, soon, soon, soon, soon) +
+    row("Kaiwa nhập vai với AI", soon, soon, soon, soon, soon) +
+    row("Affiliate 15% hoa hồng", soon, soon, soon, soon, soon) +
     "<tr><td></td>" +
     '<td><button class="btn" id="buyMonthT" type="button">Chọn Gói Tháng</button></td>' +
+    '<td><button class="btn" id="buy3MonthsT" type="button">Chọn Gói 3 tháng</button></td>' +
+    '<td><button class="btn" id="buy6MonthsT" type="button">Chọn Gói 6 tháng</button></td>' +
     '<td><button class="btn" id="buyYearT" type="button">Chọn Gói Năm</button></td>' +
     '<td><button class="btn" id="buyLifetimeT" type="button">Chọn Trọn đời</button></td></tr>' +
     "</tbody></table></div>" +
-    '<p class="cmp-note">Ba gói có đầy đủ tính năng như nhau, chỉ khác thời hạn sử dụng. ' +
-    "Các tính năng ghi “Sắp có” đang được phát triển và sẽ có cho cả 3 gói khi ra mắt.</p>";
+    '<p class="cmp-note">Năm gói có đầy đủ tính năng như nhau, chỉ khác thời hạn sử dụng — riêng ôn thi Tokutei xây dựng chỉ mở cho Gói Năm và Gói Trọn đời. ' +
+    "Các tính năng ghi “Sắp có” đang được phát triển và sẽ có cho cả 5 gói khi ra mắt.</p>";
   return h;
 }
 function renderPackagesView(){
@@ -12858,6 +12865,8 @@ function renderPackagesView(){
   }
   h += '<div class="pkg-grid">';
   h += pkgCardHTML("month", sale);
+  h += pkgCardHTML("3months", sale);
+  h += pkgCardHTML("6months", sale);
   h += pkgCardHTML("year", sale);
   h += pkgCardHTML("lifetime", sale);
   h += "</div>";
@@ -12867,12 +12876,16 @@ function renderPackagesView(){
   h += '<p style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn ghost" href="#/tuvung/N5">Học N5–N4 miễn phí</a>' +
     '<a class="btn ghost" href="#/thi/N5">Thi thử N5</a></p></div>';
   $app.innerHTML = h;
-  var bm = document.getElementById("buyMonth"), by = document.getElementById("buyYear"), bl = document.getElementById("buyLifetime");
+  var bm = document.getElementById("buyMonth"), b3 = document.getElementById("buy3Months"), b6 = document.getElementById("buy6Months"), by = document.getElementById("buyYear"), bl = document.getElementById("buyLifetime");
   if(bm) bm.addEventListener("click", function(){ skStartCheckout("month"); });
+  if(b3) b3.addEventListener("click", function(){ skStartCheckout("3months"); });
+  if(b6) b6.addEventListener("click", function(){ skStartCheckout("6months"); });
   if(by) by.addEventListener("click", function(){ skStartCheckout("year"); });
   if(bl) bl.addEventListener("click", function(){ skStartCheckout("lifetime"); });
-  var bmT = document.getElementById("buyMonthT"), byT = document.getElementById("buyYearT"), blT = document.getElementById("buyLifetimeT");
+  var bmT = document.getElementById("buyMonthT"), b3T = document.getElementById("buy3MonthsT"), b6T = document.getElementById("buy6MonthsT"), byT = document.getElementById("buyYearT"), blT = document.getElementById("buyLifetimeT");
   if(bmT) bmT.addEventListener("click", function(){ var b = document.getElementById("buyMonth"); if(b) b.click(); });
+  if(b3T) b3T.addEventListener("click", function(){ var b = document.getElementById("buy3Months"); if(b) b.click(); });
+  if(b6T) b6T.addEventListener("click", function(){ var b = document.getElementById("buy6Months"); if(b) b.click(); });
   /* Nút chọn gói ở bảng so sánh bấm hộ nút mua trên thẻ gói — dùng đúng 1 luồng
      skStartCheckout; nút thẻ bị khóa ("Đang tạo đơn…") thì .click() không có
      tác dụng nên không tạo trùng đơn. */
@@ -12897,7 +12910,7 @@ function skStartCheckout(pkg){
     renderNangcapPage();
     return;
   }
-  var btn = document.getElementById(pkg === "year" ? "buyYear" : pkg === "month" ? "buyMonth" : "buyLifetime");
+  var btn = document.getElementById(pkg === "year" ? "buyYear" : pkg === "6months" ? "buy6Months" : pkg === "3months" ? "buy3Months" : pkg === "month" ? "buyMonth" : "buyLifetime");
   if(btn){ btn.disabled = true; btn.textContent = "Đang tạo đơn…"; }
   var amount = skPrice(pkg);
   skCreateOrder(pkg, amount).then(function(code){
@@ -13531,15 +13544,17 @@ function renderTermsPage(){
     "<ul>" +
     "<li><b>Miễn phí:</b> toàn bộ nội dung cấp độ N5–N4 ở mọi mục, cùng 1 video song ngữ đầu tiên mỗi mục xem full (5 video) và xem thử 30 giây các video còn lại.</li>" +
     "<li><b>Gói Tháng:</b> mở toàn bộ nội dung N3–N1 trong 1 tháng kể từ ngày kích hoạt.</li>" +
+    "<li><b>Gói 3 tháng:</b> mở toàn bộ nội dung N3–N1 trong 3 tháng kể từ ngày kích hoạt.</li>" +
+    "<li><b>Gói 6 tháng:</b> mở toàn bộ nội dung N3–N1 trong 6 tháng kể từ ngày kích hoạt.</li>" +
     "<li><b>Gói Năm:</b> mở toàn bộ nội dung N3–N1 trong 12 tháng kể từ ngày kích hoạt.</li>" +
     "<li><b>Gói Trọn đời:</b> mở toàn bộ nội dung N3–N1 không giới hạn thời gian.</li>" +
     "</ul>" +
-    "<p>Giá gói theo bảng giá tại thời điểm mua (giá hiện tại: Gói Tháng 59.000đ, Gói Năm 360.000đ, Gói Trọn đời 999.000đ). SoraKanji có thể điều chỉnh bảng giá; giá đã thanh toán không thay đổi.</p>" +
+    "<p>Giá gói theo bảng giá tại thời điểm mua (giá hiện tại: Gói Tháng 69.000đ, Gói 3 tháng 179.000đ, Gói 6 tháng 299.000đ, Gói Năm 449.000đ, Gói Trọn đời 1.199.000đ). SoraKanji có thể điều chỉnh bảng giá; giá đã thanh toán không thay đổi.</p>" +
     "<h2>4. Thanh toán và kích hoạt</h2>" +
     "<ul>" +
     "<li>Thanh toán bằng chuyển khoản ngân hàng thủ công theo hướng dẫn hiển thị tại trang thanh toán (số tiền, nội dung chuyển khoản và mã đơn hàng riêng cho mỗi đơn).</li>" +
     "<li>Gói được kích hoạt sau khi SoraKanji xác nhận đã nhận được tiền chuyển khoản, thường trong vài phút và tối đa 24 giờ.</li>" +
-    "<li>Gói trả phí <b>không tự động gia hạn</b>. Khi Gói Tháng hoặc Gói Năm hết hạn, bạn có thể mua lại nếu muốn tiếp tục sử dụng.</li>" +
+    "<li>Gói trả phí <b>không tự động gia hạn</b>. Khi gói có thời hạn (Tháng, 3 tháng, 6 tháng, Năm) hết hạn, bạn có thể mua lại nếu muốn tiếp tục sử dụng.</li>" +
     "<li>Mỗi đơn hàng gắn với tài khoản đã đăng nhập lúc mua; gói đã kích hoạt không chuyển sang tài khoản khác.</li>" +
     "</ul>" +
     "<h2>5. Chính sách hoàn tiền</h2>" +
@@ -13664,17 +13679,20 @@ function skAdminPremiumInfo(p){
    progDocs: [{uid, premium}], orderDocs: [{id, package, amount, status,
    createdAt, createdAtMs}]. totalCount: số đếm chính xác từ count()
    (null → dùng số doc đã fetch). nowMs: mốc thời gian (mặc định Date.now()).
-   Trả về {total, year, monthPlan, lifetime, active, revenue, pending,
+   Trả về {total, year, monthPlan, months3, months6, lifetime, active, revenue, pending,
    today, week, month} — monthPlan là số Premium Tháng đang hoạt động;
+   months3/months6 là số Premium 3 tháng / 6 tháng đang hoạt động;
    today/week/month là {count, revenue} của đơn paid theo mốc JST
    (xem skAdminJstBounds). Key month (kỳ) giữ nguyên để khỏi vỡ skAdminFill. */
 function skAdminStats(progDocs, orderDocs, totalCount, nowMs){
-  var year = 0, monthPlan = 0, lifetime = 0, revenue = 0, pending = 0;
+  var year = 0, monthPlan = 0, months3 = 0, months6 = 0, lifetime = 0, revenue = 0, pending = 0;
   (progDocs || []).forEach(function(d){
     var info = skAdminPremiumInfo(d.premium);
     if(!info.active) return;
     if(info.plan === "year") year++;
     else if(info.plan === "month") monthPlan++;
+    else if(info.plan === "3months") months3++;
+    else if(info.plan === "6months") months6++;
     else lifetime++;
   });
   (orderDocs || []).forEach(function(o){
@@ -13683,7 +13701,7 @@ function skAdminStats(progDocs, orderDocs, totalCount, nowMs){
   });
   var periods = skAdminPeriodStats(orderDocs, nowMs);
   return {total: (totalCount != null ? totalCount : (progDocs || []).length),
-    year: year, monthPlan: monthPlan, lifetime: lifetime, active: year + monthPlan + lifetime,
+    year: year, monthPlan: monthPlan, months3: months3, months6: months6, lifetime: lifetime, active: year + monthPlan + months3 + months6 + lifetime,
     revenue: revenue, pending: pending,
     today: periods.today, week: periods.week, month: periods.month};
 }
@@ -13893,12 +13911,15 @@ function skAdminFmtDate(v){
 }
 function skAdminPkgLabel(pkg){
   if(pkg === "month") return "Gói Tháng";
+  if(pkg === "3months") return "Gói 3 tháng";
+  if(pkg === "6months") return "Gói 6 tháng";
   if(pkg === "year") return "Gói Năm";
   if(pkg === "lifetime") return "Gói Trọn đời";
   return pkg || "—";
 }
 /* Cấp Premium tay — ghi đúng dạng backend (activateOrder): premium =
-   {plan, since, until}; year: until = now + 12 tháng; lifetime: until null.
+   {plan, since, until}; year: until = now + 12 tháng; 3months: +3 tháng;
+   6months: +6 tháng; lifetime: until null.
    Dùng set merge nên cấp cho UID chưa có doc cũng được (rules cho admin
    tạo doc chỉ có field premium). */
 function skAdminGrant(uid, pkg){
@@ -13909,6 +13930,14 @@ function skAdminGrant(uid, pkg){
   if(pkg === "month"){
     var d = now.toDate();
     d.setMonth(d.getMonth() + 1);
+    until = firebase.firestore.Timestamp.fromDate(d);
+  } else if(pkg === "3months"){
+    var d = now.toDate();
+    d.setMonth(d.getMonth() + 3);
+    until = firebase.firestore.Timestamp.fromDate(d);
+  } else if(pkg === "6months"){
+    var d = now.toDate();
+    d.setMonth(d.getMonth() + 6);
     until = firebase.firestore.Timestamp.fromDate(d);
   } else if(pkg === "year"){
     var d = now.toDate();
@@ -13931,6 +13960,8 @@ function skAdminStudentRowHtml(s){
   var badge = !info.active ? "<span class=\"adm-badge adm-free\">Miễn phí</span>"
     : info.plan === "year" ? "<span class=\"adm-badge adm-year\">Năm" + (info.untilMs ? " đến " + esc(skAdminFmtDate(info.untilMs)) : "") + "</span>"
     : info.plan === "month" ? "<span class=\"adm-badge adm-year\">Tháng" + (info.untilMs ? " đến " + esc(skAdminFmtDate(info.untilMs)) : "") + "</span>"
+    : info.plan === "3months" ? "<span class=\"adm-badge adm-year\">3 tháng" + (info.untilMs ? " đến " + esc(skAdminFmtDate(info.untilMs)) : "") + "</span>"
+    : info.plan === "6months" ? "<span class=\"adm-badge adm-year\">6 tháng" + (info.untilMs ? " đến " + esc(skAdminFmtDate(info.untilMs)) : "") + "</span>"
     : "<span class=\"adm-badge adm-life\">Trọn đời</span>";
   /* Chi tiết mở rộng khi bấm vào dòng: email đầy đủ (lấy từ đơn hàng gần
      nhất của UID — doc kanji_progress không lưu email) + UID + gói/hạn.
@@ -14093,13 +14124,13 @@ function skAdminRenderPager(totalRows, totalPages){
   if(next) next.addEventListener("click", function(){ skAdminGotoPage(cur + 1); });
 }
 function skAdminFill(){
-  var st = SK_ADM.stats || {total: 0, year: 0, monthPlan: 0, lifetime: 0, active: 0, revenue: 0, pending: 0,
+  var st = SK_ADM.stats || {total: 0, year: 0, monthPlan: 0, months3: 0, months6: 0, lifetime: 0, active: 0, revenue: 0, pending: 0,
     today: {count: 0, revenue: 0}, week: {count: 0, revenue: 0}, month: {count: 0, revenue: 0}};
   var statsEl = document.getElementById("admStats");
   if(statsEl){
     statsEl.innerHTML =
       '<div class="stat stat-click" data-adm-stat="total" role="button" tabindex="0" title="Bấm để xem danh sách học viên"><b>' + st.total.toLocaleString("vi-VN") + '</b><span>Tổng thành viên</span><small>Bấm để xem danh sách</small></div>' +
-      '<div class="stat" data-adm-stat="active"><b>' + st.active.toLocaleString("vi-VN") + '</b><span>Premium đang hoạt động</span><small>Năm: ' + st.year.toLocaleString("vi-VN") + ' · Tháng: ' + (st.monthPlan || 0).toLocaleString("vi-VN") + ' · Trọn đời: ' + st.lifetime.toLocaleString("vi-VN") + '</small></div>' +
+      '<div class="stat" data-adm-stat="active"><b>' + st.active.toLocaleString("vi-VN") + '</b><span>Premium đang hoạt động</span><small>Năm: ' + st.year.toLocaleString("vi-VN") + ' · Tháng: ' + (st.monthPlan || 0).toLocaleString("vi-VN") + ' · 3 tháng: ' + (st.months3 || 0).toLocaleString("vi-VN") + ' · 6 tháng: ' + (st.months6 || 0).toLocaleString("vi-VN") + ' · Trọn đời: ' + st.lifetime.toLocaleString("vi-VN") + '</small></div>' +
       '<div class="stat" data-adm-stat="revenue"><b>' + skFmtVND(st.revenue) + '</b><span>Doanh thu (đơn đã thanh toán)</span></div>' +
       '<div class="stat" data-adm-stat="pending"><b>' + st.pending.toLocaleString("vi-VN") + '</b><span>Đơn chờ xử lý</span></div>';
     var totalCard = statsEl.querySelector('[data-adm-stat="total"]');
@@ -14163,9 +14194,9 @@ function skAdminRenderShell(){
     '<p id="admVisitDetail" class="adm-note" style="margin:10px 0 0">Bấm vào một cột để xem số lượt của ngày/tháng đó.</p>' +
     '<p class="adm-note" style="margin:6px 0 0">Số liệu truy cập chỉ có từ ngày bật ghi log — không có dữ liệu trước đó.</p></div>' +
     '<h2 class="secttl">Cấp Premium tay</h2>' +
-    '<div class="card" id="admGrantCard"><p class="adm-note" style="margin:0">Nhập UID học viên (lấy từ danh sách bên dưới — bấm "Cấp Premium" ở từng dòng để điền sẵn), chọn gói rồi bấm Cấp. Gói Tháng có hạn 1 tháng, Gói Năm có hạn 12 tháng, Trọn đời không hết hạn. Cấp cho UID chưa từng mở app cũng được.</p>' +
+    '<div class="card" id="admGrantCard"><p class="adm-note" style="margin:0">Nhập UID học viên (lấy từ danh sách bên dưới — bấm "Cấp Premium" ở từng dòng để điền sẵn), chọn gói rồi bấm Cấp. Gói Tháng có hạn 1 tháng, Gói 3 tháng có hạn 3 tháng, Gói 6 tháng có hạn 6 tháng, Gói Năm có hạn 12 tháng, Trọn đời không hết hạn. Cấp cho UID chưa từng mở app cũng được.</p>' +
     '<label class="auth-field">UID học viên<input id="admGrantUid" type="text" autocomplete="off" placeholder="VD: xSqrzV8AKHdi8yNs0mlcw885N492"></label>' +
-    '<label class="auth-field">Gói<select id="admGrantPkg"><option value="month">Gói Tháng — 1 tháng</option><option value="year">Gói Năm — 12 tháng</option><option value="lifetime">Gói Trọn đời</option></select></label>' +
+    '<label class="auth-field">Gói<select id="admGrantPkg"><option value="month">Gói Tháng — 1 tháng</option><option value="3months">Gói 3 tháng — 3 tháng</option><option value="6months">Gói 6 tháng — 6 tháng</option><option value="year">Gói Năm — 12 tháng</option><option value="lifetime">Gói Trọn đời</option></select></label>' +
     '<p id="admGrantMsg" style="font-size:13.5px;font-weight:700;min-height:20px;margin:12px 0 0"></p>' +
     '<button class="btn" id="admGrantBtn" type="button" style="margin-top:10px">Cấp Premium</button></div>' +
     '<h2 class="secttl">Liên kết liên hệ</h2>' +
@@ -14673,8 +14704,8 @@ var SORA_TOPICS = [
     answer:"Chào bạn! Nếu mới bắt đầu, đi theo đúng 3 bước này:\n\n1. Khai trình độ: tab “Lộ trình cá nhân” → chọn “Chưa khai” (hoặc cấp bạn đã đạt) để app xếp chặng lộ trình và lộ trình 30 ngày của cấp đang học cho bạn: mỗi tuần một vòng Kanji → Từ vựng → Ngữ pháp → Nghe → Đọc hiểu → Ôn tập → Thi thử, ngày 29 tổng ôn, ngày 30 thi thử tổng kết.\n2. Chọn cấp mục tiêu ở thẻ “Đếm ngược JLPT” trên trang chủ — thẻ sẽ gợi ý hôm nay nên học bao nhiêu kanji / từ vựng / ngữ pháp của cấp đó.\n3. Học theo thứ tự: Kanji ở trang chủ → Từ vựng (Sora Tango) → Ngữ pháp (Sora Bunpo) → Luyện nghe & Đọc hiểu → vào phòng thi Sora JLPT khi gần tới kỳ thi.",
     actions:[{label:"Khai trình độ ngay", action:"path"},{label:"Về trang chủ", action:"home"}] },
   { id:"premium", label:"Gói miễn phí mở những gì, Premium khác gì?",
-    keywords:["mien phi","goi free","premium","nang cap","mua goi","gia goi","tra phi","360","999"],
-    answer:"Gói miễn phí mở toàn bộ nội dung N5–N4 ở mọi mục (kanji, từ vựng, ngữ pháp, đề thi, luyện nghe, đọc hiểu). Riêng chi tiết kanji N3–N1 tra cứu miễn phí (chỉ lưới kanji theo cấp N3+ cần Premium). Riêng video Shadowing: 1 video đầu tiên mỗi mục xem full (5 video), các video còn lại xem thử 30 giây; tự tạo được 1 video từ link YouTube.\n\nPremium (Gói Tháng 59.000đ, Gói Năm 360.000đ, Gói Trọn đời 999.000đ — giảm giá đến 06/12/2026) mở toàn bộ N3–N1, xem full mọi video Shadowing và tạo video từ link không giới hạn, trên cả web và app điện thoại. Thanh toán bằng chuyển khoản ngân hàng, kích hoạt tự động thường vài phút, tối đa 24 giờ.",
+    keywords:["mien phi","goi free","premium","nang cap","mua goi","gia goi","tra phi","179","299","360","449","999"],
+    answer:"Gói miễn phí mở toàn bộ nội dung N5–N4 ở mọi mục (kanji, từ vựng, ngữ pháp, đề thi, luyện nghe, đọc hiểu). Riêng chi tiết kanji N3–N1 tra cứu miễn phí (chỉ lưới kanji theo cấp N3+ cần Premium). Riêng video Shadowing: 1 video đầu tiên mỗi mục xem full (5 video), các video còn lại xem thử 30 giây; tự tạo được 1 video từ link YouTube.\n\nPremium (Gói Tháng 69.000đ, Gói 3 tháng 179.000đ, Gói 6 tháng 299.000đ, Gói Năm 449.000đ, Gói Trọn đời 1.199.000đ) mở toàn bộ N3–N1, xem full mọi video Shadowing và tạo video từ link không giới hạn, trên cả web và app điện thoại. Riêng ôn thi Tokutei xây dựng chỉ mở cho Gói Năm và Gói Trọn đời. Thanh toán bằng chuyển khoản ngân hàng, kích hoạt tự động thường vài phút, tối đa 24 giờ.",
     actions:[{label:"Xem gói Premium", action:"nangcap"}] }
 ];
 var SORA_FALLBACK = {
