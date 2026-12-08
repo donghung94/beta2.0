@@ -4171,7 +4171,7 @@ Bấm một chủ đề gợi ý bên dưới, hoặc tự gõ câu hỏi của 
 
     <!-- Trang giới thiệu gói Premium (mở từ dialog, nút "Nâng cấp Premium"
          ở Tokutei, hoặc mục "Nâng cấp Premium" ở Cài đặt): nội dung như
-         trang #/nangcap bản web — 3 gói, quyền lợi từng gói, ghi chú giảm
+         trang #/nangcap bản web — 5 gói, quyền lợi từng gói, ghi chú giảm
          giá. Trên mobile web (PWA) mỗi gói có nút mua mở trang thanh toán
          VietQR (#skCheckoutOverlay); trong app bọc Capacitor nút mua bị ẩn
          (quy tắc App Store 3.1.1 — IAP sau), chỉ còn hướng dẫn mua bằng chữ. -->
@@ -4180,7 +4180,7 @@ Bấm một chủ đề gợi ý bên dưới, hoặc tự gõ câu hỏi của 
         <button class="iconbtn" id="closePwPlans" aria-label="Quay lại — đóng trang gói Premium">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m14.5 5.5L8 12l6.5 6.5"/></svg>
         </button>
-        <div><h2>Nâng cấp Premium</h2><span>Gói Tháng · Gói Năm · Gói Trọn đời</span></div>
+        <div><h2>Nâng cấp Premium</h2><span>Gói Tháng · Gói 3 tháng · Gói 6 tháng · Gói Năm · Gói Trọn đời</span></div>
       </div>
       <div class="detailbody">
         <h3 class="wvsec">Nâng cấp Premium</h3>
@@ -4200,6 +4200,34 @@ Bấm một chủ đề gợi ý bên dưới, hoặc tự gõ câu hỏi của 
               <li>Đồng bộ web và app điện thoại</li>
             </ul>
             <button class="cta pw-buy" id="pwBuyMonth" type="button" data-pkg="month">Mua Gói Tháng</button>
+          </div>
+          <div class="pw-plan">
+            <b>Gói 3 tháng</b>
+            <div class="pw-per">Chỉ ~1.990đ/ngày</div>
+            <span class="pw-price">179.000đ</span><span class="pw-old">179.000đ</span>
+            <span class="pw-save">Tiết kiệm 0đ</span>
+            <ul>
+              <li>Mở toàn bộ N3–N1: lưới kanji, từ vựng, ngữ pháp</li>
+              <li>Đề thi JLPT N3–N1 Test 1–9, chấm /180</li>
+              <li>Luyện nghe + video Shadowing (xem trọn vẹn)</li>
+              <li>Đọc hiểu N3–N1</li>
+              <li>Đồng bộ web và app điện thoại</li>
+            </ul>
+            <button class="cta pw-buy" id="pwBuy3Months" type="button" data-pkg="3months">Mua Gói 3 tháng</button>
+          </div>
+          <div class="pw-plan">
+            <b>Gói 6 tháng</b>
+            <div class="pw-per">Chỉ ~1.660đ/ngày</div>
+            <span class="pw-price">299.000đ</span><span class="pw-old">299.000đ</span>
+            <span class="pw-save">Tiết kiệm 0đ</span>
+            <ul>
+              <li>Mở toàn bộ N3–N1: lưới kanji, từ vựng, ngữ pháp</li>
+              <li>Đề thi JLPT N3–N1 Test 1–9, chấm /180</li>
+              <li>Luyện nghe + video Shadowing (xem trọn vẹn)</li>
+              <li>Đọc hiểu N3–N1</li>
+              <li>Đồng bộ web và app điện thoại</li>
+            </ul>
+            <button class="cta pw-buy" id="pwBuy6Months" type="button" data-pkg="6months">Mua Gói 6 tháng</button>
           </div>
           <div class="pw-plan hot">
             <b>Gói Năm · Phổ biến nhất</b>
@@ -5224,6 +5252,8 @@ Bấm một chủ đề gợi ý bên dưới, hoặc tự gõ câu hỏi của 
           <div class="stat clickable" id="admUsersCard" role="button" tabindex="0" aria-label="Tổng học viên — bấm để xem danh sách học viên"><b id="admUsers">…</b><span>TỔNG HỌC VIÊN</span><i>Bấm để xem danh sách</i></div>
           <div class="stat"><b id="admPremYear">…</b><span>PREMIUM NĂM</span></div>
           <div class="stat"><b id="admPremMonth">…</b><span>PREMIUM THÁNG</span></div>
+          <div class="stat"><b id="admPrem3Months">…</b><span>PREMIUM 3 THÁNG</span></div>
+          <div class="stat"><b id="admPrem6Months">…</b><span>PREMIUM 6 THÁNG</span></div>
           <div class="stat"><b id="admPremLife">…</b><span>PREMIUM TRỌN ĐỜI</span></div>
           <div class="stat"><b id="admRevenue">…</b><span>DOANH THU (Đ)</span></div>
           <div class="stat"><b id="admPending">…</b><span>ĐƠN CHỜ XỬ LÝ</span></div>
@@ -5262,6 +5292,8 @@ Bấm một chủ đề gợi ý bên dưới, hoặc tự gõ câu hỏi của 
           <div style="display:flex; gap:8px; margin-top:10px;">
             <select class="adm-input" id="admGrantPlan" aria-label="Chọn gói Premium" style="flex:1;">
               <option value="month">Gói Tháng (1 tháng)</option>
+              <option value="3months">Gói 3 tháng (3 tháng)</option>
+              <option value="6months">Gói 6 tháng (6 tháng)</option>
               <option value="year">Gói Năm (12 tháng)</option>
               <option value="lifetime">Gói Trọn đời</option>
             </select>
@@ -5770,6 +5802,8 @@ Bấm một chủ đề gợi ý bên dưới, hoặc tự gõ câu hỏi của 
           <ul>
             <li><b>Miễn phí:</b> toàn bộ nội dung cấp độ N5–N4 ở mọi mục, cùng 1 video song ngữ mỗi mục (5 video).</li>
             <li><b>Gói Tháng:</b> mở toàn bộ nội dung N3–N1 trong 1 tháng kể từ ngày kích hoạt.</li>
+            <li><b>Gói 3 tháng:</b> mở toàn bộ nội dung N3–N1 trong 3 tháng kể từ ngày kích hoạt.</li>
+            <li><b>Gói 6 tháng:</b> mở toàn bộ nội dung N3–N1 trong 6 tháng kể từ ngày kích hoạt.</li>
             <li><b>Gói Năm:</b> mở toàn bộ nội dung N3–N1 trong 12 tháng kể từ ngày kích hoạt.</li>
             <li><b>Gói Trọn đời:</b> mở toàn bộ nội dung N3–N1 không giới hạn thời gian.</li>
           </ul>
@@ -5778,7 +5812,7 @@ Bấm một chủ đề gợi ý bên dưới, hoặc tự gõ câu hỏi của 
           <ul>
             <li>Thanh toán bằng chuyển khoản ngân hàng thủ công theo hướng dẫn hiển thị tại trang thanh toán (số tiền, nội dung chuyển khoản và mã đơn hàng riêng cho mỗi đơn).</li>
             <li>Gói được kích hoạt sau khi SoraKanji xác nhận đã nhận được tiền chuyển khoản, thường trong vài phút và tối đa 24 giờ.</li>
-            <li>Gói trả phí <b>không tự động gia hạn</b>. Khi Gói Tháng hoặc Gói Năm hết hạn, bạn có thể mua lại nếu muốn tiếp tục sử dụng.</li>
+            <li>Gói trả phí <b>không tự động gia hạn</b>. Khi gói có thời hạn (Tháng, 3 tháng, 6 tháng, Năm) hết hạn, bạn có thể mua lại nếu muốn tiếp tục sử dụng.</li>
             <li>Mỗi đơn hàng gắn với tài khoản đã đăng nhập lúc mua; gói đã kích hoạt không chuyển sang tài khoản khác.</li>
           </ul>
           <h3>5. Chính sách hoàn tiền</h3>
@@ -6007,7 +6041,7 @@ window.SKCrypto = window.SKCrypto || {isEnvelope:function(){return false;}, skAr
   var skPendingGate = false;
   var skPendingAdminChat = false; /* user bấm "Nhắn admin" khi chưa đăng nhập (hoặc mở deep link ?open=adminchat) — đăng nhập xong skResumePendingGate mở chat. Xóa khi user đóng bảng đăng nhập (nút × / bấm nền — cùng chỗ xóa skPendingGate). */
   var skPendingAdminChatContext = null; /* text prefill báo lỗi chờ sau đăng nhập — cùng vòng đời skPendingAdminChat. */
-  var skPendingBuyPkg = null; /* gói user định mua khi bấm mua lúc chưa đăng nhập ("month"|"year"|"lifetime") — ý định mua sống sót qua lần đăng nhập: skResumePendingGate nối tiếp bằng skStartCheckout(pkg) thay vì hiện bảng Premium (xem khối VietQR). Xóa khi user đóng bảng đăng nhập (nút × / bấm nền — cùng chỗ xóa skPendingGate). */
+  var skPendingBuyPkg = null; /* gói user định mua khi bấm mua lúc chưa đăng nhập ("month"|"3months"|"6months"|"year"|"lifetime") — ý định mua sống sót qua lần đăng nhập: skResumePendingGate nối tiếp bằng skStartCheckout(pkg) thay vì hiện bảng Premium (xem khối VietQR). Xóa khi user đóng bảng đăng nhập (nút × / bấm nền — cùng chỗ xóa skPendingGate). */
   function skResumePendingGate(){
     if(skPendingAdminChat){
       /* Vừa đăng nhập để nhắn admin: mở chat (openAdminChat tự kiểm
@@ -6099,8 +6133,8 @@ function skRefreshPwPlanPrices(){
   var ov = document.getElementById("pwPlansOverlay");
   if(!ov) return;
   var sale = skSaleActive();
-  var pkgs = ["month", "year", "lifetime"];
-  var days = {month: 30, year: 365};
+  var pkgs = ["month", "3months", "6months", "year", "lifetime"];
+  var days = {month: 30, "3months": 90, "6months": 180, year: 365};
   var plans = ov.querySelectorAll(".pw-plan");
   plans.forEach(function(card, i){
     var p = SK_PACKAGES[pkgs[i]];
@@ -6108,9 +6142,9 @@ function skRefreshPwPlanPrices(){
     var price = card.querySelector(".pw-price");
     if(price) price.textContent = skFmtVND(skPrice(pkgs[i]));
     var old = card.querySelector(".pw-old");
-    if(old){ old.textContent = skFmtVND(p.full); old.style.display = sale ? "" : "none"; }
+    if(old){ old.textContent = skFmtVND(p.full); old.style.display = (sale && p.save > 0) ? "" : "none"; }
     var save = card.querySelector(".pw-save");
-    if(save){ save.textContent = "Tiết kiệm " + skFmtVND(p.save); save.style.display = sale ? "" : "none"; }
+    if(save){ save.textContent = "Tiết kiệm " + skFmtVND(p.save); save.style.display = (sale && p.save > 0) ? "" : "none"; }
     var per = card.querySelector(".pw-per");
     if(per && days[pkgs[i]]){
       var d = Math.round(skPrice(pkgs[i]) / days[pkgs[i]] / 10) * 10;
@@ -6473,7 +6507,7 @@ function skRefreshPwPlanPrices(){
        - SK_VTB_ACC = "108888811513" (VietinBank, DONG THANH HUNG)
        - memo = "SEVQR " + code (SePay chỉ nhận giao dịch VietinBank có nội
          dung bắt đầu bằng SEVQR)
-       - doc sk_orders/{code}: {uid, email, displayName, package: "month"|"year"|
+       - doc sk_orders/{code}: {uid, email, displayName, package: "month"|"3months"|"6months"|"year"|
          "lifetime", amount, status: "pending", createdAt: serverTimestamp}
        - code = "SK" + 8 ký tự [A-Z0-9]; đơn chờ lưu localStorage key
          "sk_pending_order" (CÙNG KEY với web — cùng origin sorakanji.com)
@@ -6484,11 +6518,14 @@ function skRefreshPwPlanPrices(){
      luồng VietQR — nút mua ẩn (skCheckoutInit), chỉ còn hướng dẫn mua bằng
      chữ; IAP sẽ thay thế sau theo plan riêng. Phát hiện native qua
      window.Capacitor, an toàn khi Capacitor vắng mặt (PWA).
-     Giá: Tháng 59.000đ, Năm 360.000đ, Trọn đời 999.000đ (giảm đến 06/12/2026,
-     sau đó về giá gốc 69.000đ / 449.000đ / 1.199.000đ — cùng luật skPrice của web). */
+     Giá: Tháng 69.000đ, 3 tháng 179.000đ, 6 tháng 299.000đ, Năm 449.000đ,
+     Trọn đời 1.199.000đ (giá gốc — giảm giá đã hết 06/12/2026; 3 tháng /
+     6 tháng không có giá sale — cùng luật skPrice của web). */
   var SK_SALE_END = new Date("2026-12-06T23:59:59+07:00").getTime(); /* hết 06/12/2026 */
   var SK_PACKAGES = {
     month: {label: "Gói Tháng", dur: "1 tháng", sale: 59000, full: 69000, save: 10000},
+    "3months": {label: "Gói 3 tháng", dur: "3 tháng", sale: 179000, full: 179000, save: 0},
+    "6months": {label: "Gói 6 tháng", dur: "6 tháng", sale: 299000, full: 299000, save: 0},
     year: {label: "Gói Năm", dur: "12 tháng", sale: 360000, full: 449000, save: 89000},
     lifetime: {label: "Gói Trọn đời", dur: "Mở khóa vĩnh viễn", sale: 999000, full: 1199000, save: 200000}
   };
@@ -6645,7 +6682,7 @@ function skRefreshPwPlanPrices(){
      khác nhau) trong lúc đang tạo đơn thì lần sau bị bỏ qua; nút mua cũng
      bị disable + đổi chữ "Đang tạo đơn…" cho tới khi xong/lỗi. */
   var skCheckoutInFlight = false;
-  function skBuyBtn(pkg){ return document.getElementById(pkg === "lifetime" ? "pwBuyLifetime" : pkg === "month" ? "pwBuyMonth" : "pwBuyYear"); }
+  function skBuyBtn(pkg){ return document.getElementById(pkg === "lifetime" ? "pwBuyLifetime" : pkg === "6months" ? "pwBuy6Months" : pkg === "3months" ? "pwBuy3Months" : pkg === "month" ? "pwBuyMonth" : "pwBuyYear"); }
   function skSetBuyBusy(pkg, busy){
     var btn = skBuyBtn(pkg);
     if(!btn) return;
@@ -6657,7 +6694,7 @@ function skRefreshPwPlanPrices(){
      native → đang tạo đơn → đã Premium → chưa đăng nhập → chưa có email →
      đã có đơn chờ (mở lại, không tạo mới) → tạo đơn mới. */
   function skStartCheckout(pkg){
-    pkg = (pkg === "lifetime") ? "lifetime" : (pkg === "month") ? "month" : "year";
+    pkg = (pkg === "lifetime") ? "lifetime" : (pkg === "6months") ? "6months" : (pkg === "3months") ? "3months" : (pkg === "month") ? "month" : "year";
     if(skIsNativeApp()) return; /* GATE NATIVE: không tạo đơn trong app bọc */
     if(skCheckoutInFlight) return;
     if(isPremium()){
@@ -6813,12 +6850,22 @@ function skRefreshPwPlanPrices(){
   function skCheckoutInit(){
     var native = skIsNativeApp();
     var bm = document.getElementById("pwBuyMonth");
+    var b3 = document.getElementById("pwBuy3Months");
+    var b6 = document.getElementById("pwBuy6Months");
     var by = document.getElementById("pwBuyYear");
     var bl = document.getElementById("pwBuyLifetime");
     var guide = document.getElementById("pwGuide");
     if(bm){
       bm.hidden = native;
       if(!native) bm.addEventListener("click", function(){ skStartCheckout("month"); });
+    }
+    if(b3){
+      b3.hidden = native;
+      if(!native) b3.addEventListener("click", function(){ skStartCheckout("3months"); });
+    }
+    if(b6){
+      b6.hidden = native;
+      if(!native) b6.addEventListener("click", function(){ skStartCheckout("6months"); });
     }
     if(by){
       by.hidden = native;
@@ -21389,7 +21436,7 @@ function cjAccepts(q, formIdx, val){
   var admStudentsPage = 1; /* trang hiện tại (1-based) của danh sách học viên */
   var adminOverlay = document.getElementById("adminOverlay");
   function admMsg(t){ setTxt("admMsg", t); }
-  function admPlanLabel(pkg){ return pkg === "lifetime" ? "Trọn đời" : (pkg === "year" ? "Gói Năm" : (pkg === "month" ? "Gói Tháng" : "—")); }
+  function admPlanLabel(pkg){ return pkg === "lifetime" ? "Trọn đời" : (pkg === "year" ? "Gói Năm" : (pkg === "6months" ? "Gói 6 tháng" : (pkg === "3months" ? "Gói 3 tháng" : (pkg === "month" ? "Gói Tháng" : "—")))); }
   function admFmtDate(ms){
     if(!ms) return "—";
     try{ return new Date(ms).toLocaleDateString("vi-VN"); }catch(_){ return "—"; }
@@ -21641,18 +21688,20 @@ function cjAccepts(q, formIdx, val){
     });
   }
   function renderAdminStats(){
-    var ids = ["admUsers", "admPremYear", "admPremMonth", "admPremLife", "admRevenue", "admPending", "admOrdersTotal", "admPremActive", "admPerDayN", "admPerWeekN", "admPerMonthN"];
+    var ids = ["admUsers", "admPremYear", "admPremMonth", "admPrem3Months", "admPrem6Months", "admPremLife", "admRevenue", "admPending", "admOrdersTotal", "admPremActive", "admPerDayN", "admPerWeekN", "admPerMonthN"];
     if(!admLoaded){
       ids.forEach(function(id){ setTxt(id, "…"); });
       ["admPerDayR", "admPerWeekR", "admPerMonthR"].forEach(function(id){ setTxt(id, ""); });
       return;
     }
-    var y = 0, m = 0, l = 0;
+    var y = 0, m = 0, q3 = 0, q6 = 0, l = 0;
     admStudents.forEach(function(s){
       if(s.premium && premiumIsActive(s.premium)){
         if(s.premium.plan === "lifetime") l++;
         else if(s.premium.plan === "year") y++;
         else if(s.premium.plan === "month") m++;
+        else if(s.premium.plan === "3months") q3++;
+        else if(s.premium.plan === "6months") q6++;
       }
     });
     var rev = 0, pend = 0;
@@ -21665,8 +21714,10 @@ function cjAccepts(q, formIdx, val){
     else setTxt("admUsers", "…"); /* count() đang tải */
     setTxt("admPremYear", fmtN(y));
     setTxt("admPremMonth", fmtN(m));
+    setTxt("admPrem3Months", fmtN(q3));
+    setTxt("admPrem6Months", fmtN(q6));
     setTxt("admPremLife", fmtN(l));
-    setTxt("admPremActive", fmtN(y + m + l));
+    setTxt("admPremActive", fmtN(y + m + q3 + q6 + l));
     setTxt("admRevenue", fmtN(rev));
     setTxt("admPending", fmtN(pend));
     setTxt("admOrdersTotal", fmtN(admOrders.length));
@@ -21948,7 +21999,7 @@ function cjAccepts(q, formIdx, val){
     pageItems.forEach(function(s){
       var badge;
       if(s.premium && premiumIsActive(s.premium)){
-        badge = '<span class="badge">' + esc(s.premium.plan === "lifetime" ? "Trọn đời" : s.premium.plan === "year" ? "Gói Năm" : "Gói Tháng") + ((s.premium.plan === "year" || s.premium.plan === "month") && s.premium.until ? " · hết hạn " + esc(admFmtDate(premiumTsToMs(s.premium.until))) : "") + '</span>';
+        badge = '<span class="badge">' + esc(s.premium.plan === "lifetime" ? "Trọn đời" : s.premium.plan === "year" ? "Gói Năm" : s.premium.plan === "6months" ? "Gói 6 tháng" : s.premium.plan === "3months" ? "Gói 3 tháng" : "Gói Tháng") + ((s.premium.plan === "year" || s.premium.plan === "6months" || s.premium.plan === "3months" || s.premium.plan === "month") && s.premium.until ? " · hết hạn " + esc(admFmtDate(premiumTsToMs(s.premium.until))) : "") + '</span>';
       } else if(s.premium && s.premium.plan){
         badge = '<span class="badge blocked">Hết hạn</span>';
       } else {
@@ -22093,8 +22144,8 @@ function cjAccepts(q, formIdx, val){
     var uid = inp ? inp.value.trim() : "";
     var plan = sel ? sel.value : "year";
     if(!uid){ gmsg("Bạn chưa nhập UID học viên."); if(inp) inp.focus(); return; }
-    if(plan !== "month" && plan !== "year" && plan !== "lifetime"){ gmsg("Gói chưa hợp lệ."); return; }
-    if(!confirm("Cấp " + (plan === "lifetime" ? "Gói Trọn đời" : plan === "month" ? "Gói Tháng (1 tháng)" : "Gói Năm (12 tháng)") + " cho UID " + uid + "?\nPremium cũ của tài khoản này (nếu có) sẽ bị thay thế.")) return;
+    if(plan !== "month" && plan !== "3months" && plan !== "6months" && plan !== "year" && plan !== "lifetime"){ gmsg("Gói chưa hợp lệ."); return; }
+    if(!confirm("Cấp " + (plan === "lifetime" ? "Gói Trọn đời" : plan === "month" ? "Gói Tháng (1 tháng)" : plan === "3months" ? "Gói 3 tháng (3 tháng)" : plan === "6months" ? "Gói 6 tháng (6 tháng)" : "Gói Năm (12 tháng)") + " cho UID " + uid + "?\nPremium cũ của tài khoản này (nếu có) sẽ bị thay thế.")) return;
     var db = admDb();
     if(!db){ gmsg("Chưa kết nối được máy chủ — kiểm tra mạng rồi thử lại."); return; }
     gmsg("Đang cấp Premium…");
@@ -22105,6 +22156,14 @@ function cjAccepts(q, formIdx, val){
       var d = now.toDate();
       d.setMonth(d.getMonth() + 1);
       until = firebase.firestore.Timestamp.fromDate(d);
+    } else if(plan === "3months"){
+      var d = now.toDate();
+      d.setMonth(d.getMonth() + 3);
+      until = firebase.firestore.Timestamp.fromDate(d);
+    } else if(plan === "6months"){
+      var d = now.toDate();
+      d.setMonth(d.getMonth() + 6);
+      until = firebase.firestore.Timestamp.fromDate(d);
     } else if(plan === "year"){
       var d = now.toDate();
       d.setMonth(d.getMonth() + 12);
@@ -22112,7 +22171,7 @@ function cjAccepts(q, formIdx, val){
     }
     db.collection("kanji_progress").doc(uid).set({premium: {plan: plan, since: now, until: until}}, {merge: true}).then(function(){
       if(btn) btn.disabled = false;
-      gmsg("Đã cấp " + (plan === "lifetime" ? "Gói Trọn đời" : plan === "month" ? "Gói Tháng" : "Gói Năm") + " cho " + uid + ".");
+      gmsg("Đã cấp " + (plan === "lifetime" ? "Gói Trọn đời" : plan === "month" ? "Gói Tháng" : plan === "3months" ? "Gói 3 tháng" : plan === "6months" ? "Gói 6 tháng" : "Gói Năm") + " cho " + uid + ".");
       admMsg("Đã cấp Premium — đang tải lại dữ liệu…");
       admLoadDashboard();
     }).catch(function(err){
@@ -26504,8 +26563,8 @@ function cjAccepts(q, formIdx, val){
       answer:"Chào bạn học! Nếu mới bắt đầu, đi theo đúng 3 bước này:\n\n1. Khai trình độ: ở Home, khung “Nhiệm vụ hôm nay” → bấm “Khai trình độ” → chọn “Chưa biết” (hoặc cấp bạn đã đạt). App sẽ soạn lộ trình 30 ngày theo cấp đang học cho chặng của bạn: mỗi tuần theo nhịp Kanji → Từ vựng → Ngữ pháp → Nghe → Đọc hiểu → Ôn tập → Thi thử, ngày 29 là Tổng ôn, ngày 30 là Thi thử tổng kết — học xong ngày nào thì đánh dấu đã xong để mở khóa ngày tiếp theo.\n2. Làm Nhiệm vụ hôm nay: 5 việc nhỏ mỗi ngày (học kanji, quiz nhanh, ôn thẻ, thi thử và 1 việc luân phiên theo ngày) — làm xong là cộng EXP và giữ streak.\n3. Bấm nút đỏ “Tiếp tục luyện tập” ở Home để học tiếp đúng bài đang dở.\n\nChưa biết chữ nào? Bắt đầu bằng “Bảng kana” ở hàng tiện ích đầu Home — thuộc Hiragana/Katakana trước rồi hãy vào Kanji.",
       actions:[{label:"Khai trình độ ngay", action:"path"},{label:"Mở Bảng kana", action:"kana"},{label:"Về Home", action:"home"}] },
     { id:"premium", label:"Gói miễn phí có gì? Premium là gì?",
-      keywords:["goi mien phi","mien phi","premium","goi tra phi","nang cap","mua goi","gia goi","xem thu","goi nam","goi tron doi"],
-      answer:"Gói miễn phí gồm toàn bộ nội dung N5–N4 ở mọi mục, 1 video Shadowing đầu tiên mỗi mục (xem trọn vẹn) và 1 video tự tạo bằng cách dán link YouTube; các video Shadowing còn lại chỉ xem thử 30 giây rồi app mời nâng cấp.\n\nGói Premium mở toàn bộ nội dung N3–N1, xem trọn vẹn mọi video Shadowing và tạo video không giới hạn. Tra cứu lẻ từng chữ kanji (vẽ, tìm kiếm) miễn phí ở mọi cấp. Ôn thi Tokutei xây dựng chỉ có ở Gói Năm và Gói Trọn đời (không có ở Gói Tháng): Gói Tháng 59.000đ (giá gốc 69.000đ, dùng 1 tháng), Gói Năm 360.000đ (giá gốc 449.000đ, dùng 12 tháng), Gói Trọn đời 999.000đ (giá gốc 1.199.000đ, dùng vĩnh viễn). Giá giảm đến 06/12/2026.\n\nCách mua: mở trình duyệt Chrome trên điện thoại, đăng nhập tài khoản SoraKanji tại sorakanji.com, chọn gói và thanh toán bằng VND. Premium mở sau khi chuyển khoản thành công — thường trong vài phút, tối đa 24 giờ.",
+      keywords:["goi mien phi","mien phi","premium","goi tra phi","nang cap","mua goi","gia goi","xem thu","goi nam","goi tron doi","goi 3 thang","goi 6 thang","179","299"],
+      answer:"Gói miễn phí gồm toàn bộ nội dung N5–N4 ở mọi mục, 1 video Shadowing đầu tiên mỗi mục (xem trọn vẹn) và 1 video tự tạo bằng cách dán link YouTube; các video Shadowing còn lại chỉ xem thử 30 giây rồi app mời nâng cấp.\n\nGói Premium mở toàn bộ nội dung N3–N1, xem trọn vẹn mọi video Shadowing và tạo video không giới hạn. Tra cứu lẻ từng chữ kanji (vẽ, tìm kiếm) miễn phí ở mọi cấp. Ôn thi Tokutei xây dựng chỉ có ở Gói Năm và Gói Trọn đời (không có ở Gói Tháng, Gói 3 tháng, Gói 6 tháng): Gói Tháng 69.000đ (dùng 1 tháng), Gói 3 tháng 179.000đ (dùng 3 tháng), Gói 6 tháng 299.000đ (dùng 6 tháng), Gói Năm 449.000đ (dùng 12 tháng), Gói Trọn đời 1.199.000đ (dùng vĩnh viễn).\n\nCách mua: mở trình duyệt Chrome trên điện thoại, đăng nhập tài khoản SoraKanji tại sorakanji.com, chọn gói và thanh toán bằng VND. Premium mở sau khi chuyển khoản thành công — thường trong vài phút, tối đa 24 giờ.",
       actions:[] }
   ];
   var FALLBACK = {
