@@ -12775,7 +12775,7 @@ function pkgCardHTML(pkg, sale){
       "<li>Đề thi JLPT N3–N1 Test 1–9, chấm /180</li>" +
       "<li>Luyện nghe + video Shadowing</li>" +
       "<li>Đọc hiểu N3–N1</li>" +
-      ((pkg === "3months" || pkg === "6months") ? "" : "<li>Tokutei xây dựng 730 câu</li>") +
+      ((pkg === "year") ? "<li>Tokutei xây dựng 730 câu</li>" : "") +
       "<li>Đồng bộ web và app điện thoại</li></ul>";
   } else {
     h += "<ul><li>Tất cả tính năng của Gói Năm</li>" +
@@ -12830,7 +12830,7 @@ function upgradeCompareHTML(){
     row("Luyện đề JLPT Test 1–9 × 5 cấp", tick, tick, tick, tick, tick) +
     row("Luyện nghe + video Shadowing", tick, tick, tick, tick, tick) +
     row("Đọc hiểu N3–N1", tick, tick, tick, tick, tick) +
-    row("Tokutei xây dựng 730 câu", tick, '<span class="cmp-val">—</span>', '<span class="cmp-val">—</span>', tick, tick) +
+    row("Tokutei xây dựng 730 câu", '<span class="cmp-val">—</span>', '<span class="cmp-val">—</span>', '<span class="cmp-val">—</span>', tick, tick) +
     row("Trợ từ, Cách chia thể, Trọng âm, Chuyển âm", tick, tick, tick, tick, tick) +
     row("Flashcard (5 câu ví dụ mỗi từ)", tick, tick, tick, tick, tick) +
     row("Lộ trình học 30 ngày", tick, tick, tick, tick, tick) +
@@ -13543,9 +13543,9 @@ function renderTermsPage(){
     "<h2>3. Gói miễn phí và gói trả phí</h2>" +
     "<ul>" +
     "<li><b>Miễn phí:</b> toàn bộ nội dung cấp độ N5–N4 ở mọi mục, cùng 1 video song ngữ đầu tiên mỗi mục xem full (5 video) và xem thử 30 giây các video còn lại.</li>" +
-    "<li><b>Gói Tháng:</b> mở toàn bộ nội dung N3–N1 trong 1 tháng kể từ ngày kích hoạt.</li>" +
-    "<li><b>Gói 3 tháng:</b> mở toàn bộ nội dung N3–N1 trong 3 tháng kể từ ngày kích hoạt.</li>" +
-    "<li><b>Gói 6 tháng:</b> mở toàn bộ nội dung N3–N1 trong 6 tháng kể từ ngày kích hoạt.</li>" +
+    "<li><b>Gói Tháng:</b> mở toàn bộ nội dung N3–N1 trong 1 tháng kể từ ngày kích hoạt (không bao gồm mục Tokutei xây dựng — chỉ gói Năm và Trọn đời mới mở được).</li>" +
+    "<li><b>Gói 3 tháng:</b> mở toàn bộ nội dung N3–N1 trong 3 tháng kể từ ngày kích hoạt (không bao gồm mục Tokutei xây dựng — chỉ gói Năm và Trọn đời mới mở được).</li>" +
+    "<li><b>Gói 6 tháng:</b> mở toàn bộ nội dung N3–N1 trong 6 tháng kể từ ngày kích hoạt (không bao gồm mục Tokutei xây dựng — chỉ gói Năm và Trọn đời mới mở được).</li>" +
     "<li><b>Gói Năm:</b> mở toàn bộ nội dung N3–N1 trong 12 tháng kể từ ngày kích hoạt.</li>" +
     "<li><b>Gói Trọn đời:</b> mở toàn bộ nội dung N3–N1 không giới hạn thời gian.</li>" +
     "</ul>" +
