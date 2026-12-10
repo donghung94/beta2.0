@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Đấu từ vựng — SoraKanji</title>
-<!-- SORA_BATTLE_V2 -->
+<!-- SORA_BATTLE_V3 -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&family=Noto+Sans+JP:wght@500;700&display=swap" rel="stylesheet">
 <style>
@@ -59,15 +59,28 @@
   .opt.correct{ border-color:var(--good); background:#e5f7ec; }
   .opt.wrong{ border-color:var(--verm); background:#fdecec; }
   .opt:disabled{ cursor:default; opacity:.92; }
-  /* Bottom HP bar */
-  .hpbar{ display:flex; align-items:flex-end; gap:10px; margin-top:12px; }
-  .hpside{ flex:1; }
-  .hpside .lab{ display:flex; justify-content:space-between; font:700 12.5px "Be Vietnam Pro",sans-serif; margin-bottom:4px; }
-  .hp{ height:15px; background:#e9e4d4; border-radius:99px; overflow:hidden; border:1px solid #d5cfbd; }
-  .hp i{ display:block; height:100%; transition:width .35s ease; }
-  #hpP i{ background:linear-gradient(90deg,#2e9e5b,#57c172); } #hpE i{ background:linear-gradient(90deg,#d8544f,#b02a30); }
-  .clock{ text-align:center; font:800 16px "Be Vietnam Pro",sans-serif; min-width:58px; padding-bottom:1px; }
-  .clock small{ display:block; font:600 10px "Be Vietnam Pro",sans-serif; color:var(--ink2); letter-spacing:.5px; }
+  /* Top fighting HUD: avatar + name + HP bars draining toward the centre,
+     match clock in the middle. Ghost chip = pale bar that drains slowly. */
+  .hud{ display:flex; align-items:center; gap:8px; margin-top:10px; }
+  .hudside{ flex:1; display:flex; align-items:center; gap:7px; min-width:0; }
+  .hudside.right{ flex-direction:row; }
+  .hudmain{ flex:1; min-width:0; }
+  .avatar{ flex:0 0 auto; width:42px; height:42px; border-radius:50%; background:#0b1026; border:2px solid #39406b; display:flex; align-items:center; justify-content:center; overflow:hidden; }
+  .avatar svg{ width:36px; height:36px; display:block; }
+  .hudname{ display:flex; justify-content:space-between; align-items:baseline; gap:6px; font:800 13px "Be Vietnam Pro",sans-serif; margin-bottom:3px; }
+  .hudname .nm{ white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .hudside.right .hudname{ flex-direction:row-reverse; text-align:right; }
+  .hudname .hv{ font-size:12px; color:var(--ink2); flex:0 0 auto; }
+  .hp{ position:relative; height:15px; background:#e9e4d4; border-radius:99px; overflow:hidden; border:1px solid #d5cfbd; }
+  .hp i{ position:absolute; top:0; height:100%; border-radius:99px; }
+  .hp i.ghost{ background:#ffe9a8; transition:width .95s ease .28s; }
+  .hp i.fill{ transition:width .18s ease; }
+  .hud.snap .hp i{ transition:none !important; }
+  #hpP i{ right:0; } #hpE i{ left:0; }
+  #hpP i.fill{ background:linear-gradient(90deg,#57c172,#2e9e5b); }
+  #hpE i.fill{ background:linear-gradient(90deg,#b02a30,#d8544f); }
+  .clock{ text-align:center; font:800 16px "Be Vietnam Pro",sans-serif; min-width:52px; }
+  .clock small{ display:block; font:600 9.5px "Be Vietnam Pro",sans-serif; color:var(--ink2); letter-spacing:.5px; }
   /* Result */
   #resultScreen{ display:none; margin-top:20px; text-align:center; }
   #resultScreen.on{ display:block; }
@@ -85,7 +98,9 @@
   @media (max-width:480px){
     h1{ font-size:16.5px; } .hbtn{ padding:7px 9px; font-size:13px; }
     .qword{ font-size:29px; } .opt{ font-size:15.5px; padding:12px 7px; }
-    .arena{ min-height:160px; max-height:250px; }
+    .arena{ min-height:148px; max-height:250px; }
+    .avatar{ width:36px; height:36px; } .avatar svg{ width:31px; height:31px; }
+    .hudname{ font-size:12px; } .clock{ min-width:46px; font-size:14.5px; }
   }
 </style>
 </head>
@@ -113,6 +128,23 @@
   </section>
 
   <section id="gameScreen">
+    <div class="hud" id="hudTop">
+      <div class="hudside left">
+        <div class="avatar" aria-hidden="true"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="19" r="10.5" fill="none" stroke="#f4f6ff" stroke-width="3.4"/><path d="M13 31 Q24 38 35 31 L33 40 Q24 45 15 40 Z" fill="#ff2e44"/><path d="M15 35 Q6 38 3 44" fill="none" stroke="#ff2e44" stroke-width="4" stroke-linecap="round"/></svg></div>
+        <div class="hudmain">
+          <div class="hudname"><span class="nm" id="hudNameP">Bạn</span><span class="hv" id="hpPv">100</span></div>
+          <div class="hp" id="hpP"><i class="ghost" style="width:100%"></i><i class="fill" style="width:100%"></i></div>
+        </div>
+      </div>
+      <div class="clock"><span id="clock">0:00</span><small>THỜI GIAN</small></div>
+      <div class="hudside right">
+        <div class="hudmain">
+          <div class="hudname"><span class="nm" id="hudNameE">Đối thủ</span><span class="hv" id="hpEv">100</span></div>
+          <div class="hp" id="hpE"><i class="ghost" style="width:100%"></i><i class="fill" style="width:100%"></i></div>
+        </div>
+        <div class="avatar" aria-hidden="true"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M16 13 Q10 6 9 2 M32 13 Q38 6 39 2" fill="none" stroke="#ff4d4d" stroke-width="3.6" stroke-linecap="round"/><circle cx="24" cy="23" r="11" fill="none" stroke="#ff4d4d" stroke-width="3.4"/><circle cx="20" cy="22" r="1.8" fill="#ffb3b3"/><circle cx="28" cy="22" r="1.8" fill="#ffb3b3"/><path d="M19 30 L22 26 L25 30 L28 26 L30 30" fill="none" stroke="#ffb3b3" stroke-width="2.2" stroke-linejoin="round"/></svg></div>
+      </div>
+    </div>
     <div class="arena" id="arena">
       <canvas id="stage"></canvas>
       <div class="comboTag" id="comboTag">COMBO ×2</div>
@@ -126,11 +158,6 @@
       <div class="opts" id="opts"></div>
     </div>
 
-    <div class="hpbar">
-      <div class="hpside"><div class="lab"><span>BẠN</span><span id="hpPv">100</span></div><div class="hp" id="hpP"><i style="width:100%"></i></div></div>
-      <div class="clock"><span id="clock">0:00</span><small>THỜI GIAN</small></div>
-      <div class="hpside"><div class="lab"><span id="hpEv">100</span><span>ĐỐI THỦ</span></div><div class="hp" id="hpE"><i style="width:100%"></i></div></div>
-    </div>
   </section>
 
   <section id="resultScreen">
@@ -436,6 +463,11 @@ function bootFirebaseSync(){
     if(!(firebase.apps && firebase.apps.length)) firebase.initializeApp(SK_FB_CONFIG);
     if(window.SKCrypto && window.SKCrypto.setKeyFetcher) window.SKCrypto.setKeyFetcher(skDataKeyFetchFn);
     firebase.auth().onAuthStateChanged(function(user){
+      if(user && user.displayName && String(user.displayName).trim()){
+        playerName = String(user.displayName).trim();
+        var hn = document.getElementById("hudNameP");
+        if(hn) hn.textContent = playerName;
+      }
       if(!user) return;
       try{
         firebase.firestore().collection("kanji_progress").doc(user.uid).get().then(function(snap){
@@ -471,6 +503,7 @@ function refreshLoadMsg(){
 var stageCv = null, stageCtx = null, SW = 0, SH = 0, stageRAF = null;
 var animT = 0, stageLastTs = 0, freezeLeft = 0, shakeAmp = 0;
 var sparks = [], dmgNums = [], kanjiFx = null;
+var bolts = [], shurikens = [], enemyMoveCount = 0, qShownAt = 0;
 var STARS = [];
 (function(){ var seed = 42; function rnd(){ seed = (seed * 16807) % 2147483647; return seed / 2147483647; } for(var i = 0; i < 70; i++) STARS.push({ x: rnd(), y: rnd() * 0.55, r: rnd() * 1.3 + 0.4, p: rnd() * 6.28 }); })();
 function mkFighter(dir, color, glow, isPlayer){
@@ -493,8 +526,9 @@ function resizeStage(){
   PF.baseX = SW * 0.20; EF.baseX = SW * 0.80;
 }
 function resetStageFighters(){
-  [PF, EF].forEach(function(f){ f.mode = "idle"; f.xOff = 0; f.pending = null; f.impactDone = true; });
+  [PF, EF].forEach(function(f){ f.mode = "idle"; f.xOff = 0; f.pending = null; f.impactDone = true; f.move = "normal"; });
   sparks = []; dmgNums = []; kanjiFx = null; freezeLeft = 0; shakeAmp = 0;
+  bolts = []; shurikens = []; enemyMoveCount = 0;
 }
 function startStage(){
   if(!stageCv){
@@ -512,11 +546,46 @@ function stopStage(){
   if(stageRAF){ cancelAnimationFrame(stageRAF); stageRAF = null; }
 }
 if(window.addEventListener) window.addEventListener("resize", function(){ if(stageRAF) resizeStage(); });
-function stageAttack(atk, vic, dmgTxt, dmgColor, strong, kanji){
+/* ---- Move set (visual only; damage/timing/rules unchanged) ----
+   Priority: finisher > combo-8 whirlwind > combo-5 clone > fast flash. */
+function choosePlayerMove(comboAfter, answerMs, hpEAfter){
+  if(hpEAfter <= 0) return "finisher";
+  if(comboAfter > 0 && comboAfter % 8 === 0) return "whirl";
+  if(comboAfter > 0 && comboAfter % 5 === 0) return "clone";
+  if(answerMs < 2000) return "flash";
+  return "normal";
+}
+function moveKanjiFor(move, combo){
+  if(move === "flash") return "\u9583";
+  if(move === "clone") return "\u5f71";
+  if(move === "whirl") return "\u65cb\u98a8\u65ac";
+  if(move === "finisher") return "\u4e00\u9583";
+  return comboKanjiFor(combo);
+}
+/* Enemy varies its attack from N3 up: slash -> diving slash -> shuriken. */
+function chooseEnemyMove(level, n){
+  if(level === "N3" || level === "N2" || level === "N1")
+    return ["normal", "dive", "shuriken"][((n % 3) + 3) % 3];
+  return "normal";
+}
+var IMPACT_P = { normal: 0.40, clone: 0.40, flash: 0.45, whirl: 0.50, finisher: 0.50, dive: 0.48, shuriken: 0.42 };
+function stageAttack(atk, vic, dmgTxt, dmgColor, strong, kanji, move){
   atk.mode = "attack"; atk.t0 = animT; atk.impactDone = false;
   atk.atkStrong = !!strong;
+  atk.move = move || "normal";
+  atk.boltDone = false; atk.shurikenDone = false;
   atk.dashTo = vic.baseX - atk.baseX - atk.dir * 62 * figS();
-  atk.pending = { vic: vic, dmg: dmgTxt, color: dmgColor, strong: !!strong, kanji: kanji || null };
+  atk.pending = { vic: vic, dmg: dmgTxt, color: dmgColor, strong: !!strong, kanji: kanji || null, move: atk.move };
+}
+function spawnBolt(x1, y1, x2, y2){
+  var pts = [[x1, y1]], n = 7;
+  for(var i = 1; i < n; i++){
+    var t = i / n;
+    pts.push([x1 + (x2 - x1) * t + (Math.random() - 0.5) * 26,
+              y1 + (y2 - y1) * t + (Math.random() - 0.5) * 30]);
+  }
+  pts.push([x2, y2]);
+  bolts.push({ pts: pts, born: performance.now() });
 }
 function comboKanjiFor(combo){
   if(combo >= 6) return "覇";
@@ -529,9 +598,10 @@ function doImpact(atk){
   var p = atk.pending; if(!p) return;
   var vic = p.vic;
   vic.mode = "hit"; vic.t0 = animT;
-  freezeLeft = p.strong ? 0.09 : 0.075;         /* hit-stop ~75–90ms */
-  shakeAmp = p.strong ? 9 : 6;
-  spawnSparks(vic, p.strong);
+  var special = p.move && p.move !== "normal";
+  freezeLeft = p.move === "finisher" ? 0.14 : (p.strong || special) ? 0.09 : 0.075;
+  shakeAmp = p.move === "finisher" ? 13 : (p.strong || special) ? 9 : 6;
+  spawnSparks(vic, p.strong || special);
   dmgNums.push({ x: vic.curX, y: vic.chestY - 34 * figS(), txt: p.dmg, color: p.color, born: performance.now() });
   if(p.kanji) kanjiFx = { ch: p.kanji, born: performance.now() };
   atk.pending = null;
@@ -567,15 +637,92 @@ function fighterPose(f){
   var s = figS();
   if(f.mode === "attack"){
     var p = (animT - f.t0) / 0.8;
-    if(p >= 1){ f.mode = "idle"; return { pose: POSE_IDLE, xOff: 0 }; }
-    if(p >= 0.40 && !f.impactDone){ f.impactDone = true; doImpact(f); }
+    if(p >= 1){ f.mode = "idle"; f.move = "normal"; return { pose: POSE_IDLE, xOff: 0 }; }
+    var impactP = IMPACT_P[f.move] || 0.40;
+    if(p >= impactP && !f.impactDone){ f.impactDone = true; doImpact(f); }
     var dashTarget = f.dashTo || 0;
-    var pose, xOff;
+    var pose, xOff, yOff = 0, rot = 0, alpha = 1, flip = 1;
+    var mv = f.move || "normal";
+    if(mv === "flash"){
+      /* vanish in a lightning bolt, reappear BEHIND the enemy, slash, return */
+      var behind = dashTarget + f.dir * 124 * s;
+      if(p < 0.14){ var k = easeOut(p / 0.14); pose = mixPose(POSE_IDLE, POSE_WINDUP, k);
+        xOff = -f.dir * 7 * s * k; alpha = 1 - k * 0.9; }
+      else if(p < 0.30){ pose = POSE_WINDUP; xOff = behind; flip = -1; alpha = 0;
+        if(!f.boltDone){ f.boltDone = true;
+          spawnBolt(f.baseX, groundY() - 78 * s, f.baseX + behind, groundY() - 78 * s); } }
+      else if(p < 0.52){ var k3 = easeInOut((p - 0.30) / 0.22); pose = mixPose(POSE_WINDUP, POSE_SLASH, k3);
+        xOff = behind; flip = -1; alpha = Math.min(1, (p - 0.30) / 0.05); }
+      else if(p < 0.66){ pose = POSE_SLASH; xOff = behind; flip = -1;
+        alpha = 1 - easeOut((p - 0.52) / 0.14) * 0.95;
+        if(p >= 0.60 && f.boltDone === true){ f.boltDone = 2;
+          spawnBolt(f.baseX + behind, groundY() - 78 * s, f.baseX, groundY() - 78 * s); } }
+      else { var k4 = (p - 0.66) / 0.34; pose = mixPose(POSE_SLASH, POSE_IDLE, k4);
+        xOff = 0; alpha = Math.min(1, k4 / 0.25); }
+      return { pose: pose, xOff: xOff, yOff: yOff, rot: rot, alpha: alpha, flip: flip,
+               slashP: (p >= 0.30 && p < 0.60) ? (p - 0.30) / 0.22 : -1, strong: true };
+    }
+    if(mv === "whirl"){
+      /* leap + spinning sword vortex sweeping across */
+      if(p < 0.16){ var kw = easeOut(p / 0.16); pose = mixPose(POSE_IDLE, POSE_WINDUP, kw);
+        xOff = -f.dir * 9 * s * kw; }
+      else if(p < 0.62){ var k2 = easeInOut((p - 0.16) / 0.46);
+        pose = mixPose(POSE_WINDUP, POSE_SLASH, Math.min(1, k2 * 1.6));
+        xOff = lerp(-f.dir * 9 * s, dashTarget, k2);
+        yOff = -Math.sin(Math.PI * k2) * 96 * s;
+        rot = f.dir * k2 * Math.PI * 4; }
+      else { var k5 = (p - 0.62) / 0.38; pose = mixPose(POSE_SLASH, POSE_IDLE, k5);
+        xOff = lerp(dashTarget, 0, easeOut(k5)); }
+      return { pose: pose, xOff: xOff, yOff: yOff, rot: rot, alpha: alpha, flip: flip,
+               slashP: (p >= 0.20 && p < 0.66) ? (p - 0.20) / 0.42 : -1, strong: true, whirl: p >= 0.16 && p < 0.66 };
+    }
+    if(mv === "finisher"){
+      /* slow held windup, then one decisive cut */
+      if(p < 0.34){ var kf = easeOut(p / 0.34); pose = mixPose(POSE_IDLE, POSE_WINDUP, kf);
+        xOff = -f.dir * 13 * s * kf; yOff = -6 * s * kf; }
+      else if(p < 0.50){ var k6 = easeInOut((p - 0.34) / 0.16);
+        pose = mixPose(POSE_WINDUP, POSE_SLASH, k6);
+        xOff = lerp(-f.dir * 13 * s, dashTarget, k6); }
+      else { var k7 = (p - 0.50) / 0.50; pose = mixPose(POSE_SLASH, POSE_IDLE, easeOut(k7));
+        xOff = lerp(dashTarget, dashTarget * 0.35, easeOut(k7)); }
+      return { pose: pose, xOff: xOff, yOff: yOff, rot: rot, alpha: alpha, flip: flip,
+               slashP: (p >= 0.34 && p < 0.62) ? (p - 0.34) / 0.16 : -1, strong: true, finisher: p < 0.62 };
+    }
+    if(mv === "dive"){
+      /* enemy leaps high and dives down onto the player */
+      if(p < 0.18){ var kd = easeOut(p / 0.18); pose = mixPose(POSE_IDLE, POSE_WINDUP, kd);
+        xOff = -f.dir * 8 * s * kd; yOff = -26 * s * kd; }
+      else if(p < 0.48){ var k8 = easeInOut((p - 0.18) / 0.30);
+        pose = mixPose(POSE_WINDUP, POSE_SLASH, k8);
+        xOff = lerp(-f.dir * 8 * s, dashTarget, k8);
+        yOff = -26 * s - Math.sin(Math.PI * Math.min(1, k8 * 1.15)) * 105 * s + k8 * k8 * 26 * s;
+        rot = -f.dir * 0.5 * Math.sin(Math.PI * k8); }
+      else { var k9 = (p - 0.48) / 0.52; pose = mixPose(POSE_SLASH, POSE_IDLE, k9);
+        xOff = lerp(dashTarget, 0, easeOut(k9)); }
+      return { pose: pose, xOff: xOff, yOff: yOff, rot: rot, alpha: alpha, flip: flip,
+               slashP: (p >= 0.30 && p < 0.58) ? (p - 0.30) / 0.18 : -1, strong: true };
+    }
+    if(mv === "shuriken"){
+      /* enemy stays put and throws a spinning shuriken */
+      if(p < 0.16){ var ks = easeOut(p / 0.16); pose = mixPose(POSE_IDLE, POSE_WINDUP, ks);
+        xOff = -f.dir * 7 * s * ks; }
+      else if(p < 0.34){ var k10 = easeInOut((p - 0.16) / 0.18);
+        pose = mixPose(POSE_WINDUP, POSE_SLASH, k10); xOff = -f.dir * 7 * s * (1 - k10);
+        if(p >= 0.24 && !f.shurikenDone){ f.shurikenDone = true;
+          var vic = f.pending ? f.pending.vic : PF;
+          shurikens.push({ x: f.baseX + f.dir * 34 * s, y: groundY() - 86 * s,
+            tx: vic.baseX, ty: groundY() - 80 * s, t: 0, dur: 0.144, rot: 0 }); } }
+      else { var k11 = (p - 0.34) / 0.66; pose = mixPose(POSE_SLASH, POSE_IDLE, k11); xOff = 0; }
+      return { pose: pose, xOff: xOff, yOff: yOff, rot: rot, alpha: alpha, flip: flip,
+               slashP: -1, strong: false };
+    }
+    /* normal + clone: original dash slash */
     if(p < 0.16){ var k = easeOut(p / 0.16); pose = mixPose(POSE_IDLE, POSE_WINDUP, k); xOff = -f.dir * 9 * s * k; }
     else if(p < 0.36){ var k2 = easeInOut((p - 0.16) / 0.20); pose = POSE_WINDUP; xOff = lerp(-f.dir * 9 * s, dashTarget, k2); }
     else if(p < 0.52){ var k3 = easeInOut((p - 0.36) / 0.16); pose = mixPose(POSE_WINDUP, POSE_SLASH, k3); xOff = dashTarget; }
     else { var k4 = (p - 0.52) / 0.48; pose = mixPose(POSE_SLASH, POSE_IDLE, k4); xOff = lerp(dashTarget, 0, easeOut(k4)); }
-    return { pose: pose, xOff: xOff, slashP: (p >= 0.36 && p < 0.60) ? (p - 0.36) / 0.16 : -1, strong: !!f.atkStrong };
+    return { pose: pose, xOff: xOff, yOff: 0, rot: 0, alpha: 1, flip: 1,
+             slashP: (p >= 0.36 && p < 0.60) ? (p - 0.36) / 0.16 : -1, strong: !!f.atkStrong };
   }
   if(f.mode === "hit"){
     var hp = (animT - f.t0) / 0.45;
@@ -586,6 +733,14 @@ function fighterPose(f){
   if(f.mode === "win") return { pose: POSE_REST, xOff: 0 };
   if(f.mode === "fallen") return { pose: POSE_IDLE, xOff: 0 };
   return { pose: POSE_IDLE, xOff: 0 };
+}
+function rageLevel(){
+  /* player HP below 30: 0..1, deeper red the lower the HP (one-way per match) */
+  if(typeof state === "undefined" || !state) return 0;
+  return state.hpP < 30 ? Math.min(1, (30 - state.hpP) / 30) : 0;
+}
+function lerpColor(c1, c2, t){
+  return "rgb(" + Math.round(lerp(c1[0], c2[0], t)) + "," + Math.round(lerp(c1[1], c2[1], t)) + "," + Math.round(lerp(c1[2], c2[2], t)) + ")";
 }
 function drawBackground(){
   var g = stageCtx.createLinearGradient(0, 0, 0, SH);
@@ -601,9 +756,11 @@ function drawBackground(){
   var gy = groundY(), ts = Math.min(1.25, SH / 240);
   /* moon */
   var mx = SW * 0.64, my = SH * 0.30, mr = 30 * ts;
+  var rage = rageLevel();
   stageCtx.save();
-  stageCtx.shadowColor = "rgba(245,238,218,.85)"; stageCtx.shadowBlur = 34;
-  stageCtx.fillStyle = "#f5eeda";
+  stageCtx.shadowColor = rage > 0 ? "rgba(255,60,45,.9)" : "rgba(245,238,218,.85)";
+  stageCtx.shadowBlur = 34 + rage * 30;
+  stageCtx.fillStyle = lerpColor([245, 238, 218], [255, 59, 48], rage);
   stageCtx.beginPath(); stageCtx.arc(mx, my, mr, 0, 6.29); stageCtx.fill();
   stageCtx.restore();
   stageCtx.fillStyle = "rgba(214,203,175,.5)";
@@ -640,18 +797,42 @@ function drawFighter(f, poseInfo){
   if(f.mode === "fallen"){ fallP = easeOut(Math.min(1, (animT - f.t0) / 0.6)); }
   /* drift toward centre while falling so the body stays inside the stage */
   var x = f.baseX + poseInfo.xOff + (fallP > 0 ? f.dir * fallP * 46 * s : 0);
-  f.curX = x;
+  if(!f.ghost) f.curX = x;
+  var yOff = poseInfo.yOff || 0;
   var bob = f.mode === "idle" ? Math.sin(animT * 2.4 + f.phase) * 2.2 * s : 0;
   ctx.save();
-  /* soft shadow on the ground */
+  if(poseInfo.alpha != null) ctx.globalAlpha = poseInfo.alpha;
+  /* soft shadow on the ground (shrinks while airborne) */
   ctx.fillStyle = "rgba(0,0,0,.45)";
-  ctx.beginPath(); ctx.ellipse(x, gy + 7, 34 * s, 6 * s, 0, 0, 6.29); ctx.fill();
-  ctx.translate(x, gy);
-  ctx.scale(f.dir, 1);
+  var shScale = Math.max(0.45, 1 + yOff / (160 * s));
+  ctx.beginPath(); ctx.ellipse(x, gy + 7, 34 * s * shScale, 6 * s * shScale, 0, 0, 6.29); ctx.fill();
+  var rage = f.isPlayer && !f.ghost ? rageLevel() : 0;
+  if(rage > 0){
+    /* rage aura: flickering red halo + rising embers behind the player */
+    ctx.save();
+    var flick = 0.75 + 0.25 * Math.sin(animT * 17 + f.phase);
+    var ag = ctx.createRadialGradient(x, gy - 62 * s, 6, x, gy - 62 * s, 74 * s);
+    ag.addColorStop(0, "rgba(255,70,40," + (0.34 * rage * flick) + ")");
+    ag.addColorStop(1, "rgba(255,70,40,0)");
+    ctx.fillStyle = ag;
+    ctx.beginPath(); ctx.arc(x, gy - 62 * s, 74 * s, 0, 6.29); ctx.fill();
+    ctx.strokeStyle = "rgba(255,120,60," + (0.8 * rage) + ")";
+    ctx.lineWidth = 2.4 * s; ctx.lineCap = "round";
+    for(var ei = 0; ei < 5; ei++){
+      var ex = x + Math.sin(animT * 3.1 + ei * 1.7) * 30 * s;
+      var ey = gy - ((animT * 55 + ei * 23) % 95) * s;
+      ctx.beginPath(); ctx.moveTo(ex, ey); ctx.lineTo(ex, ey - 7 * s); ctx.stroke();
+    }
+    ctx.restore();
+  }
+  ctx.translate(x, gy + yOff);
+  ctx.scale(f.dir * (poseInfo.flip || 1), 1);
+  if(poseInfo.rot){ ctx.translate(0, -55 * s); ctx.rotate(poseInfo.rot); ctx.translate(0, 55 * s); }
   if(fallP > 0) ctx.rotate(-1.42 * fallP);
   ctx.lineCap = "round"; ctx.lineJoin = "round";
   ctx.strokeStyle = f.color; ctx.fillStyle = f.color;
-  ctx.shadowColor = f.glow; ctx.shadowBlur = 9;
+  ctx.shadowColor = rage > 0 ? "rgba(255,90,50,.95)" : f.glow;
+  ctx.shadowBlur = 9 + rage * 17;
   ctx.lineWidth = 6.5 * s;
   var hip = [0, -52 * s + bob + pose.crouch * s];
   var footF = [21 * s, 0], footB = [-17 * s, 0];
@@ -681,14 +862,15 @@ function drawFighter(f, poseInfo){
     ctx.lineWidth = 6.5 * s;
   } else {
     /* flowing red scarf: 3 waving segments behind the neck */
-    ctx.strokeStyle = "#ff2e44"; ctx.shadowColor = "rgba(255,46,68,.8)";
-    ctx.lineWidth = 7 * s;
+    ctx.strokeStyle = rage > 0 ? "#ff5a3c" : "#ff2e44";
+    ctx.shadowColor = "rgba(255,46,68,.8)"; ctx.shadowBlur = 9 + rage * 22;
+    ctx.lineWidth = (7 + rage * 2.5) * s;
     ctx.beginPath();
     var nx = shoulder[0] - 2 * s, ny = shoulder[1] + 2 * s;
     ctx.moveTo(nx, ny);
     var px = nx, py = ny;
     for(var i = 1; i <= 3; i++){
-      var sx = nx - i * 13 * s, sy = ny + Math.sin(animT * 6 - i * 1.15 + f.phase) * 4.5 * s + i * 2.6 * s;
+      var sx = nx - i * 13 * s, sy = ny + Math.sin(animT * (6 + rage * 5) - i * 1.15 + f.phase) * (4.5 + rage * 3.5) * s + i * 2.6 * s - rage * i * 3 * s;
       ctx.quadraticCurveTo(px, py, (px + sx) / 2, (py + sy) / 2);
       px = sx; py = sy;
     }
@@ -704,7 +886,7 @@ function drawFighter(f, poseInfo){
   var elbow2 = [shoulder[0] - 11 * s, shoulder[1] + 11 * s];
   var hand2 = [elbow2[0] - 7 * s, elbow2[1] + 13 * s];
   ctx.beginPath(); ctx.moveTo(shoulder[0], shoulder[1]); ctx.lineTo(elbow2[0], elbow2[1]); ctx.lineTo(hand2[0], hand2[1]); ctx.stroke();
-  f.chestY = gy + shoulder[1] + 8 * s;
+  if(!f.ghost) f.chestY = gy + yOff + shoulder[1] + 8 * s;
   /* sword + slash trail */
   var blade = 42 * s, a = pose.sword;
   var tip = [hand[0] + Math.cos(a) * blade, hand[1] + Math.sin(a) * blade];
@@ -738,16 +920,40 @@ function drawFighter(f, poseInfo){
   ctx.lineTo(hand[0] - Math.cos(a) * 8 * s, hand[1] - Math.sin(a) * 8 * s); ctx.stroke();
   ctx.restore();
   ctx.restore();
-  /* name under the fighter */
-  ctx.save();
-  ctx.font = "700 " + Math.round(13 * Math.max(0.85, s)) + "px 'Be Vietnam Pro',sans-serif";
-  ctx.textAlign = "center";
-  ctx.fillStyle = f.isPlayer ? "#dfe8ff" : "#ffb3b3";
-  ctx.fillText(f.isPlayer ? "BẠN" : "ĐỐI THỦ", x, gy + 24);
-  ctx.restore();
 }
 function drawFx(now){
   var ctx = stageCtx;
+  /* lightning bolts (flash move) */
+  bolts = bolts.filter(function(b){ return now - b.born < 380; });
+  bolts.forEach(function(b){
+    var bp = (now - b.born) / 380;
+    ctx.save();
+    ctx.globalAlpha = Math.min(1, 1.25 - bp);
+    ctx.strokeStyle = "#ffe94d"; ctx.shadowColor = "rgba(255,220,60,.95)"; ctx.shadowBlur = 16;
+    ctx.lineWidth = 4.4; ctx.lineJoin = "round";
+    ctx.beginPath();
+    b.pts.forEach(function(pt, i){ if(i === 0) ctx.moveTo(pt[0], pt[1]); else ctx.lineTo(pt[0], pt[1]); });
+    ctx.stroke();
+    ctx.strokeStyle = "#fffbe0"; ctx.lineWidth = 1.4; ctx.stroke();
+    ctx.restore();
+  });
+  /* thrown shurikens */
+  shurikens.forEach(function(sh){
+    ctx.save();
+    ctx.translate(sh.x, sh.y); ctx.rotate(sh.rot);
+    ctx.fillStyle = "#d7e3f5"; ctx.shadowColor = "rgba(190,215,255,.9)"; ctx.shadowBlur = 10;
+    ctx.beginPath();
+    for(var i = 0; i < 4; i++){
+      var a1 = i * Math.PI / 2, a2 = a1 + 0.5;
+      ctx.moveTo(Math.cos(a1) * 16, Math.sin(a1) * 16);
+      ctx.lineTo(Math.cos(a2) * 4.5, Math.sin(a2) * 4.5);
+      ctx.lineTo(Math.cos(a1 + Math.PI / 2) * 16, Math.sin(a1 + Math.PI / 2) * 16);
+    }
+    ctx.fill();
+    ctx.fillStyle = "#5a6b85";
+    ctx.beginPath(); ctx.arc(0, 0, 3, 0, 6.29); ctx.fill();
+    ctx.restore();
+  });
   /* sparks */
   sparks = sparks.filter(function(p){ return p.life < p.max; });
   sparks.forEach(function(p){
@@ -782,7 +988,7 @@ function drawFx(now){
       ctx.save();
       ctx.globalAlpha = kp > 0.6 ? 1 - (kp - 0.6) / 0.4 : 1;
       ctx.translate(SW / 2, SH * 0.36); ctx.scale(scale, scale);
-      ctx.font = "800 " + Math.round(64 * figS()) + "px 'Noto Sans JP',sans-serif";
+      ctx.font = "800 " + Math.round((kanjiFx.ch.length > 2 ? 44 : kanjiFx.ch.length > 1 ? 56 : 64) * figS()) + "px 'Noto Sans JP',sans-serif";
       ctx.textAlign = "center"; ctx.textBaseline = "middle";
       ctx.shadowColor = "rgba(255,46,68,.9)"; ctx.shadowBlur = 22;
       ctx.lineWidth = 7; ctx.strokeStyle = "rgba(20,6,10,.85)";
@@ -803,6 +1009,13 @@ function stageLoop(ts){
   if(freezeLeft > 0){ freezeLeft -= dt; } else { animT += dt; }
   /* particles always flow in real time */
   sparks.forEach(function(p){ p.life += dt; p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 320 * dt; });
+  shurikens = shurikens.filter(function(sh){
+    sh.t += dt; sh.rot += dt * 34;
+    var k = Math.min(1, sh.t / sh.dur);
+    sh.x = lerp(sh.x, sh.tx, Math.min(1, dt / Math.max(0.001, sh.dur - sh.t + dt)));
+    sh.y = lerp(sh.y, sh.ty, Math.min(1, dt / Math.max(0.001, sh.dur - sh.t + dt)));
+    return k < 1;
+  });
   var ctx = stageCtx;
   ctx.clearRect(0, 0, SW, SH);
   ctx.save();
@@ -812,8 +1025,42 @@ function stageLoop(ts){
   }
   drawBackground();
   var pi = fighterPose(PF), ei = fighterPose(EF);
+  if(pi.finisher){
+    /* finisher: arena darkens around the held windup */
+    ctx.fillStyle = "rgba(2,3,10,.45)";
+    ctx.fillRect(0, 0, SW, SH);
+  }
   drawFighter(PF, pi);
+  if(PF.mode === "attack" && PF.move === "clone"){
+    /* shadow clone striking from the enemy's other side */
+    var cp = (animT - PF.t0) / 0.8;
+    if(cp >= 0.10 && cp < 0.85){
+      var ghost = { dir: -1, color: "rgba(140,220,255,.85)", glow: "rgba(120,210,255,.9)",
+                    isPlayer: true, ghost: true, baseX: EF.baseX + 86 * figS(),
+                    mode: "idle", t0: 0, phase: PF.phase + 2 };
+      var gPose = cp < 0.36 ? mixPose(POSE_IDLE, POSE_WINDUP, easeOut(Math.min(1, cp / 0.36)))
+                : cp < 0.52 ? mixPose(POSE_WINDUP, POSE_SLASH, easeInOut((cp - 0.36) / 0.16))
+                : mixPose(POSE_SLASH, POSE_IDLE, (cp - 0.52) / 0.33);
+      drawFighter(ghost, { pose: gPose, xOff: 0, alpha: 0.5,
+        slashP: (cp >= 0.36 && cp < 0.60) ? (cp - 0.36) / 0.16 : -1, strong: true });
+    }
+  }
   drawFighter(EF, ei);
+  if(pi.whirl){
+    /* sword vortex rings around the spinning player */
+    ctx.save();
+    ctx.strokeStyle = "rgba(190,230,255,.75)";
+    ctx.shadowColor = "rgba(150,210,255,.9)"; ctx.shadowBlur = 14;
+    for(var vi = 0; vi < 3; vi++){
+      ctx.lineWidth = (5 - vi) * figS();
+      ctx.beginPath();
+      ctx.ellipse(PF.curX, groundY() + (pi.yOff || 0) - 62 * figS(),
+                  (58 + vi * 17) * figS(), (20 + vi * 7) * figS(),
+                  Math.sin(animT * 22 + vi) * 0.35, animT * 26 + vi * 2.1, animT * 26 + vi * 2.1 + 4.4);
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
   drawFx(now);
   ctx.restore();
 }
@@ -822,8 +1069,10 @@ function stageLoop(ts){
 var LEVELS = ["N5", "N4", "N3", "N2", "N1"];
 var LV_COUNT = { N5: "1.209 từ", N4: "1.346 từ", N3: "881 từ", N2: "2.284 từ", N1: "4.813 từ" };
 var el = {};
-["lvGrid","loadMsg","premiumPanel","levelScreen","gameScreen","resultScreen","qNow","qRight","qType","qWord","opts","timerFill","hpP","hpE","hpPv","hpEv","clock","comboTag","arena","stage","rTitle","rSub","missedBox","btnAgain","btnChange","btnLevel","btnSound"].forEach(function(id){ el[id] = document.getElementById(id); });
+["lvGrid","loadMsg","premiumPanel","levelScreen","gameScreen","resultScreen","qNow","qRight","qType","qWord","opts","timerFill","hpP","hpE","hpPv","hpEv","clock","hudTop","hudNameP","hudNameE","comboTag","arena","stage","rTitle","rSub","missedBox","btnAgain","btnChange","btnLevel","btnSound"].forEach(function(id){ el[id] = document.getElementById(id); });
 var curLevel = null, pool = [], state = null, curQ = null, usedIdx = {}, answering = false;
+var ENEMY_NAMES = { N5: "Tiểu Quỷ", N4: "Tengu", N3: "Quỷ Đỏ", N2: "Hắc Tướng", N1: "Ma Vương" };
+var playerName = "Bạn";
 var qTimerId = null, qDeadline = 0, clockId = null, matchStart = 0;
 
 function renderLevels(){
@@ -882,15 +1131,28 @@ function beginMatch(lv){
   showScreen("game");
   resetStageFighters();
   startStage();
-  updateHp(); updateMeta();
+  el.hudNameP.textContent = playerName;
+  el.hudNameE.textContent = (ENEMY_NAMES[lv] || lv) + " · " + lv;
+  updateHp(true); updateMeta();
   startClock();
   nextQuestion();
 }
-function updateHp(){
-  el.hpP.querySelector("i").style.width = state.hpP + "%";
-  el.hpE.querySelector("i").style.width = state.hpE + "%";
+function updateHp(snap){
+  if(snap && el.hudTop){
+    el.hudTop.classList.add("snap");
+    setHpBars();
+    void el.hudTop.offsetWidth; /* reflow so the snap applies before transitions return */
+    el.hudTop.classList.remove("snap");
+  } else setHpBars();
   el.hpPv.textContent = state.hpP;
   el.hpEv.textContent = state.hpE;
+}
+function setHpBars(){
+  /* fill drops fast; ghost chip follows slowly (fighting-game damage trail) */
+  el.hpP.querySelector(".fill").style.width = state.hpP + "%";
+  el.hpP.querySelector(".ghost").style.width = state.hpP + "%";
+  el.hpE.querySelector(".fill").style.width = state.hpE + "%";
+  el.hpE.querySelector(".ghost").style.width = state.hpE + "%";
 }
 function updateMeta(){
   el.qNow.textContent = Math.min(state.asked + 1, MATCH_LEN);
@@ -916,6 +1178,7 @@ function nextQuestion(){
     el.opts.appendChild(b);
   });
   updateMeta();
+  qShownAt = Date.now();
   startQTimer();
 }
 function startQTimer(){
@@ -943,13 +1206,17 @@ function answer(i){
     if(bi === curQ.correctIndex) b.classList.add("correct");
     else if(bi === i) b.classList.add("wrong");
   });
+  var answerMs = Date.now() - qShownAt;
   applyAnswer(state, curQ, ok);
   if(ok){
     sfx("hit");
-    stageAttack(PF, EF, "-" + DMG_CORRECT, "#ff6b6b", state.combo >= 3, comboKanjiFor(state.combo));
+    var mv = choosePlayerMove(state.combo, answerMs, state.hpE);
+    stageAttack(PF, EF, "-" + DMG_CORRECT, "#ff6b6b",
+                state.combo >= 3 || mv !== "normal", moveKanjiFor(mv, state.combo), mv);
   } else {
     sfx("hurt");
-    stageAttack(EF, PF, "-" + DMG_WRONG, "#ffb84d", false, null);
+    var emv = chooseEnemyMove(curLevel, enemyMoveCount++);
+    stageAttack(EF, PF, "-" + DMG_WRONG, "#ffb84d", emv !== "normal", null, emv);
   }
   updateHp(); updateMeta();
   setTimeout(nextQuestion, 950);
@@ -1014,7 +1281,7 @@ loadData().then(function(){
   el.loadMsg.textContent = "Không tải được dữ liệu từ vựng. Kiểm tra mạng rồi tải lại trang nhé.";
 });
 if(typeof module !== "undefined" && module.exports){
-  module.exports = { meaningsOverlap: meaningsOverlap, buildQuestion: buildQuestion, newMatch: newMatch, applyAnswer: applyAnswer, matchOutcome: matchOutcome, premiumIsActive: premiumIsActive, levelLocked: levelLocked, poolFor: poolFor, unlockData: unlockData, homeTarget: homeTarget, isMobileDevice: isMobileDevice, QTYPE_LABEL: QTYPE_LABEL };
+  module.exports = { meaningsOverlap: meaningsOverlap, buildQuestion: buildQuestion, newMatch: newMatch, applyAnswer: applyAnswer, matchOutcome: matchOutcome, premiumIsActive: premiumIsActive, levelLocked: levelLocked, poolFor: poolFor, unlockData: unlockData, homeTarget: homeTarget, isMobileDevice: isMobileDevice, QTYPE_LABEL: QTYPE_LABEL, choosePlayerMove: choosePlayerMove, chooseEnemyMove: chooseEnemyMove, moveKanjiFor: moveKanjiFor };
 }
 </script>
 </body>
