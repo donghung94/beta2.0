@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Đấu từ vựng — SoraKanji</title>
+<!-- SORA_BATTLE_V1 -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&family=Noto+Sans+JP:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{ --paper:#F4F4F1; --verm:#C8102E; --ink:#22242a; --ink2:#5c6068; --card:#ffffff; --line:#ddd8ce; --good:#1d9e57; --bad:#d33; --gold:#C9A24B; }
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  html,body{ height:100%; }
+  body{ font-family:"Be Vietnam Pro","Noto Sans JP",system-ui,sans-serif; background:var(--paper); color:var(--ink); -webkit-tap-highlight-color:transparent; }
+  #app{ max-width:760px; margin:0 auto; min-height:100dvh; display:flex; flex-direction:column; padding:10px 12px calc(10px + env(safe-area-inset-bottom)); }
+  header{ display:flex; align-items:center; gap:8px; }
+  .hbtn{ appearance:none; border:1.5px solid var(--line); background:var(--card); color:var(--ink); border-radius:12px; padding:8px 12px; font:600 14px "Be Vietnam Pro",sans-serif; cursor:pointer; text-decoration:none; display:inline-flex; align-items:center; gap:6px; }
+  .hbtn:active{ transform:scale(.97); }
+  h1{ font-size:19px; font-weight:800; flex:1; text-align:center; letter-spacing:.2px; }
+  h1 .v{ color:var(--verm); }
+  .topright{ display:flex; gap:8px; margin-left:auto; }
+  header .home{ margin-right:auto; }
+  h1{ flex:0 1 auto; }
+  /* Level select */
+  #levelScreen{ margin-top:26px; text-align:center; }
+  #levelScreen p.sub{ color:var(--ink2); font-size:14px; margin:6px 0 20px; }
+  .lvgrid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(104px,1fr)); gap:12px; max-width:560px; margin:0 auto; }
+  .lvbtn{ border:2px solid var(--line); background:var(--card); border-radius:18px; padding:20px 6px 14px; cursor:pointer; font:800 26px "Be Vietnam Pro",sans-serif; color:var(--ink); position:relative; }
+  .lvbtn small{ display:block; font:600 11.5px "Be Vietnam Pro",sans-serif; color:var(--ink2); margin-top:5px; }
+  .lvbtn:active{ transform:scale(.97); }
+  .lvbtn.locked{ opacity:.62; }
+  .lvbtn .lock{ position:absolute; top:8px; right:10px; font-size:15px; }
+  #premiumPanel{ display:none; max-width:520px; margin:22px auto 0; background:#fff7e8; border:1.5px solid var(--gold); border-radius:16px; padding:18px; }
+  #premiumPanel.show{ display:block; }
+  #premiumPanel h3{ font-size:16px; margin-bottom:6px; }
+  #premiumPanel p{ font-size:13.5px; color:var(--ink2); line-height:1.55; }
+  #premiumPanel a{ display:inline-block; margin-top:12px; background:var(--verm); color:#fff; text-decoration:none; font-weight:700; font-size:14px; padding:11px 18px; border-radius:12px; }
+  #loadMsg{ text-align:center; color:var(--ink2); font-size:14px; margin-top:26px; }
+  /* Arena */
+  #gameScreen{ display:none; flex:1; flex-direction:column; }
+  #gameScreen.on{ display:flex; }
+  .arena{ position:relative; flex:1 1 auto; min-height:170px; max-height:330px; margin-top:8px; border:2px dashed #cfc9ba; border-radius:20px; background:linear-gradient(#fdfcf8,#f1eee3); overflow:hidden; }
+  .ground{ position:absolute; left:0; right:0; bottom:26px; height:3px; background:#d8d2c2; }
+  .fighter{ position:absolute; bottom:30px; width:86px; text-align:center; transition:transform .18s ease; }
+  .fighter .body{ width:74px; height:74px; margin:0 auto; border-radius:16px; position:relative; box-shadow:0 6px 0 rgba(0,0,0,.13); }
+  .fighter .body::before,.fighter .body::after{ content:""; position:absolute; top:26px; width:11px; height:15px; border-radius:50%; background:#fff; box-shadow:inset 0 -5px 0 #222; }
+  .fighter .body::before{ left:16px; } .fighter .body::after{ right:16px; }
+  .fighter .mouth{ position:absolute; left:50%; bottom:14px; transform:translateX(-50%); width:22px; height:9px; border-radius:0 0 12px 12px; background:#5b2320; }
+  .fighter .band{ position:absolute; top:-9px; left:6px; right:6px; height:13px; border-radius:7px; }
+  .fighter .sword{ position:absolute; top:30px; width:44px; height:7px; border-radius:4px; background:#9aa3ad; }
+  .fighter .name{ margin-top:8px; font:700 13px "Be Vietnam Pro",sans-serif; }
+  #fPlayer{ left:9%; } #fPlayer .body{ background:#2e6fd8; } #fPlayer .band{ background:var(--verm); } #fPlayer .sword{ right:-32px; transform:rotate(-18deg); }
+  #fEnemy{ right:9%; } #fEnemy .body{ background:#8e2f39; } #fEnemy .band{ background:#333; } #fEnemy .sword{ left:-32px; transform:rotate(18deg); }
+  .fighter.attackP{ transform:translateX(46px); } .fighter.attackE{ transform:translateX(-46px); }
+  .fighter.hit{ animation:shake .32s; }
+  @keyframes shake{ 0%,100%{ margin-left:0 } 25%{ margin-left:-7px } 55%{ margin-left:6px } 80%{ margin-left:-4px } }
+  .dmg{ position:absolute; font:800 24px "Be Vietnam Pro",sans-serif; pointer-events:none; animation:floatUp .9s ease-out forwards; text-shadow:0 2px 0 #fff; z-index:5; }
+  @keyframes floatUp{ from{ opacity:1; transform:translateY(0) } to{ opacity:0; transform:translateY(-52px) } }
+  .comboTag{ position:absolute; top:10px; left:50%; transform:translateX(-50%); font:800 16px "Be Vietnam Pro",sans-serif; color:var(--verm); background:#fff; border:1.5px solid var(--verm); padding:4px 13px; border-radius:999px; display:none; }
+  .comboTag.show{ display:block; }
+  /* Question panel */
+  .qpanel{ margin-top:12px; background:var(--card); border:1.5px solid var(--line); border-radius:20px; padding:14px 14px 16px; box-shadow:0 4px 18px rgba(60,50,20,.06); }
+  .qmeta{ display:flex; justify-content:space-between; font:700 13.5px "Be Vietnam Pro",sans-serif; color:var(--ink2); }
+  .qmeta b{ color:var(--ink); }
+  .timerbar{ height:9px; background:#eee9db; border-radius:99px; overflow:hidden; margin:10px 0 4px; }
+  .timerbar i{ display:block; height:100%; width:100%; background:var(--good); border-radius:99px; }
+  .timerbar i.low{ background:var(--verm); }
+  .qtype{ font:600 12px "Be Vietnam Pro",sans-serif; color:var(--verm); text-transform:uppercase; letter-spacing:.6px; margin-top:8px; }
+  .qword{ font:700 34px "Noto Sans JP","Be Vietnam Pro",sans-serif; text-align:center; padding:8px 4px 14px; line-height:1.25; word-break:break-word; }
+  .opts{ display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .opt{ appearance:none; border:2px solid var(--line); background:#fbfaf6; border-radius:14px; padding:13px 10px; font:600 16.5px "Noto Sans JP","Be Vietnam Pro",sans-serif; color:var(--ink); cursor:pointer; text-align:center; min-height:54px; word-break:break-word; }
+  .opt .k{ display:inline-block; font:800 11px "Be Vietnam Pro",sans-serif; color:#fff; background:#a9a294; border-radius:6px; padding:1px 6px; margin-right:7px; vertical-align:2px; }
+  .opt:active{ transform:scale(.98); }
+  .opt.correct{ border-color:var(--good); background:#e5f7ec; }
+  .opt.wrong{ border-color:var(--verm); background:#fdecec; }
+  .opt:disabled{ cursor:default; opacity:.92; }
+  /* Bottom HP bar */
+  .hpbar{ display:flex; align-items:flex-end; gap:10px; margin-top:12px; }
+  .hpside{ flex:1; }
+  .hpside .lab{ display:flex; justify-content:space-between; font:700 12.5px "Be Vietnam Pro",sans-serif; margin-bottom:4px; }
+  .hp{ height:15px; background:#e9e4d4; border-radius:99px; overflow:hidden; border:1px solid #d5cfbd; }
+  .hp i{ display:block; height:100%; transition:width .35s ease; }
+  #hpP i{ background:linear-gradient(90deg,#2e9e5b,#57c172); } #hpE i{ background:linear-gradient(90deg,#d8544f,#b02a30); }
+  .clock{ text-align:center; font:800 16px "Be Vietnam Pro",sans-serif; min-width:58px; padding-bottom:1px; }
+  .clock small{ display:block; font:600 10px "Be Vietnam Pro",sans-serif; color:var(--ink2); letter-spacing:.5px; }
+  /* Result */
+  #resultScreen{ display:none; margin-top:20px; text-align:center; }
+  #resultScreen.on{ display:block; }
+  #resultScreen h2{ font-size:27px; font-weight:800; }
+  #resultScreen .rsub{ color:var(--ink2); font-size:14px; margin:8px 0 4px; line-height:1.6; }
+  .rbtns{ display:flex; gap:10px; justify-content:center; margin:18px 0 6px; flex-wrap:wrap; }
+  .rbtns button,.rbtns a{ appearance:none; border:none; border-radius:13px; padding:13px 22px; font:700 15px "Be Vietnam Pro",sans-serif; cursor:pointer; text-decoration:none; }
+  .rbtns .again{ background:var(--verm); color:#fff; }
+  .rbtns .chg{ background:var(--card); color:var(--ink); border:1.5px solid var(--line); }
+  .missed{ max-width:560px; margin:16px auto 0; text-align:left; }
+  .missed h3{ font-size:15px; margin-bottom:8px; }
+  .missed .mrow{ background:var(--card); border:1px solid var(--line); border-radius:12px; padding:9px 13px; margin-bottom:7px; font-size:14px; line-height:1.5; }
+  .missed .mrow .jp{ font:700 16.5px "Noto Sans JP",sans-serif; }
+  .missed .mrow .rd{ color:var(--verm); font-weight:600; }
+  @media (max-width:480px){
+    h1{ font-size:16.5px; } .hbtn{ padding:7px 9px; font-size:13px; }
+    .qword{ font-size:29px; } .opt{ font-size:15.5px; padding:12px 7px; }
+    .fighter{ width:70px; } .fighter .body{ width:60px; height:60px; }
+    .fighter .body::before,.fighter .body::after{ top:21px; width:9px; height:12px; }
+    .fighter .body::before{ left:13px; } .fighter .body::after{ right:13px; }
+    .arena{ min-height:150px; max-height:250px; }
+  }
+</style>
+</head>
+<body>
+<div id="app">
+  <header>
+    <a class="hbtn home" id="btnHome" href="/" aria-label="Về trang chủ">← Trang chủ</a>
+    <h1>Đấu <span class="v">từ vựng</span></h1>
+    <div class="topright">
+      <button class="hbtn" id="btnLevel" type="button">Đổi cấp</button>
+      <button class="hbtn" id="btnSound" type="button" aria-label="Bật/tắt âm thanh">🔊</button>
+    </div>
+  </header>
+
+  <section id="levelScreen">
+    <p class="sub">Chọn trình độ — mỗi trận 20 câu. Đúng: địch −6 máu · Sai/hết giờ: bạn −10 máu.</p>
+    <div class="lvgrid" id="lvGrid"></div>
+    <div id="premiumPanel">
+      <h3>🔒 Cấp này cần Premium</h3>
+      <p>Giống mục Từ vựng trong app: N5–N4 miễn phí, các cấp N3–N1 cần gói Premium còn hiệu lực. Mở app SoraKanji để nâng cấp hoặc kiểm tra gói của bạn.</p>
+      <p style="margin-top:8px">Đã có Premium mà vẫn bị khóa? Trạng thái Premium và chìa giải mã dữ liệu được app lưu trên chính trình duyệt này sau khi đăng nhập. Hãy mở app SoraKanji, đăng nhập một lần trên trình duyệt này để đồng bộ, rồi quay lại đây.</p>
+      <a href="/mobile/" id="premAppLink">Mở app SoraKanji</a>
+    </div>
+    <p id="loadMsg">Đang tải dữ liệu từ vựng…</p>
+  </section>
+
+  <section id="gameScreen">
+    <div class="arena" id="arena">
+      <div class="comboTag" id="comboTag">COMBO ×2</div>
+      <div class="fighter" id="fPlayer"><div class="body"><div class="band"></div><div class="mouth"></div><div class="sword"></div></div><div class="name">Bạn</div></div>
+      <div class="fighter" id="fEnemy"><div class="body"><div class="band"></div><div class="mouth"></div><div class="sword"></div></div><div class="name">Đối thủ</div></div>
+      <div class="ground"></div>
+    </div>
+
+    <div class="qpanel">
+      <div class="qmeta"><span>Câu <b id="qNow">1</b>/20</span><span>Đúng: <b id="qRight">0</b></span></div>
+      <div class="timerbar"><i id="timerFill"></i></div>
+      <div class="qtype" id="qType">Từ → Nghĩa</div>
+      <div class="qword" id="qWord">—</div>
+      <div class="opts" id="opts"></div>
+    </div>
+
+    <div class="hpbar">
+      <div class="hpside"><div class="lab"><span>BẠN</span><span id="hpPv">100</span></div><div class="hp" id="hpP"><i style="width:100%"></i></div></div>
+      <div class="clock"><span id="clock">0:00</span><small>THỜI GIAN</small></div>
+      <div class="hpside"><div class="lab"><span id="hpEv">100</span><span>ĐỐI THỦ</span></div><div class="hp" id="hpE"><i style="width:100%"></i></div></div>
+    </div>
+  </section>
+
+  <section id="resultScreen">
+    <h2 id="rTitle">THẮNG!</h2>
+    <p class="rsub" id="rSub"></p>
+    <div class="rbtns">
+      <button class="again" id="btnAgain" type="button">↻ Chơi lại</button>
+      <button class="chg" id="btnChange" type="button">Đổi trình độ</button>
+    </div>
+    <div class="missed" id="missedBox"></div>
+  </section>
+</div>
+<script>
+"use strict";
+/* ================= Premium — copy of the app's vocab-section logic =================
+   Free plan: all of N5–N4. Content N3–N1 needs Premium.
+   Premium state is cached in localStorage "sk_premium" ({plan, since, until});
+   active when until == null (lifetime) or until is in the future.
+   until may be: null, number (seconds if < 1e12, else ms), ISO string,
+   or a Firestore Timestamp ({seconds} or .toMillis()). */
+var SK_PREMIUM_KEY = "sk_premium";
+function premiumCacheLoad(){
+  try{ var p = JSON.parse(window.localStorage.getItem(SK_PREMIUM_KEY) || "null"); return (p && typeof p === "object") ? p : null; }
+  catch(_){ return null; }
+}
+function premiumUntilMs(until){
+  if(until == null) return null;
+  if(typeof until === "number") return until < 1e12 ? until * 1000 : until;
+  if(typeof until === "string"){ var t = Date.parse(until); return isNaN(t) ? 0 : t; }
+  if(until && typeof until.toMillis === "function"){ try{ return until.toMillis(); }catch(_){ return 0; } }
+  if(until && typeof until.seconds === "number") return until.seconds * 1000;
+  return 0;
+}
+function premiumIsActive(p){
+  if(!p) return false;
+  var u = premiumUntilMs(p.until);
+  if(u === null) return true;
+  return u > Date.now();
+}
+function isPremium(){ return premiumIsActive(premiumCacheLoad()); }
+var FREE_LEVELS = { "N5": true, "N4": true };
+function levelLocked(lv){ return !FREE_LEVELS[lv] && !isPremium(); }
+
+/* ================= Distractor safety ================= */
+function normStr(s){ return String(s == null ? "" : s).toLowerCase().trim(); }
+function meaningTokens(s){
+  return normStr(s).split(/[;,、\/]+/).map(function(t){ return t.trim(); }).filter(Boolean);
+}
+function meaningsOverlap(a, b){
+  var na = normStr(a), nb = normStr(b);
+  if(!na || !nb) return false;
+  if(na === nb) return true;
+  if(na.indexOf(nb) !== -1 || nb.indexOf(na) !== -1) return true;
+  var ta = meaningTokens(a), tb = meaningTokens(b);
+  for(var i = 0; i < ta.length; i++) for(var j = 0; j < tb.length; j++) if(ta[i] === tb[j]) return true;
+  return false;
+}
+
+/* ================= Question generation ================= */
+var QTYPES = ["meaning", "reading", "word"];
+var QTYPE_LABEL = { meaning: "Từ → Nghĩa", reading: "Từ → Cách đọc", word: "Nghĩa → Từ" };
+function shuffle(arr, rnd){
+  var a = arr.slice();
+  for(var i = a.length - 1; i > 0; i--){ var j = Math.floor(rnd() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; }
+  return a;
+}
+function answerOf(entry, type){
+  if(type === "meaning") return entry.meaning;
+  if(type === "reading") return entry.reading;
+  return entry.word;
+}
+function promptOf(entry, type){
+  if(type === "word") return entry.meaning;
+  return entry.word;
+}
+/* A distractor is unsafe if it could also be a correct answer. */
+function distractorUnsafe(entry, cand, type){
+  if(cand === entry) return true;
+  var cv = answerOf(cand, type), ev = answerOf(entry, type);
+  if(!cv || !String(cv).trim()) return true;
+  if(normStr(cv) === normStr(ev)) return true;
+  if(type === "meaning"){
+    if(meaningsOverlap(cand.meaning, entry.meaning)) return true;
+  } else if(type === "reading"){
+    if(normStr(cand.reading) === normStr(entry.reading)) return true;
+  } else { /* word: same writing, or a synonym whose meaning overlaps the prompt meaning */
+    if(normStr(cand.word) === normStr(entry.word)) return true;
+    if(meaningsOverlap(cand.meaning, entry.meaning)) return true;
+  }
+  return false;
+}
+function buildQuestion(pool, rnd, usedIdx){
+  rnd = rnd || Math.random;
+  var type = QTYPES[Math.floor(rnd() * QTYPES.length)];
+  var entry = null, idx = -1, tries = 0;
+  while(tries < 60){
+    idx = Math.floor(rnd() * pool.length);
+    var cand = pool[idx];
+    tries++;
+    if(usedIdx && usedIdx[idx]) continue;
+    if(!cand || !cand.word || !cand.meaning) continue;
+    if(type === "reading"){
+      /* Pure-kana words (word == reading) leak the answer — never ask their reading. */
+      if(normStr(cand.word) === normStr(cand.reading)) continue;
+      if(!cand.reading) continue;
+    }
+    entry = cand; break;
+  }
+  if(!entry){
+    for(var k = 0; k < pool.length; k++){
+      var c2 = pool[k];
+      if(c2 && c2.word && c2.meaning && (type !== "reading" || normStr(c2.word) !== normStr(c2.reading))){ entry = c2; idx = k; break; }
+    }
+  }
+  if(!entry) return null;
+  if(usedIdx) usedIdx[idx] = true;
+  var correct = answerOf(entry, type);
+  var chosen = [], seenVal = {};
+  seenVal[normStr(correct)] = true;
+  var order = shuffle(pool.map(function(_, i){ return i; }), rnd);
+  for(var oi = 0; oi < order.length && chosen.length < 3; oi++){
+    var c = pool[order[oi]];
+    if(!c || distractorUnsafe(entry, c, type)) continue;
+    var v = answerOf(c, type);
+    var nv = normStr(v);
+    if(seenVal[nv]) continue;
+    seenVal[nv] = true;
+    chosen.push(v);
+  }
+  if(chosen.length < 3) return null;
+  var options = shuffle([correct].concat(chosen), rnd);
+  return { entry: entry, type: type, prompt: promptOf(entry, type), correct: correct, options: options, correctIndex: options.indexOf(correct) };
+}
+
+/* ================= Combat rules (pure, testable) ================= */
+var MATCH_LEN = 20, DMG_CORRECT = 6, DMG_WRONG = 10, Q_SECONDS = 10;
+function newMatch(){ return { hpP: 100, hpE: 100, combo: 0, right: 0, asked: 0, missed: [] }; }
+function applyAnswer(st, q, ok){
+  st.asked++;
+  if(ok){ st.hpE -= DMG_CORRECT; st.combo++; st.right++; }
+  else { st.hpP -= DMG_WRONG; st.combo = 0; st.missed.push(q.entry); }
+  if(st.hpP < 0) st.hpP = 0;
+  if(st.hpE < 0) st.hpE = 0;
+  return st;
+}
+function matchOutcome(st){
+  if(st.hpE <= 0 && st.hpP > 0) return "win";
+  if(st.hpP <= 0 && st.hpE > 0) return "lose";
+  if(st.hpP <= 0 && st.hpE <= 0) return "draw";
+  if(st.asked >= MATCH_LEN){
+    if(st.hpP > st.hpE) return "win";
+    if(st.hpP < st.hpE) return "lose";
+    return "draw";
+  }
+  return null;
+}
+
+/* Firebase web config — same public config the app itself uses (SVU_FB_CONFIG). */
+var SK_FB_CONFIG = {
+    apiKey: "AIzaSyALblbqW_VrZh2r7sPJ8Q6XT2fGbk0dsFg",
+    authDomain: "donghung-3208d.firebaseapp.com",
+    projectId: "donghung-3208d",
+    storageBucket: "donghung-3208d.firebasestorage.app",
+    messagingSenderId: "753379492663",
+    appId: "1:753379492663:web:baff34f2c0bac00e02d0b2"
+  };
+
+/* ================= Sound (WebAudio beeps) ================= */
+var soundOn = true, actx = null;
+function beep(freq, dur, type, when, vol){
+  if(!soundOn) return;
+  try{
+    if(!actx) actx = new (window.AudioContext || window.webkitAudioContext)();
+    if(actx.state === "suspended") actx.resume();
+    var t = actx.currentTime + (when || 0);
+    var o = actx.createOscillator(), g = actx.createGain();
+    o.type = type || "square"; o.frequency.setValueAtTime(freq, t);
+    g.gain.setValueAtTime(vol || 0.06, t);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g); g.connect(actx.destination);
+    o.start(t); o.stop(t + dur);
+  }catch(_){}
+}
+function sfx(kind){
+  if(kind === "hit"){ beep(660, .09, "square", 0, .07); beep(990, .12, "square", .07, .07); }
+  else if(kind === "hurt"){ beep(180, .2, "sawtooth", 0, .08); beep(120, .25, "sawtooth", .08, .07); }
+  else if(kind === "win"){ [523,659,784,1046].forEach(function(f,i){ beep(f, .16, "square", i * .11, .07); }); }
+  else if(kind === "lose"){ [392,330,262,196].forEach(function(f,i){ beep(f, .18, "square", i * .12, .07); }); }
+  else if(kind === "draw"){ beep(440, .15, "square", 0, .06); beep(440, .15, "square", .2, .06); }
+}
+
+/* ================= Data loading (same URLs & unlock flow as the app) =================
+   N5/N4 are plaintext in vocab-minna.js. N3/N2 (in vocab-minna.js) and all of
+   vocab-n1.js are AES-256-GCM envelopes ({__skenc, iv, data}) decrypted by
+   mobile/assets/sk-crypto.js (window.SKCrypto.unlockVocabMinna/unlockVocabN1),
+   exactly as the app does in ensureMinnaData/ensureN1Data. The decryption key
+   is NOT in any client file: the app fetches it once from the server function
+   getPremiumDataKey (active Premium only) and caches it in localStorage
+   "sk_data_key_v1". Without a key the envelopes stay locked and the pools
+   below are empty — the levels then stay locked, like in the app. */
+var DATA_SOURCES = [
+  ["../mobile/assets/vocab-minna.js", "../mobile/assets/vocab-n1.js", "../mobile/assets/sk-crypto.js"],
+  ["https://raw.githack.com/donghung94/beta2.0/main/mobile/assets/vocab-minna.js",
+   "https://raw.githack.com/donghung94/beta2.0/main/mobile/assets/vocab-n1.js",
+   "https://raw.githack.com/donghung94/beta2.0/main/mobile/assets/sk-crypto.js"]
+];
+function loadScript(src){
+  return new Promise(function(res, rej){
+    var s = document.createElement("script");
+    s.src = src; s.onload = res; s.onerror = rej;
+    document.head.appendChild(s);
+  });
+}
+function unlockData(){
+  if(!window.SKCrypto) return Promise.resolve(false);
+  return window.SKCrypto.unlockVocabMinna()
+    .then(function(){ return window.SKCrypto.unlockVocabN1(); })
+    .then(function(){ return true; })
+    .catch(function(){ return false; });
+}
+function loadData(){
+  function attempt(i){
+    if(i >= DATA_SOURCES.length) return Promise.reject(new Error("data"));
+    return loadScript(DATA_SOURCES[i][2])
+      .catch(function(){ /* crypto is best-effort: free levels still work */ })
+      .then(function(){ return loadScript(DATA_SOURCES[i][0]); })
+      .then(function(){ return loadScript(DATA_SOURCES[i][1]); })
+      .then(function(){
+        if(!window.VOCAB_MINNA) throw new Error("no minna");
+        return unlockData();
+      })
+      .catch(function(){ return attempt(i + 1); });
+  }
+  return attempt(0);
+}
+function poolFor(lv){
+  if(lv === "N1") return Array.isArray(window.VOCAB_N1) ? window.VOCAB_N1.slice() : [];
+  var arr = (window.VOCAB_MINNA || {})[lv];
+  return Array.isArray(arr) ? arr.slice() : [];
+}
+
+/* ================= Home target by device (desktop -> /, mobile -> /mobile/) ================= */
+function isMobileDevice(){
+  var ua = (typeof navigator !== "undefined" && navigator.userAgent) || "";
+  if(/Android|iPhone|iPad|iPod|Mobile|Windows Phone/i.test(ua)) return true;
+  return (typeof window !== "undefined" && window.innerWidth && window.innerWidth <= 820 && "ontouchstart" in window);
+}
+function homeTarget(){ return isMobileDevice() ? "/mobile/" : "/"; }
+function applyHomeTargets(){
+  var h = document.getElementById("btnHome");
+  if(h) h.setAttribute("href", homeTarget());
+  var p = document.getElementById("premAppLink");
+  if(p) p.setAttribute("href", homeTarget());
+}
+
+/* ================= Premium sync via the app's Firebase session (same origin) =================
+   Mirrors the app: read kanji_progress/{uid}.premium from Firestore, cache it
+   in localStorage "sk_premium", and register the same data-key fetcher the
+   app registers (ID token -> POST getPremiumDataKey). If this browser has no
+   Firebase session (never logged into the app here) and no cached key, N3–N1
+   simply stay locked — the lock panel tells the user to open the app and log
+   in once on this browser to sync. */
+function premiumCacheSave(p){
+  try{
+    if(p) window.localStorage.setItem(SK_PREMIUM_KEY, JSON.stringify(p));
+    else window.localStorage.removeItem(SK_PREMIUM_KEY);
+  }catch(_){}
+}
+function premiumTsToMs(v){
+  if(v == null) return null;
+  if(typeof v === "number") return v < 1e12 ? v * 1000 : v;
+  if(typeof v === "string") return v;
+  if(typeof v.toMillis === "function"){ try{ return v.toMillis(); }catch(_){ return null; } }
+  if(typeof v.seconds === "number") return v.seconds * 1000;
+  return null;
+}
+var SK_DATA_KEY_URL = "https://asia-northeast1-donghung-3208d.cloudfunctions.net/getPremiumDataKey";
+function skDataKeyFetchFn(){
+  var user = null;
+  try{ user = (typeof firebase !== "undefined" && firebase.auth) ? firebase.auth().currentUser : null; }catch(_){ user = null; }
+  if(!user) return Promise.resolve(null);
+  return Promise.resolve().then(function(){ return user.getIdToken(); }).then(function(token){
+    return fetch(SK_DATA_KEY_URL, {
+      method: "POST",
+      headers: {"Content-Type": "application/json", "Authorization": "Bearer " + token},
+      body: JSON.stringify({data: {}})
+    });
+  }).then(function(r){ return r.json(); }).then(function(j){
+    if(j && j.result && j.result.key) return j.result;
+    return null;
+  }).catch(function(){ return null; });
+}
+var FB_SDK = [
+  "https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js",
+  "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js",
+  "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"
+];
+function bootFirebaseSync(){
+  var chain = Promise.resolve();
+  FB_SDK.forEach(function(src){ chain = chain.then(function(){ return loadScript(src); }); });
+  return chain.then(function(){
+    if(typeof firebase === "undefined" || !firebase.initializeApp || !firebase.auth) return;
+    if(!(firebase.apps && firebase.apps.length)) firebase.initializeApp(SK_FB_CONFIG);
+    if(window.SKCrypto && window.SKCrypto.setKeyFetcher) window.SKCrypto.setKeyFetcher(skDataKeyFetchFn);
+    firebase.auth().onAuthStateChanged(function(user){
+      if(!user) return;
+      try{
+        firebase.firestore().collection("kanji_progress").doc(user.uid).get().then(function(snap){
+          var data = (snap && snap.exists) ? snap.data() : null;
+          var prem = data && data.premium ? data.premium : null;
+          var was = isPremium();
+          if(prem && prem.plan){
+            premiumCacheSave({plan: prem.plan, since: premiumTsToMs(prem.since), until: premiumTsToMs(prem.until), uid: user.uid, fetchedAt: Date.now()});
+          }
+          if(isPremium() && !was && window.SKCrypto) window.SKCrypto.prefetchKey();
+          if(isPremium()){
+            unlockData().then(function(){ renderLevels(); refreshLoadMsg(); });
+          } else {
+            renderLevels();
+          }
+        }).catch(function(){});
+      }catch(_){}
+    });
+  }).catch(function(){ /* offline / SDK blocked: cached state still applies */ });
+}
+function refreshLoadMsg(){
+  if(poolFor("N3").length){
+    el.loadMsg.textContent = "Đã tải dữ liệu từ vựng của app (N5–N1). Chọn cấp để vào trận!";
+  } else {
+    el.loadMsg.textContent = "Đã tải dữ liệu từ vựng (N5–N4 sẵn sàng). N3–N1 cần Premium đã đồng bộ trên trình duyệt này.";
+  }
+}
+
+/* ================= UI / game flow ================= */
+var LEVELS = ["N5", "N4", "N3", "N2", "N1"];
+var LV_COUNT = { N5: "1.209 từ", N4: "1.346 từ", N3: "881 từ", N2: "2.284 từ", N1: "4.813 từ" };
+var el = {};
+["lvGrid","loadMsg","premiumPanel","levelScreen","gameScreen","resultScreen","qNow","qRight","qType","qWord","opts","timerFill","hpP","hpE","hpPv","hpEv","clock","comboTag","arena","fPlayer","fEnemy","rTitle","rSub","missedBox","btnAgain","btnChange","btnLevel","btnSound"].forEach(function(id){ el[id] = document.getElementById(id); });
+var curLevel = null, pool = [], state = null, curQ = null, usedIdx = {}, answering = false;
+var qTimerId = null, qDeadline = 0, clockId = null, matchStart = 0;
+
+function renderLevels(){
+  el.lvGrid.innerHTML = "";
+  LEVELS.forEach(function(lv){
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "lvbtn" + (levelLocked(lv) ? " locked" : "");
+    b.innerHTML = lv + (levelLocked(lv) ? '<span class="lock">🔒</span>' : "") + "<small>" + LV_COUNT[lv] + (levelLocked(lv) ? " · Premium" : "") + "</small>";
+    b.addEventListener("click", function(){
+      if(levelLocked(lv)){ el.premiumPanel.classList.add("show"); return; }
+      el.premiumPanel.classList.remove("show");
+      startMatch(lv);
+    });
+    el.lvGrid.appendChild(b);
+  });
+}
+function showScreen(name){
+  el.levelScreen.style.display = name === "level" ? "block" : "none";
+  el.gameScreen.classList.toggle("on", name === "game");
+  el.resultScreen.classList.toggle("on", name === "result");
+}
+function fmtClock(ms){
+  var s = Math.floor(ms / 1000);
+  return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");
+}
+function startClock(){
+  matchStart = Date.now();
+  el.clock.textContent = "0:00";
+  stopClock();
+  clockId = setInterval(function(){ el.clock.textContent = fmtClock(Date.now() - matchStart); }, 500);
+}
+function stopClock(){ if(clockId){ clearInterval(clockId); clockId = null; } }
+function startMatch(lv){
+  pool = poolFor(lv);
+  if(!pool.length){
+    /* Data for this level is still an encrypted envelope (no key on this
+       browser yet): try unlocking once more, else show the lock panel. */
+    unlockData().then(function(){
+      pool = poolFor(lv);
+      if(!pool.length){
+        showScreen("level");
+        el.premiumPanel.classList.add("show");
+        return;
+      }
+      beginMatch(lv);
+    });
+    return;
+  }
+  beginMatch(lv);
+}
+function beginMatch(lv){
+  curLevel = lv;
+  pool = poolFor(lv);
+  state = newMatch();
+  usedIdx = {};
+  showScreen("game");
+  updateHp(); updateMeta();
+  startClock();
+  nextQuestion();
+}
+function updateHp(){
+  el.hpP.querySelector("i").style.width = state.hpP + "%";
+  el.hpE.querySelector("i").style.width = state.hpE + "%";
+  el.hpPv.textContent = state.hpP;
+  el.hpEv.textContent = state.hpE;
+}
+function updateMeta(){
+  el.qNow.textContent = Math.min(state.asked + 1, MATCH_LEN);
+  el.qRight.textContent = state.right;
+  el.comboTag.textContent = "COMBO ×" + state.combo;
+  el.comboTag.classList.toggle("show", state.combo >= 2);
+}
+function nextQuestion(){
+  var out = matchOutcome(state);
+  if(out){ endMatch(out); return; }
+  curQ = buildQuestion(pool, Math.random, usedIdx);
+  if(!curQ){ endMatch(matchOutcome(state) || "draw"); return; }
+  answering = false;
+  el.qType.textContent = QTYPE_LABEL[curQ.type];
+  el.qWord.textContent = curQ.prompt;
+  el.opts.innerHTML = "";
+  curQ.options.forEach(function(opt, i){
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "opt";
+    b.innerHTML = '<span class="k">' + (i + 1) + "</span>";
+    b.appendChild(document.createTextNode(opt));
+    b.addEventListener("click", function(){ answer(i); });
+    el.opts.appendChild(b);
+  });
+  updateMeta();
+  startQTimer();
+}
+function startQTimer(){
+  stopQTimer();
+  var total = Q_SECONDS * 1000;
+  qDeadline = Date.now() + total;
+  el.timerFill.style.width = "100%";
+  el.timerFill.classList.remove("low");
+  qTimerId = setInterval(function(){
+    var left = qDeadline - Date.now();
+    if(left <= 0){ stopQTimer(); el.timerFill.style.width = "0%"; onTimeout(); return; }
+    el.timerFill.style.width = (left / total * 100) + "%";
+    el.timerFill.classList.toggle("low", left < 3000);
+  }, 50);
+}
+function stopQTimer(){ if(qTimerId){ clearInterval(qTimerId); qTimerId = null; } }
+function floatDmg(fighterEl, txt, color){
+  var d = document.createElement("div");
+  d.className = "dmg"; d.textContent = txt; d.style.color = color;
+  var r = fighterEl.getBoundingClientRect(), a = el.arena.getBoundingClientRect();
+  d.style.left = (r.left - a.left + r.width / 2 - 16) + "px";
+  d.style.top = (r.top - a.top - 6) + "px";
+  el.arena.appendChild(d);
+  setTimeout(function(){ d.remove(); }, 950);
+}
+function answer(i){
+  if(answering || !curQ) return;
+  answering = true;
+  stopQTimer();
+  var ok = i === curQ.correctIndex;
+  var btns = el.opts.querySelectorAll(".opt");
+  btns.forEach(function(b, bi){
+    b.disabled = true;
+    if(bi === curQ.correctIndex) b.classList.add("correct");
+    else if(bi === i) b.classList.add("wrong");
+  });
+  applyAnswer(state, curQ, ok);
+  if(ok){
+    sfx("hit");
+    el.fPlayer.classList.add("attackP"); el.fEnemy.classList.add("hit");
+    floatDmg(el.fEnemy, "-" + DMG_CORRECT, "#C8102E");
+    setTimeout(function(){ el.fPlayer.classList.remove("attackP"); el.fEnemy.classList.remove("hit"); }, 380);
+  } else {
+    sfx("hurt");
+    el.fEnemy.classList.add("attackE"); el.fPlayer.classList.add("hit");
+    floatDmg(el.fPlayer, "-" + DMG_WRONG, "#8e2f39");
+    setTimeout(function(){ el.fEnemy.classList.remove("attackE"); el.fPlayer.classList.remove("hit"); }, 380);
+  }
+  updateHp(); updateMeta();
+  setTimeout(nextQuestion, 950);
+}
+function onTimeout(){
+  if(answering || !curQ) return;
+  answer(-1);
+}
+function endMatch(out){
+  stopQTimer(); stopClock();
+  sfx(out);
+  showScreen("result");
+  var t = fmtClock(Date.now() - matchStart);
+  el.rTitle.textContent = out === "win" ? "🏆 THẮNG!" : out === "lose" ? "💥 THUA" : "🤝 HÒA";
+  el.rTitle.style.color = out === "win" ? "#1d9e57" : out === "lose" ? "#C8102E" : "#8a6d1d";
+  el.rSub.innerHTML = "Cấp " + curLevel + " · Đúng " + state.right + "/" + state.asked + " câu · Máu của bạn " + state.hpP + " — địch " + state.hpE + " · Thời gian " + t;
+  if(state.missed.length){
+    var h = "<h3>Từ đã sai (" + state.missed.length + ") — ôn lại nhé:</h3>";
+    state.missed.forEach(function(e){
+      h += '<div class="mrow"><span class="jp">' + escHtml(e.word) + '</span> <span class="rd">' + escHtml(e.reading || "") + "</span> — " + escHtml(e.meaning || "") + "</div>";
+    });
+    el.missedBox.innerHTML = h;
+  } else {
+    el.missedBox.innerHTML = "<h3>Không sai câu nào. Quá đỉnh! 🎉</h3>";
+  }
+}
+function escHtml(s){
+  return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){ return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; });
+}
+document.addEventListener("keydown", function(ev){
+  if(!el.gameScreen.classList.contains("on") || answering) return;
+  var n = parseInt(ev.key, 10);
+  if(n >= 1 && n <= 4) answer(n - 1);
+});
+el.btnAgain.addEventListener("click", function(){ startMatch(curLevel); });
+el.btnChange.addEventListener("click", function(){ stopQTimer(); stopClock(); renderLevels(); showScreen("level"); });
+el.btnLevel.addEventListener("click", function(){ stopQTimer(); stopClock(); renderLevels(); showScreen("level"); });
+el.btnSound.addEventListener("click", function(){
+  soundOn = !soundOn;
+  el.btnSound.textContent = soundOn ? "🔊" : "🔇";
+  if(soundOn) sfx("hit");
+});
+applyHomeTargets();
+renderLevels();
+loadData().then(function(){
+  refreshLoadMsg();
+  renderLevels();
+  bootFirebaseSync();
+}).catch(function(){
+  el.loadMsg.textContent = "Không tải được dữ liệu từ vựng. Kiểm tra mạng rồi tải lại trang nhé.";
+});
+if(typeof module !== "undefined" && module.exports){
+  module.exports = { meaningsOverlap: meaningsOverlap, buildQuestion: buildQuestion, newMatch: newMatch, applyAnswer: applyAnswer, matchOutcome: matchOutcome, premiumIsActive: premiumIsActive, levelLocked: levelLocked, poolFor: poolFor, unlockData: unlockData, homeTarget: homeTarget, isMobileDevice: isMobileDevice, QTYPE_LABEL: QTYPE_LABEL };
+}
+</script>
+</body>
+</html>
