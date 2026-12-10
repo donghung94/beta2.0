@@ -1,0 +1,2309 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Bản thử phòng học + chat — Sora Kanji</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&family=Noto+Sans+JP:wght@500;700;900&family=Patrick+Hand&display=swap" rel="stylesheet" />
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
+
+      :root {
+        --paper: #F4F4F1;
+        --paper-2: #ECECE7;
+        --card: #FFFFFF;
+        --ink: #1C1A17;
+        --ink-soft: #5C574E;
+        --line: #DDD9CF;
+        --vermillion: #C8102E;
+        --vermillion-dark: #9E0C24;
+        --vermillion-soft: #FBE9EC;
+        --gold: #B8860B;
+        --gold-soft: #FBF3DC;
+        --green: #1E7B4D;
+        --green-soft: #E4F3EA;
+        --blue: #2456A6;
+        --blue-soft: #E7EEF9;
+        --orange: #F97316;
+        --orange-dark: #C2571B;
+        --board: #22483A;
+        --board-deep: #183529;
+        --chalk: #F5F2E4;
+        --chalk-yellow: #FFE9A8;
+        --chalk-dim: #BFD8C6;
+        --wood: #B07B45;
+        --wood-dark: #8A5A33;
+        --wood-light: #D9A45F;
+        --chat-bg: #FBFBF8;
+        --shadow: 0 2px 10px rgba(28, 26, 23, .08);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --paper: #17150F;
+          --paper-2: #201E17;
+          --card: #24221B;
+          --ink: #F0EDE4;
+          --ink-soft: #B4AEA0;
+          --line: #3B382E;
+          --vermillion: #E8364F;
+          --vermillion-dark: #C8102E;
+          --vermillion-soft: #3A1D24;
+          --gold: #D9A62E;
+          --gold-soft: #37301C;
+          --green: #4CC07E;
+          --green-soft: #1E3328;
+          --blue: #7FA8E8;
+          --blue-soft: #22304A;
+          --chat-bg: #1D1B15;
+          --shadow: 0 2px 10px rgba(0, 0, 0, .35);
+        }
+      }
+
+      * { box-sizing: border-box; }
+      html, body { margin: 0; }
+      body {
+        font-family: "Be Vietnam Pro", system-ui, sans-serif;
+        background: var(--paper);
+        color: var(--ink);
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+        -webkit-font-smoothing: antialiased;
+      }
+      .jp { font-family: "Noto Sans JP", "Be Vietnam Pro", sans-serif; }
+      ruby rt { font-size: .52em; font-weight: 500; color: var(--ink-soft); }
+      .sc-board ruby rt { color: rgba(244, 241, 230, .78); }
+
+      /* ---------- Join screen ---------- */
+      #join-screen {
+        min-height: 100svh;
+        display: flex; align-items: center; justify-content: center;
+        padding: 1.25rem;
+        background:
+          radial-gradient(ellipse 60% 40% at 85% 8%, var(--vermillion-soft), transparent 70%),
+          var(--paper);
+      }
+      .join-card {
+        width: 100%; max-width: 880px;
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        box-shadow: var(--shadow);
+        overflow: hidden;
+        display: grid; grid-template-columns: 1.05fr 1fr;
+      }
+      @media (max-width: 720px) { .join-card { grid-template-columns: 1fr; } }
+      .join-photo { position: relative; min-height: 240px; }
+      .join-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: left top; display: block; }
+      .join-photo .photo-tag {
+        position: absolute; left: .8rem; bottom: .8rem;
+        background: rgba(20, 18, 12, .78); color: #FFF7E6;
+        font-size: .76rem; font-weight: 700; border-radius: 999px; padding: .3rem .75rem;
+        backdrop-filter: blur(2px);
+      }
+      .join-form-side { padding: 1.6rem 1.5rem 1.4rem; }
+      .join-seal {
+        width: 52px; height: 52px; border-radius: 14px;
+        background: var(--vermillion); color: #fff;
+        display: flex; align-items: center; justify-content: center;
+        font-family: "Noto Sans JP", sans-serif; font-weight: 900; font-size: 1.55rem;
+        box-shadow: 0 4px 14px rgba(200, 16, 46, .35);
+        margin-bottom: .9rem;
+      }
+      .join-form-side h1 { font-size: 1.4rem; font-weight: 800; margin: 0 0 .35rem; letter-spacing: -.01em; }
+      .join-form-side p.lede { margin: 0 0 1.1rem; color: var(--ink-soft); font-size: .9rem; line-height: 1.55; }
+      .rule-list { list-style: none; margin: 0 0 1.2rem; padding: 0; display: grid; gap: .38rem; }
+      .rule-list li { font-size: .83rem; color: var(--ink-soft); display: flex; gap: .5rem; align-items: baseline; }
+      .rule-list li b { color: var(--ink); }
+      .rule-list .dot { flex: 0 0 auto; width: 7px; height: 7px; border-radius: 50%; background: var(--vermillion); transform: translateY(-1px); }
+      .rule-list .dot.gold { background: var(--gold); }
+      .rule-list .dot.orange { background: var(--orange); }
+      .rule-list .dot.green { background: var(--green); }
+      .field { margin-bottom: .9rem; }
+      .field label { display: block; font-size: .8rem; font-weight: 700; margin-bottom: .35rem; }
+      .field input {
+        width: 100%; padding: .65rem .8rem;
+        border: 1.5px solid var(--line); border-radius: 10px;
+        background: var(--paper); color: var(--ink);
+        font: inherit; font-size: 1rem;
+      }
+      .field input:focus { outline: none; border-color: var(--vermillion); }
+      .code-row { display: flex; gap: .5rem; }
+      .code-row input { text-transform: uppercase; letter-spacing: .12em; font-weight: 700; }
+      .btn-ghost {
+        border: 1.5px solid var(--line); background: var(--card); color: var(--ink);
+        border-radius: 10px; padding: 0 .9rem; font: inherit; font-weight: 600; cursor: pointer; white-space: nowrap;
+      }
+      .btn-primary {
+        width: 100%; border: none; border-radius: 12px; cursor: pointer;
+        background: var(--vermillion); color: #fff;
+        font: inherit; font-size: 1.02rem; font-weight: 800;
+        padding: .8rem 1rem; margin-top: .35rem;
+        transition: background .15s ease;
+      }
+      .btn-primary:hover { background: var(--vermillion-dark); }
+      .join-note { margin-top: 1rem; font-size: .79rem; color: var(--ink-soft); line-height: 1.55; }
+      .join-note b { color: var(--ink); }
+
+      /* ---------- Room layout ---------- */
+      #room-screen { display: none; flex-direction: column; height: 100svh; }
+      /* Đang chơi: khoá cuộn trang hoàn toàn — khung hình đứng yên, không bị
+         kéo đi chỗ khác mỗi lần bảng đổi nội dung hay đáp án thay đổi. */
+      html.game-lock, body.game-lock { overflow: hidden; overscroll-behavior: none; }
+      /* Dải dưới sân khấu giữ chiều cao cố định trong lúc chơi để sân khấu
+         không co giãn khi dòng phản hồi dài/ngắn khác nhau. */
+      #room-screen.playing:not(.ended) .stage-body { flex: 0 0 6rem; height: 6rem; overflow: hidden; }
+      .room-topbar {
+        flex: 0 0 auto;
+        position: sticky; top: 0; z-index: 20;
+        background: var(--paper);
+        border-bottom: 1px solid var(--line);
+        padding: .55rem 1rem;
+        display: flex; align-items: center; gap: .6rem; flex-wrap: wrap;
+      }
+      .room-code-chip {
+        display: inline-flex; align-items: center; gap: .45rem;
+        background: var(--ink); color: var(--paper);
+        border-radius: 999px; padding: .3rem .8rem;
+        font-weight: 800; letter-spacing: .08em; font-size: .85rem;
+      }
+      .live-dot { width: 8px; height: 8px; border-radius: 50%; background: #FF4D5E; animation: pulse 1.4s infinite; }
+      @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: .35; } }
+      .live-label { color: var(--vermillion); font-weight: 800; font-size: .8rem; letter-spacing: .06em; }
+      .topbar-meta { color: var(--ink-soft); font-size: .85rem; }
+      .topbar-spacer { flex: 1; }
+      .btn-leave {
+        border: 1.5px solid var(--line); background: var(--card); color: var(--ink);
+        border-radius: 999px; padding: 0 .9rem; font: inherit; font-weight: 600; font-size: .85rem; cursor: pointer;
+      }
+
+      .room-grid {
+        flex: 1; min-height: 0;
+        display: flex; flex-direction: column; gap: .75rem;
+        width: 100%; max-width: 760px; margin: 0 auto;
+        padding: .75rem .75rem max(.75rem, env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+      }
+      .stage-col { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+      @media (max-width: 640px) {
+        .live-label, #topbar-progress, #topbar-me, #topbar-humans { display: none; }
+      }
+
+      /* ---------- Classroom scene (ghép đúng sân khấu gốc lop-hoc-chu) ---------- */
+      .stage-card {
+        background: var(--card); border: 1px solid var(--line);
+        border-radius: 18px; box-shadow: var(--shadow);
+        overflow: hidden;
+        flex: 1; min-height: 0; display: flex; flex-direction: column;
+      }
+      /* Khung giữ sân khấu: sân khấu chiếm trọn phần màn hình còn lại phía trên dải chat */
+      .scene-fit {
+        flex: 1; min-height: 0;
+        container-type: size;
+        display: flex; align-items: center; justify-content: center;
+        background: #2A1E12;
+        padding: .5rem;
+      }
+      #room-screen.ended .scene-fit { flex: 0 0 auto; height: 34svh; }
+      #room-screen.ended .stage-body { flex: 1 1 auto; overflow-y: auto; min-height: 0; }
+      /* Sân khấu dọc tỉ lệ ảnh gốc 941x1672; mọi cỡ chữ tính theo cqw để co giãn đúng tỉ lệ */
+      .scene {
+        position: relative;
+        flex: 0 0 auto;
+        width: min(100%, calc((100svh - 170px) * 941 / 1672));
+        width: min(100cqw, calc(100cqh * 941 / 1672));
+        aspect-ratio: 941 / 1672;
+        container-type: inline-size;
+        overflow: hidden;
+        background: #F3D9AE;
+        font-family: "Be Vietnam Pro", system-ui, sans-serif;
+      }
+      .scene-bg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+      .chalk { font-family: "Patrick Hand", "Be Vietnam Pro", sans-serif; text-shadow: 0 0 1px rgba(255,255,255,.5), 1px 1px 0 rgba(255,255,255,.08); }
+
+      /* Biển tên lớp trên cùng */
+      .sc-sign {
+        position: absolute; left: 50%; top: 0.73%; transform: translateX(-50%);
+        width: 43.5%; z-index: 30;
+        display: flex; flex-direction: column; align-items: center;
+        background: #F6E3B4; border: .46cqw solid #7A4A1D; border-radius: 2.6cqw;
+        box-shadow: 0 .74cqw 0 #5B3512;
+        padding: 1cqw 2cqw 1.2cqw;
+        text-align: center;
+      }
+      .sc-sign-title { font-size: 4.26cqw; font-weight: 900; line-height: 1.05; letter-spacing: .02em; color: #7A2E0E; white-space: nowrap; }
+      .sc-sign-sub { margin-top: .5cqw; font-size: 2.4cqw; font-weight: 600; color: #6B4A22; white-space: nowrap; }
+
+      /* Băng đỏ khẩu hiệu trên bảng */
+      .sc-motto {
+        position: absolute; left: 50%; top: 8.75%; transform: translateX(-50%);
+        z-index: 2; white-space: nowrap;
+        font-size: 3.52cqw; font-weight: 800; letter-spacing: .04em;
+        color: #FFD84A; background: linear-gradient(180deg, #C81E1E, #A51515);
+        border: .37cqw solid #F2C14E; border-radius: .55cqw;
+        box-shadow: 0 .55cqw .93cqw rgba(0,0,0,.3);
+        text-shadow: 0 .19cqw 0 #7A0E0E;
+        padding: .55cqw 3.7cqw;
+      }
+
+      /* Tờ giấy ghim góc trái: Học sinh xuất sắc hôm nay */
+      .sc-note {
+        position: absolute; left: 1.3%; top: 12.4%; width: 29.6%; z-index: 20;
+        transform: rotate(-2deg);
+        background: rgba(255, 248, 225, .96); color: #4A2C0E;
+        border: .28cqw solid #C9A45C; border-radius: 1.3cqw;
+        box-shadow: 0 .55cqw .93cqw rgba(0,0,0,.3);
+        padding: 1.5cqw 1.1cqw 1cqw;
+      }
+      .sc-note::before {
+        content: ""; position: absolute; top: -1.5cqw; left: 50%; transform: translateX(-50%);
+        width: 2.6cqw; height: 2.6cqw; border-radius: 50%;
+        background: radial-gradient(circle at 35% 30%, #FF8A7A, #D92B1F 65%, #A31515);
+        box-shadow: 0 .3cqw .5cqw rgba(0,0,0,.35);
+      }
+      .sc-note-title { text-align: center; font-size: 1.7cqw; font-weight: 800; line-height: 1.2; color: #B45309; white-space: nowrap; }
+      .sc-note-empty { padding: 1cqw 0; text-align: center; font-size: 1.85cqw; color: #8A6A3A; line-height: 1.35; }
+      .sc-note-row { display: flex; align-items: center; gap: .8cqw; font-size: 1.95cqw; line-height: 1.45; margin-top: .3cqw; }
+      .sc-note-row .medal { flex: 0 0 auto; width: 2.6cqw; text-align: center; }
+      .sc-note-row .nm { flex: 1; min-width: 0; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .sc-note-row b { color: #C2410C; }
+
+      /* Vùng chữ phấn trên bảng đen */
+      .sc-board {
+        position: absolute; left: 32.4%; top: 13.65%; width: 51.4%; height: 18.1%;
+        z-index: 5; color: #F4F1E6;
+        display: flex; flex-direction: column;
+        padding: .6cqw .8cqw;
+      }
+      .sc-board-top { display: flex; align-items: center; justify-content: space-between; gap: 1cqw; }
+      .sc-board-left { display: flex; align-items: center; gap: 1cqw; min-width: 0; }
+      .q-badge {
+        border: .19cqw solid rgba(244, 241, 230, .6); color: #F4F1E6;
+        font-weight: 700; font-size: 2.4cqw; border-radius: 999px; padding: .1cqw 1.5cqw;
+        white-space: nowrap;
+      }
+      .q-badge.level { border-color: #FFE680; color: #FFE680; }
+      .q-count { font-size: 2.2cqw; color: rgba(244,241,230,.75); white-space: nowrap; }
+      /* Thanh thời gian ngang trên bảng: bắt đầu đầy thanh, cạn dần từ phải
+         qua trái (mép phải lùi dần về phía trái) theo thời gian trả lời. */
+      .time-bar {
+        margin-top: .9cqw; width: 100%; height: 1.7cqw; min-height: 4px;
+        background: rgba(244, 241, 230, .22); border-radius: 999px; overflow: hidden;
+        flex: 0 0 auto;
+      }
+      .time-bar-fill {
+        height: 100%; width: 100%; background: #FFE680; border-radius: 999px;
+        transition: width .25s linear, background-color .3s ease;
+      }
+      .time-bar.low .time-bar-fill { background: #FF8A7A; }
+      .answer-tag { font-size: 3.1cqw; color: #9DF29D; font-weight: 700; }
+      .q-prompt { font-size: 2.5cqw; color: #FFE680; margin: 1cqw 0 0; font-weight: 400; text-align: center; }
+      .q-main { font-size: 3.55cqw; font-weight: 400; line-height: 1.4; margin: .4cqw 0 0; color: #F4F1E6; text-align: center; }
+      .q-main .blank { color: #FFE680; }
+      .q-main u { text-decoration-thickness: .19cqw; text-underline-offset: .5cqw; }
+      .q-sub { font-size: 2.3cqw; color: rgba(244,241,230,.72); margin: .4cqw 0 0; text-align: center; }
+      .q-explain { font-size: 2.15cqw; line-height: 1.5; color: #FFE9A8; margin: .7cqw 0 0; text-align: center; }
+      .board-center { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+      .board-big { font-size: 5.2cqw; line-height: 1.1; color: #F4F1E6; }
+      .board-mid { margin-top: 1.2cqw; font-size: 2.9cqw; line-height: 1.45; color: #F4F1E6; }
+      .board-mid b { color: #FFE680; font-weight: 400; }
+      .board-gold-title { font-size: 4.4cqw; color: #FFE680; line-height: 1.15; }
+      .board-result-row { display: flex; align-items: center; gap: 1.2cqw; width: 92%; font-size: 3.3cqw; margin-top: .8cqw; }
+      .board-result-row .medal { width: 3.4cqw; text-align: center; }
+      .board-result-row .nm { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: left; }
+
+      /* Bảng chọn bài hiện TRÊN MÀN HÌNH (không còn trên bảng đen): 5 thanh
+         ngang nổi trong dock đáy sân khấu, cùng kiểu và cùng khu vực với các
+         thanh đáp án — người chơi chạm chọn ngay trên màn hình. */
+      .sc-vote { display: none; flex-direction: column; gap: .85cqw; width: 88%; }
+      .sc-vote.show { display: flex; }
+      .sc-vote-head {
+        background: rgba(20, 18, 12, .72); border-radius: 1.3cqw;
+        padding: .8cqw 1.6cqw; box-shadow: 0 .4cqw 1cqw rgba(0, 0, 0, .3);
+      }
+      .sc-vote-title { font-size: 2.7cqw; font-weight: 800; color: #FFE9A8; line-height: 1.2; }
+      .sc-vote-sub { font-size: 2cqw; color: rgba(255, 247, 230, .85); margin-top: .25cqw; line-height: 1.35; }
+      #vote-options { display: flex; flex-direction: column; gap: .85cqw; }
+      .vote-bar {
+        position: relative; overflow: hidden; width: 100%;
+        display: flex; align-items: center;
+        background: rgba(255, 248, 225, .97); color: #4A2C0E;
+        border: .3cqw solid #8A5A33; border-radius: 1.3cqw;
+        box-shadow: 0 .4cqw 0 #6B4423, 0 .7cqw 1.2cqw rgba(0, 0, 0, .28);
+        padding: .65cqw 1.6cqw; font: inherit; cursor: pointer; text-align: left;
+        min-height: 0; -webkit-tap-highlight-color: transparent;
+        transition: background .12s ease, border-color .12s ease;
+      }
+      .vote-bar:hover:not(:disabled) { background: #FFF3CF; }
+      .vote-bar .vote-fill { position: absolute; inset: 0 auto 0 0; width: 0%; background: rgba(200, 16, 46, .14); transition: width .5s ease; }
+      .vote-bar .vote-row { position: relative; display: flex; align-items: center; gap: 1cqw; width: 100%; }
+      .vote-bar .vote-name { font-size: 2.6cqw; font-weight: 700; }
+      .vote-bar .vote-count { margin-left: auto; font-size: 2.3cqw; font-weight: 800; color: var(--vermillion); white-space: nowrap; }
+      .vote-bar.mine { border-color: var(--blue); background: #DCE9FA; }
+      .vote-bar.winner { border-color: var(--gold); background: #FBF3DC; }
+      .vote-bar:disabled { cursor: default; }
+      .sc-vote-foot { font-size: 2cqw; line-height: 1.4; color: rgba(255, 247, 230, .92); text-shadow: 0 1px 3px rgba(0, 0, 0, .85); }
+      .sc-vote-foot b { color: #FFE680; }
+      /* Đang chọn bài: thu hẹp vùng bình luận và ẩn dòng nhắc để cụm chọn bài gọn trên màn hình */
+      .live-dock.voting .live-comments { height: 16cqw; }
+      .live-dock.voting .live-hint { display: none; }
+
+      /* Cô giáo áo dài trắng đứng trái bảng */
+      .sc-teacher { position: absolute; left: 8.9%; top: 21.35%; width: 27.8%; height: 25.5%; z-index: 11; pointer-events: none; }
+      .sc-teacher img { width: 100%; height: 100%; object-fit: contain; object-position: bottom; display: block; filter: drop-shadow(0 .93cqw .74cqw rgba(0,0,0,.25)); }
+
+      /* Dải "Nhanh nhất" dưới bảng */
+      .sc-podium { position: absolute; left: 38.6%; top: 33.02%; width: 38.9%; z-index: 15; display: none; }
+      .sc-podium.show { display: block; }
+      .sc-podium-head {
+        display: flex; align-items: center; justify-content: space-between;
+        background: #7A2E0E; color: #FFE9B8;
+        font-size: 1.76cqw; font-weight: 700;
+        border-radius: 1.3cqw 1.3cqw 0 0; padding: .3cqw 1.2cqw;
+      }
+      .sc-podium-body {
+        display: flex; align-items: center; gap: .6cqw;
+        background: rgba(255, 246, 221, .96); color: #4A2C0E;
+        border-radius: 0 0 1.3cqw 1.3cqw; box-shadow: 0 .55cqw 1.1cqw rgba(0,0,0,.25);
+        padding: .7cqw 1cqw; min-height: 4.4cqw;
+      }
+      .sc-podium-empty { width: 100%; text-align: center; font-size: 1.85cqw; color: #8A6A3A; }
+      .sc-podium-item { flex: 1; min-width: 0; display: flex; align-items: center; gap: .6cqw; font-size: 1.57cqw; line-height: 1.25; }
+      .sc-podium-item .medal { font-size: 1.85cqw; flex: 0 0 auto; }
+      .sc-podium-item .nm { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .sc-podium-item .pts { font-weight: 800; color: #C2410C; }
+
+      /* Dòng nhắc dưới dải Nhanh nhất */
+      .sc-hint {
+        position: absolute; left: 36.8%; top: 37.4%; width: 42.6%; z-index: 9;
+        display: flex; justify-content: center; pointer-events: none;
+      }
+      .sc-hint span {
+        background: rgba(122, 46, 14, .82); color: #FFE9B8;
+        font-size: 1.67cqw; font-weight: 700; white-space: nowrap;
+        border-radius: 999px; padding: .25cqw 1.2cqw; box-shadow: 0 .3cqw .6cqw rgba(0,0,0,.25);
+      }
+
+      /* Bạn bị phạt: đứng DƯỚI SÂN, trước chậu hoa ở góc phải dưới bảng, đeo biển cam */
+      .sc-punished {
+        position: absolute; left: 78.6%; top: 34.2%; width: 9.2%; height: 11.8%;
+        z-index: 30; display: none; pointer-events: none;
+      }
+      .sc-punished.show { display: block; animation: seatIn .45s ease; }
+      .sc-punished img { width: 100%; height: 100%; object-fit: contain; object-position: bottom; display: block; filter: drop-shadow(0 .37cqw .28cqw rgba(0,0,0,.3)); }
+      .punish-sign {
+        position: absolute; bottom: calc(100% + .4cqw); left: 50%; transform: translateX(-50%) rotate(2deg);
+        width: 11.1cqw;
+        background: var(--orange); color: #fff;
+        border: .28cqw solid #fff; border-radius: 1.1cqw;
+        box-shadow: 0 .55cqw 1.5cqw rgba(0,0,0,.35);
+        text-align: center; padding: .5cqw .4cqw .6cqw;
+      }
+      .punish-sign .sign-title { font-size: 1.95cqw; font-weight: 900; line-height: 1.15; }
+      .punish-sign .sign-name { font-size: 1.5cqw; font-weight: 700; margin-top: .15cqw; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .punish-left {
+        position: absolute; top: calc(100% + .3cqw); left: 50%; transform: translateX(-50%);
+        background: rgba(20, 18, 12, .82); color: #FFE1C7;
+        font-size: 1.4cqw; font-weight: 700; border-radius: 999px; padding: .2cqw 1cqw; white-space: nowrap;
+      }
+
+      .scene-viewers {
+        position: absolute; right: .55rem; top: .55rem; z-index: 40;
+        background: rgba(20, 18, 12, .72); color: #FFF3D6;
+        font-size: 1.7cqw; font-weight: 700; border-radius: 999px; padding: .5cqw 1.4cqw;
+        display: flex; align-items: center; gap: .7cqw;
+      }
+      .scene-viewers .live-dot { background: #FF6B78; }
+
+      /* Dãy bàn dài + chỗ ngồi (toạ độ theo GameStage gốc) */
+      .scene-desks-svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+      .seat {
+        position: absolute;
+        opacity: 0; transform: translateY(2.5cqw);
+        transition: opacity .45s ease, transform .45s ease;
+        pointer-events: none;
+      }
+      .seat.seated { opacity: 1; transform: translateY(0); }
+      .seat.away { opacity: 0 !important; transform: translateY(1cqw); }
+      .seat-clip { position: absolute; inset: 0; overflow: hidden; }
+      .seat-clip img.body { position: absolute; left: 0; top: 0; width: 100%; height: 200%; max-width: none; display: block; }
+      .seat-hair { position: absolute; }
+      .seat-hair svg { display: block; width: 100%; height: 100%; overflow: visible; }
+      .seat-badge {
+        position: absolute; top: 16%; right: -.6cqw; z-index: 6;
+        width: 3.15cqw; height: 3.15cqw; border-radius: 50%;
+        color: #fff; font-size: 2cqw; font-weight: 800;
+        display: none; align-items: center; justify-content: center;
+        box-shadow: 0 .19cqw .37cqw rgba(0,0,0,.35);
+      }
+      .seat-badge.right { display: flex; background: #16A34A; }
+      .seat-badge.wrong { display: flex; background: #DC2626; }
+      .nametag {
+        position: absolute; bottom: calc(100% - .37cqw); left: 50%; transform: translateX(-50%);
+        z-index: 7;
+        display: flex; align-items: center; max-width: 15.7cqw;
+        padding: .1cqw .85cqw; border-radius: 999px;
+        background: rgba(255,255,255,.95); color: #3B2410;
+        font-weight: 700; white-space: nowrap;
+        box-shadow: 0 .19cqw .37cqw rgba(0,0,0,.3);
+      }
+      .nametag .rank {
+        flex: none; margin-right: .45cqw; width: 1.35em; height: 1.35em; border-radius: 50%;
+        background: #F59E0B; color: #fff; font-size: .85em;
+        display: flex; align-items: center; justify-content: center;
+      }
+      .nametag .nm { overflow: hidden; text-overflow: ellipsis; }
+      /* Bảng tên so le hai độ cao: ghế lẻ trong dãy nhấc tên lên cao hơn để các tên không chồng nhau */
+      .seat.tag-up .nametag { bottom: calc(100% + 2.3cqw); }
+      .nametag b { margin-left: .45cqw; color: #C2410C; }
+      .seat .float-pts {
+        position: absolute; top: -3.4cqw; left: 50%; transform: translateX(-50%);
+        font-weight: 900; font-size: 2.2cqw; color: #1E7B4D;
+        text-shadow: 0 1px 0 #fff, 0 0 6px #fff;
+        opacity: 0; pointer-events: none; z-index: 8; white-space: nowrap;
+      }
+      .seat .float-pts.bad { color: var(--vermillion); }
+      .seat.pop .float-pts { animation: floatUp 1.6s ease forwards; }
+      @keyframes floatUp {
+        0% { opacity: 0; transform: translate(-50%, 6px); }
+        18% { opacity: 1; }
+        100% { opacity: 0; transform: translate(-50%, -26px); }
+      }
+      .seat.bounce { animation: seatBounce .9s ease; }
+      @keyframes seatBounce { 0%,100% { transform: translateY(0); } 30% { transform: translateY(-3.1cqw); } 55% { transform: translateY(0); } 75% { transform: translateY(-1.7cqw); } }
+      .seat.shake { animation: seatShake .45s ease; }
+      @keyframes seatShake { 0%,100% { transform: translateX(0); } 25% { transform: translateX(-.5cqw); } 75% { transform: translateX(.5cqw); } }
+      @keyframes seatIn { from { opacity: 0; transform: translateY(2.5cqw); } to { opacity: 1; transform: translateY(0); } }
+      @media (prefers-reduced-motion: reduce) {
+        .seat.bounce, .seat.shake, .seat.pop .float-pts, .live-dot { animation: none; }
+        .time-bar-fill { transition: none; }
+        .seat.pop .float-pts { opacity: 1; }
+        .seat { transition: none; }
+      }
+
+      /* ---------- Answer bars: nằm ngay TRÊN vùng bình luận, trong dock ở đáy sân khấu ---------- */
+      .stage-body { padding: .65rem 1rem .8rem; flex: 0 0 auto; }
+
+      /* 4 đáp án: các thanh NGANG dài xếp chồng, đặt phía trên phần bình luận trong dock đáy.
+         Khe đáp án giữ NGUYÊN chiều cao ở mọi trạng thái (chỉ ẩn bằng visibility)
+         nên đáp án luôn đứng yên một chỗ, không nhảy lên xuống giữa các câu. */
+      .sc-answers {
+        display: flex;
+        flex-direction: column; gap: .85cqw;
+        width: 88%;
+        height: 23.6cqw;
+        visibility: hidden;
+      }
+      .sc-answers.show { visibility: visible; }
+      .opt-btn {
+        display: flex; align-items: center; gap: 1.3cqw; width: 100%;
+        background: rgba(255, 248, 225, .97); color: #4A2C0E;
+        border: .3cqw solid #8A5A33; border-radius: 1.3cqw;
+        box-shadow: 0 .4cqw 0 #6B4423, 0 .7cqw 1.2cqw rgba(0, 0, 0, .28);
+        padding: .65cqw 1.6cqw; font: inherit; cursor: pointer; text-align: left;
+        min-height: 0; -webkit-tap-highlight-color: transparent;
+        transition: transform .1s ease, background .12s ease, border-color .12s ease, box-shadow .1s ease;
+      }
+      .opt-btn:hover:not(:disabled) { background: #FFF3CF; }
+      .opt-btn:active:not(:disabled) { transform: translateY(.4cqw); box-shadow: 0 .25cqw 0 #6B4423, 0 .5cqw 1.1cqw rgba(0, 0, 0, .28); }
+      .opt-btn:disabled { cursor: default; }
+      .opt-letter {
+        flex: 0 0 auto; width: 3.9cqw; height: 3.9cqw; border-radius: .95cqw;
+        background: var(--vermillion); color: #fff;
+        display: flex; align-items: center; justify-content: center;
+        font-weight: 900; font-size: 2.3cqw; line-height: 1;
+      }
+      .opt-text { font-size: 2.6cqw; font-weight: 700; line-height: 1.3; }
+      .opt-btn.picked { border-color: var(--blue); background: #DCE9FA; }
+      .opt-btn.picked .opt-letter { background: var(--blue); }
+      .opt-btn.correct { border-color: var(--green); background: #DFF5E6; }
+      .opt-btn.correct .opt-letter { background: var(--green); }
+      .opt-btn.wrong { border-color: var(--vermillion); background: #FBE3E7; }
+      .opt-btn.wrong .opt-letter { background: var(--vermillion); }
+      /* Đáp án vừa chọn: nhấp nháy 3 lần để người chơi biết mình đã bấm đúng
+         thanh đó, nhấp nháy xong mới ẩn cả cụm đáp án. */
+      .opt-btn.blink { animation: optBlink .45s ease-in-out 3; }
+      @keyframes optBlink {
+        0%, 100% { background: #DCE9FA; border-color: var(--blue); box-shadow: 0 .4cqw 0 #6B4423, 0 0 0 .6cqw rgba(36, 86, 166, .55); }
+        50% { background: #FFF3CF; border-color: #F2C14E; box-shadow: 0 .4cqw 0 #6B4423, 0 0 0 .6cqw rgba(242, 193, 78, 0); }
+      }
+      @media (prefers-reduced-motion: reduce) { .opt-btn.blink { animation: none; } }
+
+      .q-feedback { margin-top: .3rem; font-size: .95rem; line-height: 1.55; display: none; }
+      .q-feedback.show { display: block; }
+      .q-feedback .pts { font-weight: 900; color: var(--green); }
+      .q-feedback .explain { color: var(--ink-soft); }
+
+      .stage-idle { text-align: center; padding: .7rem .5rem .4rem; }
+      .stage-idle .big { font-size: 1.28rem; font-weight: 800; margin: 0 0 .4rem; }
+      .stage-idle p { color: var(--ink-soft); margin: 0 auto 1.05rem; max-width: 460px; line-height: 1.55; font-size: .93rem; }
+      .btn-start {
+        border: none; border-radius: 12px; cursor: pointer;
+        background: var(--vermillion); color: #fff;
+        font: inherit; font-weight: 800; font-size: 1rem; padding: .72rem 1.5rem;
+      }
+      .btn-start:hover { background: var(--vermillion-dark); }
+      .btn-start:disabled { opacity: .55; cursor: default; }
+      .btn-start.secondary { background: var(--ink); }
+
+      /* Vote */
+      .vote-box { margin-top: 1.1rem; text-align: left; max-width: 520px; margin-left: auto; margin-right: auto; }
+      .vote-box h3 { margin: 0 0 .15rem; font-size: 1.02rem; font-weight: 800; text-align: center; letter-spacing: .02em; }
+      .vote-box .vote-sub { text-align: center; font-size: .83rem; color: var(--ink-soft); margin: 0 0 .75rem; }
+      .vote-opt {
+        display: block; width: 100%; text-align: left; cursor: pointer;
+        background: var(--paper); border: 2px solid var(--line); border-radius: 12px;
+        padding: .55rem .8rem; margin-bottom: .5rem; font: inherit; color: var(--ink);
+        position: relative; overflow: hidden;
+      }
+      .vote-opt .vote-fill { position: absolute; inset: 0 auto 0 0; background: var(--vermillion-soft); width: 0%; transition: width .5s ease; }
+      .vote-opt .vote-row { position: relative; display: flex; align-items: center; gap: .5rem; }
+      .vote-opt .vote-name { font-weight: 700; font-size: .93rem; }
+      .vote-opt .vote-count { margin-left: auto; font-weight: 900; font-variant-numeric: tabular-nums; }
+      .vote-opt.mine { border-color: var(--vermillion); }
+      .vote-opt.winner { border-color: var(--gold); background: var(--gold-soft); }
+      .vote-opt:disabled { cursor: default; }
+      .vote-actions { text-align: center; margin-top: .4rem; }
+      .btn-vote-end {
+        border: 1.5px solid var(--line); background: var(--card); color: var(--ink);
+        border-radius: 999px; padding: 0 1.1rem; font: inherit; font-weight: 700; font-size: .86rem; cursor: pointer;
+      }
+      .top5-list { max-width: 420px; margin: 0 auto 1rem; text-align: left; font-size: .92rem; line-height: 1.7; }
+      .top5-list b { font-variant-numeric: tabular-nums; }
+
+      /* ---------- Leaderboard ---------- */
+      .board-card {
+        margin-top: 1rem;
+        background: var(--card); border: 1px solid var(--line);
+        border-radius: 18px; box-shadow: var(--shadow);
+        padding: 1.1rem 1.25rem;
+      }
+      .board-card h2 { font-size: 1rem; font-weight: 800; margin: 0 0 .2rem; }
+      .board-card .board-sub { font-size: .8rem; color: var(--ink-soft); margin: 0 0 .8rem; }
+      .star-strip {
+        display: none; align-items: center; gap: .6rem;
+        background: var(--gold-soft); border: 1.5px solid var(--gold);
+        border-radius: 12px; padding: .55rem .8rem; margin-bottom: .85rem;
+        font-size: .88rem;
+      }
+      .star-strip.show { display: flex; }
+      .star-strip .star-ic { width: 20px; height: 20px; flex: 0 0 auto; }
+      .star-strip b { font-weight: 800; }
+      .board-list { list-style: none; margin: 0; padding: 0; }
+      .board-row {
+        display: flex; align-items: center; gap: .6rem;
+        padding: .5rem .55rem; border-radius: 12px;
+      }
+      .board-row + .board-row { border-top: 1px solid var(--line); }
+      .board-row.me { background: var(--vermillion-soft); border-top-color: transparent; }
+      .board-row.me + .board-row { border-top-color: transparent; }
+      .rank-num { width: 26px; text-align: center; font-weight: 900; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+      .board-row:nth-child(1) .rank-num { color: var(--gold); }
+      .avatar {
+        flex: 0 0 auto; width: 36px; height: 36px; border-radius: 50%;
+        display: flex; align-items: center; justify-content: center;
+        font-weight: 800; font-size: .85rem; color: #fff;
+      }
+      .board-name { font-weight: 700; font-size: .93rem; display: flex; align-items: center; gap: .4rem; flex-wrap: wrap; }
+      .crown-ic-sm { width: 15px; height: 15px; }
+      .tag-president {
+        font-size: .68rem; font-weight: 800; background: var(--gold-soft); color: var(--gold);
+        border-radius: 999px; padding: .12rem .5rem;
+      }
+      .tag-punish {
+        font-size: .68rem; font-weight: 800; background: var(--orange); color: #fff;
+        border-radius: 999px; padding: .12rem .5rem;
+      }
+      .realm { font-size: .74rem; color: var(--ink-soft); font-weight: 600; }
+      .board-pts { margin-left: auto; font-weight: 900; font-variant-numeric: tabular-nums; }
+      .board-pts small { color: var(--ink-soft); font-weight: 600; }
+
+      .realm-track { margin-top: .9rem; border-top: 1px dashed var(--line); padding-top: .8rem; }
+      .realm-track .rt-label { font-size: .78rem; font-weight: 700; color: var(--ink-soft); margin-bottom: .45rem; }
+      .realm-steps { display: flex; gap: .3rem; flex-wrap: wrap; }
+      .realm-step {
+        font-size: .72rem; font-weight: 700; border: 1.5px solid var(--line);
+        border-radius: 999px; padding: .22rem .55rem; color: var(--ink-soft);
+      }
+      .realm-step.done { border-color: var(--vermillion); color: var(--vermillion); background: var(--vermillion-soft); }
+      .realm-step.now { background: var(--vermillion); color: #fff; border-color: var(--vermillion); }
+
+      /* ---------- Bình luận trong suốt: vùng gọn sát thanh nhập chữ ở đáy sân khấu (kiểu live TikTok) ---------- */
+      .live-dock {
+        position: absolute; left: 0; right: 0; bottom: 0; z-index: 30;
+        display: flex; flex-direction: column; gap: 1cqw;
+        padding: 0 2.4cqw 2cqw;
+      }
+      .live-comments {
+        max-width: 56%;
+        height: 30cqw; justify-content: flex-end;
+        display: flex; flex-direction: column; gap: .9cqw;
+        overflow: hidden; pointer-events: none;
+      }
+      .msg { display: flex; gap: 1.3cqw; align-items: flex-start; max-width: 100%; animation: msgIn .3s ease; }
+      @keyframes msgIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+      .msg .avatar {
+        flex: 0 0 auto; width: 4.8cqw; height: 4.8cqw; border-radius: 50%;
+        display: flex; align-items: center; justify-content: center;
+        font-weight: 800; font-size: 1.9cqw; color: #fff;
+        border: .26cqw solid rgba(255, 255, 255, .65);
+        box-shadow: 0 .3cqw .8cqw rgba(0, 0, 0, .4);
+      }
+      .msg-body { min-width: 0; }
+      .msg-name {
+        font-size: 1.95cqw; font-weight: 800; margin-bottom: .1cqw; color: #fff;
+        text-shadow: 0 1px 3px rgba(0, 0, 0, .9), 0 0 6px rgba(0, 0, 0, .5);
+      }
+      .msg-name .pts-chip { color: rgba(255, 255, 255, .78); font-weight: 600; }
+      .msg-text {
+        font-size: 2.3cqw; line-height: 1.35; word-break: break-word; color: #FFFDF4;
+        text-shadow: 0 1px 3px rgba(0, 0, 0, .9), 0 0 7px rgba(0, 0, 0, .55);
+        display: inline-block;
+      }
+      .msg.answer .msg-text {
+        font-weight: 900; font-size: 2.7cqw; line-height: 1.2;
+        background: rgba(20, 18, 12, .48); border-radius: 1.1cqw; padding: .3cqw 1.3cqw;
+        text-shadow: none;
+      }
+      .msg.answer.right .msg-text { background: rgba(22, 163, 74, .55); color: #EAFBF0; }
+      .msg.answer.wrong .msg-text { background: rgba(200, 16, 46, .55); color: #FDECEF; }
+      .msg.system .sys-text {
+        font-size: 1.9cqw; font-weight: 600; line-height: 1.35; color: #FFF3D6;
+        background: rgba(20, 18, 12, .55); border-radius: 999px; padding: .45cqw 1.4cqw;
+        text-shadow: 0 1px 2px rgba(0, 0, 0, .6);
+        display: inline-block;
+      }
+      .msg.system.gold .sys-text { background: rgba(122, 90, 10, .62); color: #FFE9A8; }
+      .msg.system.red .sys-text { background: rgba(158, 12, 36, .6); color: #FFD9DE; }
+      .msg.system.orange .sys-text { background: rgba(194, 87, 27, .62); color: #FFE1C7; }
+      .live-hint {
+        font-size: 2cqw; line-height: 1.4; color: rgba(255, 247, 230, .88);
+        text-shadow: 0 1px 3px rgba(0, 0, 0, .85);
+        pointer-events: none;
+      }
+      .live-hint b { color: #fff; }
+      .live-hint .cmd { color: #FFC79A; font-weight: 800; }
+      .live-input-row { display: flex; gap: 1.8cqw; }
+      .live-input-row input {
+        flex: 1; min-width: 0; min-height: 8.8cqw;
+        padding: 1.4cqw 3.6cqw;
+        border: .28cqw solid rgba(255, 255, 255, .42); border-radius: 999px;
+        background: rgba(18, 14, 8, .55); color: #FFF7E6;
+        font: inherit; font-size: 2.7cqw;
+        backdrop-filter: blur(2px);
+      }
+      .live-input-row input::placeholder { color: rgba(255, 247, 230, .62); }
+      .live-input-row input:focus { outline: none; border-color: #FF8FA0; background: rgba(18, 14, 8, .7); }
+      .btn-send {
+        border: none; border-radius: 999px; cursor: pointer;
+        background: var(--vermillion); color: #fff;
+        font: inherit; font-weight: 800; font-size: 2.6cqw; padding: 0 4.2cqw;
+        box-shadow: 0 .4cqw 1cqw rgba(0, 0, 0, .35);
+      }
+      .btn-send:hover { background: var(--vermillion-dark); }
+      @media (prefers-reduced-motion: reduce) { .msg { animation: none; } }
+
+      .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+    </style>
+  </head>
+  <body>
+
+    <!-- ============ JOIN ============ -->
+    <section id="join-screen">
+      <div class="join-card">
+        <div class="join-photo">
+          <img src="assets/stage-goc.webp" alt="Sân khấu lớp học gốc: cô giáo áo dài trắng đứng cạnh bảng đen xanh lá, băng đỏ TIÊN HỌC LỄ - HẬU HỌC VĂN, một bạn học sinh ngồi ở băng ghế đầu" />
+          <span class="photo-tag">Sân khấu gốc của lớp live · vào phòng là có chỗ ngồi</span>
+        </div>
+        <div class="join-form-side">
+          <div class="join-seal jp">空</div>
+          <h1>Phòng học Sora Kanji</h1>
+          <p class="lede">Nguyên cả lớp học live bê vào đây: cô giáo áo dài trắng đứng lớp, câu hỏi viết phấn trên bảng đen. <b>Vào phòng là bạn được xếp ngay một chỗ ngồi</b> trên dãy bàn gỗ cùng cả lớp — avatar và bảng tên hiện ngay tại ghế của bạn, rồi cả lớp học chung trực tuyến: chạm nút chọn đáp án trên sân khấu là chấm theo thứ tự, ai đúng trước điểm cao hơn — phần bình luận chỉ để trò chuyện.</p>
+          <ul class="rule-list">
+            <li><span class="dot"></span><span><b>Chấm theo thứ tự:</b> đúng thứ 1 +5 · thứ 2 +4 · thứ 3 +3 · thứ 4 +2 · từ thứ 5 +1</span></li>
+            <li><span class="dot gold"></span><span><b>Lớp trưởng:</b> bạn đứng số 1 bảng ngày giữ ghế lớp trưởng, được miễn phạt tự động</span></li>
+            <li><span class="dot orange"></span><span><b>Biển phạt cam:</b> sai từ 2 câu là xuống đứng dưới sân trước chậu hoa đủ 5 câu, không đổi người giữa chừng — gõ <span style="font-weight:800;color:var(--orange-dark)">phạt @tên</span> trong chat để chỉ định</span></li>
+            <li><span class="dot green"></span><span><b>Cuối buổi:</b> vinh danh Học sinh xuất sắc và cả lớp bầu chọn “Tiết sau học gì?”</span></li>
+          </ul>
+          <form id="join-form">
+            <div class="field">
+              <label for="join-name">Tên hiển thị của bạn</label>
+              <input id="join-name" type="text" maxlength="20" placeholder="Ví dụ: Anh Hùng" autocomplete="off" />
+            </div>
+            <div class="field">
+              <label for="join-code">Mã phòng</label>
+              <div class="code-row">
+                <input id="join-code" type="text" maxlength="10" value="SORA-10" autocomplete="off" />
+                <button type="button" class="btn-ghost" id="btn-random-code">Mã mới</button>
+              </div>
+            </div>
+            <button type="submit" class="btn-primary">Vào lớp học</button>
+          </form>
+          <p class="join-note">Trong bản thử này, lớp <b>lúc nào cũng sẵn 10 bạn học ảo đang học</b>. Ngay khi bạn — người thật — vào phòng, <b>bảng xếp hạng được làm mới từ đầu cho cả lớp</b> (mọi điểm về 0). Bấm <b>“Bắt đầu học”</b> là vào thẳng trong lớp (full màn hình game); vào lớp xong, trên màn hình mới hiện 5 lựa chọn bài học (Từ vựng / Hán tự / Ngữ pháp / Luyện nghe / Luyện JLPT) dạng các thanh ngang nổi ngay phía trên phần bình luận — cùng kiểu với các thanh đáp án — để bạn chạm chọn: <b>bạn chọn trước</b>, các bạn học ảo không bỏ phiếu trước mà chỉ bầu theo phần bạn đã chọn sau đó, chọn xong là tiết học bắt đầu ngay — bài của tiết là đúng phần bạn chọn. Khi lớp có 1 người thật, các bạn học ảo tự trò chuyện qua lại với nhau trong phần bình luận cho lớp sôi nổi; từ 2 người thật online trở lên, các bạn ảo sẽ giảm hẳn bình luận để người thật tự trò chuyện. Khi đưa vào app thật, các bạn học ảo được thay bằng học viên thật vào phòng và nhận chỗ ngồi qua đồng bộ trực tuyến.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ROOM ============ -->
+    <section id="room-screen" aria-label="Phòng học">
+      <div class="room-topbar">
+        <span class="room-code-chip"><span class="live-dot"></span><span id="topbar-code">SORA-10</span></span>
+        <span class="live-label">ĐANG HỌC TRỰC TIẾP</span>
+        <span class="topbar-meta" id="topbar-progress">Câu 0/12</span>
+        <span class="topbar-spacer"></span>
+        <span class="topbar-meta" id="topbar-humans"></span>
+        <span class="topbar-meta" id="topbar-me"></span>
+        <button type="button" class="btn-leave" id="btn-sound" aria-pressed="true">🔊 Âm thanh</button>
+        <button type="button" class="btn-leave" id="btn-leave">Rời phòng</button>
+      </div>
+
+      <div class="room-grid">
+        <div class="stage-col">
+          <!-- Classroom stage -->
+          <div class="stage-card">
+            <div class="scene-fit">
+            <div class="scene" id="scene">
+              <img class="scene-bg" src="assets/lop.webp" alt="Lớp học Việt Nam tông ấm: bảng đen xanh lá lớn, dãy bàn ghế gỗ dài xếp phối cảnh, sàn gạch cam, cửa sổ và cửa mở ra cây xanh" />
+              <div class="sc-sign">
+                <div class="sc-sign-title">LỚP HỌC CHỮ</div>
+                <div class="sc-sign-sub" id="sign-sub">Tiết 1 · Sắp vào học · 11 bạn</div>
+              </div>
+              <div class="sc-motto">TIÊN HỌC LỄ – HẬU HỌC VĂN</div>
+              <div class="sc-note" id="day-note">
+                <div class="sc-note-title">🏆 Học sinh xuất sắc hôm nay</div>
+                <div class="sc-note-empty">Chưa có ai, trả lời đúng là lên bảng!</div>
+              </div>
+              <div class="sc-board chalk" id="sc-board">
+                <div id="board-idle" class="board-center">
+                  <div class="board-big">Sắp vào học!</div>
+                  <div class="board-mid">Cả lớp nhìn lên bảng, chạm vào thanh đáp án để trả lời<br>Đúng thứ 1 <b>+5</b> · thứ 2 <b>+4</b> · thứ 3 <b>+3</b> · thứ 4 <b>+2</b> · sau đó <b>+1</b></div>
+                </div>
+                <div id="board-live" style="display:none;flex-direction:column;height:100%">
+                  <div class="sc-board-top">
+                    <div class="sc-board-left">
+                      <span class="q-badge level" id="q-level">N5 · Từ vựng</span>
+                      <span class="q-count" id="q-badge">Câu 1/12</span>
+                    </div>
+                    <span class="answer-tag" id="answer-tag" style="display:none">Đáp án</span>
+                  </div>
+                  <div class="time-bar" id="time-bar" role="timer" aria-label="Thời gian trả lời còn lại"><div class="time-bar-fill" id="time-bar-fill"></div></div>
+                  <p class="q-prompt" id="q-prompt"></p>
+                  <p class="q-main jp" id="q-main"></p>
+                  <p class="q-sub" id="q-sub"></p>
+                  <p class="q-explain" id="q-explain" style="display:none"></p>
+                </div>
+                <div id="board-end" style="display:none;flex-direction:column;height:100%;align-items:center">
+                  <div class="board-gold-title">Bảng vàng buổi học</div>
+                  <div id="board-top5" style="width:100%;display:flex;flex-direction:column;align-items:center"></div>
+                </div>
+              </div>
+              <div class="sc-teacher"><img id="teacher-img" src="assets/co-giao/08-vay-chao.webp" alt="Cô giáo mặc áo dài trắng đứng bên trái bảng" /></div>
+              <div class="sc-podium" id="podium">
+                <div class="sc-podium-head"><span>⚡ Nhanh nhất</span><span id="podium-count">0 bạn đã đúng</span></div>
+                <div class="sc-podium-body" id="podium-body"><div class="sc-podium-empty">Chưa ai đúng…</div></div>
+              </div>
+              <div class="sc-hint"><span id="seat-hint">💬 Tương tác nhiều để giữ chỗ trong lớp nha!</span></div>
+              <div class="sc-punished" id="sc-punished">
+                <div class="punish-sign">
+                  <div class="sign-title">Bị phạt</div>
+                  <div class="sign-name" id="punish-name"></div>
+                </div>
+                <img id="punish-img" src="assets/nu/06-buon.webp" alt="Bạn học sinh bị phạt đứng dưới sân trước chậu hoa" />
+                <span class="punish-left" id="punish-left">còn 5 câu</span>
+              </div>
+              <div id="scene-desks"></div>
+              <div id="scene-seats"></div>
+              <span class="scene-viewers"><span class="live-dot"></span><span id="viewer-count">128</span> đang xem live</span>
+              <div class="live-dock" id="live-dock">
+                <div class="sc-vote" id="vote-panel" role="group" aria-label="Chọn bài học: năm thanh ngang nổi trên màn hình, phía trên phần bình luận">
+                  <div class="sc-vote-head">
+                    <div class="sc-vote-title" id="vote-title">Cả lớp chọn bài cho tiết này</div>
+                    <div class="sc-vote-sub">Cô cho học bài gì? — bạn chọn trước, cả lớp sẽ bầu theo bạn</div>
+                  </div>
+                  <div id="vote-options"></div>
+                  <div class="sc-vote-foot" id="vote-foot">Chạm vào một thanh phía trên để bầu · còn <b id="vote-time">20</b>s</div>
+                </div>
+                <div class="sc-answers" id="options" role="group" aria-label="Bốn đáp án dạng thanh ngang, nằm ngay phía trên phần bình luận"></div>
+                <div class="live-comments" id="chat-log" aria-live="polite"></div>
+                <div class="live-hint">Chạm vào thanh đáp án phía trên để trả lời · chỉ định bạn đứng phạt: <span class="cmd">phạt @Tên bạn học</span></div>
+                <form class="live-input-row" id="chat-form">
+                  <label class="sr-only" for="chat-input">Nhắn tin trò chuyện với cả lớp</label>
+                  <input id="chat-input" type="text" maxlength="200" placeholder="Nhắn gì đó cho cả lớp…" autocomplete="off" />
+                  <button type="submit" class="btn-send">Gửi</button>
+                </form>
+              </div>
+            </div>
+            </div>
+
+            <div class="stage-body">
+              <div id="stage-idle" class="stage-idle">
+                <p class="big" id="idle-title">Cả lớp đã vào chỗ ngồi</p>
+                <p id="idle-desc">Bấm “Bắt đầu học” là vào thẳng trong lớp. Vào lớp xong, trên màn hình sẽ hiện 5 lựa chọn bài (Từ vựng / Hán tự / Ngữ pháp / Luyện nghe / Luyện JLPT) dạng thanh ngang nổi phía trên phần bình luận, giống các thanh đáp án — bạn chạm chọn trước, các bạn học ảo bầu theo bạn, chọn xong là vào tiết ngay.</p>
+                <button type="button" class="btn-start" id="btn-start">Bắt đầu học</button>
+              </div>
+
+              <div id="stage-live" style="display:none">
+                <div class="q-feedback" id="q-feedback"></div>
+              </div>
+
+              <div id="stage-end" class="stage-idle" style="display:none">
+                <p class="big">Buổi học kết thúc</p>
+                <p id="end-summary" style="margin-bottom:.6rem"></p>
+                <div class="top5-list" id="top5-list"></div>
+                <p id="end-vote-note" style="color:var(--ink-soft);font-size:.9rem;margin:0 auto .4rem;max-width:460px;line-height:1.55">Phần chọn bài cho tiết sau đang hiện ngay trên <b>màn hình</b>, phía trên phần bình luận — bạn chạm chọn trước một trong 5 phần (Từ vựng / Hán tự / Ngữ pháp / Luyện nghe / Luyện JLPT), các bạn học ảo sẽ bỏ phiếu theo bạn và tiết sau học đúng phần bạn chọn.</p>
+                <div style="margin-top:1.1rem">
+                  <button type="button" class="btn-start" id="btn-restart">Chơi lại từ đầu</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <script>
+      "use strict";
+
+      /* ================= Data ================= */
+      var REALMS = [
+        { name: "Phàm Nhân", at: 0 },
+        { name: "Trúc Cơ", at: 25 },
+        { name: "Khai Quang", at: 60 },
+        { name: "Kim Đan", at: 120 },
+        { name: "Nguyên Anh", at: 200 },
+        { name: "Hóa Thần", at: 300 },
+        { name: "Độ Kiếp", at: 450 }
+      ];
+      function realmFor(points) {
+        var r = REALMS[0];
+        for (var i = 0; i < REALMS.length; i++) if (points >= REALMS[i].at) r = REALMS[i];
+        return r.name;
+      }
+
+      // Furigana only where the reading is NOT the thing being tested.
+      var QUESTIONS = [
+        {
+          level: "N5 · Ngữ pháp", prompt: "Chọn từ đúng điền vào chỗ trống:",
+          main: 'わたしは まいあさ 7<ruby>時<rt>じ</rt></ruby>＿＿ おきます。',
+          sub: "Tôi dậy lúc 7 giờ mỗi sáng.",
+          options: ["に", "を", "へ", "と"], answer: 0,
+          explain: "Giờ giấc cụ thể dùng trợ từ に: 7時に起きます。"
+        },
+        {
+          level: "N5 · Từ vựng", prompt: "Từ nào có nghĩa là “ngày mai”?",
+          main: "「ngày mai」tiếng Nhật là gì?",
+          sub: "",
+          options: ["きのう", "きょう", "あした", "あさって"], answer: 2,
+          explain: "あした = ngày mai · きのう = hôm qua · きょう = hôm nay · あさって = ngày kia."
+        },
+        {
+          level: "N5 · Chữ Hán", prompt: "Chọn cách đọc đúng của chữ Hán được gạch dưới:",
+          main: 'この <u>山</u> は たかいです。',
+          sub: "Ngọn núi này cao.",
+          options: ["かわ", "やま", "うみ", "そら"], answer: 1,
+          explain: "山 đọc là やま (núi). 川 = かわ (sông), 海 = うみ (biển), 空 = そら (bầu trời)."
+        },
+        {
+          level: "N4 · Ngữ pháp", prompt: "Chọn dạng đúng của động từ:",
+          main: '<ruby>日本語<rt>にほんご</rt></ruby>を <ruby>勉強<rt>べんきょう</rt></ruby>した＿＿、<ruby>日本<rt>にほん</rt></ruby>へ <ruby>行<rt>い</rt></ruby>きたいです。',
+          sub: "Vì đã học tiếng Nhật nên tôi muốn đi Nhật.",
+          explain: "〜から diễn tả lý do: 勉強したから、行きたいです。",
+          options: ["から", "まで", "だけ", "しか"], answer: 0
+        },
+        {
+          level: "N5 · Từ vựng", prompt: "Chọn từ trái nghĩa với 「おおきい (lớn)」:",
+          main: "「おおきい」の <ruby>反対<rt>はんたい</rt></ruby>は？",
+          sub: "",
+          options: ["たかい", "ちいさい", "あたらしい", "ふるい"], answer: 1,
+          explain: "ちいさい = nhỏ, trái nghĩa với おおきい = lớn."
+        },
+        {
+          level: "N5 · Ngữ pháp", prompt: "Chọn từ đúng điền vào chỗ trống:",
+          main: '<ruby>友達<rt>ともだち</rt></ruby>＿＿ <ruby>映画<rt>えいが</rt></ruby>を <ruby>見<rt>み</rt></ruby>に <ruby>行<rt>い</rt></ruby>きました。',
+          sub: "Tôi đã đi xem phim cùng bạn.",
+          explain: "Đi cùng ai đó dùng と: 友達と映画を見に行きました。",
+          options: ["に", "を", "と", "が"], answer: 2
+        },
+        {
+          level: "N4 · Từ vựng", prompt: "Chọn từ đúng với nghĩa “bận rộn”:",
+          main: "「bận rộn」tiếng Nhật là gì?",
+          sub: "",
+          options: ["ひま", "いそがしい", "げんき", "しずか"], answer: 1,
+          explain: "いそがしい = bận rộn · ひま = rảnh rỗi · しずか = yên tĩnh."
+        },
+        {
+          level: "N5 · Chữ Hán", prompt: "Chọn cách đọc đúng của chữ Hán được gạch dưới:",
+          main: '今日は <u>雨</u> が ふっています。',
+          sub: "Hôm nay trời đang mưa.",
+          options: ["ゆき", "かぜ", "あめ", "くも"], answer: 2,
+          explain: "雨 đọc là あめ (mưa). 雪 = ゆき (tuyết), 風 = かぜ (gió), 雲 = くも (mây)."
+        },
+        {
+          level: "N4 · Ngữ pháp", prompt: "Chọn dạng đúng để hoàn thành câu:",
+          main: '<ruby>窓<rt>まど</rt></ruby>を <ruby>開<rt>あ</rt></ruby>けた＿＿、<ruby>部屋<rt>へや</rt></ruby>が すずしく なりました。',
+          sub: "Sau khi mở cửa sổ, phòng trở nên mát.",
+          explain: "〜たら diễn tả “sau khi / khi… thì”: 開けたら涼しくなりました。",
+          options: ["たら", "ても", "ながら", "のに"], answer: 0
+        },
+        {
+          level: "N5 · Từ vựng", prompt: "Đếm số: sau 「ろく (6)」 là số nào?",
+          main: "1 いち · 2 に · 3 さん · 4 よん · 5 ご · 6 ろく · 7 ＿＿",
+          sub: "",
+          options: ["はち", "きゅう", "なな", "じゅう"], answer: 2,
+          explain: "7 = なな (hoặc しち). 8 = はち, 9 = きゅう, 10 = じゅう."
+        },
+        {
+          level: "N4 · Ngữ pháp", prompt: "Chọn câu đúng ngữ pháp:",
+          main: "Câu nào đúng?",
+          sub: "",
+          options: [
+            "わたしは りんごを たべたいです。",
+            "わたしは りんごが たべたいです。",
+            "Cả hai câu đều đúng",
+            "Cả hai câu đều sai"
+          ], answer: 2,
+          explain: "Với 〜たい, tân ngữ có thể dùng を hoặc が — cả hai đều đúng."
+        },
+        {
+          level: "N5 · Ngữ pháp", prompt: "Chọn từ đúng điền vào chỗ trống:",
+          main: 'これは わたし＿＿ <ruby>本<rt>ほん</rt></ruby>です。',
+          sub: "Đây là quyển sách của tôi.",
+          explain: "Sở hữu dùng の: わたしの本 = sách của tôi。",
+          options: ["が", "の", "に", "は"], answer: 1
+        }
+      ];
+
+      // 12 câu gốc có clip giọng cô đọc (q01..q12 / a01..a12) và thuộc một phần học.
+      QUESTIONS.forEach(function (q, i) {
+        q.voice = i + 1;
+        q.cat = q.level.indexOf("Từ vựng") >= 0 ? "vocab" : q.level.indexOf("Chữ Hán") >= 0 ? "kanji" : "grammar";
+      });
+      // Câu bổ sung cho đủ 5 phần học (Từ vựng / Hán tự / Luyện nghe).
+      QUESTIONS = QUESTIONS.concat([
+        {
+          level: "N5 · Từ vựng", cat: "vocab", voice: null, prompt: "Từ nào có nghĩa là “mùa xuân”?",
+          main: "「mùa xuân」tiếng Nhật là gì?", sub: "",
+          options: ["はる", "なつ", "あき", "ふゆ"], answer: 0,
+          explain: "はる = mùa xuân · なつ = mùa hè · あき = mùa thu · ふゆ = mùa đông."
+        },
+        {
+          level: "N5 · Từ vựng", cat: "vocab", voice: null, prompt: "Chọn từ có nghĩa là “rẻ”:",
+          main: "「rẻ」tiếng Nhật là gì?", sub: "",
+          options: ["たかい", "やすい", "おいしい", "むずかしい"], answer: 1,
+          explain: "やすい = rẻ · たかい = đắt/cao · おいしい = ngon · むずかしい = khó."
+        },
+        {
+          level: "N5 · Chữ Hán", cat: "kanji", voice: null, prompt: "Chọn cách đọc đúng của chữ Hán được gạch dưới:",
+          main: 'この <u>水</u> は つめたいです。', sub: "Nước này lạnh.",
+          options: ["ひ", "つち", "みず", "かわ"], answer: 2,
+          explain: "水 đọc là みず (nước). 火 = ひ (lửa), 土 = つち (đất), 川 = かわ (sông)."
+        },
+        {
+          level: "N5 · Chữ Hán", cat: "kanji", voice: null, prompt: "Chọn cách đọc đúng của chữ Hán được gạch dưới:",
+          main: 'あの <u>人</u> は せんせいです。', sub: "Người kia là giáo viên.",
+          options: ["ひと", "もの", "いぬ", "とり"], answer: 0,
+          explain: "人 đọc là ひと (người). 物 = もの (đồ vật), 犬 = いぬ (chó), 鳥 = とり (chim)."
+        },
+        {
+          level: "N4 · Chữ Hán", cat: "kanji", voice: null, prompt: "Chọn cách đọc đúng của chữ Hán được gạch dưới:",
+          main: '<u>電車</u> で かいしゃへ いきます。', sub: "Tôi đi làm bằng tàu điện.",
+          options: ["くるま", "でんしゃ", "ひこうき", "ふね"], answer: 1,
+          explain: "電車 đọc là でんしゃ (tàu điện). 車 = くるま (ô tô), 飛行機 = ひこうき (máy bay), 船 = ふね (thuyền)."
+        },
+        {
+          level: "Luyện nghe", cat: "listening", voice: null, prompt: "Nghe câu trên bảng, chọn nghĩa tiếng Việt đúng:",
+          main: 'あした、<ruby>友達<rt>ともだち</rt></ruby>と <ruby>映画<rt>えいが</rt></ruby>を <ruby>見<rt>み</rt></ruby>ます。', sub: "",
+          options: ["Hôm qua tôi xem phim một mình", "Ngày mai tôi xem phim cùng bạn", "Hôm nay tôi đọc sách cùng bạn", "Ngày mai tôi đi học cùng bạn"], answer: 1,
+          explain: "あした = ngày mai · 友達と = cùng bạn · 映画を見ます = xem phim."
+        },
+        {
+          level: "Luyện nghe", cat: "listening", voice: null, prompt: "Nghe câu trên bảng, chọn nghĩa tiếng Việt đúng:",
+          main: '<ruby>電車<rt>でんしゃ</rt></ruby>は 8<ruby>時<rt>じ</rt></ruby>に <ruby>来<rt>き</rt></ruby>ます。', sub: "",
+          options: ["Xe buýt đến lúc 9 giờ", "Tôi đi tàu điện lúc 8 giờ", "Tàu điện đến lúc 8 giờ", "Tàu điện đi lúc 7 giờ"], answer: 2,
+          explain: "電車は8時に来ます = Tàu điện đến lúc 8 giờ."
+        },
+        {
+          level: "Luyện nghe", cat: "listening", voice: null, prompt: "Nghe câu trên bảng, chọn nghĩa tiếng Việt đúng:",
+          main: 'わたしは まいにち <ruby>日本語<rt>にほんご</rt></ruby>を <ruby>勉強<rt>べんきょう</rt></ruby>します。', sub: "",
+          options: ["Tôi học tiếng Nhật mỗi ngày", "Tôi dạy tiếng Nhật mỗi tuần", "Tôi học tiếng Anh mỗi ngày", "Ngày mai tôi thi tiếng Nhật"], answer: 0,
+          explain: "まいにち = mỗi ngày · 日本語を勉強します = học tiếng Nhật."
+        },
+        {
+          level: "Luyện nghe", cat: "listening", voice: null, prompt: "Nghe câu trên bảng, chọn nghĩa tiếng Việt đúng:",
+          main: '<ruby>昨日<rt>きのう</rt></ruby>は <ruby>雨<rt>あめ</rt></ruby>でした。', sub: "",
+          options: ["Hôm nay trời mưa", "Ngày mai trời sẽ mưa", "Hôm qua trời mưa", "Hôm qua trời nắng"], answer: 2,
+          explain: "昨日は雨でした = Hôm qua trời (đã) mưa."
+        }
+      ]);
+
+      var BOTS = [
+        { name: "Minh Anh", color: "#7C4DBD", skill: 0.82, girl: true },
+        { name: "Tuấn Kiệt", color: "#0E7C86", skill: 0.74, girl: false },
+        { name: "Thu Hằng", color: "#C2571B", skill: 0.68, girl: true },
+        { name: "Đức Long", color: "#2E6B30", skill: 0.61, girl: false },
+        { name: "Phương Linh", color: "#A63D7A", skill: 0.77, girl: true },
+        { name: "Văn Đức", color: "#3D5AFE", skill: 0.55, girl: false },
+        { name: "Khánh Vy", color: "#8D6E00", skill: 0.7, girl: true },
+        { name: "Hoàng Nam", color: "#5D4037", skill: 0.48, girl: false },
+        { name: "Bảo Trâm", color: "#0F766E", skill: 0.66, girl: true },
+        { name: "Gia Huy", color: "#9333EA", skill: 0.58, girl: false }
+      ];
+
+      // 5 phần học cả lớp bầu chọn trên màn hình: lúc mới vào lớp và sau mỗi tiết.
+      var TOPICS = [
+        { key: "vocab", name: "Từ vựng" },
+        { key: "kanji", name: "Hán tự" },
+        { key: "grammar", name: "Ngữ pháp" },
+        { key: "listening", name: "Luyện nghe" },
+        { key: "jlpt", name: "Luyện JLPT" }
+      ];
+      var VOTE_TOPICS = TOPICS.map(function (t) { return t.name; });
+      function topicName(key) {
+        for (var i = 0; i < TOPICS.length; i++) if (TOPICS[i].key === key) return TOPICS[i].name;
+        return "Luyện JLPT";
+      }
+      // Ngân hàng câu hỏi của một tiết theo phần học được bầu chọn nhiều nhất.
+      function bankForTopic(key) {
+        if (key === "jlpt") return QUESTIONS.filter(function (q) { return !!q.voice; });
+        return QUESTIONS.filter(function (q) { return q.cat === key; });
+      }
+
+      var CHAT_LINES = {
+        greet: [
+          "Chào cả lớp", "Vào rồi nè, hôm nay học gì vậy cô?", "Em chào mọi người ạ",
+          "Phòng hôm nay đông ghê", "Sẵn sàng tranh top 1", "Chào anh/chị em trong phòng nha",
+          "Mới ăn cơm xong vào học luôn", "Hôm nay quyết lên Kim Đan"
+        ],
+        hype: [
+          "Câu này em biết!", "Dễ ẹc", "Để em, để em!", "Câu này trong Minna nè",
+          "Ai nhanh tay người đó thắng", "Đang phân vân B với C…", "Câu này lừa nè mọi người",
+          "Em chắc chắn luôn", "Học rồi học rồi", "Tay em nhanh hơn não"
+        ],
+        right: [
+          "Yes! Đúng rồi", "Ngon!", "Em biết ngay mà", "Điểm về túi", "Quá đã",
+          "Thấy chưa, em nói câu này dễ mà", "Lên hạng thôi!"
+        ],
+        wrong: [
+          "Ơ sai à", "Trời ơi nhầm trợ từ", "Câu này lừa thật sự", "Huhu mất điểm",
+          "Em bấm nhầm, thật đấy!", "Lần sau cẩn thận hơn", "Sai câu dễ nhất mới đau"
+        ],
+        idle: [
+          "Câu tiếp theo đi cô ơi", "Đang chờ câu mới…", "Hôm nay ai lớp trưởng vậy?",
+          "Bảng xếp hạng căng quá", "Em mới N5, mọi người nương tay",
+          "Học kiểu này vui hơn tự học nhiều", "Cố lên cả lớp!"
+        ]
+      };
+
+      // Bot trò chuyện QUA LẠI với nhau (2–3 câu nối tiếp, bạn sau đáp bạn trước)
+      // khi lớp chỉ có 1 người thật — xem cơ chế giảm chat ở chatterProfile().
+      var CONVO_THREADS = [
+        ["Trợ từ に với を em hay nhầm ghê", "Ừ, giờ giấc thì cứ に nhé, nhớ mẹo đó là đỡ sai", "Để em ghi vào vở, cảm ơn nha"],
+        ["Hôm nay mọi người định bầu học phần gì?", "Tớ muốn Hán tự, chữ 雨 hôm qua tớ đọc sai", "Thế tớ bầu Hán tự cùng luôn"],
+        ["Ai đang giữ top 1 vậy?", "Xem tờ giấy ghim góc bảng kìa", "Câu sau tớ tranh lại, chờ đấy"],
+        ["Câu vừa rồi lừa thật sự luôn á", "Tớ cũng bấm nhầm, tay nhanh hơn não", "Câu sau bình tĩnh đọc hết đề đã nha"],
+        ["Ngữ pháp N4 khó hơn N5 nhiều không mọi người?", "Khó hơn chút nhưng học theo câu mẫu là quen", "Ừ, cô cho ví dụ dễ hiểu lắm"],
+        ["Luyện nghe em yếu nhất luôn", "Nghe nhiều lần là quen tai thôi, đừng lo", "Tiết sau bầu Luyện nghe để luyện chung không?"],
+        ["Sắp hết tiết rồi, nhanh ghê", "Học kiểu này không thấy chán tí nào", "Hết tiết lại bầu bài cho tiết sau nha"],
+        ["Có ai ôn bài cũ chưa?", "Tớ ôn rồi, phần từ vựng thuộc hết", "Ghê, thế câu sau nhường tớ với"]
+      ];
+
+      var CROWN_SVG = '<svg class="crown-ic" viewBox="0 0 24 24" fill="#B8860B" aria-hidden="true"><path d="M3 18h18l-1.6-8.2-4.9 3.6L12 5l-2.5 8.4-4.9-3.6z"/><rect x="3" y="18.6" width="18" height="1.8" rx=".9"/></svg>';
+      var CROWN_SVG_SM = '<svg class="crown-ic-sm" viewBox="0 0 24 24" fill="#B8860B" aria-hidden="true"><path d="M3 18h18l-1.6-8.2-4.9 3.6L12 5l-2.5 8.4-4.9-3.6z"/><rect x="3" y="18.6" width="18" height="1.8" rx=".9"/></svg>';
+
+      /* ================= State ================= */
+      var state = {
+        me: null,
+        players: [],
+        bank: [],       // ngân hàng câu hỏi của tiết hiện tại (theo phần học được bầu chọn)
+        topicKey: "jlpt",
+        qIndex: -1,
+        phase: "idle", // idle | vote | live | reveal | end
+        correctCount: 0,
+        timerId: null,
+        timeLeft: 0,
+        botTimers: [],
+        punished: null, // { player, left }
+        fastest: [],    // [{ player, pts }] đúng sớm nhất câu hiện tại, cho dải "Nhanh nhất"
+        vote: null,     // { counts:[], mine:-1, left, timerId, done, context }
+        nextTopic: "",
+        nextTopicKey: "",
+        currentTopicKey: "",
+        realHumans: 1,  // số người thật đang online trong phòng (bản thử: 1 — chính bạn)
+        chatterTimer: null
+      };
+      function bankLen() { return state.bank && state.bank.length ? state.bank.length : QUESTIONS.length; }
+      var QUESTION_SECONDS = 20;
+      var PUNISH_QUESTIONS = 5;
+
+      /* ================= Âm thanh như bản gốc =================
+         Giọng cô giáo: clip ghi âm sẵn trong assets/audio (cô chào lớp, đọc từng
+         câu hỏi, công bố đáp án + giải thích, nhắc phạt, tổng kết) — mỗi lúc chỉ
+         phát một clip. Hiệu ứng đúng/sai, tích tắc cuối giờ, chuông công bố và
+         tiếng vỗ tay tổng hợp bằng WebAudio ngay trong trang. */
+      var voiceEl = new Audio();
+      voiceEl.preload = "auto";
+      var soundOn = true;
+      function clipName(prefix, n) { return prefix + ("0" + n).slice(-2); }
+      function playVoice(name) {
+        if (!soundOn || !name) return;
+        try {
+          voiceEl.pause();
+          voiceEl.src = "assets/audio/" + name + ".mp3";
+          voiceEl.currentTime = 0;
+          var pr = voiceEl.play();
+          if (pr && pr.catch) pr.catch(function () {});
+        } catch (e) {}
+      }
+      function stopVoice() { try { voiceEl.pause(); } catch (e) {} }
+
+      var AC = null;
+      function audioCtx() {
+        if (!AC) {
+          var Ctor = window.AudioContext || window.webkitAudioContext;
+          if (!Ctor) return null;
+          AC = new Ctor();
+        }
+        if (AC.state === "suspended") AC.resume();
+        return AC;
+      }
+      function tone(freq, t0, dur, type, vol, slideTo) {
+        var ac = audioCtx(); if (!ac) return;
+        var o = ac.createOscillator(), g = ac.createGain();
+        var t = ac.currentTime + t0;
+        o.type = type || "sine";
+        o.frequency.setValueAtTime(freq, t);
+        if (slideTo) o.frequency.exponentialRampToValueAtTime(slideTo, t + dur);
+        g.gain.setValueAtTime(0.0001, t);
+        g.gain.exponentialRampToValueAtTime(vol || 0.16, t + 0.015);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+        o.connect(g); g.connect(ac.destination);
+        o.start(t); o.stop(t + dur + 0.05);
+      }
+      function sfx(name) {
+        if (!soundOn) return;
+        try {
+          if (name === "click") { tone(660, 0, 0.07, "triangle", 0.12); }
+          else if (name === "correct") { tone(523.25, 0, 0.13, "sine", 0.18); tone(659.25, 0.09, 0.13, "sine", 0.18); tone(783.99, 0.18, 0.24, "sine", 0.2); }
+          else if (name === "wrong") { tone(220, 0, 0.28, "sawtooth", 0.09, 110); tone(160, 0.05, 0.3, "square", 0.05, 80); }
+          else if (name === "tick") { tone(1050, 0, 0.045, "square", 0.05); }
+          else if (name === "bell") { tone(1318.5, 0, 0.5, "sine", 0.13); tone(1568, 0.12, 0.6, "sine", 0.11); }
+          else if (name === "fanfare") {
+            [523.25, 659.25, 783.99, 1046.5].forEach(function (f, i) { tone(f, i * 0.13, 0.3, "triangle", 0.17); });
+            tone(1318.5, 0.55, 0.55, "triangle", 0.15);
+          }
+        } catch (e) {}
+      }
+      function sfxClap() {
+        if (!soundOn) return;
+        try {
+          var ac = audioCtx(); if (!ac) return;
+          for (var i = 0; i < 14; i++) {
+            var t = ac.currentTime + Math.random() * 0.85;
+            var len = 0.07, buf = ac.createBuffer(1, Math.max(1, Math.floor(ac.sampleRate * len)), ac.sampleRate);
+            var d = buf.getChannelData(0);
+            for (var j = 0; j < d.length; j++) d[j] = (Math.random() * 2 - 1) * (1 - j / d.length);
+            var src = ac.createBufferSource(); src.buffer = buf;
+            var f = ac.createBiquadFilter(); f.type = "bandpass"; f.frequency.value = 1500 + Math.random() * 900; f.Q.value = 0.9;
+            var g = ac.createGain(); g.gain.value = 0.11;
+            src.connect(f); f.connect(g); g.connect(ac.destination);
+            src.start(t);
+          }
+        } catch (e) {}
+      }
+
+      /* ================= DOM ================= */
+      function $(id) { return document.getElementById(id); }
+      var joinScreen = $("join-screen"), roomScreen = $("room-screen");
+      var chatLog = $("chat-log"), chatInput = $("chat-input");
+
+      function initials(name) {
+        var parts = name.trim().split(/\s+/);
+        if (parts.length === 1) return parts[0].charAt(0).toUpperCase();
+        return (parts[parts.length - 2].charAt(0) + parts[parts.length - 1].charAt(0)).toUpperCase();
+      }
+      function esc(s) {
+        return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+      }
+      function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+      function teacherSay(text, voiceName) {
+        // Thanh hiển thị lời cô đã bỏ theo yêu cầu — chỉ còn giọng đọc của cô.
+        if (voiceName) playVoice(voiceName);
+      }
+      function president() {
+        if (state.qIndex < 0 || !state.players.length) return null;
+        return sortedPlayers()[0];
+      }
+      function isPunished(p) { return !!(state.punished && state.punished.player === p); }
+
+      /* ================= Chat ================= */
+      function scrollChat() {
+        // Kiểu live TikTok: chỉ hiện khoảng 5 bình luận mới nhất nổi trên sân khấu
+        while (chatLog.children.length > 5) chatLog.removeChild(chatLog.firstChild);
+        chatLog.scrollTop = chatLog.scrollHeight;
+      }
+      function addSystem(text, tone) {
+        // Phần bình luận chỉ hiện chat của người chơi: thông báo hệ thống /
+        // kết quả (đúng thứ mấy, +điểm, công bố đáp án, phạt, bầu chọn...)
+        // không đăng lên bình luận nữa — điểm và đúng/sai vẫn hiện tại chỗ
+        // ngồi, dải "Nhanh nhất", tờ ghim góc bảng và bảng vàng cuối buổi.
+        return;
+      }
+      function addMessage(player, text, kind, verdict) {
+        if (kind === "answer") return; // chữ cái đáp án A/B/C/D không hiện ở bình luận nữa
+        var div = document.createElement("div");
+        div.className = "msg" + (player.isMe ? " me" : "");
+        div.innerHTML =
+          '<span class="avatar" style="background:' + player.color + '">' + esc(initials(player.name)) + "</span>" +
+          '<div class="msg-body"><div class="msg-name">' +
+          esc(player.name) + (player.isMe ? " (bạn)" : "") +
+          ' <span class="pts-chip">· ' + player.points + " điểm</span></div>" +
+          '<span class="msg-text">' + esc(text) + "</span></div>";
+        chatLog.appendChild(div); scrollChat();
+      }
+
+      /* ================= Scene: sân khấu gốc + chỗ ngồi ================= */
+      // Toạ độ bê nguyên từ GameStage của bản gốc (ảnh nền 941x1672): 4 dãy bàn dài trên cùng (7, 7, 8, 8 chỗ), dãy cuối để trống.
+      var ROWS = [
+        { y: 812, b: 922, x1: 100, x2: 838, n: 7, s: 0.92 },
+        { y: 942, b: 1069, x1: 72, x2: 870, n: 7, s: 0.98 },
+        { y: 1093, b: 1232, x1: 45, x2: 902, n: 8, s: 1.04 },
+        { y: 1253, b: 1414, x1: 28, x2: 922, n: 8, s: 1.10 },
+        { y: 1458, b: 1646, x1: 5, x2: 938, n: 0, s: 1.16 }
+      ];
+      var SEAT_ROW = [];
+      ROWS.forEach(function (r, ri) { for (var i = 0; i < r.n; i++) SEAT_ROW.push(ri); });
+      var HEAD_BOX = { nam: { x: 0.136, w: 0.682, h: 0.284 }, nu: { x: 0.174, w: 0.668, h: 0.248 } };
+      var POSE_FILE = { dung: "01-dung", tay: "02-giong-tay", nghi: "03-suy-nghi", vui: "05-vui-mung", buon: "06-buon", ngac: "07-ngac-nhien", chao: "08-vay-chao" };
+
+      function seatBox(i) {
+        var ri = SEAT_ROW[i] != null ? SEAT_ROW[i] : ROWS.length - 1;
+        var row = ROWS[ri];
+        var k = i - SEAT_ROW.indexOf(ri);
+        var scale = row.s * 0.82; // KID của bản gốc: học sinh nhỏ lại để ngồi vừa bàn dài
+        var w = 250 * 0.47 * scale;
+        var h = 250 * scale;
+        var show = h * 0.5; // ngồi ghế băng: chỉ hiện nửa trên người
+        var cx = row.x1 + ((k + 0.5) * (row.x2 - row.x1)) / Math.max(1, row.n);
+        return { ri: ri, scale: scale, x: cx - w / 2, y: (row.y + 0.64 * (row.b - row.y)) - show, w: w, show: show };
+      }
+
+      // Bàn dài + ghế băng vẽ đè lên dãy bàn lẻ trong ảnh nền, đúng hình vẽ LongDesk của bản gốc
+      function longDeskSVG(ri) {
+        var r = ROWS[ri];
+        var h = r.b - r.y;
+        var x1 = r.x1 - 6, x2 = r.x2 + 6;
+        function Y(f) { return r.y + f * h; }
+        var line = 'stroke="#6b3f17" stroke-width="3" stroke-linejoin="round"';
+        var out = '<svg class="scene-desks-svg" viewBox="0 0 941 1672" style="z-index:' + (9 + ri) + '" aria-hidden="true">';
+        out += '<rect x="' + (x1 - 2) + '" y="' + Y(0.5) + '" width="' + (x2 - x1 + 4) + '" height="' + (h * 0.52) + '" rx="10" fill="#c27640"/>';
+        out += '<rect x="' + (x1 + 6) + '" y="' + Y(0.34) + '" width="14" height="' + (h * 0.62) + '" fill="#8b5426" ' + line + '/>';
+        out += '<rect x="' + (x2 - 20) + '" y="' + Y(0.34) + '" width="14" height="' + (h * 0.62) + '" fill="#8b5426" ' + line + '/>';
+        out += '<rect x="' + (x1 + 14) + '" y="' + Y(0.36) + '" width="' + (x2 - x1 - 28) + '" height="' + (h * 0.26) + '" fill="#b8762f" ' + line + '/>';
+        out += '<polygon points="' + (x1 + 8) + "," + r.y + " " + (x2 - 8) + "," + r.y + " " + x2 + "," + Y(0.28) + " " + x1 + "," + Y(0.28) + '" fill="#f3c068" ' + line + '/>';
+        out += '<rect x="' + x1 + '" y="' + Y(0.28) + '" width="' + (x2 - x1) + '" height="' + (h * 0.08) + '" fill="#d9953f" ' + line + '/>';
+        var nLegs = Math.max(2, Math.floor((r.n || 8) / 2) + 1);
+        for (var j = 0; j < nLegs; j++) {
+          var lx = x1 + 22 + (j * (x2 - x1 - 44)) / (nLegs - 1);
+          out += '<rect x="' + (lx - 5) + '" y="' + Y(0.74) + '" width="10" height="' + (h * 0.24) + '" fill="#7a4a1e"/>';
+        }
+        out += '<rect x="' + (x1 + 16) + '" y="' + Y(0.6) + '" width="' + (x2 - x1 - 32) + '" height="' + (h * 0.1) + '" rx="4" fill="#ebae52" ' + line + '/>';
+        out += '<rect x="' + (x1 + 16) + '" y="' + Y(0.7) + '" width="' + (x2 - x1 - 32) + '" height="' + (h * 0.06) + '" fill="#c9863a" ' + line + '/>';
+        out += "</svg>";
+        return out;
+      }
+
+      // Tóc nhìn từ sau lưng, vẽ SVG theo tên (cố định mỗi bạn một kiểu) như Hair của bản gốc
+      var HAIR_COLORS = ["#1d1714", "#1d1714", "#1d1714", "#2f221b", "#2f221b", "#4a3021", "#4a3021", "#7a4b2a", "#b8862f", "#c76b8e"];
+      var CAP_COLORS = ["#dc2626", "#2563eb", "#16a34a", "#111827"];
+      function hashName(s) { var h = 7; for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0; return Math.abs(h); }
+      function hairSVG(p) {
+        var hsh = hashName(p.name);
+        var color = HAIR_COLORS[hsh % HAIR_COLORS.length];
+        var skin = "#f3c9a2", line = "#2a1a10";
+        var ears = '<ellipse cx="7" cy="60" rx="7" ry="11" fill="' + skin + '" stroke="' + line + '" stroke-width="2"/><ellipse cx="93" cy="60" rx="7" ry="11" fill="' + skin + '" stroke="' + line + '" stroke-width="2"/>';
+        var skull = '<ellipse cx="50" cy="52" rx="43" ry="47" fill="' + color + '" stroke="' + line + '" stroke-width="2.5"/>';
+        var strands = '<path d="M50 8 C40 30 34 55 36 88 M50 8 C60 30 66 55 64 88 M30 18 C22 40 20 60 24 82 M70 18 C78 40 80 60 76 82" stroke="rgba(255,255,255,0.18)" stroke-width="2.5" fill="none"/>';
+        var body;
+        var variant = (hsh >> 4) % 4;
+        if (p.girl) {
+          if (variant === 0) { // búi tóc
+            body = ears + skull + strands + '<circle cx="50" cy="5" r="13" fill="' + color + '" stroke="' + line + '" stroke-width="2.5"/>';
+          } else if (variant === 1) { // hai chùm
+            body = ears + skull + strands + '<circle cx="15" cy="15" r="11" fill="' + color + '" stroke="' + line + '" stroke-width="2.5"/><circle cx="85" cy="15" r="11" fill="' + color + '" stroke="' + line + '" stroke-width="2.5"/><circle cx="15" cy="27" r="4.5" fill="#dc2626"/><circle cx="85" cy="27" r="4.5" fill="#dc2626"/>';
+          } else if (variant === 2) { // tóc dài xõa hai bên
+            body = ears + '<path d="M7 52 a43 47 0 0 1 86 0 l4 44 q1 10 -10 10 l-8 0 l-3 -40 M93 52 l-4 44 q-1 10 -10 10 l-8 0 l-3 -40" fill="' + color + '"/>' + skull + strands;
+          } else { // bob ngắn
+            body = ears + skull + strands + '<path d="M12 84 Q50 99 88 84" stroke="' + line + '" stroke-width="2" fill="none"/>';
+          }
+        } else {
+          if (variant === 0) { // đầu đinh: tóc ngắn sẫm ôm sát đầu
+            body = ears + skull + '<ellipse cx="50" cy="34" rx="34" ry="24" fill="rgba(255,255,255,0.10)"/><path d="M14 78 Q50 92 86 78" stroke="' + line + '" stroke-width="2" fill="none"/>';
+          } else if (variant === 1) { // tóc xoăn
+            var bumps = "";
+            for (var b = 0; b < 7; b++) bumps += '<circle cx="' + (14 + b * 12) + '" cy="' + (16 - Math.abs(3 - b) * 2) + '" r="10" fill="' + color + '"/>';
+            body = ears + skull + bumps + strands;
+          } else if (variant === 2) { // đội mũ
+            var cap = CAP_COLORS[(hsh >> 8) % CAP_COLORS.length];
+            body = ears + skull + '<path d="M8 46 a42 40 0 0 1 84 0 Z" fill="' + cap + '" stroke="' + line + '" stroke-width="2.5"/><rect x="2" y="44" width="96" height="8" rx="4" fill="' + cap + '" stroke="' + line + '" stroke-width="2"/>';
+          } else { // tóc ngắn thường
+            body = ears + skull + strands + '<path d="M18 86 Q50 100 82 86" stroke="' + line + '" stroke-width="2" fill="none"/>';
+          }
+        }
+        return '<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">' + body + "</svg>";
+      }
+
+      function setTeacher(poseFile) { $("teacher-img").src = "assets/co-giao/" + poseFile + ".webp"; }
+      function showBoard(which) {
+        $("board-idle").style.display = which === "idle" ? "flex" : "none";
+        $("board-live").style.display = which === "live" ? "flex" : "none";
+        $("board-end").style.display = which === "end" ? "flex" : "none";
+      }
+      /* Cụm chọn bài nằm trên màn hình (dock đáy sân khấu): hiện/ẩn tại đây,
+         bảng đen không còn dính dáng gì tới phần chọn bài nữa. */
+      function showVotePanel() {
+        $("vote-panel").classList.add("show");
+        $("live-dock").classList.add("voting");
+        $("options").style.display = "none"; // nhường chỗ cho các thanh chọn bài
+      }
+      function hideVotePanel() {
+        $("vote-panel").classList.remove("show");
+        $("live-dock").classList.remove("voting");
+        $("options").style.display = "";
+      }
+      function updateSignSub() {
+        var n = state.players.length;
+        var txt;
+        if (state.phase === "end") txt = "Tiết 1 · Tổng kết buổi học · " + n + " bạn";
+        else if (state.phase === "vote") txt = "Tiết 1 · Cả lớp chọn bài · " + n + " bạn";
+        else if (state.qIndex >= 0) txt = "Tiết 1 · " + topicName(state.topicKey) + " · Câu " + (state.qIndex + 1) + "/" + bankLen() + " · " + n + " bạn";
+        else txt = "Tiết 1 · Sắp vào học · " + n + " bạn";
+        $("sign-sub").textContent = txt;
+      }
+      /* Người thật vào phòng -> bảng top của buổi làm mới từ đầu cho CẢ lớp:
+         mọi điểm, số câu đúng/sai, lượt phạt và dải Nhanh nhất đều về 0. */
+      function resetClassBoard() {
+        state.players.forEach(function (p) {
+          p.points = 0; p.right = 0; p.wrong = 0; p.picked = -1;
+          p.lastPts = 0; p.lastPunishWrong = 0; p.answeredState = "";
+        });
+        state.punished = null;
+        state.fastest = [];
+        state.correctCount = 0;
+        renderBoard();
+        renderPodium();
+      }
+
+      function buildScene() {
+        var desksHtml = "";
+        for (var ri = 0; ri < ROWS.length; ri++) desksHtml += longDeskSVG(ri);
+        $("scene-desks").innerHTML = desksHtml;
+        var seatsWrap = $("scene-seats");
+        seatsWrap.innerHTML = "";
+        state.players.forEach(function (p, i) {
+          p.seatIndex = i;
+          var box = seatBox(i);
+          var g = p.girl ? "nu" : "nam";
+          var hd = HEAD_BOX[g];
+          var el = document.createElement("div");
+          el.className = "seat";
+          // Ghế lẻ trong dãy: bảng tên nhấc lên một nấc để không chồng lên tên ghế bên cạnh
+          var kInRow = i - SEAT_ROW.indexOf(box.ri);
+          if (kInRow % 2 === 1) el.classList.add("tag-up");
+          el.style.left = (box.x / 941 * 100) + "%";
+          el.style.top = (box.y / 1672 * 100) + "%";
+          el.style.width = (box.w / 941 * 100) + "%";
+          el.style.height = (box.show / 1672 * 100) + "%";
+          // z-index 12+ cao hơn cô giáo (11): bảng tên dãy đầu nằm ngay dưới chân cô không còn bị áo dài che
+          el.style.zIndex = 12 + box.ri;
+          el.innerHTML =
+            '<span class="float-pts"></span>' +
+            '<div class="seat-clip">' +
+              '<img class="body" src="assets/' + g + '/sau-01-dung.webp" alt="">' +
+              '<div class="seat-hair" style="left:' + (hd.x * 100) + '%;top:0;width:' + (hd.w * 100) + '%;height:' + (hd.h * 200) + '%">' + hairSVG(p) + "</div>" +
+            "</div>" +
+            '<span class="seat-badge"></span>' +
+            '<div class="nametag" style="font-size:' + (19 * box.scale * 100 / 1080) + 'cqw"></div>';
+          seatsWrap.appendChild(el);
+          p.seatEl = el;
+          p.poseShown = "";
+        });
+        updateSeats();
+      }
+
+      function poseFor(p, now) {
+        if (now - (p.seatedAt || 0) < 3000) return "chao"; // vừa vào chỗ: vẫy chào
+        var asking = state.phase === "live";
+        if (p.answeredState === "right") return "vui";
+        if (p.answeredState === "wrong") return asking ? "buon" : "ngac";
+        if (asking) return (now - (p.lastActive || 0) < 2500) ? "tay" : "nghi";
+        if (state.phase === "end" && p.points > 0 && sortedPlayers().indexOf(p) < 3) return "vui";
+        return "dung";
+      }
+
+      function updateSeats() {
+        var pres = president();
+        var sorted = sortedPlayers();
+        var now = Date.now();
+        state.players.forEach(function (p) {
+          if (!p.seatEl) return;
+          var el = p.seatEl;
+          el.classList.toggle("seated", !!p.seated);
+          el.classList.toggle("away", isPunished(p)); // đang đứng phạt: ghế trống
+          var g = p.girl ? "nu" : "nam";
+          var pose = poseFor(p, now);
+          if (pose !== p.poseShown) {
+            p.poseShown = pose;
+            el.querySelector("img.body").src = "assets/" + g + "/sau-" + POSE_FILE[pose] + ".webp";
+          }
+          var badge = el.querySelector(".seat-badge");
+          if (p.answeredState === "right") { badge.className = "seat-badge right"; badge.textContent = "✓"; }
+          else if (p.answeredState === "wrong") { badge.className = "seat-badge wrong"; badge.textContent = "✗"; }
+          else { badge.className = "seat-badge"; badge.textContent = ""; }
+          var rank = sorted.indexOf(p);
+          var html = "";
+          if (rank < 5 && p.points > 0) html += '<span class="rank">' + (rank + 1) + "</span>";
+          if (pres === p) html += '<span aria-hidden="true">👑</span>';
+          html += '<span class="nm">' + esc(p.name) + (p.isMe ? " (bạn)" : "") + "</span>";
+          if (p.points > 0) html += "<b>" + p.points + "</b>";
+          el.querySelector(".nametag").innerHTML = html;
+        });
+        renderPunishSpot();
+        renderNote();
+      }
+
+      // Tờ giấy ghim góc trái bảng: top điểm của ngày, cập nhật theo điểm hiện tại
+      function renderNote() {
+        var sorted = sortedPlayers();
+        var medals = ["🥇", "🥈", "🥉", "4", "5"];
+        var html = '<div class="sc-note-title">🏆 Học sinh xuất sắc hôm nay</div>';
+        if (state.qIndex < 0 || !sorted.length || sorted[0].points <= 0) {
+          html += '<div class="sc-note-empty">Chưa có ai, trả lời đúng là lên bảng!</div>';
+        } else {
+          sorted.slice(0, 5).forEach(function (p, i) {
+            if (p.points <= 0) return;
+            html += '<div class="sc-note-row"><span class="medal">' + medals[i] + '</span><span class="nm">' + esc(p.name) + '</span><b>' + p.points + "</b></div>";
+          });
+        }
+        $("day-note").innerHTML = html;
+      }
+
+      // Dải "Nhanh nhất" dưới bảng: 3 bạn đúng sớm nhất của câu hiện tại
+      function renderPodium() {
+        var show = state.phase === "live" || state.phase === "reveal";
+        $("podium").className = "sc-podium" + (show ? " show" : "");
+        if (!show) return;
+        $("podium-count").textContent = state.correctCount + " bạn đã đúng";
+        var body = $("podium-body");
+        if (!state.fastest.length) { body.innerHTML = '<div class="sc-podium-empty">Chưa ai đúng…</div>'; return; }
+        var medals = ["🥇", "🥈", "🥉"];
+        body.innerHTML = state.fastest.slice(0, 3).map(function (f, i) {
+          return '<div class="sc-podium-item"><span class="medal">' + medals[i] + '</span><span><span class="nm">' + esc(f.player.name) + '</span><br><span class="pts">+' + f.pts + "</span></span></div>";
+        }).join("");
+      }
+
+      function seatPop(p, text, bad) {
+        if (!p.seatEl) return;
+        var d = p.seatEl;
+        var chip = d.querySelector(".float-pts");
+        chip.textContent = text;
+        chip.className = "float-pts" + (bad ? " bad" : "");
+        d.classList.remove("pop", "bounce", "shake");
+        void d.offsetWidth;
+        d.classList.add("pop");
+        d.classList.add(bad ? "shake" : "bounce");
+        setTimeout(function () { d.classList.remove("bounce", "shake"); }, 950);
+      }
+      function renderPunishSpot() {
+        var spot = $("sc-punished");
+        if (!state.punished) { spot.className = "sc-punished"; return; }
+        var p = state.punished.player;
+        spot.className = "sc-punished show";
+        $("punish-img").src = "assets/" + (p.girl ? "nu" : "nam") + "/06-buon.webp";
+        $("punish-name").textContent = p.name;
+        $("punish-left").textContent = "còn " + state.punished.left + " câu";
+      }
+
+      /* ================= Board ================= */
+      function sortedPlayers() {
+        return state.players.slice().sort(function (a, b) {
+          if (b.points !== a.points) return b.points - a.points;
+          return a.joinOrder - b.joinOrder;
+        });
+      }
+      function renderBoard() {
+        // Không còn bảng xếp hạng dưới sân khấu: hạng và điểm hiện ngay tại chỗ
+        // ngồi trên sân khấu, tờ giấy ghim góc bảng và bảng vàng cuối buổi.
+        updateSeats();
+      }
+
+      /* ================= Punishment ================= */
+      function startPunishment(p, byCommand) {
+        state.punished = { player: p, left: PUNISH_QUESTIONS };
+        p.lastPunishWrong = p.wrong;
+        addSystem("Bạn " + esc(p.name) + " mang biển “Bị phạt” xuống đứng dưới sân trước chậu hoa — đủ " + PUNISH_QUESTIONS + " câu, không đổi người giữa chừng.", "orange");
+        teacherSay(p.name + " xuống đứng dưới sân trước chậu hoa " + PUNISH_QUESTIONS + " câu nhé. Cả lớp tiếp tục, đừng để bị gọi tên!", "punish");
+        renderBoard();
+      }
+      function maybeAutoPunish() {
+        if (state.punished) return;
+        var pres = president();
+        var candidate = null;
+        state.players.forEach(function (p) {
+          if (p === pres) return; // lớp trưởng tại nhiệm được miễn phạt tự động
+          if (p.wrong >= 2 && p.wrong > (p.lastPunishWrong || 0)) {
+            if (!candidate || p.wrong > candidate.wrong) candidate = p;
+          }
+        });
+        if (candidate) startPunishment(candidate, false);
+      }
+      function tickPunishment() {
+        if (!state.punished) return;
+        state.punished.left--;
+        if (state.punished.left <= 0) {
+          var p = state.punished.player;
+          state.punished = null;
+          addSystem("Bạn " + esc(p.name) + " đã đứng đủ " + PUNISH_QUESTIONS + " câu — về chỗ ngồi, cố gắng nhé!", "gold");
+          teacherSay(p.name + " về chỗ được rồi. Lần sau cẩn thận hơn nhé!", "punish-done");
+        }
+        renderBoard();
+      }
+      function handlePunishCommand(rawName) {
+        var wanted = rawName.trim().toLowerCase();
+        var target = null;
+        state.players.forEach(function (p) {
+          if (p.name.toLowerCase() === wanted || p.name.toLowerCase().indexOf(wanted) === 0) target = p;
+        });
+        if (!target) { addSystem("Không tìm thấy bạn “" + esc(rawName.trim()) + "” trong lớp.", "red"); return; }
+        if (state.punished) {
+          addSystem("Bạn " + esc(state.punished.player.name) + " đang chịu phạt (còn " + state.punished.left + " câu) — hết lượt phạt mới chỉ định người khác được.", "orange");
+          return;
+        }
+        if (target === president()) {
+          addSystem(esc(target.name) + " đang là lớp trưởng tại nhiệm — không bị phạt được.", "gold");
+          return;
+        }
+        startPunishment(target, true);
+      }
+
+      /* ================= Game flow ================= */
+      function clearBotTimers() {
+        state.botTimers.forEach(function (t) { clearTimeout(t); });
+        state.botTimers = [];
+      }
+      function later(fn, ms) { state.botTimers.push(setTimeout(fn, ms)); }
+
+      /* Bấm "Bắt đầu học" là vào hẳn trong game: khoá cuộn trang hoàn toàn
+         và xin full màn hình — không còn kiểu xem ở ngoài rồi lướt lên xuống. */
+      function enterGameMode() {
+        document.documentElement.classList.add("game-lock");
+        document.body.classList.add("game-lock");
+        roomScreen.classList.add("playing");
+        window.scrollTo(0, 0);
+        try {
+          if (document.documentElement.requestFullscreen && !document.fullscreenElement) {
+            var fp = document.documentElement.requestFullscreen();
+            if (fp && fp.catch) fp.catch(function () {});
+          }
+        } catch (e) {}
+      }
+      function exitGameMode() {
+        document.documentElement.classList.remove("game-lock");
+        document.body.classList.remove("game-lock");
+        roomScreen.classList.remove("playing");
+        try {
+          if (document.fullscreenElement && document.exitFullscreen) {
+            var ep = document.exitFullscreen();
+            if (ep && ep.catch) ep.catch(function () {});
+          }
+        } catch (e) {}
+      }
+
+      function startSession(topicKey) {
+        enterGameMode();
+        hideVotePanel(); // chọn xong là cụm chọn bài trên màn hình biến mất, nhường chỗ cho đáp án
+        roomScreen.classList.remove("ended");
+        clearBotTimers();
+        state.players.forEach(function (p) { if (!p.seated) { p.seated = true; p.seatedAt = Date.now(); } });
+        if (state.vote) { clearInterval(state.vote.timerId); state.vote = null; }
+        state.topicKey = topicKey || state.currentTopicKey || "jlpt";
+        state.bank = bankForTopic(state.topicKey);
+        state.qIndex = -1;
+        state.punished = null;
+        state.fastest = [];
+        state.players.forEach(function (p) { p.points = 0; p.right = 0; p.wrong = 0; p.picked = -1; p.lastPunishWrong = 0; p.lastPts = 0; p.answeredState = ""; p.lastActive = 0; });
+        state.correctCount = 0;
+        addSystem("Buổi học bắt đầu! Phần " + topicName(state.topicKey) + " — " + state.bank.length + " câu, đúng càng sớm điểm càng cao.", "red");
+        sfx("bell");
+        teacherSay("Vào bài nào cả lớp! Nhìn lên bảng, giơ tay bằng A/B/C/D — ai nhanh tay nhất được +5 điểm.", "start");
+        renderBoard();
+        nextQuestion();
+      }
+
+      function nextQuestion() {
+        clearRevealAdvance();
+        state.qIndex++;
+        state.correctCount = 0;
+        state.fastest = [];
+        state.players.forEach(function (p) { p.picked = -1; p.answeredState = ""; });
+        if (state.qIndex >= state.bank.length) { endSession(); return; }
+        var q = state.bank[state.qIndex];
+        state.phase = "live";
+
+        $("stage-idle").style.display = "none";
+        $("stage-end").style.display = "none";
+        $("stage-live").style.display = "block";
+        $("options").className = "sc-answers show";
+        showBoard("live");
+        $("answer-tag").style.display = "none";
+        $("time-bar").style.display = "block";
+        setTeacher("04-chi-phai"); // cô chỉ tay về phía bảng khi ra câu hỏi
+        $("q-badge").textContent = "Câu " + (state.qIndex + 1) + "/" + state.bank.length;
+        $("q-level").textContent = q.level;
+        $("topbar-progress").textContent = "Câu " + (state.qIndex + 1) + "/" + state.bank.length;
+        updateSignSub();
+        renderPodium();
+        $("q-prompt").textContent = q.prompt;
+        $("q-main").innerHTML = q.main.replace(/＿＿/g, '<span class="blank">＿＿</span>');
+        $("q-sub").textContent = q.sub || "";
+        $("q-sub").style.display = q.sub ? "block" : "none";
+        var exEl = $("q-explain");
+        exEl.style.display = "none"; exEl.textContent = "";
+        var fb = $("q-feedback");
+        fb.className = "q-feedback show";
+        fb.innerHTML = '<span class="explain">Chọn một thanh đáp án phía trên phần bình luận — đáp án bạn chọn sẽ nhấp nháy 3 lần để xác nhận rồi biến mất.</span>';
+        teacherSay("Câu " + (state.qIndex + 1) + " — " + q.level + ". Nghe cô đọc đề rồi giơ tay nào!", q.voice ? clipName("q", q.voice) : null);
+
+        var opts = $("options");
+        opts.innerHTML = "";
+        q.options.forEach(function (opt, i) {
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "opt-btn";
+          btn.innerHTML = '<span class="opt-letter">' + "ABCD"[i] + '</span><span class="opt-text jp">' + opt + "</span>";
+          btn.addEventListener("click", function () { submitAnswer(state.me, i, "button"); });
+          opts.appendChild(btn);
+        });
+
+        addSystem("Câu " + (state.qIndex + 1) + ": " + q.level, "");
+        var shuffled = state.players.filter(function (p) { return !p.isMe; }).slice();
+        shuffled.sort(function () { return Math.random() - 0.5; });
+        shuffled.slice(0, 3).forEach(function (bot, i) {
+          later(function () {
+            if (state.phase === "live") addMessage(bot, pick(CHAT_LINES.hype));
+          }, 350 + i * 550 + Math.random() * 500);
+        });
+        shuffled.forEach(function (bot) {
+          var delay = 1200 + Math.random() * 11000;
+          later(function () { botAnswer(bot); }, delay);
+        });
+
+        state.timeLeft = QUESTION_SECONDS;
+        updateTimer();
+        clearInterval(state.timerId);
+        state.timerId = setInterval(function () {
+          state.timeLeft -= 0.25;
+          if (state.timeLeft <= 0) { state.timeLeft = 0; updateTimer(); revealAnswer(); return; }
+          updateTimer();
+        }, 250);
+        renderBoard();
+      }
+
+      function updateTimer() {
+        var bar = $("time-bar");
+        var fill = $("time-bar-fill");
+        var pct = Math.max(0, Math.min(100, (state.timeLeft / QUESTION_SECONDS) * 100));
+        if (fill) fill.style.width = pct + "%";
+        if (bar) bar.className = "time-bar" + (state.timeLeft <= 5 ? " low" : "");
+        var whole = Math.ceil(state.timeLeft);
+        if (state.phase === "live" && whole <= 5 && whole >= 1 && whole !== updateTimer._last) {
+          updateTimer._last = whole;
+          sfx("tick");
+        }
+      }
+
+      function botAnswer(bot) {
+        if (state.phase !== "live" || bot.picked >= 0) return;
+        var q = state.bank[state.qIndex];
+        var correct = Math.random() < bot.skill;
+        var idx;
+        if (correct) idx = q.answer;
+        else {
+          do { idx = Math.floor(Math.random() * q.options.length); } while (idx === q.answer);
+        }
+        submitAnswer(bot, idx, "chat");
+      }
+
+      function submitAnswer(player, idx, via) {
+        if (state.phase !== "live" || player.picked >= 0) return;
+        player.picked = idx;
+        player.lastActive = Date.now();
+        var q = state.bank[state.qIndex];
+        var isRight = idx === q.answer;
+        player.answeredState = isRight ? "right" : "wrong"; // dấu ✓/✗ hiện ngay tại chỗ ngồi
+        var pts = 0;
+        if (isRight) {
+          state.correctCount++;
+          pts = state.correctCount === 1 ? 5 : state.correctCount === 2 ? 4 : state.correctCount === 3 ? 3 : state.correctCount === 4 ? 2 : 1;
+          player.points += pts;
+          player.right++;
+          state.fastest.push({ player: player, pts: pts });
+        } else {
+          player.wrong++;
+        }
+        player.lastPts = pts;
+
+        // Không đăng đáp án A/B/C/D hay dòng kết quả "+điểm" lên bình luận:
+        // trả lời bằng nút chọn trên sân khấu, đúng/sai và điểm hiện tại chỗ ngồi.
+        if (isRight) {
+          seatPop(player, "+" + pts, false);
+          if (state.correctCount === 1) {
+            teacherSay("Nhanh nhất là " + player.name + "! +" + pts + " điểm. Cả lớp cố lên nào!");
+          }
+        } else {
+          seatPop(player, "Sai rồi", true);
+        }
+        if (player.isMe) {
+          sfx(isRight ? "correct" : "wrong");
+          playVoice(isRight ? "cheer" : "encourage");
+          // Đáp án đã chọn nhấp nháy 3 lần để người chơi biết mình đã bấm đúng
+          // thanh đó; nhấp nháy xong (khoảng 1,5 giây) mới ẩn cả cụm 4 thanh.
+          var optsEl = $("options");
+          var btns = optsEl.children;
+          for (var bi = 0; bi < btns.length; bi++) btns[bi].disabled = true;
+          var pickedBtn = btns[idx];
+          if (pickedBtn) {
+            pickedBtn.classList.add("picked");
+            pickedBtn.classList.add("blink");
+            pickedBtn.blur();
+          }
+          var pickedQ = state.qIndex;
+          setTimeout(function () {
+            if (state.qIndex === pickedQ) optsEl.className = "sc-answers";
+          }, 1500);
+          var fb = $("q-feedback");
+          fb.className = "q-feedback show";
+          fb.innerHTML = isRight
+            ? 'Đúng rồi! Bạn là người đúng thứ ' + state.correctCount + ' → <span class="pts">+' + pts + ' điểm</span>. Đáp án bạn chọn đang nhấp nháy xác nhận — chờ hết giờ để xem giải thích.'
+            : 'Chưa đúng. Đáp án bạn chọn đang nhấp nháy xác nhận — đáp án đúng sẽ được công bố khi hết giờ, xem giải thích để nhớ nhé.';
+        }
+        renderBoard();
+        renderPodium();
+
+        var allDone = state.players.every(function (p) { return p.picked >= 0; });
+        if (allDone) { clearInterval(state.timerId); setTimeout(revealAnswer, 900); }
+      }
+
+      /* Tự động chuyển câu sau khi công bố đáp án: cô đọc xong clip công bố
+         (sự kiện "ended" của voiceEl) là chuyển, không cần bấm nút. Nếu đang
+         tắt tiếng, chờ một khoảng cố định đủ để đọc giải thích rồi vẫn tự chuyển. */
+      var advanceTimer = null;
+      var voiceEndHandler = null;
+      function scheduleAdvanceIn(ms) {
+        if (advanceTimer) clearTimeout(advanceTimer);
+        advanceTimer = setTimeout(advanceNow, ms);
+      }
+      function clearRevealAdvance() {
+        if (advanceTimer) { clearTimeout(advanceTimer); advanceTimer = null; }
+        if (voiceEndHandler) {
+          voiceEl.removeEventListener("ended", voiceEndHandler);
+          voiceEndHandler = null;
+        }
+      }
+      function advanceNow() {
+        if (state.phase !== "reveal") return;
+        clearRevealAdvance();
+        tickPunishment();
+        nextQuestion();
+      }
+      function scheduleRevealAdvance(hasVoice) {
+        clearRevealAdvance();
+        if (soundOn && hasVoice) {
+          voiceEndHandler = function () { scheduleAdvanceIn(1400); };
+          voiceEl.addEventListener("ended", voiceEndHandler);
+          scheduleAdvanceIn(30000); // dự phòng: clip lỗi hoặc không phát được thì vẫn tự chuyển
+        } else if (soundOn) {
+          scheduleAdvanceIn(8000); // câu chưa có clip giọng cô: chờ đủ để đọc đáp án + giải thích
+        } else {
+          scheduleAdvanceIn(7000); // tắt tiếng: đủ thời gian đọc đáp án + giải thích
+        }
+      }
+
+      function revealAnswer() {
+        if (state.phase !== "live") return;
+        state.phase = "reveal";
+        clearInterval(state.timerId);
+        $("time-bar").style.display = "none";
+        $("answer-tag").style.display = "block";
+        setTeacher(state.correctCount > 0 ? "05-vui" : "06-buon");
+        renderPodium();
+        var q = state.bank[state.qIndex];
+        // Công bố: các thanh đáp án biến mất, đáp án đúng + giải thích được viết
+        // phấn ngay trên bảng đen, đồng bộ với lúc cô đang đọc công bố.
+        $("options").className = "sc-answers";
+        $("q-prompt").textContent = "Đáp án đúng:";
+        $("q-main").innerHTML = '<span class="blank">' + "ABCD"[q.answer] + "</span> — " + esc(q.options[q.answer]);
+        $("q-sub").style.display = "none";
+        var exEl2 = $("q-explain");
+        exEl2.textContent = q.explain;
+        exEl2.style.display = "block";
+        var fb = $("q-feedback");
+        fb.className = "q-feedback show";
+        var meRight = state.me.picked === q.answer;
+        var head = state.me.picked < 0
+          ? "Hết giờ! Bạn chưa trả lời câu này."
+          : meRight
+            ? 'Bạn trả lời đúng → <span class="pts">+' + (state.me.lastPts || 0) + " điểm</span>."
+            : "Bạn chọn " + "ABCD"[state.me.picked] + " — đáp án đúng là " + "ABCD"[q.answer] + ".";
+        fb.innerHTML = head +
+          '<br><span class="explain">' + (state.qIndex + 1 < state.bank.length
+            ? "Đáp án đúng và giải thích đang ở trên bảng đen. Cô đọc xong là tự chuyển sang câu tiếp theo…"
+            : "Đáp án đúng và giải thích đang ở trên bảng đen. Cô đọc xong là xem kết quả buổi học…") + "</span>";
+
+        sfx("bell");
+        if (state.me.picked === q.answer) sfxClap();
+        teacherSay("Đáp án đúng là " + "ABCD"[q.answer] + " — " + q.options[q.answer] + ". " + q.explain, q.voice ? clipName("a", q.voice) : null);
+        addSystem("Đáp án câu " + (state.qIndex + 1) + ": " + "ABCD"[q.answer] + " — " + q.options[q.answer], "gold");
+        var reactors = state.players.filter(function (p) { return !p.isMe && p.picked >= 0; }).slice(0, 2);
+        reactors.forEach(function (bot, i) {
+          later(function () {
+            addMessage(bot, bot.picked === q.answer ? pick(CHAT_LINES.right) : pick(CHAT_LINES.wrong));
+          }, 700 + i * 800);
+        });
+        renderBoard();
+        maybeAutoPunish();
+        scheduleRevealAdvance(!!q.voice);
+      }
+
+      function endSession() {
+        state.phase = "end";
+        roomScreen.classList.add("ended");
+        clearInterval(state.timerId);
+        clearBotTimers();
+        $("options").className = "sc-answers";
+        $("stage-live").style.display = "none";
+        $("stage-end").style.display = "block";
+        showBoard("end");
+        setTeacher("02-giang-bai");
+        renderPodium();
+        $("topbar-progress").textContent = "Đã học xong " + state.bank.length + " câu";
+        var sorted = sortedPlayers();
+        $("board-top5").innerHTML = sorted.slice(0, 5).map(function (p, i) {
+          return '<div class="board-result-row"><span class="medal">' + ["🥇", "🥈", "🥉", "4", "5"][i] + '</span><span class="nm">' + esc(p.name) + '</span><span>' + p.points + "đ</span></div>";
+        }).join("");
+        updateSignSub();
+        var myRank = sorted.indexOf(state.me) + 1;
+        var winner = sorted[0];
+        $("end-summary").innerHTML =
+          "Học sinh xuất sắc hôm nay: <b>" + esc(winner.name) + "</b> với " + winner.points + " điểm, giữ ghế lớp trưởng của ngày.<br>" +
+          "Bạn xếp hạng <b>" + myRank + "/" + sorted.length + "</b> với <b>" + state.me.points + " điểm</b> — cảnh giới <b>" + realmFor(state.me.points) + "</b> " +
+          "(đúng " + state.me.right + ", sai " + state.me.wrong + ")." +
+          (state.me.points < 25 ? "<br>Được 25 điểm là lên Trúc Cơ — chơi thêm một buổi nữa là tới!" : "");
+        var top5 = $("top5-list");
+        top5.innerHTML = "<b>Top 5 của buổi:</b><br>" + sorted.slice(0, 5).map(function (p, i) {
+          return (i + 1) + ". " + esc(p.name) + " — <b>" + p.points + " điểm</b>";
+        }).join("<br>");
+        sfx("fanfare");
+        setTimeout(sfxClap, 350);
+        teacherSay("Buổi học hôm nay rất tốt! " + winner.name + " là học sinh xuất sắc hôm nay. Cả lớp bầu chọn tiết sau học gì nhé!", "end");
+        addSystem("Buổi học kết thúc! Học sinh xuất sắc hôm nay: " + esc(winner.name) + " (" + winner.points + " điểm). Cảm ơn cả lớp!", "gold");
+        renderBoard();
+        // Hết tiết: cụm chọn bài (đúng 5 phần) lại hiện trên màn hình cho tiết sau.
+        startVote("next");
+      }
+
+      /* ================= Vote: chọn bài TRÊN MÀN HÌNH =================
+         Dùng chung một cụm chọn 5 phần (Từ vựng / Hán tự / Ngữ pháp / Luyện
+         nghe / Luyện JLPT) dạng thanh ngang nổi trên màn hình — cùng kiểu và
+         cùng khu vực với các thanh đáp án trong dock đáy sân khấu — cho hai
+         thời điểm: lúc người chơi mới vào lớp (chọn bài cho tiết sắp học) và
+         khi hết tiết (chọn bài cho tiết sau). Bảng đen chỉ hiện câu hỏi và
+         nội dung thường lệ, không hiện phần chọn bài nữa.
+         Thứ tự bỏ phiếu: CHỈ người chơi (người thật) chọn trước — bot không
+         bỏ phiếu trước và không có "gu riêng". Sau khi người chơi đã chọn,
+         các bot mới lần lượt bỏ phiếu và chọn theo phần người chơi đã chọn
+         (đa số bot theo người chơi) để phần người chơi chọn thắng và lớp
+         chạy đúng phần đó. */
+      function startVote(context) {
+        if (state.vote) clearInterval(state.vote.timerId);
+        var isEntry = context !== "next";
+        state.vote = {
+          counts: TOPICS.map(function () { return 0; }),
+          mine: -1, left: isEntry ? 20 : 30, done: false, timerId: null,
+          botsScheduled: false,
+          context: isEntry ? "entry" : "next"
+        };
+        if (isEntry) state.phase = "vote";
+        // Phần chọn bài hiện trên MÀN HÌNH (dock đáy sân khấu), không hiện
+        // lên bảng đen: bảng đen giữ nguyên nội dung thường lệ — màn chờ lúc
+        // mới vào lớp, bảng vàng lúc cuối tiết.
+        showBoard(isEntry ? "idle" : "end");
+        showVotePanel();
+        updateSignSub();
+        $("vote-title").textContent = isEntry ? "Cả lớp chọn bài cho tiết này" : "Tiết sau học gì?";
+        var box = $("vote-options");
+        box.innerHTML = "";
+        TOPICS.forEach(function (topic, i) {
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "vote-bar";
+          btn.innerHTML = '<span class="vote-fill"></span><span class="vote-row"><span class="vote-name">' + esc(topic.name) + '</span><span class="vote-count">0 phiếu</span></span>';
+          btn.addEventListener("click", function () { castVote(i); });
+          box.appendChild(btn);
+        });
+        $("vote-foot").innerHTML = 'Bạn chọn trước một thanh phía trên — các bạn sẽ bầu theo bạn · còn <b id="vote-time">' + state.vote.left + "</b>s";
+        renderVote();
+        // Bot KHÔNG bỏ phiếu ở bước này: cụm chọn chờ người chơi chọn trước đã.
+        state.vote.timerId = setInterval(function () {
+          if (!state.vote || state.vote.done) return;
+          // Người chơi chưa chọn thì chưa chốt được: bot vẫn chờ, đồng hồ
+          // quay lại từ đầu để người chơi cứ thong thả chọn trước.
+          if (state.vote.mine < 0) {
+            state.vote.left--;
+            if (state.vote.left <= 0) state.vote.left = isEntry ? 20 : 30;
+            var t0 = $("vote-time");
+            if (t0) t0.textContent = Math.max(0, state.vote.left);
+            return;
+          }
+          state.vote.left--;
+          var t = $("vote-time");
+          if (t) t.textContent = Math.max(0, state.vote.left);
+          if (state.vote.left <= 0) finishVote();
+        }, 1000);
+      }
+      /* Sau khi người chơi đã chọn: các bot mới lần lượt bỏ phiếu, đa số
+         chọn theo đúng phần người chơi đã chọn để phần đó thắng. */
+      function scheduleBotVotes() {
+        if (!state.vote || state.vote.done || state.vote.botsScheduled || state.vote.mine < 0) return;
+        state.vote.botsScheduled = true;
+        var playerIdx = state.vote.mine;
+        var bots = state.players.filter(function (p) { return !p.isMe; }).slice();
+        bots.sort(function () { return Math.random() - 0.5; });
+        // Đa số bot (7–9 trong 10 bạn) theo người chơi; số còn lại rải sang
+        // phần khác nhưng không đủ để lật kết quả.
+        var followCount = Math.min(bots.length, 7 + Math.floor(Math.random() * 3));
+        // Cho bot đủ thời gian bỏ phiếu lần lượt trước khi đồng hồ chốt.
+        state.vote.left = Math.max(state.vote.left, bots.length + 4);
+        var t = $("vote-time");
+        if (t) t.textContent = Math.max(0, state.vote.left);
+        $("vote-foot").innerHTML = 'Bạn đã chọn <b>' + esc(TOPICS[playerIdx].name) + '</b> — cả lớp đang bỏ phiếu theo bạn · còn <b id="vote-time">' + state.vote.left + "</b>s";
+        bots.forEach(function (bot, i) {
+          later(function () {
+            if (!state.vote || state.vote.done) return;
+            var idx;
+            if (i < followCount) {
+              idx = playerIdx;
+            } else {
+              do { idx = Math.floor(Math.random() * TOPICS.length); } while (idx === playerIdx);
+            }
+            state.vote.counts[idx]++;
+            renderVote();
+            checkVoteComplete();
+          }, 600 + i * 550 + Math.random() * 400);
+        });
+      }
+      function voteTotal() {
+        if (!state.vote) return 0;
+        return state.vote.counts.reduce(function (a, b) { return a + b; }, 0);
+      }
+      function checkVoteComplete() {
+        // Cả lớp (kể cả bạn) đã bầu xong thì chốt luôn, không chờ hết giờ
+        if (state.vote && !state.vote.done && voteTotal() >= state.players.length) finishVote();
+      }
+      function castVote(i) {
+        if (!state.vote || state.vote.done || state.vote.mine >= 0) return;
+        state.vote.mine = i;
+        state.vote.counts[i]++;
+        sfx("click");
+        renderVote();
+        // Người chơi đã chọn trước — giờ các bot mới bắt đầu bỏ phiếu theo.
+        scheduleBotVotes();
+        checkVoteComplete();
+      }
+      function renderVote() {
+        if (!state.vote) return;
+        var total = voteTotal();
+        var opts = $("vote-options").children;
+        for (var i = 0; i < opts.length; i++) {
+          opts[i].querySelector(".vote-count").textContent = state.vote.counts[i] + " phiếu";
+          opts[i].querySelector(".vote-fill").style.width = (total ? (state.vote.counts[i] / total * 100) : 0) + "%";
+          opts[i].classList.toggle("mine", state.vote.mine === i);
+          opts[i].disabled = state.vote.done || state.vote.mine >= 0;
+        }
+      }
+      function finishVote() {
+        if (!state.vote || state.vote.done) return;
+        state.vote.done = true;
+        clearInterval(state.vote.timerId);
+        var counts = state.vote.counts;
+        // Hoà phiếu thì phần người chơi đã chọn vẫn thắng: người chơi chọn trước, lớp theo người chơi.
+        var winIdx = state.vote.mine >= 0 ? state.vote.mine : 0;
+        counts.forEach(function (c, i) { if (c > counts[winIdx]) winIdx = i; });
+        var winKey = TOPICS[winIdx].key;
+        var winName = TOPICS[winIdx].name;
+        var isEntry = state.vote.context === "entry";
+        var opts = $("vote-options").children;
+        for (var i = 0; i < opts.length; i++) {
+          opts[i].disabled = true;
+          opts[i].classList.toggle("winner", i === winIdx);
+        }
+        if (isEntry) {
+          state.currentTopicKey = winKey;
+          $("vote-foot").innerHTML = "Bạn chọn <b>" + esc(winName) + "</b> và cả lớp đã bầu theo bạn (" + counts[winIdx] + " phiếu) — vào tiết “" + esc(winName) + "” ngay đây!";
+          teacherSay("Cả lớp đã chọn học “" + winName + "”. Vào bài nào cả lớp!", null);
+          // Đã ở trong lớp rồi: chọn xong là tiết học bắt đầu ngay tại chỗ,
+          // không bắt người chơi bấm thêm nút "Bắt đầu" nào nữa.
+          setTimeout(function () {
+            if (roomScreen.style.display === "flex" && state.phase === "vote") startSession(winKey);
+          }, 1500);
+        } else {
+          state.nextTopic = winName;
+          state.nextTopicKey = winKey;
+          $("vote-foot").innerHTML = "Tiết sau học <b>" + esc(winName) + "</b> — phần bạn chọn trước, cả lớp bầu theo (" + counts[winIdx] + " phiếu). Bấm “Chơi lại từ đầu” ở dưới để học tiết mới!";
+          teacherSay("Chốt nhé — tiết sau cả lớp học “" + winName + "”. Nhớ ôn bài cũ trước khi vào lớp!", "vote-done");
+        }
+        renderVote();
+        for (var j = 0; j < opts.length; j++) opts[j].classList.toggle("winner", j === winIdx);
+      }
+
+      /* ================= Bot tự trò chuyện theo số người thật =================
+         Cơ chế theo số người thật đang online trong phòng:
+         - 1 người thật: bot trò chuyện QUA LẠI với nhau sôi nổi (cứ vài giây
+           lại có một đoạn hội thoại 2–3 câu nối tiếp nhau) để lớp luôn rôm rả.
+         - Từ 2 người thật trở lên: bot giảm mạnh bình luận (nghỉ lâu hơn hẳn,
+           đa số lượt bỏ qua, không nói chuyện qua lại nữa) để người thật tự
+           trò chuyện với nhau.
+         Bản thử có đúng 1 người chơi (là bạn) nên chạy theo trường hợp 1. */
+      function chatterProfile() {
+        if (state.realHumans >= 2) return { minGap: 20000, maxGap: 34000, chance: 0.3, threadChance: 0 };
+        return { minGap: 3800, maxGap: 8000, chance: 0.95, threadChance: 0.75 };
+      }
+      function stopChatter() {
+        if (state.chatterTimer) { clearTimeout(state.chatterTimer); state.chatterTimer = null; }
+      }
+      function scheduleChatter() {
+        stopChatter();
+        if (roomScreen.style.display !== "flex") return;
+        var prof = chatterProfile();
+        var gap = prof.minGap + Math.random() * (prof.maxGap - prof.minGap);
+        state.chatterTimer = setTimeout(runChatter, gap);
+      }
+      function runChatter() {
+        state.chatterTimer = null;
+        if (roomScreen.style.display !== "flex") return;
+        var prof = chatterProfile();
+        // Đang trong câu hỏi thì đã có các bot tranh trả lời — đoạn trò chuyện
+        // qua lại chỉ chạy lúc chờ vào học, bầu chọn, công bố và cuối buổi.
+        if (state.phase !== "live" && Math.random() < prof.chance) {
+          var bots = state.players.filter(function (p) { return !p.isMe && p.seated; });
+          if (bots.length >= 2 && Math.random() < prof.threadChance) {
+            // Một đoạn hội thoại qua lại: bot A nói, bot B đáp, có khi bot C chen vào
+            var thread = pick(CONVO_THREADS);
+            var shuffled = bots.slice().sort(function () { return Math.random() - 0.5; });
+            addMessage(shuffled[0], thread[0]);
+            setTimeout(function () {
+              if (roomScreen.style.display === "flex") addMessage(shuffled[1], thread[1]);
+            }, 1500 + Math.random() * 1300);
+            if (thread[2]) {
+              setTimeout(function () {
+                if (roomScreen.style.display === "flex") addMessage(shuffled[2] || shuffled[0], thread[2]);
+              }, 3300 + Math.random() * 1600);
+            }
+          } else if (bots.length) {
+            addMessage(pick(bots), pick(CHAT_LINES.idle));
+          }
+        }
+        scheduleChatter();
+      }
+      // Làm mới tư thế tại chỗ ngồi (vẫy chào -> ngồi yên, giơ tay -> suy nghĩ...) và xoay dòng nhắc giữ chỗ như bản gốc
+      var SEAT_HINTS = ["⭐ Đoán nhanh, điểm cao được vào lớp ngồi!", "💬 Tương tác nhiều để giữ chỗ trong lớp nha!"];
+      setInterval(function () {
+        if (roomScreen.style.display !== "flex") return;
+        updateSeats();
+        $("seat-hint").textContent = SEAT_HINTS[Math.floor(Date.now() / 8000) % SEAT_HINTS.length];
+      }, 900);
+      setInterval(function () {
+        if (roomScreen.style.display !== "flex") return;
+        var el = $("viewer-count");
+        var cur = parseInt(el.textContent, 10) || 128;
+        var next = Math.max(86, Math.min(260, cur + Math.floor(Math.random() * 15) - 6));
+        el.textContent = next;
+      }, 4000);
+
+      /* ================= Join / leave ================= */
+      $("btn-random-code").addEventListener("click", function () {
+        var n = Math.floor(10 + Math.random() * 90);
+        $("join-code").value = "SORA-" + n;
+      });
+
+      $("join-form").addEventListener("submit", function (e) {
+        e.preventDefault();
+        audioCtx();
+        var name = $("join-name").value.trim() || "Học viên mới";
+        var code = ($("join-code").value.trim() || "SORA-10").toUpperCase();
+
+        state.me = { name: name, color: "#C8102E", isMe: true, girl: false, points: 0, right: 0, wrong: 0, picked: -1, joinOrder: 0, lastPts: 0, lastPunishWrong: 0, seatEl: null, seated: true, seatedAt: Date.now(), answeredState: "", lastActive: 0, poseShown: "" };
+        state.players = [state.me];
+        state.realHumans = 1; // bản thử: bạn là người thật duy nhất trong phòng
+        BOTS.forEach(function (b, i) {
+          // Lớp lúc nào cũng có sẵn 10 bạn học ảo đang học dở: các bạn ấy đã
+          // ngồi sẵn trong lớp và đã có điểm từ trước khi bạn vào phòng.
+          var stalePts = 4 + Math.floor(Math.random() * 30);
+          state.players.push({ name: b.name, color: b.color, skill: b.skill, girl: b.girl, isMe: false, points: stalePts, right: Math.ceil(stalePts / 4), wrong: Math.floor(Math.random() * 3), picked: -1, joinOrder: i + 1, lastPts: 0, lastPunishWrong: 0, seatEl: null, seated: true, seatedAt: Date.now() - 60000, answeredState: "", lastActive: 0, poseShown: "" });
+        });
+        state.qIndex = -1;
+        state.phase = "idle";
+        state.punished = null;
+        state.vote = null;
+        state.currentTopicKey = "";
+        state.nextTopicKey = "";
+        state.bank = bankForTopic("jlpt");
+        stopChatter();
+
+        $("topbar-code").textContent = code;
+        $("topbar-me").textContent = "Bạn: " + name;
+        $("topbar-humans").textContent = state.realHumans + " người thật · " + BOTS.length + " bạn học ảo";
+        $("stage-idle").style.display = "block";
+        $("stage-live").style.display = "none";
+        $("stage-end").style.display = "none";
+        $("topbar-progress").textContent = "Đang chọn bài";
+        $("idle-title").textContent = "Bạn mới vào — bảng top đang làm mới…";
+        $("idle-desc").textContent = "10 bạn học ảo đã ngồi sẵn trong lớp và đang có điểm từ trước. Vì có người thật vào phòng, bảng xếp hạng của buổi sẽ được làm mới từ đầu cho cả lớp — mọi điểm về 0, cả lớp xuất phát lại như nhau.";
+        var startBtn = $("btn-start");
+        startBtn.disabled = false;
+        startBtn.textContent = "Bắt đầu học";
+
+        joinScreen.style.display = "none";
+        roomScreen.classList.remove("ended");
+        roomScreen.style.display = "flex";
+        chatLog.innerHTML = "";
+        // Tải trước mọi tư thế của cô và học sinh để đổi hình không bị nháy trắng
+        ["01-dung", "02-giang-bai", "03-chi-trai", "04-chi-phai", "05-vui", "06-buon", "07-suy-nghi", "08-vay-chao"].forEach(function (f) { new Image().src = "assets/co-giao/" + f + ".webp"; });
+        ["sau-01-dung", "sau-02-giong-tay", "sau-03-suy-nghi", "sau-05-vui-mung", "sau-06-buon", "sau-07-ngac-nhien", "sau-08-vay-chao"].forEach(function (f) {
+          new Image().src = "assets/nam/" + f + ".webp";
+          new Image().src = "assets/nu/" + f + ".webp";
+        });
+        buildScene();
+        showBoard("idle");
+        setTeacher("08-vay-chao");
+        updateSignSub();
+        renderBoard(); // lúc này bảng top vẫn còn điểm cũ của 10 bạn học ảo đang học dở
+        teacherSay("Chào " + name + "! Bạn ngồi ở dãy bàn đầu nhé — cả lớp đang học sẵn rồi, có bạn mới vào nên bảng điểm làm mới từ đầu cho công bằng nhé.", "greet");
+
+        // Vài bạn học ảo chào bạn mới trong phần bình luận
+        var greeters = state.players.filter(function (p) { return !p.isMe; }).slice(0, 4);
+        greeters.forEach(function (bot, i) {
+          later(function () { addMessage(bot, pick(CHAT_LINES.greet)); }, 600 + i * 700);
+        });
+        // Người thật vào phòng -> RESET bảng top cho cả lớp. Phần chọn bài
+        // KHÔNG hiện ở bước này nữa: người chơi bấm "Bắt đầu học" là vào
+        // thẳng trong lớp trước, vào lớp xong các thanh chọn bài mới hiện
+        // trên màn hình phía trên phần bình luận.
+        setTimeout(function () {
+          if (roomScreen.style.display !== "flex") return;
+          resetClassBoard();
+          if (state.phase === "idle") {
+            $("idle-title").textContent = "Bảng top đã làm mới — sẵn sàng vào lớp";
+            $("idle-desc").textContent = "Điểm của cả lớp (kể cả 10 bạn học ảo đang học dở) đã về 0 hết. Bấm “Bắt đầu học” là vào thẳng trong lớp; vào lớp xong, trên màn hình sẽ hiện 5 lựa chọn bài (Từ vựng / Hán tự / Ngữ pháp / Luyện nghe / Luyện JLPT) dạng thanh ngang nổi phía trên phần bình luận để bạn chạm chọn trước — các bạn học ảo bầu theo bạn, chọn xong là tiết học bắt đầu ngay.";
+          }
+          scheduleChatter();
+        }, 1600);
+        chatInput.focus();
+      });
+
+      $("btn-sound").addEventListener("click", function () {
+        soundOn = !soundOn;
+        this.textContent = soundOn ? "🔊 Âm thanh" : "🔇 Đã tắt tiếng";
+        this.setAttribute("aria-pressed", soundOn ? "true" : "false");
+        if (!soundOn) {
+          stopVoice();
+          // Đang ở đoạn công bố đáp án mà tắt tiếng: bỏ chờ giọng đọc, chuyển sang chờ cố định ngắn
+          if (state.phase === "reveal") scheduleAdvanceIn(4000);
+        }
+        else { audioCtx(); sfx("click"); }
+      });
+
+      $("btn-leave").addEventListener("click", function () {
+        exitGameMode();
+        stopVoice();
+        stopChatter();
+        clearRevealAdvance();
+        hideVotePanel();
+        $("options").className = "sc-answers";
+        clearInterval(state.timerId);
+        clearBotTimers();
+        if (state.vote) { clearInterval(state.vote.timerId); state.vote = null; }
+        state.phase = "idle";
+        state.punished = null;
+        state.qIndex = -1;
+        state.fastest = [];
+        state.players.forEach(function (p) { p.answeredState = ""; p.seated = p.isMe; });
+        showBoard("idle");
+        setTeacher("08-vay-chao");
+        renderPodium();
+        updateSeats();
+        roomScreen.classList.remove("ended");
+        roomScreen.style.display = "none";
+        joinScreen.style.display = "flex";
+      });
+
+      $("btn-start").addEventListener("click", function () {
+        audioCtx();
+        // Bấm "Bắt đầu học" là vào thẳng trong lớp ngay (full màn game, khoá
+        // cuộn); VÀO LỚP XONG các thanh chọn tiết học mới hiện trên màn hình
+        // phía trên phần bình luận (cùng kiểu với thanh đáp án) để người
+        // chơi chạm chọn ngay trong lớp — không còn bước chọn tiết học chặn
+        // ở ngoài lớp nữa, và bảng đen không hiện phần chọn bài.
+        enterGameMode();
+        roomScreen.classList.remove("ended");
+        $("stage-idle").style.display = "none";
+        $("stage-end").style.display = "none";
+        $("stage-live").style.display = "block";
+        var fb = $("q-feedback");
+        fb.className = "q-feedback show";
+        fb.innerHTML = '<span class="explain">Đã vào lớp! Chạm chọn phần bạn muốn học ở các thanh nổi phía trên phần bình luận — các bạn sẽ bầu theo bạn, chọn xong là vào tiết ngay, không cần bấm thêm nút nào nữa.</span>';
+        $("topbar-progress").textContent = "Đang chọn bài";
+        startVote("entry");
+      });
+      $("btn-restart").addEventListener("click", function () {
+        $("stage-end").style.display = "none";
+        roomScreen.classList.remove("ended");
+        // Tiết mới chạy đúng phần cả lớp vừa bầu chọn ở cuối tiết trước
+        startSession(state.nextTopicKey || state.currentTopicKey || "jlpt");
+      });
+
+      /* ================= Chat submit ================= */
+      $("chat-form").addEventListener("submit", function (e) {
+        e.preventDefault();
+        var text = chatInput.value.trim();
+        if (!text) return;
+        chatInput.value = "";
+
+        var punishMatch = text.match(/^phạt\s+@\s*(.+)$/i);
+        if (punishMatch) {
+          addMessage(state.me, text);
+          handlePunishCommand(punishMatch[1]);
+          return;
+        }
+        var letter = text.toUpperCase();
+        if (/^[ABCD]$/.test(letter)) {
+          // Gõ một chữ cái A/B/C/D không hiện lên bình luận nữa (đã có nút
+          // chọn đáp án trên sân khấu); nếu đang trong câu hỏi thì vẫn tính
+          // là chốt đáp án, chỉ là không đăng chữ cái đó lên phần bình luận.
+          if (state.phase === "live" && state.me.picked < 0) {
+            submitAnswer(state.me, "ABCD".indexOf(letter), "chat");
+          }
+          return;
+        }
+        addMessage(state.me, text);
+        state.me.lastActive = Date.now(); // vừa tương tác: nhân vật tại chỗ ngồi giơ tay
+        if (Math.random() < 0.35) {
+          var bots = state.players.filter(function (p) { return !p.isMe; });
+          later(function () { addMessage(pick(bots), pick(CHAT_LINES.idle)); }, 1200 + Math.random() * 1500);
+        }
+      });
+    </script>
+  </body>
+</html>
