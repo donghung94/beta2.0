@@ -151,7 +151,7 @@
       #room-screen { display: none; flex-direction: column; height: 100svh; }
       /* Đang chơi: khoá cuộn trang hoàn toàn — khung hình đứng yên, không bị
          kéo đi chỗ khác mỗi lần bảng đổi nội dung hay đáp án thay đổi. */
-      html.game-lock, body.game-lock { overflow: hidden; overscroll-behavior: none; }
+      html.game-lock, body.game-lock { overflow: hidden; overscroll-behavior: none; height: 100%; }
       /* Dải dưới sân khấu giữ chiều cao cố định trong lúc chơi để sân khấu
          không co giãn khi dòng phản hồi dài/ngắn khác nhau. */
       #room-screen.playing:not(.ended) .stage-body { flex: 0 0 6rem; height: 6rem; overflow: hidden; }
@@ -705,6 +705,414 @@
       @media (prefers-reduced-motion: reduce) { .msg { animation: none; } }
 
       .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+      /* Cột phải chỉ tồn tại ở bố cục PC; màn hẹp ẩn hẳn, bình luận vẫn nằm
+         trong dock đáy sân khấu như cũ. */
+      .left-col, .right-col { display: none; }
+      .scene-bg-pc { display: none; }
+      .next-lesson-tabs { display: none; }
+
+      /* Nút X thoát game: chỉ hiện khi đang trong game full màn trên màn hẹp */
+      #btn-close-game { display: none; }
+      #room-screen:fullscreen { width: 100%; height: 100%; background: var(--paper); }
+      #room-screen:-webkit-full-screen { width: 100%; height: 100%; background: var(--paper); }
+
+      /* ===== Mobile: bấm "Bắt đầu học" là game phủ kín toàn bộ màn hình =====
+         Lớp phủ cố định 100dvh/100vw + khoá cuộn (kín màn cả trên iPhone
+         Safari không có fullscreen cho phần tử), cộng Fullscreen API ở nơi
+         trình duyệt hỗ trợ. Bỏ header/thẻ trang web, sân khấu chiếm trọn
+         bề ngang; phần trống trên/dưới sân khấu là nền lớp học làm mờ. */
+      @media (max-width: 1023.98px) {
+        #room-screen.playing {
+          position: fixed; inset: 0; z-index: 80;
+          width: 100vw;
+          height: 100vh; height: 100svh; height: 100dvh;
+          background: #20140A;
+        }
+        #room-screen.playing .room-topbar { display: none; }
+        #room-screen.playing .room-grid {
+          max-width: none; width: 100%; margin: 0;
+          padding: 0; gap: 0;
+        }
+        #room-screen.playing .stage-card {
+          border: none; border-radius: 0; box-shadow: none;
+        }
+        #room-screen.playing .scene-fit { padding: 0; background: #20140A; position: relative; overflow: hidden; }
+        #room-screen.playing .scene-fit::before {
+          content: ""; position: absolute; inset: 0;
+          background: url(assets/lop.webp) center / cover no-repeat;
+          filter: blur(18px) brightness(.5) saturate(1.1);
+          transform: scale(1.12);
+        }
+        #room-screen.playing .scene { position: relative; z-index: 1; }
+        #room-screen.playing .stage-body {
+          padding-bottom: max(.8rem, env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+        }
+        #room-screen.playing:not(.ended) .stage-body {
+          flex: 0 0 auto;
+          height: calc(6.4rem + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+        }
+        #room-screen.playing .q-feedback { font-size: .9rem; line-height: 1.45; }
+        #room-screen.playing #btn-close-game {
+          display: flex; align-items: center; justify-content: center;
+          position: fixed; z-index: 90;
+          top: max(.6rem, env(safe-area-inset-top, 0px));
+          left: max(.6rem, env(safe-area-inset-left, 0px));
+          width: 2.75rem; height: 2.75rem; min-height: 2.75rem;
+          border-radius: 50%;
+          background: rgba(20, 18, 12, .72); color: #FFF7E6;
+          border: 1.5px solid rgba(255, 255, 255, .55);
+          font: inherit; font-size: 1.2rem; font-weight: 700; line-height: 1;
+          cursor: pointer; -webkit-tap-highlight-color: transparent;
+          backdrop-filter: blur(2px);
+          box-shadow: 0 2px 8px rgba(0, 0, 0, .4);
+        }
+      }
+
+      /* ================= Bố cục riêng cho PC (màn rộng từ 1024px) =================
+         Khung 3 cột: TRÁI = bảng xếp hạng + bình luận/chat, GIỮA = sân khấu
+         lớp học ngang 16:9 (nền riêng assets/lop-ngang.webp, không kéo/cắt
+         ảnh dọc), PHẢI = 4 đáp án / thanh chọn bài + dòng hướng dẫn phím tắt.
+         Màn hẹp dưới 1024px giữ nguyên bố cục điện thoại. */
+      @media (min-width: 1024px) {
+        /* ----- Màn vào phòng: ảnh hiện trọn vẹn, thẻ vừa chiều cao màn hình ----- */
+        #join-screen { padding: 1.25rem; }
+        .join-card {
+          max-width: 1140px;
+          height: min(calc(100svh - 2.5rem), 920px);
+          grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr);
+        }
+        .join-photo { min-height: 0; background: #241708; }
+        .join-photo img { object-fit: contain; object-position: center; }
+        .join-form-side {
+          display: flex; flex-direction: column;
+          justify-content: center; justify-content: safe center;
+          overflow-y: auto; scrollbar-width: thin;
+          padding: 1.15rem 1.5rem;
+        }
+        .join-seal { width: 46px; height: 46px; font-size: 1.4rem; margin-bottom: .7rem; }
+        .join-form-side h1 { font-size: 1.35rem; }
+        .join-form-side p.lede { font-size: .9rem; line-height: 1.5; margin-bottom: .85rem; }
+        .rule-list { gap: .3rem; margin-bottom: .95rem; }
+        .rule-list li { font-size: .82rem; }
+        .field { margin-bottom: .7rem; }
+        .field input { padding: .55rem .8rem; }
+        .join-note { margin-top: .8rem; font-size: .78rem; line-height: 1.5; }
+
+        /* ----- Phòng học: khung 3 cột lấp đầy màn hình ----- */
+        #room-screen {
+          --left-w: clamp(272px, 17.5vw, 340px);
+          --right-w: clamp(284px, 18vw, 360px);
+          --pc-gap: .85rem;
+          background:
+            radial-gradient(ellipse 55% 38% at 88% 4%, var(--vermillion-soft), transparent 70%),
+            radial-gradient(ellipse 45% 34% at 4% 96%, var(--gold-soft), transparent 70%),
+            var(--paper);
+        }
+        .room-topbar {
+          width: calc(100vw - 2rem); max-width: none;
+          margin: 0 auto; padding: .45rem .1rem;
+          background: transparent;
+          flex-wrap: nowrap; gap: .5rem;
+        }
+        .room-topbar .topbar-meta, .room-topbar .live-label { white-space: nowrap; }
+        .room-grid {
+          width: calc(100vw - 2rem); max-width: none;
+          margin: 0 auto; padding: .55rem 0 .8rem;
+          display: grid;
+          grid-template-columns: var(--left-w) minmax(0, 1fr) var(--right-w);
+          grid-template-areas: "left stage right";
+          grid-template-rows: minmax(0, 1fr);
+          gap: var(--pc-gap);
+          align-items: stretch; align-content: stretch;
+          min-height: 0;
+        }
+        .left-col {
+          grid-area: left;
+          display: flex; flex-direction: column; gap: .75rem;
+          min-height: 0; min-width: 0;
+        }
+        .right-col {
+          grid-area: right;
+          display: flex; flex-direction: column; gap: .75rem;
+          min-height: 0; min-width: 0;
+        }
+        .stage-col {
+          grid-area: stage;
+          display: flex; flex-direction: column; align-items: center; justify-content: center;
+          gap: .7rem;
+          min-width: 0; min-height: 0;
+        }
+        /* Thanh tab tiết học tiếp theo ở khoảng trống phía trên sân khấu,
+           rộng bằng sân khấu; sân khấu cao 5:4 lấp phần cột giữa còn lại. */
+        .next-lesson-tabs {
+          display: flex; align-items: center; gap: .7rem; flex-wrap: wrap;
+          width: min(100%, calc((100svh - 8.75rem) * 1.25));
+          flex: none;
+          background: var(--card); border: 1px solid var(--line);
+          border-radius: 16px; box-shadow: var(--shadow);
+          padding: .5rem .8rem;
+        }
+        .nlt-label { font-weight: 800; font-size: .92rem; white-space: nowrap; }
+        .nlt-row { display: flex; gap: .45rem; flex-wrap: wrap; flex: 1; }
+        .nlt-tab {
+          flex: 1 1 auto;
+          display: inline-flex; align-items: center; justify-content: center; gap: .4rem;
+          border: 1.5px solid var(--line); border-radius: 999px;
+          background: var(--paper); color: var(--ink);
+          font: inherit; font-size: .9rem; font-weight: 700;
+          padding: .32rem .8rem; cursor: pointer; white-space: nowrap;
+          transition: background .12s ease, border-color .12s ease, color .12s ease;
+        }
+        .nlt-tab:hover { border-color: var(--vermillion); }
+        .nlt-tab .nlt-state {
+          font-size: .68rem; font-weight: 800; border-radius: 999px;
+          padding: .08rem .45rem; background: rgba(255, 255, 255, .22); color: inherit;
+        }
+        .nlt-tab.current { background: var(--vermillion); border-color: var(--vermillion); color: #fff; }
+        .nlt-tab.chosen { background: var(--gold-soft); border-color: var(--gold); color: var(--ink); }
+        .nlt-tab.chosen .nlt-state { background: var(--gold); color: #fff; }
+        /* Màn PC hẹp hơn: bỏ nhãn chữ, tab nhỏ lại để cả 5 tab nằm một hàng */
+        @media (max-width: 1500px) {
+          .nlt-label { display: none; }
+          .nlt-tab { font-size: .84rem; padding: .28rem .55rem; gap: .3rem; }
+          .nlt-tab .nlt-state { font-size: .62rem; padding: .06rem .38rem; }
+        }
+        .stage-card {
+          display: block; flex: none;
+          width: min(100%, calc((100svh - 8.75rem) * 1.25));
+        }
+        .scene-fit { padding: 0; container-type: inline-size; display: block; background: transparent; }
+        #room-screen.ended .scene-fit { height: auto; }
+        /* Sân khấu PC cao 5:4 (nền riêng assets/lop-pc-cao.webp vẽ lại cùng
+           phong cách, sàn rộng phía dưới cho 4 hàng ghế) lấp đầy cột giữa */
+        .scene { width: 100%; aspect-ratio: 5 / 4; border-radius: 0; }
+        .scene-bg:not(.scene-bg-pc) { display: none; }
+        .scene-bg-pc { display: block; }
+
+        /* Biển tên + băng khẩu hiệu trên nền PC cao */
+        .sc-sign { top: 1.2%; width: 30%; padding: .55cqw 1.2cqw .7cqw; border-width: .3cqw; border-radius: 1.4cqw; box-shadow: 0 .45cqw 0 #5B3512; }
+        .sc-sign-title { font-size: 2.35cqw; }
+        .sc-sign-sub { font-size: 1.32cqw; margin-top: .3cqw; }
+        .sc-motto { top: 16.8%; font-size: 1.95cqw; padding: .35cqw 2.2cqw; border-width: .22cqw; }
+
+        /* PC đã có bảng xếp hạng ở cột trái nên bỏ hẳn tờ ghim "Học sinh
+           xuất sắc hôm nay" trên sân khấu (mobile vẫn giữ tờ ghim). */
+        .sc-note { display: none; }
+        /* Vùng chữ phấn phủ trọn mặt bảng đen: câu hỏi căn giữa bảng cả
+           ngang lẫn dọc; chip phần học, số câu và thanh thời gian vẫn gọn
+           ở hàng trên cùng của bảng. */
+        .sc-board { left: 25.6%; top: 29%; width: 48.8%; height: 24.5%; padding: .5cqw 1.2cqw; }
+        .q-badge { font-size: 1.38cqw; padding: .08cqw 1cqw; border-width: .13cqw; }
+        .q-count { font-size: 1.28cqw; }
+        .time-bar { margin-top: .6cqw; height: .95cqw; }
+        .answer-tag { font-size: 1.9cqw; }
+        /* Hàng chip/số câu + thanh thời gian ghim gọn ở mép trên bảng;
+           khối câu hỏi (và khối công bố đáp án + giải thích) căn giữa
+           phần bảng còn lại phía dưới. */
+        #board-live { justify-content: center; padding-top: 3.6cqw; }
+        #board-live .sc-board-top { position: absolute; top: .55cqw; left: 1.2cqw; right: 1.2cqw; }
+        #board-live .time-bar { position: absolute; top: 2.75cqw; left: 1.2cqw; right: 1.2cqw; width: auto; margin-top: 0; }
+        .q-prompt { font-size: 1.7cqw; }
+        .q-main { font-size: 3.3cqw; line-height: 1.34; margin-top: .35cqw; }
+        .q-sub { font-size: 1.6cqw; margin-top: .35cqw; }
+        .q-explain { font-size: 1.55cqw; line-height: 1.45; margin-top: .55cqw; }
+        .board-big { font-size: 3.5cqw; }
+        .board-mid { font-size: 1.82cqw; margin-top: .8cqw; }
+        .board-gold-title { font-size: 2.85cqw; }
+        .board-result-row { font-size: 2.05cqw; gap: .8cqw; margin-top: .5cqw; }
+        .board-result-row .medal { width: 2.2cqw; }
+
+        /* Cô giáo đứng TRONG lớp, trước bàn giáo viên sát mép trái bảng đen
+           (thân áo dài nằm trên tường/bảng, chân chạm sàn gạch trong phòng —
+           không còn đứng lọt vào ô cửa trái nhìn ra sân). Mọi tư thế (vẫy
+           chào, chỉ bảng, giảng bài) đều gọn trong phòng, không che chữ câu
+           hỏi, dải Nhanh nhất hay bảng tên dãy đầu. */
+        .sc-teacher { left: 18.8%; top: 39.5%; width: 12.6%; height: 31%; }
+        .sc-teacher img { filter: drop-shadow(0 .55cqw .45cqw rgba(0,0,0,.25)); }
+        /* Bóng đổ mềm dưới chân cô để chân bám sàn lớp trước bàn giáo viên */
+        .sc-teacher::after {
+          content: ""; position: absolute; left: 50%; bottom: -.35cqw;
+          transform: translateX(-50%);
+          width: 52%; height: 1.1cqw; border-radius: 50%;
+          background: radial-gradient(ellipse at center, rgba(60, 32, 8, .38), rgba(60, 32, 8, 0) 70%);
+          z-index: -1;
+        }
+        .sc-podium { left: 35%; top: 55.5%; width: 30%; }
+        .sc-podium-head { font-size: 1.08cqw; padding: .2cqw .8cqw; border-radius: .8cqw .8cqw 0 0; }
+        .sc-podium-body { gap: .5cqw; padding: .3cqw .8cqw; min-height: 2.35cqw; border-radius: 0 0 .8cqw .8cqw; }
+        .sc-podium-item { font-size: 1.12cqw; gap: .45cqw; }
+        .sc-podium-item .medal { font-size: 1.35cqw; }
+        .sc-podium-empty { font-size: 1.28cqw; }
+        .sc-hint { display: none; }
+        .sc-punished { left: 71%; top: 50%; width: 6.6%; height: 16%; }
+        .punish-sign { width: 9.4cqw; padding: .35cqw .3cqw .45cqw; border-width: .18cqw; border-radius: .7cqw; bottom: calc(100% + .3cqw); }
+        .punish-sign .sign-title { font-size: 1.32cqw; }
+        .punish-sign .sign-name { font-size: 1.05cqw; }
+        .punish-left { font-size: .98cqw; padding: .15cqw .8cqw; top: calc(100% + .2cqw); }
+        .scene-viewers { font-size: 1.18cqw; padding: .38cqw 1cqw; gap: .5cqw; right: .7rem; top: .7rem; }
+        .nametag { max-width: 15.5cqw; padding: .08cqw .65cqw; }
+        .nametag .rank { margin-right: .35cqw; }
+        .nametag b { margin-left: .35cqw; }
+        /* Ghế PC cách nhau đủ rộng nên bảng tên không cần so le hai độ cao
+           như mobile: so le làm tên dãy đầu (Thu Hằng) nhấc lên chui sau
+           dải "Nhanh nhất". Mọi bảng tên cùng một độ cao ngay trên đầu. */
+        .seat.tag-up .nametag { bottom: calc(100% - .37cqw); }
+        /* Lớp trưởng đã có vương miện thì bỏ vòng số hạng trong bảng tên
+           cho khỏi chen nhau; điểm vẫn hiện ở cuối bảng tên. */
+        .nametag:has(.crown-tag) .rank { display: none; }
+        .nametag .crown-tag { margin-right: .3cqw; }
+        .seat-badge { width: 2.25cqw; height: 2.25cqw; font-size: 1.45cqw; right: -.4cqw; }
+        /* Điểm bay "+5" nằm hẳn phía trên bảng tên, không đè lên tên */
+        .seat .float-pts { font-size: 1.65cqw; top: -3.6cqw; }
+        /* Dải "Nhanh nhất" một dòng cho gọn, không che bảng tên dãy đầu */
+        .sc-podium-item br { display: none; }
+        .sc-podium-item .pts { margin-left: .45cqw; }
+
+        /* Dock trên sân khấu không còn gì ở PC (đáp án/chat đã ra hai cột) */
+        .live-dock { display: none; }
+        #left-chat-slot, #left-form-slot, #right-stage-slot, #right-vote-slot, #right-answers-slot, #right-hint-slot { display: contents; }
+
+        /* ----- Cột trái: bảng xếp hạng phía trên khung chat ----- */
+        .leaderboard-panel {
+          flex: 0 1 auto; min-height: 0;
+          display: flex; flex-direction: column;
+          background: var(--card); border: 1px solid var(--line);
+          border-radius: 18px; box-shadow: var(--shadow);
+          padding: .75rem .85rem .65rem;
+          overflow: hidden;
+        }
+        .lb-head {
+          flex: 0 0 auto;
+          display: flex; align-items: baseline; justify-content: space-between; gap: .6rem;
+          font-weight: 800; font-size: .98rem; margin-bottom: .45rem;
+        }
+        .lb-head span { color: var(--ink-soft); font-weight: 600; font-size: .8rem; white-space: nowrap; }
+        .lb-list { list-style: none; margin: 0; padding: 0; overflow-y: auto; scrollbar-width: thin; min-height: 0; }
+        .lb-row {
+          display: grid; grid-template-columns: 1.7rem minmax(0, 1fr) auto;
+          align-items: center; gap: .45rem;
+          padding: .27rem .45rem; border-radius: 9px;
+          font-size: .87rem; line-height: 1.3;
+        }
+        .lb-row + .lb-row { border-top: 1px solid var(--line); }
+        .lb-row.me { background: var(--vermillion-soft); border-top-color: transparent; }
+        .lb-row.me + .lb-row { border-top-color: transparent; }
+        .lb-rank { text-align: center; font-weight: 900; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+        .lb-row:nth-child(1) .lb-rank { color: var(--gold); }
+        .lb-name { font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: flex; align-items: center; gap: .35rem; }
+        .lb-name .crown-ic-sm { flex: 0 0 auto; }
+        .lb-pts { font-weight: 900; font-variant-numeric: tabular-nums; }
+        .lb-pts small { color: var(--ink-soft); font-weight: 600; }
+        .lb-empty { color: var(--ink-soft); font-size: .87rem; padding: .3rem .45rem; }
+
+        /* Panel bình luận: danh sách cuộn được, ô nhập cố định ở đáy cột */
+        .chat-panel {
+          flex: 1; min-height: 0;
+          display: flex; flex-direction: column;
+          background: var(--card); border: 1px solid var(--line);
+          border-radius: 18px; box-shadow: var(--shadow);
+          overflow: hidden;
+        }
+        .chat-head {
+          flex: 0 0 auto;
+          display: flex; align-items: baseline; justify-content: space-between; gap: .6rem;
+          padding: .7rem 1rem;
+          border-bottom: 1px solid var(--line);
+          font-weight: 800; font-size: .95rem; white-space: nowrap;
+        }
+        .chat-head span { color: var(--ink-soft); font-weight: 600; font-size: .8rem; white-space: nowrap; }
+        @media (max-width: 1500px) { .chat-head span { display: none; } }
+        .left-col .live-comments {
+          flex: 1; min-height: 0; height: auto; max-width: none;
+          justify-content: flex-start;
+          overflow-y: auto; pointer-events: auto;
+          padding: .85rem 1rem; gap: .8rem;
+          scrollbar-width: thin;
+        }
+        .left-col .msg { gap: .6rem; }
+        .left-col .msg .avatar {
+          width: 34px; height: 34px; font-size: .8rem;
+          border: none; box-shadow: none;
+        }
+        .left-col .msg-name { font-size: .82rem; color: var(--ink); text-shadow: none; margin-bottom: .12rem; }
+        .left-col .msg.me .msg-name { color: var(--vermillion); }
+        .left-col .msg-name .pts-chip { color: var(--ink-soft); }
+        .left-col .msg-text { font-size: .93rem; line-height: 1.45; color: var(--ink); text-shadow: none; }
+        .left-col .live-input-row {
+          flex: 0 0 auto; gap: .5rem;
+          padding: .7rem .8rem;
+          border-top: 1px solid var(--line);
+          background: var(--chat-bg);
+        }
+        .left-col .live-input-row input {
+          min-height: 2.6rem; padding: .55rem .95rem;
+          border: 1.5px solid var(--line);
+          background: var(--paper); color: var(--ink);
+          font-size: .95rem; backdrop-filter: none;
+        }
+        .left-col .live-input-row input::placeholder { color: var(--ink-soft); }
+        .left-col .live-input-row input:focus { border-color: var(--vermillion); background: var(--card); }
+        .left-col .btn-send { min-height: 2.6rem; font-size: .95rem; padding: 0 1.25rem; box-shadow: none; }
+
+        /* ----- Cột phải: dải bắt đầu/phản hồi + đáp án + hướng dẫn ----- */
+        .right-col .stage-body {
+          flex: 0 0 auto;
+          background: var(--card); border: 1px solid var(--line);
+          border-radius: 18px; box-shadow: var(--shadow);
+          padding: 1rem 1.1rem;
+        }
+        #room-screen.playing:not(.ended) .stage-body { flex: 0 0 auto; height: auto; min-height: 5.2rem; }
+        #room-screen.ended .stage-body { flex: 0 1 auto; max-height: 52%; overflow-y: auto; scrollbar-width: thin; }
+        .right-col .stage-idle { text-align: left; padding: 0; }
+        .right-col .stage-idle .big { font-size: 1.15rem; }
+        .right-col .stage-idle p { margin: 0 0 .9rem; max-width: none; font-size: .9rem; }
+        .right-col .btn-start { width: 100%; }
+        .right-col .q-feedback { margin-top: 0; font-size: .94rem; line-height: 1.5; }
+        .right-col .top5-list { margin: 0 0 .8rem; }
+
+        .answer-panel {
+          flex: 1; min-height: 0;
+          display: flex; flex-direction: column; gap: .7rem;
+          background: var(--card); border: 1px solid var(--line);
+          border-radius: 18px; box-shadow: var(--shadow);
+          padding: .9rem;
+          overflow-y: auto; scrollbar-width: thin;
+        }
+        .answer-head { font-weight: 800; font-size: .98rem; }
+        .right-col .sc-answers { width: 100%; height: auto; min-height: 15.2rem; gap: .6rem; }
+        .right-col .opt-btn {
+          gap: .7rem; padding: .72rem .85rem;
+          border-width: 2px; border-radius: 13px;
+          box-shadow: 0 3px 0 #6B4423, 0 5px 10px rgba(0, 0, 0, .16);
+        }
+        .right-col .opt-btn:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 1px 0 #6B4423; }
+        .right-col .opt-letter { width: 2.35rem; height: 2.35rem; border-radius: .65rem; font-size: 1.08rem; }
+        .right-col .opt-text { font-size: 1.03rem; line-height: 1.35; }
+        .right-col .sc-vote { width: 100%; gap: .6rem; }
+        .right-col .sc-vote-head { border-radius: 12px; padding: .7rem .9rem; }
+        .right-col .sc-vote-title { font-size: 1.05rem; }
+        .right-col .sc-vote-sub { font-size: .88rem; }
+        .right-col #vote-options { gap: .55rem; }
+        .right-col .vote-bar {
+          padding: .68rem .9rem; border-width: 2px; border-radius: 13px;
+          box-shadow: 0 3px 0 #6B4423, 0 5px 10px rgba(0, 0, 0, .16);
+        }
+        .right-col .vote-bar .vote-row { gap: .6rem; }
+        .right-col .vote-bar .vote-name { font-size: 1rem; }
+        .right-col .vote-bar .vote-count { font-size: .92rem; }
+        .right-col .sc-vote-foot { font-size: .88rem; color: var(--ink-soft); text-shadow: none; }
+        .right-col .sc-vote-foot b { color: var(--vermillion); }
+        .right-col .live-hint {
+          margin-top: auto;
+          text-align: center;
+          font-size: .94rem; font-weight: 800; line-height: 1.4;
+          color: var(--vermillion-dark);
+          background: var(--vermillion-soft);
+          border-radius: 11px; padding: .6rem .7rem;
+          text-shadow: none;
+        }
+      }
     </style>
   </head>
   <body>
@@ -757,14 +1165,23 @@
         <button type="button" class="btn-leave" id="btn-sound" aria-pressed="true">🔊 Âm thanh</button>
         <button type="button" class="btn-leave" id="btn-leave">Rời phòng</button>
       </div>
+      <button type="button" id="btn-close-game" aria-label="Thoát khỏi màn hình game, quay lại phòng chờ">✕</button>
 
       <div class="room-grid">
         <div class="stage-col">
+          <!-- Tab chọn tiết học tiếp theo: chỉ hiện ở bố cục PC, nằm ở khoảng
+               trống phía trên sân khấu. Tiết đang học được tô sáng; bấm một
+               tab khác để chốt tiết sau mà không ngắt tiết hiện tại. -->
+          <div class="next-lesson-tabs" id="next-lesson-tabs" role="group" aria-label="Chọn tiết học tiếp theo">
+            <span class="nlt-label">Tiết học tiếp theo</span>
+            <div class="nlt-row" id="nlt-row"></div>
+          </div>
           <!-- Classroom stage -->
           <div class="stage-card">
             <div class="scene-fit">
             <div class="scene" id="scene">
               <img class="scene-bg" src="assets/lop.webp" alt="Lớp học Việt Nam tông ấm: bảng đen xanh lá lớn, dãy bàn ghế gỗ dài xếp phối cảnh, sàn gạch cam, cửa sổ và cửa mở ra cây xanh" />
+              <img class="scene-bg scene-bg-pc" src="assets/lop-pc-cao.webp" alt="Lớp học Việt Nam tông ấm bản PC cao 5:4: bảng đen xanh lá lớn ở phần trên, cửa mở hai bên ra cây xanh, sàn gạch cam rộng phía dưới cho bốn hàng ghế" />
               <div class="sc-sign">
                 <div class="sc-sign-title">LỚP HỌC CHỮ</div>
                 <div class="sc-sign-sub" id="sign-sub">Tiết 1 · Sắp vào học · 11 bạn</div>
@@ -814,7 +1231,7 @@
               </div>
               <div id="scene-desks"></div>
               <div id="scene-seats"></div>
-              <span class="scene-viewers"><span class="live-dot"></span><span id="viewer-count">128</span> đang xem live</span>
+              <span class="scene-viewers"><span class="live-dot"></span><span id="viewer-count">11</span> bạn trong lớp</span>
               <div class="live-dock" id="live-dock">
                 <div class="sc-vote" id="vote-panel" role="group" aria-label="Chọn bài học: năm thanh ngang nổi trên màn hình, phía trên phần bình luận">
                   <div class="sc-vote-head">
@@ -826,7 +1243,7 @@
                 </div>
                 <div class="sc-answers" id="options" role="group" aria-label="Bốn đáp án dạng thanh ngang, nằm ngay phía trên phần bình luận"></div>
                 <div class="live-comments" id="chat-log" aria-live="polite"></div>
-                <div class="live-hint">Chạm vào thanh đáp án phía trên để trả lời · chỉ định bạn đứng phạt: <span class="cmd">phạt @Tên bạn học</span></div>
+                <div class="live-hint" id="live-hint">Chạm vào thanh đáp án phía trên để trả lời · chỉ định bạn đứng phạt: <span class="cmd">phạt @Tên bạn học</span></div>
                 <form class="live-input-row" id="chat-form">
                   <label class="sr-only" for="chat-input">Nhắn tin trò chuyện với cả lớp</label>
                   <input id="chat-input" type="text" maxlength="200" placeholder="Nhắn gì đó cho cả lớp…" autocomplete="off" />
@@ -836,7 +1253,7 @@
             </div>
             </div>
 
-            <div class="stage-body">
+            <div class="stage-body" id="stage-body">
               <div id="stage-idle" class="stage-idle">
                 <p class="big" id="idle-title">Cả lớp đã vào chỗ ngồi</p>
                 <p id="idle-desc">Bấm “Bắt đầu học” là vào thẳng trong lớp. Vào lớp xong, trên màn hình sẽ hiện 5 lựa chọn bài (Từ vựng / Hán tự / Ngữ pháp / Luyện nghe / Luyện JLPT) dạng thanh ngang nổi phía trên phần bình luận, giống các thanh đáp án — bạn chạm chọn trước, các bạn học ảo bầu theo bạn, chọn xong là vào tiết ngay.</p>
@@ -860,6 +1277,33 @@
           </div>
 
         </div>
+
+        <!-- Cột trái chỉ hiện ở bố cục PC: bảng xếp hạng ở trên, bình luận +
+             ô chat ở dưới (JS chuyển các khối vào đây khi màn rộng, chuyển
+             trả về sân khấu khi màn hẹp). -->
+        <aside class="left-col" id="left-col" aria-label="Bảng xếp hạng và bình luận trực tiếp">
+          <div class="leaderboard-panel">
+            <div class="lb-head">Bảng xếp hạng <span id="lb-count">11 bạn</span></div>
+            <ol class="lb-list" id="lb-list"></ol>
+          </div>
+          <div class="chat-panel">
+            <div class="chat-head">Bình luận trực tiếp <span>Cả lớp đang trò chuyện</span></div>
+            <div id="left-chat-slot"></div>
+            <div id="left-form-slot"></div>
+          </div>
+        </aside>
+
+        <!-- Cột phải chỉ hiện ở bố cục PC: dải bắt đầu/phản hồi/tổng kết ở
+             trên, 4 đáp án (hoặc thanh chọn bài) + dòng hướng dẫn ở dưới. -->
+        <aside class="right-col" id="right-col" aria-label="Đáp án">
+          <div id="right-stage-slot"></div>
+          <div class="answer-panel">
+            <div class="answer-head">Đáp án</div>
+            <div id="right-vote-slot"></div>
+            <div id="right-answers-slot"></div>
+            <div id="right-hint-slot"></div>
+          </div>
+        </aside>
 
       </div>
     </section>
@@ -1079,7 +1523,7 @@
         ],
         hype: [
           "Câu này em biết!", "Dễ ẹc", "Để em, để em!", "Câu này trong Minna nè",
-          "Ai nhanh tay người đó thắng", "Đang phân vân B với C…", "Câu này lừa nè mọi người",
+          "Ai nhanh tay người đó thắng", "Đang suy nghĩ nè, đừng hối…", "Câu này phải đọc kỹ mới được",
           "Em chắc chắn luôn", "Học rồi học rồi", "Tay em nhanh hơn não"
         ],
         right: [
@@ -1131,6 +1575,8 @@
         nextTopic: "",
         nextTopicKey: "",
         currentTopicKey: "",
+        nextLessonKey: "",  // tiết sau người chơi đã chốt bằng tab phía trên sân khấu (PC)
+        autoNextTimer: null,
         realHumans: 1,  // số người thật đang online trong phòng (bản thử: 1 — chính bạn)
         chatterTimer: null
       };
@@ -1219,6 +1665,46 @@
       var joinScreen = $("join-screen"), roomScreen = $("room-screen");
       var chatLog = $("chat-log"), chatInput = $("chat-input");
 
+      /* Bố cục PC (màn rộng từ 1024px) khung 3 cột: TRÁI bảng xếp hạng +
+         bình luận/chat, GIỮA sân khấu ngang 16:9, PHẢI đáp án/chọn bài +
+         hướng dẫn. Màn hẹp chuyển mọi khối trả về đúng vị trí cũ trong dock
+         đáy sân khấu (bản mobile giữ nguyên). */
+      var pcLayout = window.matchMedia("(min-width: 1024px)");
+      var MOBILE_HINT_HTML = null;
+      function applyPcLayout() {
+        var stageBodyEl = $("stage-body"), liveDockEl = $("live-dock");
+        var hintEl = $("live-hint");
+        if (MOBILE_HINT_HTML === null) MOBILE_HINT_HTML = hintEl.innerHTML;
+        var activeId = document.activeElement && document.activeElement.id;
+        if (pcLayout.matches) {
+          $("left-chat-slot").appendChild(chatLog);
+          $("left-form-slot").appendChild($("chat-form"));
+          $("right-stage-slot").appendChild(stageBodyEl);
+          $("right-vote-slot").appendChild($("vote-panel"));
+          $("right-answers-slot").appendChild($("options"));
+          $("right-hint-slot").appendChild(hintEl);
+          hintEl.textContent = "Bấm hoặc nhấn phím A-D để trả lời";
+        } else {
+          document.querySelector(".stage-card").appendChild(stageBodyEl);
+          liveDockEl.appendChild($("vote-panel"));
+          liveDockEl.appendChild($("options"));
+          liveDockEl.appendChild(chatLog);
+          liveDockEl.appendChild(hintEl);
+          liveDockEl.appendChild($("chat-form"));
+          hintEl.innerHTML = MOBILE_HINT_HTML;
+        }
+        /* Chỗ ngồi vẽ theo tỉ lệ sân khấu của từng bố cục (dọc / PC cao 5:4) */
+        if (state.players.length) buildScene();
+        renderNextLessonTabs();
+        scrollChat();
+        if (activeId && $(activeId) && document.activeElement !== $(activeId)) $(activeId).focus();
+      }
+      applyPcLayout();
+      if (pcLayout.addEventListener) pcLayout.addEventListener("change", applyPcLayout);
+      else if (pcLayout.addListener) pcLayout.addListener(applyPcLayout);
+      /* Đổi kích thước cửa sổ PC: căn lại dòng chat trên cùng cho khỏi cắt đôi */
+      window.addEventListener("resize", function () { if (pcLayout.matches) scrollChat(); });
+
       function initials(name) {
         var parts = name.trim().split(/\s+/);
         if (parts.length === 1) return parts[0].charAt(0).toUpperCase();
@@ -1234,15 +1720,65 @@
       }
       function president() {
         if (state.qIndex < 0 || !state.players.length) return null;
-        return sortedPlayers()[0];
+        var top = sortedPlayers()[0];
+        return top && top.points > 0 ? top : null;
       }
       function isPunished(p) { return !!(state.punished && state.punished.player === p); }
 
       /* ================= Chat ================= */
       function scrollChat() {
-        // Kiểu live TikTok: chỉ hiện khoảng 5 bình luận mới nhất nổi trên sân khấu
-        while (chatLog.children.length > 5) chatLog.removeChild(chatLog.firstChild);
+        // Điện thoại kiểu live TikTok: chỉ hiện khoảng 5 bình luận mới nhất
+        // nổi trên sân khấu. Cột chat PC cao bằng sân khấu nên giữ nhiều hơn
+        // hẳn và cuộn xem lại được.
+        var limit = pcLayout.matches ? 60 : 5;
+        while (chatLog.children.length > limit) chatLog.removeChild(chatLog.firstChild);
+        chatLog.style.paddingBottom = "";
         chatLog.scrollTop = chatLog.scrollHeight;
+        if (!pcLayout.matches) return;
+        /* Căn dòng trên cùng của cột chat PC: cuộn thẳng xuống đáy thường
+           cắt đôi dòng đầu tiên còn nhìn thấy (thấy chữ mà mất avatar/tên).
+           Cuộn tiếp qua hết dòng bị cắt đó để dòng trên cùng hoặc hiện trọn
+           vẹn hoặc khuất hẳn; phần cuộn thêm được bù bằng đệm đáy động để
+           tin mới nhất ở đáy vẫn hiện đủ, chỉ thừa một khoảng trống nhỏ
+           phía dưới tin cuối. */
+        var cs = getComputedStyle(chatLog);
+        var padTop = parseFloat(cs.paddingTop) || 0;
+        var padBottom = parseFloat(cs.paddingBottom) || 0;
+        var rowGap = parseFloat(cs.rowGap) || 0;
+        var logRect = chatLog.getBoundingClientRect();
+        var kids = chatLog.children;
+        for (var i = 0; i < kids.length; i++) {
+          var r = kids[i].getBoundingClientRect();
+          var rowTop = r.top - logRect.top + chatLog.scrollTop;
+          var rowBottom = rowTop + r.height;
+          if (rowBottom > chatLog.scrollTop + padTop + 0.5) {
+            if (rowTop < chatLog.scrollTop + padTop - 0.5) {
+              var delta = rowBottom + rowGap - padTop - chatLog.scrollTop;
+              if (delta > 0.5) {
+                chatLog.style.paddingBottom = (padBottom + delta) + "px";
+                chatLog.scrollTop += delta;
+              }
+            }
+            break;
+          }
+        }
+      }
+      /* Điểm ghi cạnh tên trong chat luôn khớp bảng xếp hạng hiện tại:
+         mỗi tin nhắn gắn số thứ tự của người gửi, và mỗi lần điểm thay đổi
+         (cộng điểm, reset bảng khi người thật vào phòng, bắt đầu tiết mới)
+         mọi nhãn điểm trong chat được vẽ lại theo điểm mới nhất — không
+         còn điểm cũ trước reset nằm lại trong khung chat. */
+      function refreshChatScores() {
+        var chips = chatLog.querySelectorAll(".pts-chip[data-join-order]");
+        if (!chips.length || !state.players.length) return;
+        var byOrder = {};
+        state.players.forEach(function (p) { byOrder[p.joinOrder] = p; });
+        for (var i = 0; i < chips.length; i++) {
+          var p = byOrder[chips[i].getAttribute("data-join-order")];
+          if (!p) continue;
+          var txt = "· " + p.points + " điểm";
+          if (chips[i].textContent !== txt) chips[i].textContent = txt;
+        }
       }
       function addSystem(text, tone) {
         // Phần bình luận chỉ hiện chat của người chơi: thông báo hệ thống /
@@ -1251,15 +1787,49 @@
         // ngồi, dải "Nhanh nhất", tờ ghim góc bảng và bảng vàng cuối buổi.
         return;
       }
+      /* Trong lúc đang đếm giờ, bạn ảo tuyệt đối không nhắc chữ cái đáp án
+         hay nội dung đáp án trong chat. Lọc ngay lúc sinh tin nhắn (kể cả
+         các đoạn trò chuyện hẹn giờ từ trước tràn vào lúc đang có câu hỏi):
+         tin nào dính chữ cái A/B/C/D đứng riêng, nguyên văn một đáp án, hay
+         kiểu "đáp án đúng là…" đều bị thay bằng câu cổ vũ an toàn. */
+      var SAFE_LIVE_LINES = [
+        "Cố lên cả lớp!", "Đang suy nghĩ nè…", "Câu này phải đọc kỹ mới được",
+        "Ai nhanh tay người đó thắng", "Bình tĩnh, đọc hết đề đã nha", "Em đang cân nhắc kỹ đây"
+      ];
+      function isAnswerHint(text) {
+        var t = String(text);
+        if (/(^|[^A-Za-zÀ-ỹ])[ABCDabcd](?=$|[^A-Za-zÀ-ỹ])/.test(t)) return true;
+        if (/đáp án|chọn\s+[ABCDabcd]\b|the correct/i.test(t)) return true;
+        if (state.phase === "live" && state.bank[state.qIndex]) {
+          var q = state.bank[state.qIndex];
+          for (var i = 0; i < q.options.length; i++) {
+            var opt = String(q.options[i]).trim();
+            if (opt && t.indexOf(opt) >= 0) return true;
+          }
+        }
+        return false;
+      }
       function addMessage(player, text, kind, verdict) {
         if (kind === "answer") return; // chữ cái đáp án A/B/C/D không hiện ở bình luận nữa
+        /* Một danh sách lớp duy nhất (state.players): chỉ người trong danh
+           sách mới chat được, không có tên lạ ngoài lớp. */
+        if (state.players.length && state.players.indexOf(player) < 0) return;
+        if (!player.isMe && state.phase === "live") {
+          /* Chỉ các câu cổ vũ an toàn đã duyệt mới được hiện lúc đếm giờ;
+             mọi tin khác (kể cả đoạn trò chuyện hẹn giờ từ trước tràn vào,
+             mẹo ngữ pháp, nhắc nội dung bài) đều thay bằng câu an toàn. */
+          var liveSafe = CHAT_LINES.hype.concat(SAFE_LIVE_LINES);
+          if (liveSafe.indexOf(text) < 0 || isAnswerHint(text)) {
+            text = pick(SAFE_LIVE_LINES);
+          }
+        }
         var div = document.createElement("div");
         div.className = "msg" + (player.isMe ? " me" : "");
         div.innerHTML =
           '<span class="avatar" style="background:' + player.color + '">' + esc(initials(player.name)) + "</span>" +
           '<div class="msg-body"><div class="msg-name">' +
           esc(player.name) + (player.isMe ? " (bạn)" : "") +
-          ' <span class="pts-chip">· ' + player.points + " điểm</span></div>" +
+          ' <span class="pts-chip" data-join-order="' + player.joinOrder + '">· ' + player.points + " điểm</span></div>" +
           '<span class="msg-text">' + esc(text) + "</span></div>";
         chatLog.appendChild(div); scrollChat();
       }
@@ -1396,26 +1966,67 @@
         renderPodium();
       }
 
+      /* Sân khấu PC cao (1600x1280): 4 dãy bàn dài 3/3/3/2 = đúng 11 bạn
+         trong danh sách lớp, hàng trước to dần theo phối cảnh, ai cũng
+         nhìn thấy rõ kèm bảng tên và không ai bị dải "Nhanh nhất" che. */
+      var PC_ROWS = [
+        { centers: [450, 800, 1150], top: 812, w: 120, h: 100, deskY: 886, deskX1: 340, deskX2: 1260, tagFont: 1.16 },
+        { centers: [430, 800, 1170], top: 916, w: 132, h: 110, deskY: 1000, deskX1: 295, deskX2: 1305, tagFont: 1.22 },
+        { centers: [405, 800, 1195], top: 1026, w: 144, h: 120, deskY: 1116, deskX1: 245, deskX2: 1355, tagFont: 1.3 },
+        { centers: [520, 1080], top: 1142, w: 158, h: 132, deskY: 1240, deskX1: 300, deskX2: 1300, tagFont: 1.4 }
+      ];
+      function pcSeatBox(i) {
+        var start = 0;
+        for (var ri = 0; ri < PC_ROWS.length; ri++) {
+          var row = PC_ROWS[ri];
+          if (i < start + row.centers.length || ri === PC_ROWS.length - 1) {
+            var k = Math.min(i - start, row.centers.length - 1);
+            var cx = row.centers[k];
+            return { ri: ri, k: k, cx: cx, x: cx - row.w / 2, y: row.top, w: row.w, show: row.h, tagFont: row.tagFont };
+          }
+          start += row.centers.length;
+        }
+      }
+      function pcDeskSVG() {
+        var line = 'stroke="#6b3f17" stroke-width="3" stroke-linejoin="round"';
+        var out = '<svg class="scene-desks-svg" viewBox="0 0 1600 1280" preserveAspectRatio="none" style="z-index:9" aria-hidden="true">';
+        PC_ROWS.forEach(function (r) {
+          var x1 = r.deskX1, x2 = r.deskX2, y = r.deskY;
+          out += '<rect x="' + (x1 + 14) + '" y="' + (y + 24) + '" width="16" height="46" fill="#8b5426" ' + line + '/>';
+          out += '<rect x="' + (x2 - 30) + '" y="' + (y + 24) + '" width="16" height="46" fill="#8b5426" ' + line + '/>';
+          out += '<polygon points="' + (x1 + 10) + "," + y + " " + (x2 - 10) + "," + y + " " + x2 + "," + (y + 28) + " " + x1 + "," + (y + 28) + '" fill="#f3c068" ' + line + '/>';
+          out += '<rect x="' + x1 + '" y="' + (y + 28) + '" width="' + (x2 - x1) + '" height="13" fill="#d9953f" ' + line + '/>';
+          out += '<rect x="' + (x1 + 18) + '" y="' + (y + 41) + '" width="' + (x2 - x1 - 36) + '" height="15" rx="4" fill="#ebae52" ' + line + '/>';
+        });
+        out += "</svg>";
+        return out;
+      }
+
       function buildScene() {
-        var desksHtml = "";
-        for (var ri = 0; ri < ROWS.length; ri++) desksHtml += longDeskSVG(ri);
-        $("scene-desks").innerHTML = desksHtml;
+        var isPc = pcLayout.matches;
+        if (isPc) {
+          $("scene-desks").innerHTML = pcDeskSVG();
+        } else {
+          var desksHtml = "";
+          for (var ri = 0; ri < ROWS.length; ri++) desksHtml += longDeskSVG(ri);
+          $("scene-desks").innerHTML = desksHtml;
+        }
         var seatsWrap = $("scene-seats");
         seatsWrap.innerHTML = "";
         state.players.forEach(function (p, i) {
           p.seatIndex = i;
-          var box = seatBox(i);
+          var box = isPc ? pcSeatBox(i) : seatBox(i);
           var g = p.girl ? "nu" : "nam";
           var hd = HEAD_BOX[g];
           var el = document.createElement("div");
           el.className = "seat";
           // Ghế lẻ trong dãy: bảng tên nhấc lên một nấc để không chồng lên tên ghế bên cạnh
-          var kInRow = i - SEAT_ROW.indexOf(box.ri);
+          var kInRow = isPc ? box.k : i - SEAT_ROW.indexOf(box.ri);
           if (kInRow % 2 === 1) el.classList.add("tag-up");
-          el.style.left = (box.x / 941 * 100) + "%";
-          el.style.top = (box.y / 1672 * 100) + "%";
-          el.style.width = (box.w / 941 * 100) + "%";
-          el.style.height = (box.show / 1672 * 100) + "%";
+          el.style.left = (box.x / (isPc ? 1600 : 941) * 100) + "%";
+          el.style.top = (box.y / (isPc ? 1280 : 1672) * 100) + "%";
+          el.style.width = (box.w / (isPc ? 1600 : 941) * 100) + "%";
+          el.style.height = (box.show / (isPc ? 1280 : 1672) * 100) + "%";
           // z-index 12+ cao hơn cô giáo (11): bảng tên dãy đầu nằm ngay dưới chân cô không còn bị áo dài che
           el.style.zIndex = 12 + box.ri;
           el.innerHTML =
@@ -1425,7 +2036,7 @@
               '<div class="seat-hair" style="left:' + (hd.x * 100) + '%;top:0;width:' + (hd.w * 100) + '%;height:' + (hd.h * 200) + '%">' + hairSVG(p) + "</div>" +
             "</div>" +
             '<span class="seat-badge"></span>' +
-            '<div class="nametag" style="font-size:' + (19 * box.scale * 100 / 1080) + 'cqw"></div>';
+            '<div class="nametag" style="font-size:' + (isPc ? box.tagFont : 19 * box.scale * 100 / 1080) + 'cqw"></div>';
           seatsWrap.appendChild(el);
           p.seatEl = el;
           p.poseShown = "";
@@ -1465,7 +2076,7 @@
           var rank = sorted.indexOf(p);
           var html = "";
           if (rank < 5 && p.points > 0) html += '<span class="rank">' + (rank + 1) + "</span>";
-          if (pres === p) html += '<span aria-hidden="true">👑</span>';
+          if (pres === p) html += '<span class="crown-tag" aria-hidden="true">👑</span>';
           html += '<span class="nm">' + esc(p.name) + (p.isMe ? " (bạn)" : "") + "</span>";
           if (p.points > 0) html += "<b>" + p.points + "</b>";
           el.querySelector(".nametag").innerHTML = html;
@@ -1533,10 +2144,97 @@
           return a.joinOrder - b.joinOrder;
         });
       }
+      /* Một danh sách lớp duy nhất (state.players = bạn + các bạn ảo) là
+         nguồn sự thật cho mọi con số: tiêu đề trên biển tên lớp, nhãn số
+         bạn trong lớp, chỗ ngồi/bảng tên, bảng xếp hạng và người chat. */
+      function syncRosterCounts() {
+        var n = state.players.length;
+        if (!n) return;
+        $("viewer-count").textContent = n;
+        $("lb-count").textContent = n + " bạn";
+        $("topbar-humans").textContent = n + " bạn trong lớp";
+        updateSignSub();
+      }
+      function renderLeaderboard() {
+        var list = $("lb-list");
+        if (!list) return;
+        if (!state.players.length) { list.innerHTML = ""; return; }
+        var pres = president();
+        list.innerHTML = sortedPlayers().map(function (p, i) {
+          return '<li class="lb-row' + (p.isMe ? " me" : "") + '">' +
+            '<span class="lb-rank">' + (i + 1) + "</span>" +
+            '<span class="lb-name">' + (pres === p ? CROWN_SVG_SM : "") +
+              esc(p.name) + (p.isMe ? " (bạn)" : "") +
+              (isPunished(p) ? ' <span class="tag-punish">Bị phạt</span>' : "") +
+            "</span>" +
+            '<span class="lb-pts">' + p.points + " <small>điểm</small></span></li>";
+        }).join("");
+      }
       function renderBoard() {
-        // Không còn bảng xếp hạng dưới sân khấu: hạng và điểm hiện ngay tại chỗ
-        // ngồi trên sân khấu, tờ giấy ghim góc bảng và bảng vàng cuối buổi.
         updateSeats();
+        renderLeaderboard();
+        refreshChatScores();
+        syncRosterCounts();
+      }
+
+      /* ================= Tab tiết học tiếp theo (PC) =================
+         Thanh tab phía trên sân khấu: tiết đang học tô sáng; bấm một tab
+         khác là chốt tiết sau ngay trong lúc học mà không ngắt câu/tiết
+         hiện tại. Hết tiết, tiết đã chốt tự bắt đầu (cả lớp theo lựa chọn
+         của người chơi như đã khoá); chưa chốt thì giữ nguyên luồng bầu
+         chọn cuối tiết. Đang ở bước chọn bài (mới vào lớp / cuối tiết)
+         thì bấm tab tính như chọn thanh bài tương ứng. */
+      function currentLessonKey() {
+        if (state.phase === "live" || state.phase === "reveal" || state.phase === "end") return state.topicKey;
+        return state.currentTopicKey;
+      }
+      function renderNextLessonTabs() {
+        var row = $("nlt-row");
+        if (!row) return;
+        var cur = currentLessonKey();
+        row.innerHTML = "";
+        TOPICS.forEach(function (topic) {
+          var btn = document.createElement("button");
+          btn.type = "button";
+          var isCur = topic.key === cur && state.phase !== "idle";
+          var isChosen = topic.key === state.nextLessonKey;
+          btn.className = "nlt-tab" + (isCur ? " current" : "") + (isChosen && !isCur ? " chosen" : "");
+          btn.setAttribute("aria-pressed", isChosen ? "true" : "false");
+          btn.innerHTML = esc(topic.name) +
+            (isCur ? '<span class="nlt-state">Đang học</span>' : isChosen ? '<span class="nlt-state">Tiết sau</span>' : "");
+          btn.addEventListener("click", function () { nextLessonTabClick(topic.key); });
+          row.appendChild(btn);
+        });
+      }
+      function clearAutoNext() {
+        if (state.autoNextTimer) { clearTimeout(state.autoNextTimer); state.autoNextTimer = null; }
+      }
+      function armAutoNext() {
+        clearAutoNext();
+        if (!state.nextLessonKey) return;
+        state.nextTopicKey = state.nextLessonKey;
+        state.nextTopic = topicName(state.nextLessonKey);
+        $("end-vote-note").innerHTML = "Tiết sau cả lớp học <b>" + esc(state.nextTopic) + "</b> — phần bạn đã chốt ở tab phía trên sân khấu, các bạn sẽ học theo bạn. Tiết mới tự bắt đầu sau 10 giây, hoặc bấm nút bên dưới để vào ngay.";
+        $("btn-restart").textContent = "Học tiết tiếp theo: " + state.nextTopic;
+        state.autoNextTimer = setTimeout(function () {
+          state.autoNextTimer = null;
+          if (state.phase === "end" && state.nextLessonKey) startSession(state.nextLessonKey);
+        }, 10000);
+      }
+      function nextLessonTabClick(key) {
+        sfx("click");
+        if (state.vote && !state.vote.done) {
+          // Đang chọn bài trên màn hình: tab tính như thanh chọn bài đó
+          for (var i = 0; i < TOPICS.length; i++) if (TOPICS[i].key === key) castVote(i);
+          renderNextLessonTabs();
+          return;
+        }
+        state.nextLessonKey = state.nextLessonKey === key ? "" : key;
+        renderNextLessonTabs();
+        if (state.phase === "end") {
+          if (state.nextLessonKey) armAutoNext();
+          else { clearAutoNext(); startVote("next"); }
+        }
       }
 
       /* ================= Punishment ================= */
@@ -1595,45 +2293,103 @@
       }
       function later(fn, ms) { state.botTimers.push(setTimeout(fn, ms)); }
 
-      /* Bấm "Bắt đầu học" là vào hẳn trong game: khoá cuộn trang hoàn toàn
-         và xin full màn hình — không còn kiểu xem ở ngoài rồi lướt lên xuống. */
+      /* Bấm "Bắt đầu học" là vào thẳng trong game full màn: lớp phủ cố định
+         phủ kín viewport (CSS .playing ở màn hẹp) + khoá cuộn trang, đồng
+         thời xin Fullscreen API trên chính phòng học ở nơi trình duyệt hỗ
+         trợ (Android Chrome, iPad). iPhone Safari không có fullscreen cho
+         phần tử thì lớp phủ 100dvh vẫn kín màn hình tối đa có thể. */
       function enterGameMode() {
         document.documentElement.classList.add("game-lock");
         document.body.classList.add("game-lock");
         roomScreen.classList.add("playing");
         window.scrollTo(0, 0);
         try {
-          if (document.documentElement.requestFullscreen && !document.fullscreenElement) {
-            var fp = document.documentElement.requestFullscreen();
-            if (fp && fp.catch) fp.catch(function () {});
+          var fsEl = document.fullscreenElement || document.webkitFullscreenElement;
+          if (!fsEl) {
+            var req = roomScreen.requestFullscreen || roomScreen.webkitRequestFullscreen;
+            if (req) {
+              var fp = req.call(roomScreen, { navigationUI: "hide" });
+              if (fp && fp.catch) fp.catch(function () {
+                try { var fp2 = req.call(roomScreen); if (fp2 && fp2.catch) fp2.catch(function () {}); } catch (e2) {}
+              });
+            }
           }
-        } catch (e) {}
+        } catch (e) {
+          try {
+            var req2 = roomScreen.requestFullscreen || roomScreen.webkitRequestFullscreen;
+            if (req2) { var fp3 = req2.call(roomScreen); if (fp3 && fp3.catch) fp3.catch(function () {}); }
+          } catch (e3) {}
+        }
       }
       function exitGameMode() {
         document.documentElement.classList.remove("game-lock");
         document.body.classList.remove("game-lock");
         roomScreen.classList.remove("playing");
         try {
-          if (document.fullscreenElement && document.exitFullscreen) {
-            var ep = document.exitFullscreen();
+          var fsEl = document.fullscreenElement || document.webkitFullscreenElement;
+          var exit = document.exitFullscreen || document.webkitExitFullscreen;
+          if (fsEl && exit) {
+            var ep = exit.call(document);
             if (ep && ep.catch) ep.catch(function () {});
           }
         } catch (e) {}
       }
 
+      /* Nút X góc trên màn hình game (mobile): tắt game full màn, quay lại
+         đúng màn hình trước khi vào game — phòng chờ với nút "Bắt đầu học".
+         Tiết đang chạy dừng hẳn: hẹn giờ, bầu chọn, giọng cô đều tắt. */
+      function closeGameToIdle() {
+        exitGameMode();
+        clearAutoNext();
+        stopVoice();
+        clearRevealAdvance();
+        clearInterval(state.timerId);
+        clearBotTimers();
+        if (state.vote) { clearInterval(state.vote.timerId); state.vote = null; }
+        state.phase = "idle";
+        state.punished = null;
+        state.qIndex = -1;
+        state.fastest = [];
+        state.correctCount = 0;
+        state.players.forEach(function (p) {
+          p.picked = -1; p.answeredState = "";
+          if (!p.seated) p.seated = true;
+        });
+        hideVotePanel();
+        $("options").className = "sc-answers";
+        roomScreen.classList.remove("ended");
+        showBoard("idle");
+        setTeacher("08-vay-chao");
+        renderPodium();
+        renderPunishSpot();
+        renderBoard();
+        updateSignSub();
+        $("stage-live").style.display = "none";
+        $("stage-end").style.display = "none";
+        $("stage-idle").style.display = "block";
+        $("topbar-progress").textContent = "Câu 0/12";
+        window.scrollTo(0, 0);
+        scheduleChatter();
+      }
+      $("btn-close-game").addEventListener("click", closeGameToIdle);
+
       function startSession(topicKey) {
         enterGameMode();
+        clearAutoNext();
         hideVotePanel(); // chọn xong là cụm chọn bài trên màn hình biến mất, nhường chỗ cho đáp án
         roomScreen.classList.remove("ended");
         clearBotTimers();
         state.players.forEach(function (p) { if (!p.seated) { p.seated = true; p.seatedAt = Date.now(); } });
         if (state.vote) { clearInterval(state.vote.timerId); state.vote = null; }
         state.topicKey = topicKey || state.currentTopicKey || "jlpt";
+        state.currentTopicKey = state.topicKey;
+        if (state.nextLessonKey === state.topicKey) state.nextLessonKey = "";
+        renderNextLessonTabs();
         state.bank = bankForTopic(state.topicKey);
         state.qIndex = -1;
         state.punished = null;
         state.fastest = [];
-        state.players.forEach(function (p) { p.points = 0; p.right = 0; p.wrong = 0; p.picked = -1; p.lastPunishWrong = 0; p.lastPts = 0; p.answeredState = ""; p.lastActive = 0; });
+        state.players.forEach(function (p) { p.points = 0; p.right = 0; p.wrong = 0; p.picked = -1; p.lastPunishWrong = 0; p.lastPts = 0; p.answeredState = ""; p.lastActive = 0; p.scoredQ = -1; });
         state.correctCount = 0;
         addSystem("Buổi học bắt đầu! Phần " + topicName(state.topicKey) + " — " + state.bank.length + " câu, đúng càng sớm điểm càng cao.", "red");
         sfx("bell");
@@ -1644,10 +2400,11 @@
 
       function nextQuestion() {
         clearRevealAdvance();
+        clearBotTimers(); // hẹn giờ trả lời/chat của câu trước không tràn sang câu này
         state.qIndex++;
         state.correctCount = 0;
         state.fastest = [];
-        state.players.forEach(function (p) { p.picked = -1; p.answeredState = ""; });
+        state.players.forEach(function (p) { p.picked = -1; p.answeredState = ""; p.scoredQ = -1; });
         if (state.qIndex >= state.bank.length) { endSession(); return; }
         var q = state.bank[state.qIndex];
         state.phase = "live";
@@ -1673,7 +2430,7 @@
         exEl.style.display = "none"; exEl.textContent = "";
         var fb = $("q-feedback");
         fb.className = "q-feedback show";
-        fb.innerHTML = '<span class="explain">Chọn một thanh đáp án phía trên phần bình luận — đáp án bạn chọn sẽ nhấp nháy 3 lần để xác nhận rồi biến mất.</span>';
+        fb.innerHTML = '<span class="explain">' + (pcLayout.matches ? "Bấm hoặc nhấn phím A-D để trả lời" : "Chọn một thanh đáp án phía trên phần bình luận") + ' — đáp án bạn chọn sẽ nhấp nháy 3 lần để xác nhận rồi biến mất.</span>';
         teacherSay("Câu " + (state.qIndex + 1) + " — " + q.level + ". Nghe cô đọc đề rồi giơ tay nào!", q.voice ? clipName("q", q.voice) : null);
 
         var opts = $("options");
@@ -1745,8 +2502,15 @@
         player.answeredState = isRight ? "right" : "wrong"; // dấu ✓/✗ hiện ngay tại chỗ ngồi
         var pts = 0;
         if (isRight) {
+          /* Chấm đúng một lần cho mỗi người ở mỗi câu: khóa theo số câu để
+             một sự kiện trả lời bị gọi trùng (hẹn giờ cũ của bot, bấm nút +
+             gõ phím/chat) không cộng điểm hai lần. Bảng điểm theo thứ tự
+             đúng: thứ 1 +5, thứ 2 +4, thứ 3 +3, thứ 4 +2, từ thứ 5 +1. */
+          if (player.scoredQ === state.qIndex) return;
+          player.scoredQ = state.qIndex;
           state.correctCount++;
-          pts = state.correctCount === 1 ? 5 : state.correctCount === 2 ? 4 : state.correctCount === 3 ? 3 : state.correctCount === 4 ? 2 : 1;
+          var SCORE_TABLE = [5, 4, 3, 2, 1];
+          pts = SCORE_TABLE[Math.min(state.correctCount, SCORE_TABLE.length) - 1];
           player.points += pts;
           player.right++;
           state.fastest.push({ player: player, pts: pts });
@@ -1910,8 +2674,18 @@
         teacherSay("Buổi học hôm nay rất tốt! " + winner.name + " là học sinh xuất sắc hôm nay. Cả lớp bầu chọn tiết sau học gì nhé!", "end");
         addSystem("Buổi học kết thúc! Học sinh xuất sắc hôm nay: " + esc(winner.name) + " (" + winner.points + " điểm). Cảm ơn cả lớp!", "gold");
         renderBoard();
-        // Hết tiết: cụm chọn bài (đúng 5 phần) lại hiện trên màn hình cho tiết sau.
-        startVote("next");
+        renderNextLessonTabs();
+        if (pcLayout.matches && state.nextLessonKey) {
+          // Đã chốt tiết sau bằng tab phía trên sân khấu: không hiện cụm
+          // bầu chọn nữa, tiết đã chốt tự bắt đầu sau ít giây (cả lớp theo
+          // lựa chọn của người chơi), bấm nút là vào ngay.
+          hideVotePanel();
+          armAutoNext();
+        } else {
+          // Chưa chốt: cụm chọn bài (đúng 5 phần) lại hiện trên màn hình cho tiết sau.
+          $("btn-restart").textContent = "Chơi lại từ đầu";
+          startVote("next");
+        }
       }
 
       /* ================= Vote: chọn bài TRÊN MÀN HÌNH =================
@@ -2066,6 +2840,7 @@
         }
         renderVote();
         for (var j = 0; j < opts.length; j++) opts[j].classList.toggle("winner", j === winIdx);
+        renderNextLessonTabs();
       }
 
       /* ================= Bot tự trò chuyện theo số người thật =================
@@ -2124,13 +2899,7 @@
         updateSeats();
         $("seat-hint").textContent = SEAT_HINTS[Math.floor(Date.now() / 8000) % SEAT_HINTS.length];
       }, 900);
-      setInterval(function () {
-        if (roomScreen.style.display !== "flex") return;
-        var el = $("viewer-count");
-        var cur = parseInt(el.textContent, 10) || 128;
-        var next = Math.max(86, Math.min(260, cur + Math.floor(Math.random() * 15) - 6));
-        el.textContent = next;
-      }, 4000);
+      /* Số bạn trong lớp luôn lấy từ danh sách lớp (syncRosterCounts), không chạy số ngẫu nhiên. */
 
       /* ================= Join / leave ================= */
       $("btn-random-code").addEventListener("click", function () {
@@ -2159,12 +2928,15 @@
         state.vote = null;
         state.currentTopicKey = "";
         state.nextTopicKey = "";
+        state.nextLessonKey = "";
+        clearAutoNext();
+        renderNextLessonTabs();
         state.bank = bankForTopic("jlpt");
         stopChatter();
 
         $("topbar-code").textContent = code;
         $("topbar-me").textContent = "Bạn: " + name;
-        $("topbar-humans").textContent = state.realHumans + " người thật · " + BOTS.length + " bạn học ảo";
+        $("topbar-humans").textContent = state.players.length + " bạn trong lớp";
         $("stage-idle").style.display = "block";
         $("stage-live").style.display = "none";
         $("stage-end").style.display = "none";
@@ -2227,6 +2999,7 @@
 
       $("btn-leave").addEventListener("click", function () {
         exitGameMode();
+        clearAutoNext();
         stopVoice();
         stopChatter();
         clearRevealAdvance();
@@ -2263,15 +3036,36 @@
         $("stage-live").style.display = "block";
         var fb = $("q-feedback");
         fb.className = "q-feedback show";
-        fb.innerHTML = '<span class="explain">Đã vào lớp! Chạm chọn phần bạn muốn học ở các thanh nổi phía trên phần bình luận — các bạn sẽ bầu theo bạn, chọn xong là vào tiết ngay, không cần bấm thêm nút nào nữa.</span>';
+        fb.innerHTML = '<span class="explain">Đã vào lớp! ' + (pcLayout.matches ? "Chọn phần bạn muốn học ở các thanh bên phải" : "Chạm chọn phần bạn muốn học ở các thanh nổi phía trên phần bình luận") + ' — các bạn sẽ bầu theo bạn, chọn xong là vào tiết ngay, không cần bấm thêm nút nào nữa.</span>';
         $("topbar-progress").textContent = "Đang chọn bài";
         startVote("entry");
+        // Đã chốt sẵn bằng tab phía trên sân khấu thì chọn luôn phần đó,
+        // các bạn học ảo bầu theo như thường lệ.
+        if (state.nextLessonKey) {
+          for (var ti = 0; ti < TOPICS.length; ti++) if (TOPICS[ti].key === state.nextLessonKey) castVote(ti);
+        }
       });
       $("btn-restart").addEventListener("click", function () {
+        clearAutoNext();
         $("stage-end").style.display = "none";
         roomScreen.classList.remove("ended");
-        // Tiết mới chạy đúng phần cả lớp vừa bầu chọn ở cuối tiết trước
-        startSession(state.nextTopicKey || state.currentTopicKey || "jlpt");
+        // Tiết mới chạy đúng phần đã chốt/bầu chọn cho tiết sau
+        startSession(state.nextLessonKey || state.nextTopicKey || state.currentTopicKey || "jlpt");
+      });
+
+      /* Phím tắt A/B/C/D trên PC: chỉ khi đang có câu hỏi và đáp án còn
+         chọn được; tắt khi đang gõ chat (hoặc bất kỳ ô nhập nào), bỏ qua
+         giữ phím lặp lại và tổ hợp phím tắt có Ctrl/Alt/Meta. */
+      document.addEventListener("keydown", function (e) {
+        if (!pcLayout.matches) return;
+        if (e.repeat || e.ctrlKey || e.altKey || e.metaKey) return;
+        var t = e.target;
+        if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.tagName === "SELECT" || t.isContentEditable)) return;
+        if (state.phase !== "live" || !state.me || state.me.picked >= 0) return;
+        var idx = "abcd".indexOf(String(e.key || "").toLowerCase());
+        if (idx < 0) return;
+        e.preventDefault();
+        submitAnswer(state.me, idx, "keyboard");
       });
 
       /* ================= Chat submit ================= */
