@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Đấu từ vựng — SoraKanji</title>
-<!-- SORA_BATTLE_V4 -->
+<!-- SORA_BATTLE_V5 -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&family=Noto+Sans+JP:wght@500;700&display=swap" rel="stylesheet">
 <style>
@@ -30,11 +30,6 @@
   .lvbtn:active{ transform:scale(.97); }
   .lvbtn.locked{ opacity:.62; }
   .lvbtn .lock{ position:absolute; top:8px; right:10px; font-size:15px; }
-  #premiumPanel{ display:none; max-width:520px; margin:22px auto 0; background:#fff7e8; border:1.5px solid var(--gold); border-radius:16px; padding:18px; }
-  #premiumPanel.show{ display:block; }
-  #premiumPanel h3{ font-size:16px; margin-bottom:6px; }
-  #premiumPanel p{ font-size:13.5px; color:var(--ink2); line-height:1.55; }
-  #premiumPanel a{ display:inline-block; margin-top:12px; background:var(--verm); color:#fff; text-decoration:none; font-weight:700; font-size:14px; padding:11px 18px; border-radius:12px; }
   #loadMsg{ text-align:center; color:var(--ink2); font-size:14px; margin-top:16px; }
   /* Character select (same screen/flow as level select) */
   #levelScreen{ margin-top:14px; }
@@ -106,6 +101,18 @@
   .missed .mrow{ background:var(--card); border:1px solid var(--line); border-radius:12px; padding:9px 13px; margin-bottom:7px; font-size:14px; line-height:1.5; }
   .missed .mrow .jp{ font:700 16.5px "Noto Sans JP",sans-serif; }
   .missed .mrow .rd{ color:var(--verm); font-weight:600; }
+  /* Sound settings panel */
+  .sndwrap{ position:relative; }
+  #soundPanel{ display:none; position:absolute; top:calc(100% + 8px); right:0; width:270px; max-width:calc(100vw - 24px); background:var(--card); border:1.5px solid var(--line); border-radius:16px; box-shadow:0 14px 34px rgba(30,25,10,.22); padding:14px 16px 12px; z-index:60; text-align:left; }
+  #soundPanel.show{ display:block; }
+  #soundPanel h3{ font-size:15px; margin-bottom:10px; display:flex; justify-content:space-between; align-items:center; }
+  #soundPanel .x{ border:none; background:none; font-size:17px; cursor:pointer; color:var(--ink2); padding:2px 6px; }
+  .sndrow{ margin:10px 0; }
+  .sndrow label{ display:flex; justify-content:space-between; font:700 13px "Be Vietnam Pro",sans-serif; margin-bottom:5px; }
+  .sndrow input[type=range]{ width:100%; accent-color:var(--verm); height:26px; }
+  .sndtog{ display:flex; gap:8px; margin-top:12px; }
+  .sndtog button{ flex:1; appearance:none; border:1.5px solid var(--line); background:#fbfaf6; border-radius:11px; padding:9px 4px; font:700 12.5px "Be Vietnam Pro",sans-serif; cursor:pointer; color:var(--ink); }
+  .sndtog button.off{ opacity:.5; text-decoration:line-through; }
   @media (max-width:480px){
     h1{ font-size:16.5px; } .hbtn{ padding:7px 9px; font-size:13px; }
     .qword{ font-size:29px; } .opt{ font-size:15.5px; padding:12px 7px; }
@@ -122,7 +129,13 @@
     <h1>Đấu <span class="v">từ vựng</span></h1>
     <div class="topright">
       <button class="hbtn" id="btnLevel" type="button">Đổi cấp</button>
-      <button class="hbtn" id="btnSound" type="button" aria-label="Bật/tắt âm thanh">🔊</button>
+      <span class="sndwrap"><button class="hbtn" id="btnSound" type="button" aria-label="Cài đặt âm thanh" aria-haspopup="true">🔊⚙</button>
+      <div id="soundPanel" role="dialog" aria-label="Cài đặt âm thanh">
+        <h3>Âm thanh <button class="x" id="sndClose" type="button" aria-label="Đóng">✕</button></h3>
+        <div class="sndrow"><label><span>🎵 Nhạc nền</span><span id="bgmVolVal"></span></label><input type="range" id="bgmVol" min="0" max="100" step="1"></div>
+        <div class="sndrow"><label><span>⚔️ Hiệu ứng chiêu thức</span><span id="sfxVolVal"></span></label><input type="range" id="sfxVol" min="0" max="100" step="1"></div>
+        <div class="sndtog"><button type="button" id="bgmToggle">Nhạc: Bật</button><button type="button" id="sfxToggle">Hiệu ứng: Bật</button></div>
+      </div></span>
     </div>
   </header>
 
@@ -131,12 +144,6 @@
     <div class="chargrid" id="charGrid"></div>
     <p class="sub">Chọn trình độ — mỗi trận 20 câu. Đúng: địch −6 máu · Sai/hết giờ: bạn −10 máu.</p>
     <div class="lvgrid" id="lvGrid"></div>
-    <div id="premiumPanel">
-      <h3>🔒 Cấp này cần Premium</h3>
-      <p>Giống mục Từ vựng trong app: N5–N4 miễn phí, các cấp N3–N1 cần gói Premium còn hiệu lực. Mở app SoraKanji để nâng cấp hoặc kiểm tra gói của bạn.</p>
-      <p style="margin-top:8px">Đã có Premium mà vẫn bị khóa? Trạng thái Premium và chìa giải mã dữ liệu được app lưu trên chính trình duyệt này sau khi đăng nhập. Hãy mở app SoraKanji, đăng nhập một lần trên trình duyệt này để đồng bộ, rồi quay lại đây.</p>
-      <a href="/mobile/" id="premAppLink">Mở app SoraKanji</a>
-    </div>
     <p id="loadMsg">Đang tải dữ liệu từ vựng…</p>
   </section>
 
@@ -212,7 +219,7 @@ function premiumIsActive(p){
 }
 function isPremium(){ return premiumIsActive(premiumCacheLoad()); }
 var FREE_LEVELS = { "N5": true, "N4": true };
-function levelLocked(lv){ return !FREE_LEVELS[lv] && !isPremium(); }
+function levelLocked(lv){ return false; } /* V5: all levels open in the game for everyone (app vocab section keeps its own Premium lock) */
 
 /* ================= Distractor safety ================= */
 function normStr(s){ return String(s == null ? "" : s).toLowerCase().trim(); }
@@ -338,44 +345,223 @@ var SK_FB_CONFIG = {
     appId: "1:753379492663:web:baff34f2c0bac00e02d0b2"
   };
 
-/* ================= Sound (WebAudio beeps) ================= */
-var soundOn = true, actx = null;
-function beep(freq, dur, type, when, vol){
-  if(!soundOn) return;
-  try{
-    if(!actx) actx = new (window.AudioContext || window.webkitAudioContext)();
-    if(actx.state === "suspended") actx.resume();
-    var t = actx.currentTime + (when || 0);
-    var o = actx.createOscillator(), g = actx.createGain();
-    o.type = type || "square"; o.frequency.setValueAtTime(freq, t);
-    g.gain.setValueAtTime(vol || 0.06, t);
-    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-    o.connect(g); g.connect(actx.destination);
-    o.start(t); o.stop(t + dur);
-  }catch(_){}
+/* ================= Sound: synthesized SFX + BGM (WebAudio, no audio files) =================
+   Settings persist in localStorage "sk_battle_audio":
+   { bgmVol:0..1, sfxVol:0..1, bgmOn:bool, sfxOn:bool } (BGM quieter by default).
+   AudioContext is created/resumed only after the first user interaction. */
+var AUDIO_KEY = "sk_battle_audio";
+var audioSettings = { bgmVol: 0.32, sfxVol: 0.85, bgmOn: true, sfxOn: true };
+try{
+  var savedAudio = JSON.parse(window.localStorage.getItem(AUDIO_KEY) || "null");
+  if(savedAudio && typeof savedAudio === "object"){
+    if(typeof savedAudio.bgmVol === "number") audioSettings.bgmVol = Math.min(1, Math.max(0, savedAudio.bgmVol));
+    if(typeof savedAudio.sfxVol === "number") audioSettings.sfxVol = Math.min(1, Math.max(0, savedAudio.sfxVol));
+    if(typeof savedAudio.bgmOn === "boolean") audioSettings.bgmOn = savedAudio.bgmOn;
+    if(typeof savedAudio.sfxOn === "boolean") audioSettings.sfxOn = savedAudio.sfxOn;
+  }
+}catch(_){}
+function saveAudioSettings(){
+  try{ window.localStorage.setItem(AUDIO_KEY, JSON.stringify(audioSettings)); }catch(_){}
 }
-function sfx(kind){
-  if(kind === "hit"){ beep(660, .09, "square", 0, .07); beep(990, .12, "square", .07, .07); }
-  else if(kind === "hurt"){ beep(180, .2, "sawtooth", 0, .08); beep(120, .25, "sawtooth", .08, .07); }
-  else if(kind === "win"){ [523,659,784,1046].forEach(function(f,i){ beep(f, .16, "square", i * .11, .07); }); }
-  else if(kind === "lose"){ [392,330,262,196].forEach(function(f,i){ beep(f, .18, "square", i * .12, .07); }); }
-  else if(kind === "draw"){ beep(440, .15, "square", 0, .06); beep(440, .15, "square", .2, .06); }
+var actx = null, sfxGain = null, bgmGain = null, noiseBuf = null;
+var audioLog = []; /* harness-visible event log of requested SFX/BGM states */
+function ensureAudio(){
+  try{
+    if(!actx){
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if(!AC) return false;
+      actx = new AC();
+      sfxGain = actx.createGain(); sfxGain.connect(actx.destination);
+      bgmGain = actx.createGain(); bgmGain.connect(actx.destination);
+      var len = actx.sampleRate;
+      noiseBuf = actx.createBuffer(1, len, actx.sampleRate);
+      var d = noiseBuf.getChannelData(0);
+      for(var i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+      applyAudioGains(0);
+    }
+    if(actx.state === "suspended") actx.resume();
+    startBgm();
+    return true;
+  }catch(_){ return false; }
+}
+function applyAudioGains(fadeSec){
+  if(!actx) return;
+  var t = actx.currentTime;
+  var sfxTarget = audioSettings.sfxOn ? audioSettings.sfxVol : 0;
+  var bgmTarget = audioSettings.bgmOn ? audioSettings.bgmVol * (bgmState === "battle" ? 0.16 : 0.13) : 0;
+  [ [sfxGain, sfxTarget], [bgmGain, bgmTarget] ].forEach(function(pair){
+    if(!pair[0]) return;
+    pair[0].gain.cancelScheduledValues(t);
+    pair[0].gain.setValueAtTime(pair[0].gain.value, t);
+    pair[0].gain.linearRampToValueAtTime(pair[1], t + (fadeSec == null ? 0.25 : fadeSec));
+  });
+  updateSoundButton();
+}
+function tone(freq, dur, type, when, vol, slideTo, dest){
+  if(!actx) return;
+  var t = actx.currentTime + (when || 0);
+  var o = actx.createOscillator(), g = actx.createGain();
+  o.type = type || "sine";
+  o.frequency.setValueAtTime(freq, t);
+  if(slideTo) o.frequency.exponentialRampToValueAtTime(Math.max(20, slideTo), t + dur);
+  g.gain.setValueAtTime(0.0001, t);
+  g.gain.exponentialRampToValueAtTime(Math.max(0.0002, vol || 0.1), t + 0.012);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  o.connect(g); g.connect(dest || sfxGain);
+  o.start(t); o.stop(t + dur + 0.05);
+}
+function noiseHit(dur, when, vol, filterType, f0, f1, q){
+  if(!actx || !noiseBuf) return;
+  var t = actx.currentTime + (when || 0);
+  var src = actx.createBufferSource(); src.buffer = noiseBuf; src.loop = true;
+  var fl = actx.createBiquadFilter(); fl.type = filterType || "bandpass"; fl.Q.value = q || 1.1;
+  fl.frequency.setValueAtTime(f0 || 1200, t);
+  if(f1) fl.frequency.exponentialRampToValueAtTime(Math.max(40, f1), t + dur);
+  var g = actx.createGain();
+  g.gain.setValueAtTime(0.0001, t);
+  g.gain.exponentialRampToValueAtTime(Math.max(0.0002, vol || 0.12), t + Math.min(0.05, dur * 0.35));
+  g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  src.connect(fl); fl.connect(g); g.connect(sfxGain);
+  src.start(t); src.stop(t + dur + 0.05);
+}
+function whoosh(when, vol, f0, f1){ noiseHit(0.22, when || 0, vol || 0.16, "bandpass", f0 || 500, f1 || 3200, 1.4); }
+function impactSound(when, big){
+  var w = when || 0;
+  tone(big ? 95 : 120, 0.18, "sine", w, big ? 0.5 : 0.36, 45);            /* body thump */
+  noiseHit(0.09, w, big ? 0.30 : 0.20, "lowpass", 900, 220, 0.7);          /* flesh/cloth */
+  tone(2450, 0.14, "square", w, 0.045, 1900);                              /* steel ring */
+  tone(3670, 0.09, "square", w + 0.01, 0.03, 2900);
+}
+function sfx(kind, opts){
+  opts = opts || {};
+  audioLog.push(kind);
+  if(!audioSettings.sfxOn) return;
+  if(!ensureAudio()) return;
+  var combo = opts.combo || 0;
+  if(kind === "click"){ tone(1250, 0.05, "triangle", 0, 0.10, 900); }
+  else if(kind === "slash"){ whoosh(0, 0.17, 450, 3400); }
+  else if(kind === "flash"){ /* lightning tear */
+    noiseHit(0.16, 0, 0.20, "highpass", 2400, 6200, 0.8);
+    tone(2100, 0.13, "sawtooth", 0, 0.055, 4200);
+    whoosh(0.05, 0.15, 900, 4200);
+  }
+  else if(kind === "clone"){ whoosh(0, 0.15, 500, 3000); whoosh(0.09, 0.15, 700, 3600); }
+  else if(kind === "whirl"){ /* big wind vortex */
+    noiseHit(0.62, 0, 0.22, "bandpass", 300, 2400, 2.2);
+    noiseHit(0.55, 0.08, 0.16, "bandpass", 1800, 420, 2.0);
+    tone(220, 0.55, "sawtooth", 0, 0.035, 660);
+  }
+  else if(kind === "finisher"){ /* a beat of silence, then one decisive cut */
+    whoosh(0.30, 0.22, 350, 4600);
+    tone(3200, 0.20, "square", 0.40, 0.05, 2100);
+  }
+  else if(kind === "impact"){ impactSound(0, !!opts.big); }
+  else if(kind === "hurt"){ impactSound(0, false); tone(190, 0.22, "sawtooth", 0, 0.10, 95); }
+  else if(kind === "hit"){ whoosh(0, 0.14, 500, 3200); impactSound(0.16, false); }
+  else if(kind === "shuriken"){ /* spinning throw */
+    for(var i = 0; i < 5; i++) tone(2600 + i * 260, 0.05, "square", i * 0.055, 0.035, 1900);
+    noiseHit(0.30, 0, 0.07, "bandpass", 3200, 5200, 3);
+  }
+  else if(kind === "dive"){ whoosh(0, 0.18, 1600, 320); tone(520, 0.28, "sawtooth", 0, 0.04, 130); }
+  else if(kind === "combo"){ /* chime rising with combo */
+    var base = 660 * Math.pow(1.122, Math.min(12, combo));
+    tone(base, 0.16, "triangle", 0, 0.13); tone(base * 1.5, 0.20, "triangle", 0.06, 0.10);
+  }
+  else if(kind === "rage"){ tone(98, 0.55, "sawtooth", 0, 0.20, 65); tone(147, 0.5, "square", 0.05, 0.08, 98); }
+  else if(kind === "tick"){ tone(1500, 0.045, "square", 0, 0.07); }
+  else if(kind === "win"){ [587, 740, 880, 1175, 1479].forEach(function(f, i){ tone(f, 0.24, "triangle", i * 0.11, 0.14); }); }
+  else if(kind === "lose"){ [440, 370, 294, 220].forEach(function(f, i){ tone(f, 0.30, "triangle", i * 0.16, 0.13, f * 0.94); }); }
+  else if(kind === "draw"){ tone(523, 0.2, "triangle", 0, 0.11); tone(523, 0.26, "triangle", 0.22, 0.11); }
+}
+/* ---- BGM: synthesized Japanese pentatonic loop (koto-like plucks + taiko) ----
+   Menu = slow/relaxed, battle = faster/tenser; tempo and gain crossfade. */
+var bgmState = "menu", bgmTimer = null, bgmStep = 0, bgmNextAt = 0, bgmStepDur = 0.42;
+var BGM_SCALE = [293.66, 311.13, 392.00, 440.00, 466.16, 587.33, 622.25, 783.99]; /* D miyako-bushi */
+var BGM_MENU = [0,-1,4,-1, 3,-1,2,-1, 0,-1,4,5, 4,-1,3,-1, 2,-1,3,-1, 4,-1,0,-1, 1,-1,2,3, 2,-1,-1,-1];
+var BGM_BATTLE = [0,0,4,0, 5,4,3,4, 0,0,4,6, 5,4,3,2, 0,0,4,0, 7,6,5,4, 3,4,5,4, 3,2,1,2];
+function pluck(freq, t, vol){
+  if(!actx) return;
+  [ [1, vol], [2, vol * 0.35], [3.01, vol * 0.12] ].forEach(function(h){
+    var o = actx.createOscillator(), g = actx.createGain();
+    o.type = "triangle"; o.frequency.setValueAtTime(freq * h[0], t);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(Math.max(0.0002, h[1]), t + 0.008);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.85);
+    o.connect(g); g.connect(bgmGain);
+    o.start(t); o.stop(t + 0.9);
+  });
+}
+function taiko(t, vol){
+  if(!actx) return;
+  var o = actx.createOscillator(), g = actx.createGain();
+  o.type = "sine";
+  o.frequency.setValueAtTime(128, t);
+  o.frequency.exponentialRampToValueAtTime(52, t + 0.24);
+  g.gain.setValueAtTime(0.0001, t);
+  g.gain.exponentialRampToValueAtTime(vol, t + 0.012);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + 0.34);
+  o.connect(g); g.connect(bgmGain);
+  o.start(t); o.stop(t + 0.4);
+}
+function bgmSchedule(){
+  if(!actx) return;
+  var targetDur = bgmState === "battle" ? 0.265 : 0.42;
+  while(bgmNextAt < actx.currentTime + 0.35){
+    bgmStepDur += (targetDur - bgmStepDur) * 0.08; /* smooth tempo crossfade */
+    var pat = bgmState === "battle" ? BGM_BATTLE : BGM_MENU;
+    var note = pat[bgmStep % pat.length];
+    if(note >= 0 && audioSettings.bgmOn) pluck(BGM_SCALE[note], bgmNextAt, bgmState === "battle" ? 0.30 : 0.34);
+    if(audioSettings.bgmOn){
+      if(bgmStep % 8 === 0) taiko(bgmNextAt, bgmState === "battle" ? 0.55 : 0.38);
+      else if(bgmState === "battle" && bgmStep % 8 === 4) taiko(bgmNextAt, 0.34);
+      if(bgmStep % 16 === 0){ /* low drone root */
+        var o = actx.createOscillator(), g = actx.createGain();
+        o.type = "sine"; o.frequency.setValueAtTime(73.42, bgmNextAt);
+        g.gain.setValueAtTime(0.0001, bgmNextAt);
+        g.gain.exponentialRampToValueAtTime(0.16, bgmNextAt + 0.4);
+        g.gain.exponentialRampToValueAtTime(0.0001, bgmNextAt + bgmStepDur * 16);
+        o.connect(g); g.connect(bgmGain);
+        o.start(bgmNextAt); o.stop(bgmNextAt + bgmStepDur * 16 + 0.1);
+      }
+    }
+    bgmNextAt += bgmStepDur;
+    bgmStep++;
+  }
+}
+function startBgm(){
+  if(!actx || bgmTimer) return;
+  bgmNextAt = actx.currentTime + 0.06;
+  bgmTimer = setInterval(bgmSchedule, 90);
+  bgmSchedule();
+}
+function setBgmState(state){
+  if(bgmState === state) return;
+  bgmState = state;
+  audioLog.push("bgm:" + state);
+  applyAudioGains(0.7); /* smooth fade between menu/battle levels */
+}
+function updateSoundButton(){
+  var b = document.getElementById("btnSound");
+  if(b) b.textContent = (!audioSettings.bgmOn && !audioSettings.sfxOn) ? "🔇⚙" : "🔊⚙";
+}
+if(typeof window !== "undefined" && window.addEventListener){
+  window.__battleAudio = { settings: audioSettings, log: audioLog,
+    get state(){ return bgmState; }, get ctxState(){ return actx ? actx.state : "none"; },
+    ensure: ensureAudio, setBgmState: setBgmState, sfx: sfx };
+  ["pointerdown", "keydown", "touchstart"].forEach(function(ev){
+    window.addEventListener(ev, function(){ ensureAudio(); }, { passive: true });
+  });
 }
 
-/* ================= Data loading (same URLs & unlock flow as the app) =================
-   N5/N4 are plaintext in vocab-minna.js. N3/N2 (in vocab-minna.js) and all of
-   vocab-n1.js are AES-256-GCM envelopes ({__skenc, iv, data}) decrypted by
-   mobile/assets/sk-crypto.js (window.SKCrypto.unlockVocabMinna/unlockVocabN1),
-   exactly as the app does in ensureMinnaData/ensureN1Data. The decryption key
-   is NOT in any client file: the app fetches it once from the server function
-   getPremiumDataKey (active Premium only) and caches it in localStorage
-   "sk_data_key_v1". Without a key the envelopes stay locked and the pools
-   below are empty — the levels then stay locked, like in the app. */
+/* ================= Data loading =================
+   N5/N4: plaintext pools from the app's vocab-minna.js.
+   N3/N2/N1: plaintext game-only dataset battle/vocab-high.js (sourced from
+   the app's own pre-encryption data). All levels are open in the game for
+   everyone; the app's vocab section keeps its own Premium lock. */
 var DATA_SOURCES = [
-  ["../mobile/assets/vocab-minna.js", "../mobile/assets/vocab-n1.js", "../mobile/assets/sk-crypto.js"],
+  ["../mobile/assets/vocab-minna.js", "vocab-high.js"],
   ["https://raw.githack.com/donghung94/beta2.0/main/mobile/assets/vocab-minna.js",
-   "https://raw.githack.com/donghung94/beta2.0/main/mobile/assets/vocab-n1.js",
-   "https://raw.githack.com/donghung94/beta2.0/main/mobile/assets/sk-crypto.js"]
+   "https://raw.githack.com/donghung94/beta2.0/main/battle/vocab-high.js"]
 ];
 function loadScript(src){
   return new Promise(function(res, rej){
@@ -384,30 +570,21 @@ function loadScript(src){
     document.head.appendChild(s);
   });
 }
-function unlockData(){
-  if(!window.SKCrypto) return Promise.resolve(false);
-  return window.SKCrypto.unlockVocabMinna()
-    .then(function(){ return window.SKCrypto.unlockVocabN1(); })
-    .then(function(){ return true; })
-    .catch(function(){ return false; });
-}
 function loadData(){
   function attempt(i){
     if(i >= DATA_SOURCES.length) return Promise.reject(new Error("data"));
-    return loadScript(DATA_SOURCES[i][2])
-      .catch(function(){ /* crypto is best-effort: free levels still work */ })
-      .then(function(){ return loadScript(DATA_SOURCES[i][0]); })
+    return loadScript(DATA_SOURCES[i][0])
       .then(function(){ return loadScript(DATA_SOURCES[i][1]); })
       .then(function(){
-        if(!window.VOCAB_MINNA) throw new Error("no minna");
-        return unlockData();
+        if(!window.VOCAB_MINNA || !window.BATTLE_VOCAB_HIGH) throw new Error("no data");
       })
       .catch(function(){ return attempt(i + 1); });
   }
   return attempt(0);
 }
 function poolFor(lv){
-  if(lv === "N1") return Array.isArray(window.VOCAB_N1) ? window.VOCAB_N1.slice() : [];
+  var high = (window.BATTLE_VOCAB_HIGH || {})[lv];
+  if(Array.isArray(high)) return high.slice();
   var arr = (window.VOCAB_MINNA || {})[lv];
   return Array.isArray(arr) ? arr.slice() : [];
 }
@@ -422,90 +599,30 @@ function homeTarget(){ return isMobileDevice() ? "/mobile/" : "/"; }
 function applyHomeTargets(){
   var h = document.getElementById("btnHome");
   if(h) h.setAttribute("href", homeTarget());
-  var p = document.getElementById("premAppLink");
-  if(p) p.setAttribute("href", homeTarget());
 }
 
-/* ================= Premium sync via the app's Firebase session (same origin) =================
-   Mirrors the app: read kanji_progress/{uid}.premium from Firestore, cache it
-   in localStorage "sk_premium", and register the same data-key fetcher the
-   app registers (ID token -> POST getPremiumDataKey). If this browser has no
-   Firebase session (never logged into the app here) and no cached key, N3–N1
-   simply stay locked — the lock panel tells the user to open the app and log
-   in once on this browser to sync. */
-function premiumCacheSave(p){
-  try{
-    if(p) window.localStorage.setItem(SK_PREMIUM_KEY, JSON.stringify(p));
-    else window.localStorage.removeItem(SK_PREMIUM_KEY);
-  }catch(_){}
-}
-function premiumTsToMs(v){
-  if(v == null) return null;
-  if(typeof v === "number") return v < 1e12 ? v * 1000 : v;
-  if(typeof v === "string") return v;
-  if(typeof v.toMillis === "function"){ try{ return v.toMillis(); }catch(_){ return null; } }
-  if(typeof v.seconds === "number") return v.seconds * 1000;
-  return null;
-}
-var SK_DATA_KEY_URL = "https://asia-northeast1-donghung-3208d.cloudfunctions.net/getPremiumDataKey";
-function skDataKeyFetchFn(){
-  var user = null;
-  try{ user = (typeof firebase !== "undefined" && firebase.auth) ? firebase.auth().currentUser : null; }catch(_){ user = null; }
-  if(!user) return Promise.resolve(null);
-  return Promise.resolve().then(function(){ return user.getIdToken(); }).then(function(token){
-    return fetch(SK_DATA_KEY_URL, {
-      method: "POST",
-      headers: {"Content-Type": "application/json", "Authorization": "Bearer " + token},
-      body: JSON.stringify({data: {}})
-    });
-  }).then(function(r){ return r.json(); }).then(function(j){
-    if(j && j.result && j.result.key) return j.result;
-    return null;
-  }).catch(function(){ return null; });
-}
+/* Firebase session (same origin) — only to show the player's name on the HUD.
+   No Premium check in the game anymore: every level is open to everyone. */
 var FB_SDK = [
   "https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js",
-  "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js",
-  "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"
+  "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"
 ];
 function bootFirebaseSync(){
   var chain = Promise.resolve();
-  FB_SDK.forEach(function(src){ chain = chain.then(function(){ return loadScript(src); }); });
+  FB_SDK.slice(0, 2).forEach(function(src){ chain = chain.then(function(){ return loadScript(src); }); });
   return chain.then(function(){
     if(typeof firebase === "undefined" || !firebase.initializeApp || !firebase.auth) return;
     if(!(firebase.apps && firebase.apps.length)) firebase.initializeApp(SK_FB_CONFIG);
-    if(window.SKCrypto && window.SKCrypto.setKeyFetcher) window.SKCrypto.setKeyFetcher(skDataKeyFetchFn);
     firebase.auth().onAuthStateChanged(function(user){
       if(user && user.displayName && String(user.displayName).trim()){
         playerName = String(user.displayName).trim();
         updateHudIdentity();
       }
-      if(!user) return;
-      try{
-        firebase.firestore().collection("kanji_progress").doc(user.uid).get().then(function(snap){
-          var data = (snap && snap.exists) ? snap.data() : null;
-          var prem = data && data.premium ? data.premium : null;
-          var was = isPremium();
-          if(prem && prem.plan){
-            premiumCacheSave({plan: prem.plan, since: premiumTsToMs(prem.since), until: premiumTsToMs(prem.until), uid: user.uid, fetchedAt: Date.now()});
-          }
-          if(isPremium() && !was && window.SKCrypto) window.SKCrypto.prefetchKey();
-          if(isPremium()){
-            unlockData().then(function(){ renderLevels(); refreshLoadMsg(); });
-          } else {
-            renderLevels();
-          }
-        }).catch(function(){});
-      }catch(_){}
     });
-  }).catch(function(){ /* offline / SDK blocked: cached state still applies */ });
+  }).catch(function(){ /* offline / SDK blocked: guest name still applies */ });
 }
 function refreshLoadMsg(){
-  if(poolFor("N3").length){
-    el.loadMsg.textContent = "Đã tải dữ liệu từ vựng của app (N5–N1). Chọn cấp để vào trận!";
-  } else {
-    el.loadMsg.textContent = "Đã tải dữ liệu từ vựng (N5–N4 sẵn sàng). N3–N1 cần Premium đã đồng bộ trên trình duyệt này.";
-  }
+  el.loadMsg.textContent = "Đã tải dữ liệu từ vựng (N5–N1 mở full). Chọn cấp để vào trận!";
 }
 
 /* ================= Canvas stage: 2D stick fighters =================
@@ -597,7 +714,7 @@ function renderChars(){
     b.className = "charbtn" + (ch.id === curCharId ? " sel" : "");
     b.setAttribute("aria-label", "Chọn nhân vật " + ch.name);
     b.innerHTML = charCardSvg(ch) + '<span class="cn">' + ch.name + '</span>';
-    b.addEventListener("click", function(){ applyCharacter(ch.id, true); sfx("hit"); });
+    b.addEventListener("click", function(){ applyCharacter(ch.id, true); sfx("click"); });
     grid.appendChild(b);
   });
 }
@@ -1250,27 +1367,24 @@ function stageLoop(ts){
 var LEVELS = ["N5", "N4", "N3", "N2", "N1"];
 var LV_COUNT = { N5: "1.209 từ", N4: "1.346 từ", N3: "881 từ", N2: "2.284 từ", N1: "4.813 từ" };
 var el = {};
-["lvGrid","loadMsg","premiumPanel","levelScreen","gameScreen","resultScreen","qNow","qRight","qType","qWord","opts","timerFill","hpP","hpE","hpPv","hpEv","clock","hudTop","hudNameP","hudNameE","comboTag","arena","stage","rTitle","rSub","missedBox","btnAgain","btnChange","btnLevel","btnSound","charGrid","hudAvatarP"].forEach(function(id){ el[id] = document.getElementById(id); });
+["lvGrid","loadMsg","levelScreen","gameScreen","resultScreen","qNow","qRight","qType","qWord","opts","timerFill","hpP","hpE","hpPv","hpEv","clock","hudTop","hudNameP","hudNameE","comboTag","arena","stage","rTitle","rSub","missedBox","btnAgain","btnChange","btnLevel","btnSound","charGrid","hudAvatarP"].forEach(function(id){ el[id] = document.getElementById(id); });
 var curLevel = null, pool = [], state = null, curQ = null, usedIdx = {}, answering = false;
 var ENEMY_NAMES = { N5: "Tiểu Quỷ", N4: "Tengu", N3: "Quỷ Đỏ", N2: "Hắc Tướng", N1: "Ma Vương" };
 var playerName = "Bạn";
-var qTimerId = null, qDeadline = 0, clockId = null, matchStart = 0;
+var qTimerId = null, qDeadline = 0, clockId = null, matchStart = 0, rageWarned = false, lastTickSec = -1;
 
 function renderLevels(){
   el.lvGrid.innerHTML = "";
   LEVELS.forEach(function(lv){
     var b = document.createElement("button");
-    b.type = "button"; b.className = "lvbtn" + (levelLocked(lv) ? " locked" : "");
-    b.innerHTML = lv + (levelLocked(lv) ? '<span class="lock">🔒</span>' : "") + "<small>" + LV_COUNT[lv] + (levelLocked(lv) ? " · Premium" : "") + "</small>";
-    b.addEventListener("click", function(){
-      if(levelLocked(lv)){ el.premiumPanel.classList.add("show"); return; }
-      el.premiumPanel.classList.remove("show");
-      startMatch(lv);
-    });
+    b.type = "button"; b.className = "lvbtn";
+    b.innerHTML = lv + "<small>" + LV_COUNT[lv] + "</small>";
+    b.addEventListener("click", function(){ sfx("click"); startMatch(lv); });
     el.lvGrid.appendChild(b);
   });
 }
 function showScreen(name){
+  setBgmState(name === "game" ? "battle" : "menu");
   el.levelScreen.style.display = name === "level" ? "block" : "none";
   el.gameScreen.classList.toggle("on", name === "game");
   el.resultScreen.classList.toggle("on", name === "result");
@@ -1289,17 +1403,8 @@ function stopClock(){ if(clockId){ clearInterval(clockId); clockId = null; } }
 function startMatch(lv){
   pool = poolFor(lv);
   if(!pool.length){
-    /* Data for this level is still an encrypted envelope (no key on this
-       browser yet): try unlocking once more, else show the lock panel. */
-    unlockData().then(function(){
-      pool = poolFor(lv);
-      if(!pool.length){
-        showScreen("level");
-        el.premiumPanel.classList.add("show");
-        return;
-      }
-      beginMatch(lv);
-    });
+    showScreen("level");
+    el.loadMsg.textContent = "Chưa tải xong dữ liệu cấp " + lv + ". Kiểm tra mạng rồi thử lại nhé.";
     return;
   }
   beginMatch(lv);
@@ -1307,7 +1412,7 @@ function startMatch(lv){
 function beginMatch(lv){
   curLevel = lv;
   pool = poolFor(lv);
-  state = newMatch();
+  state = newMatch(); rageWarned = false;
   usedIdx = {};
   showScreen("game");
   resetStageFighters();
@@ -1368,8 +1473,11 @@ function startQTimer(){
   qDeadline = Date.now() + total;
   el.timerFill.style.width = "100%";
   el.timerFill.classList.remove("low");
+  lastTickSec = -1;
   qTimerId = setInterval(function(){
     var left = qDeadline - Date.now();
+    var secLeft = Math.ceil(left / 1000);
+    if(secLeft <= 3 && secLeft >= 1 && secLeft !== lastTickSec){ lastTickSec = secLeft; sfx("tick"); }
     if(left <= 0){ stopQTimer(); el.timerFill.style.width = "0%"; onTimeout(); return; }
     el.timerFill.style.width = (left / total * 100) + "%";
     el.timerFill.classList.toggle("low", left < 3000);
@@ -1390,13 +1498,17 @@ function answer(i){
   var answerMs = Date.now() - qShownAt;
   applyAnswer(state, curQ, ok);
   if(ok){
-    sfx("hit");
     var mv = choosePlayerMove(state.combo, answerMs, state.hpE);
+    sfx(mv === "normal" ? "slash" : mv);
+    setTimeout(function(){ sfx("impact", { big: mv !== "normal" || state.combo >= 3 }); }, mv === "finisher" ? 470 : 320);
+    if(state.combo >= 3) setTimeout(function(){ sfx("combo", { combo: state.combo }); }, 380);
     stageAttack(PF, EF, "-" + DMG_CORRECT, "#ff6b6b",
                 state.combo >= 3 || mv !== "normal", moveKanjiFor(mv, state.combo), mv);
   } else {
-    sfx("hurt");
     var emv = chooseEnemyMove(curLevel, enemyMoveCount++);
+    sfx(emv === "normal" ? "slash" : emv);
+    setTimeout(function(){ sfx("hurt"); }, emv === "shuriken" ? 340 : 380);
+    if(state.hpP > 0 && state.hpP < 30 && !rageWarned){ rageWarned = true; setTimeout(function(){ sfx("rage"); }, 650); }
     stageAttack(EF, PF, "-" + DMG_WRONG, "#ffb84d", emv !== "normal", null, emv);
   }
   updateHp(); updateMeta();
@@ -1444,14 +1556,60 @@ document.addEventListener("keydown", function(ev){
   var n = parseInt(ev.key, 10);
   if(n >= 1 && n <= 4) answer(n - 1);
 });
-el.btnAgain.addEventListener("click", function(){ startMatch(curLevel); });
-el.btnChange.addEventListener("click", function(){ stopQTimer(); stopClock(); stopStage(); renderLevels(); showScreen("level"); });
-el.btnLevel.addEventListener("click", function(){ stopQTimer(); stopClock(); stopStage(); renderLevels(); showScreen("level"); });
-el.btnSound.addEventListener("click", function(){
-  soundOn = !soundOn;
-  el.btnSound.textContent = soundOn ? "🔊" : "🔇";
-  if(soundOn) sfx("hit");
-});
+el.btnAgain.addEventListener("click", function(){ sfx("click"); startMatch(curLevel); });
+el.btnChange.addEventListener("click", function(){ sfx("click"); stopQTimer(); stopClock(); stopStage(); renderLevels(); showScreen("level"); });
+el.btnLevel.addEventListener("click", function(){ sfx("click"); stopQTimer(); stopClock(); stopStage(); renderLevels(); showScreen("level"); });
+/* ---- Sound settings panel ---- */
+(function initSoundPanel(){
+  var panel = document.getElementById("soundPanel");
+  var bgmVol = document.getElementById("bgmVol"), sfxVol = document.getElementById("sfxVol");
+  var bgmVal = document.getElementById("bgmVolVal"), sfxVal = document.getElementById("sfxVolVal");
+  var bgmTog = document.getElementById("bgmToggle"), sfxTog = document.getElementById("sfxToggle");
+  function syncUi(){
+    bgmVol.value = Math.round(audioSettings.bgmVol * 100);
+    sfxVol.value = Math.round(audioSettings.sfxVol * 100);
+    bgmVal.textContent = bgmVol.value + "%";
+    sfxVal.textContent = sfxVol.value + "%";
+    bgmTog.textContent = "Nhạc: " + (audioSettings.bgmOn ? "Bật" : "Tắt");
+    sfxTog.textContent = "Hiệu ứng: " + (audioSettings.sfxOn ? "Bật" : "Tắt");
+    bgmTog.classList.toggle("off", !audioSettings.bgmOn);
+    sfxTog.classList.toggle("off", !audioSettings.sfxOn);
+    updateSoundButton();
+  }
+  el.btnSound.addEventListener("click", function(ev){
+    ev.stopPropagation();
+    ensureAudio();
+    panel.classList.toggle("show");
+    syncUi();
+    if(panel.classList.contains("show")) sfx("click");
+  });
+  document.getElementById("sndClose").addEventListener("click", function(){ panel.classList.remove("show"); });
+  panel.addEventListener("click", function(ev){ ev.stopPropagation(); });
+  document.addEventListener("click", function(){ panel.classList.remove("show"); });
+  bgmVol.addEventListener("input", function(){
+    audioSettings.bgmVol = bgmVol.value / 100;
+    if(audioSettings.bgmVol > 0) audioSettings.bgmOn = true;
+    saveAudioSettings(); ensureAudio(); applyAudioGains(0.05); syncUi();
+  });
+  var sfxPreviewAt = 0;
+  sfxVol.addEventListener("input", function(){
+    audioSettings.sfxVol = sfxVol.value / 100;
+    if(audioSettings.sfxVol > 0) audioSettings.sfxOn = true;
+    saveAudioSettings(); ensureAudio(); applyAudioGains(0.05); syncUi();
+    var now = Date.now();
+    if(now - sfxPreviewAt > 180){ sfxPreviewAt = now; sfx("slash"); }
+  });
+  bgmTog.addEventListener("click", function(){
+    audioSettings.bgmOn = !audioSettings.bgmOn;
+    saveAudioSettings(); ensureAudio(); applyAudioGains(0.3); syncUi();
+  });
+  sfxTog.addEventListener("click", function(){
+    audioSettings.sfxOn = !audioSettings.sfxOn;
+    saveAudioSettings(); ensureAudio(); applyAudioGains(0.1); syncUi();
+    if(audioSettings.sfxOn) sfx("click");
+  });
+  syncUi();
+})();
 applyHomeTargets();
 renderChars();
 applyCharacter(curCharId, false);
@@ -1464,7 +1622,7 @@ loadData().then(function(){
   el.loadMsg.textContent = "Không tải được dữ liệu từ vựng. Kiểm tra mạng rồi tải lại trang nhé.";
 });
 if(typeof module !== "undefined" && module.exports){
-  module.exports = { meaningsOverlap: meaningsOverlap, buildQuestion: buildQuestion, newMatch: newMatch, applyAnswer: applyAnswer, matchOutcome: matchOutcome, premiumIsActive: premiumIsActive, levelLocked: levelLocked, poolFor: poolFor, unlockData: unlockData, homeTarget: homeTarget, isMobileDevice: isMobileDevice, QTYPE_LABEL: QTYPE_LABEL, choosePlayerMove: choosePlayerMove, chooseEnemyMove: chooseEnemyMove, moveKanjiFor: moveKanjiFor, CHARACTERS: CHARACTERS, curChar: curChar, applyCharacter: applyCharacter };
+  module.exports = { meaningsOverlap: meaningsOverlap, buildQuestion: buildQuestion, newMatch: newMatch, applyAnswer: applyAnswer, matchOutcome: matchOutcome, premiumIsActive: premiumIsActive, levelLocked: levelLocked, poolFor: poolFor, audioSettings: audioSettings, sfx: sfx, homeTarget: homeTarget, isMobileDevice: isMobileDevice, QTYPE_LABEL: QTYPE_LABEL, choosePlayerMove: choosePlayerMove, chooseEnemyMove: chooseEnemyMove, moveKanjiFor: moveKanjiFor, CHARACTERS: CHARACTERS, curChar: curChar, applyCharacter: applyCharacter };
 }
 </script>
 </body>
