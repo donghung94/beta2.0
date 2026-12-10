@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Đấu từ vựng — SoraKanji</title>
-<!-- SORA_BATTLE_V7 -->
+<!-- SORA_BATTLE_V8 -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&family=Noto+Sans+JP:wght@500;700&display=swap" rel="stylesheet">
 <style>
@@ -448,8 +448,20 @@ function ensureAudio(){
       var d = noiseBuf.getChannelData(0);
       for(var i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
       applyAudioGains(0);
+      /* iOS unlock: play a short silent buffer inside the user gesture */
+      try{
+        var sil = actx.createBuffer(1, 1, actx.sampleRate);
+        var ssrc = actx.createBufferSource(); ssrc.buffer = sil;
+        ssrc.connect(actx.destination); ssrc.start(0);
+      }catch(_){}
+      if(actx.addEventListener) actx.addEventListener("statechange", function(){
+        audioLog.push("ctx:" + actx.state);
+      });
     }
-    if(actx.state === "suspended") actx.resume();
+    /* iOS may park the context in "interrupted" (call/Siri) as well as
+       "suspended" — resume from any non-running state, synchronously
+       inside the gesture handler that called ensureAudio(). */
+    if(actx.state !== "running"){ try{ actx.resume(); }catch(_){} }
     startBgm();
     return true;
   }catch(_){ return false; }
@@ -458,7 +470,7 @@ function applyAudioGains(fadeSec){
   if(!actx) return;
   var t = actx.currentTime;
   var sfxTarget = audioSettings.sfxOn ? audioSettings.sfxVol : 0;
-  var bgmTarget = audioSettings.bgmOn ? audioSettings.bgmVol * (bgmState === "battle" ? 0.16 : 0.13) : 0;
+  var bgmTarget = audioSettings.bgmOn ? audioSettings.bgmVol * (bgmState === "battle" ? 0.72 : 0.60) : 0;
   [ [sfxGain, sfxTarget], [bgmGain, bgmTarget] ].forEach(function(pair){
     if(!pair[0]) return;
     pair[0].gain.cancelScheduledValues(t);
@@ -668,7 +680,7 @@ if(typeof window !== "undefined" && window.addEventListener){
   window.__battleAudio = { settings: audioSettings, log: audioLog,
     get state(){ return bgmState; }, get ctxState(){ return actx ? actx.state : "none"; },
     ensure: ensureAudio, setBgmState: setBgmState, sfx: sfx };
-  ["pointerdown", "keydown", "touchstart"].forEach(function(ev){
+  ["pointerdown", "keydown", "touchstart", "touchend", "click"].forEach(function(ev){
     window.addEventListener(ev, function(){ ensureAudio(); }, { passive: true });
   });
 }
@@ -903,6 +915,8 @@ function moveKanjiFor(move, combo, charId){
 function moveNameFor(move, charId){
   if(move === "ult") return ultInfoFor(charId || curCharId).name;
   if(move === "finisher") return "Kết Liễu";
+  if(move === "flash") return "Đòn Chớp";
+  if(move === "clone") return "Phân Thân";
   return null;
 }
 /* Enemy varies its attack from N3 up: slash -> diving slash -> shuriken. */
@@ -949,6 +963,7 @@ function comboKanjiFor(combo){
   if(combo === 5) return "破";
   if(combo === 4) return "斬";
   if(combo === 3) return "連";
+  if(combo === 2) return "撃";
   return null;
 }
 function spawnDust(x, y, n, spread, up){
@@ -1321,6 +1336,7 @@ function drawBackground(){
   stageCtx.beginPath(); stageCtx.moveTo(cx - tw * 0.60, gy - th * 0.80);
   stageCtx.quadraticCurveTo(cx, gy - th * 0.80 - 9 * ts, cx + tw * 0.60, gy - th * 0.80); stageCtx.stroke();
   stageCtx.fillRect(cx - 3 * ts, gy - th - 4, 6 * ts, th * 0.22);
+  drawBamboo();
   /* ground */
   stageCtx.fillStyle = "#0c1226";
   stageCtx.fillRect(0, gy, SW, SH - gy);
@@ -1328,6 +1344,84 @@ function drawBackground(){
   stageCtx.fillRect(0, gy, SW, 2);
   stageCtx.fillStyle = "rgba(120,150,220,.10)";
   for(var i = 0; i < 5; i++) stageCtx.fillRect(0, gy + 8 + i * 7, SW, 1);
+}
+
+/* Bamboo garden: dark stalks framing both sides of the arena, behind the
+   fighters. Static stalks are pre-rendered once per stage size into an
+   offscreen canvas (plain createElement canvas — no OffscreenCanvas API);
+   a few leaf clusters sway live on top for a gentle wind. */
+var bambooCv = null, bambooKey = "";
+function buildBamboo(){
+  var key = Math.round(SW) + "x" + Math.round(SH);
+  if(bambooCv && bambooKey === key) return;
+  bambooKey = key;
+  bambooCv = document.createElement("canvas");
+  bambooCv.width = Math.max(2, Math.round(SW));
+  bambooCv.height = Math.max(2, Math.round(SH));
+  var c = bambooCv.getContext("2d");
+  var gy = groundY(), ts = Math.min(1.25, SH / 240);
+  var seed = 7;
+  function rnd(){ seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
+  function stalk(x, w, h, lean, tone){
+    var topX = x + lean, topY = gy - h;
+    var grad = c.createLinearGradient(x - w, 0, x + w, 0);
+    grad.addColorStop(0, tone[0]); grad.addColorStop(0.45, tone[1]); grad.addColorStop(1, tone[0]);
+    c.fillStyle = grad;
+    c.beginPath();
+    c.moveTo(x - w, gy); c.lineTo(topX - w * 0.55, topY);
+    c.lineTo(topX + w * 0.55, topY); c.lineTo(x + w, gy);
+    c.closePath(); c.fill();
+    /* joints (đốt trúc) */
+    var joints = Math.max(3, Math.floor(h / (52 * ts)));
+    c.strokeStyle = "rgba(6,24,14,.85)"; c.lineWidth = Math.max(1.4, 2 * ts);
+    for(var j = 1; j < joints; j++){
+      var t = j / joints, jx = x + lean * t, jy = gy - h * t, jw = w * (1 - 0.45 * t);
+      c.beginPath(); c.moveTo(jx - jw, jy); c.lineTo(jx + jw, jy); c.stroke();
+      c.strokeStyle = "rgba(140,230,175,.20)";
+      c.beginPath(); c.moveTo(jx - jw, jy + 2 * ts); c.lineTo(jx + jw, jy + 2 * ts); c.stroke();
+      c.strokeStyle = "rgba(6,24,14,.85)";
+    }
+    /* leaf clusters near the top */
+    for(var k = 0; k < 7; k++){
+      var lt = 0.55 + rnd() * 0.45;
+      var lx = x + lean * lt, ly = gy - h * lt;
+      var side = rnd() < 0.5 ? -1 : 1;
+      for(var m = 0; m < 4; m++){
+        var ang = side * (0.5 + rnd() * 0.7) + (rnd() - 0.5) * 0.5;
+        var len = (20 + rnd() * 22) * ts;
+        c.save(); c.translate(lx, ly); c.rotate(ang);
+        c.fillStyle = "rgba(24,74,44," + (0.75 + rnd() * 0.25) + ")";
+        c.beginPath(); c.ellipse(len / 2, 0, len / 2, 3.2 * ts, 0, 0, 6.29); c.fill();
+        c.restore();
+      }
+    }
+  }
+  var tones = [["#0a2416", "#175233"], ["#081c11", "#123f27"], ["#0d2c1b", "#1c5c39"]];
+  var i, x;
+  for(i = 0; i < 7; i++){ /* left grove */
+    x = SW * (0.008 + i * 0.021) + rnd() * 6;
+    stalk(x, (4.5 + rnd() * 3.5) * ts, SH * (0.52 + rnd() * 0.42), (rnd() - 0.3) * 22 * ts, tones[i % 3]);
+  }
+  for(i = 0; i < 7; i++){ /* right grove */
+    x = SW * (0.992 - i * 0.021) - rnd() * 6;
+    stalk(x, (4.5 + rnd() * 3.5) * ts, SH * (0.52 + rnd() * 0.42), (0.3 - rnd()) * 22 * ts, tones[(i + 1) % 3]);
+  }
+}
+function drawBamboo(){
+  buildBamboo();
+  if(bambooCv) stageCtx.drawImage(bambooCv, 0, 0, SW, SH);
+  /* a few leaves drifting in the wind, cheap live layer */
+  var ts = Math.min(1.25, SH / 240);
+  stageCtx.fillStyle = "rgba(46,120,72,.55)";
+  for(var i = 0; i < 10; i++){
+    var ph = i * 1.37;
+    var lx = ((i * 0.113 + animT * 0.014) % 1) * SW;
+    var ly = SH * (0.16 + 0.5 * ((i * 0.29 + animT * 0.03) % 1)) + Math.sin(animT * 1.6 + ph) * 7;
+    stageCtx.save(); stageCtx.translate(lx, ly);
+    stageCtx.rotate(Math.sin(animT * 2 + ph) * 0.9 + 0.6);
+    stageCtx.beginPath(); stageCtx.ellipse(0, 0, 8 * ts, 2.2 * ts, 0, 0, 6.29); stageCtx.fill();
+    stageCtx.restore();
+  }
 }
 function drawFighter(f, poseInfo){
   var ctx = stageCtx, s = figS(), gy = groundY();
@@ -1487,10 +1581,10 @@ function drawFighter(f, poseInfo){
       var arcR = blade * (1.02 + layer * 0.20);
       var a0 = a - 1.55 + layer * 0.30, a1 = a + 0.28 - layer * 0.10;
       ctx.save();
-      ctx.globalAlpha = (poseInfo.strong ? 0.55 : 0.42) - layer * 0.12;
+      ctx.globalAlpha = (poseInfo.strong ? 0.78 : 0.64) - layer * 0.13;
       ctx.strokeStyle = layer === 0 ? coreCol : trailCol;
       ctx.shadowColor = trailCol; ctx.shadowBlur = 16;
-      ctx.lineWidth = (poseInfo.strong ? 15 : 11) * s * (1 - layer * 0.22);
+      ctx.lineWidth = (poseInfo.strong ? 19 : 15) * s * (1 - layer * 0.22);
       ctx.beginPath(); ctx.arc(hand[0], hand[1], arcR, a0, a1); ctx.stroke();
       ctx.restore();
     }
@@ -1620,15 +1714,15 @@ function drawFx(now){
     ctx.restore();
   });
   /* floating damage numbers */
-  dmgNums = dmgNums.filter(function(d){ return now - d.born < 900; });
+  dmgNums = dmgNums.filter(function(d){ return now - d.born < 1150; });
   dmgNums.forEach(function(d){
-    var p = (now - d.born) / 900;
+    var p = (now - d.born) / 1150;
     var pop = p < 0.16 ? 1 + Math.sin(p / 0.16 * Math.PI) * 0.55 : 1;
     ctx.save();
     ctx.globalAlpha = 1 - p * p;
     ctx.translate(d.x, d.y - p * 52);
     ctx.scale(pop, pop);
-    ctx.font = "800 " + Math.round((d.big ? 36 : 29) * figS()) + "px 'Be Vietnam Pro',sans-serif";
+    ctx.font = "800 " + Math.round((d.big ? 44 : 36) * figS()) + "px 'Be Vietnam Pro',sans-serif";
     ctx.textAlign = "center";
     ctx.shadowColor = d.color; ctx.shadowBlur = 14;
     ctx.lineWidth = 5; ctx.strokeStyle = "rgba(0,0,0,.6)";
