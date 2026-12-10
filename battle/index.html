@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Đấu từ vựng — SoraKanji</title>
-<!-- SORA_BATTLE_V6 -->
+<!-- SORA_BATTLE_V7 -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&family=Noto+Sans+JP:wght@500;700&display=swap" rel="stylesheet">
 <style>
@@ -497,10 +497,12 @@ function noiseHit(dur, when, vol, filterType, f0, f1, q){
 function whoosh(when, vol, f0, f1){ noiseHit(0.22, when || 0, vol || 0.16, "bandpass", f0 || 500, f1 || 3200, 1.4); }
 function impactSound(when, big){
   var w = when || 0;
-  tone(big ? 95 : 120, 0.18, "sine", w, big ? 0.5 : 0.36, 45);            /* body thump */
-  noiseHit(0.09, w, big ? 0.30 : 0.20, "lowpass", 900, 220, 0.7);          /* flesh/cloth */
-  tone(2450, 0.14, "square", w, 0.045, 1900);                              /* steel ring */
-  tone(3670, 0.09, "square", w + 0.01, 0.03, 2900);
+  tone(big ? 78 : 105, 0.26, "sine", w, big ? 0.62 : 0.44, 34);            /* deep body thump */
+  noiseHit(0.14, w, big ? 0.40 : 0.27, "lowpass", 1200, 160, 0.7);         /* flesh/cloth crack */
+  noiseHit(0.07, w, big ? 0.22 : 0.14, "bandpass", 2600, 5200, 1.6);       /* blade bite */
+  tone(2450, 0.20, "square", w, 0.055, 1650);                              /* steel ring */
+  tone(3670, 0.13, "square", w + 0.01, 0.038, 2600);
+  tone(5200, 0.08, "square", w + 0.02, 0.022, 3900);
 }
 function sfx(kind, opts){
   opts = opts || {};
@@ -509,33 +511,81 @@ function sfx(kind, opts){
   if(!ensureAudio()) return;
   var combo = opts.combo || 0;
   if(kind === "click"){ tone(1250, 0.05, "triangle", 0, 0.10, 900); }
-  else if(kind === "slash"){ whoosh(0, 0.17, 450, 3400); }
-  else if(kind === "flash"){ /* lightning tear */
-    noiseHit(0.16, 0, 0.20, "highpass", 2400, 6200, 0.8);
-    tone(2100, 0.13, "sawtooth", 0, 0.055, 4200);
-    whoosh(0.05, 0.15, 900, 4200);
+  else if(kind === "slash"){ /* thick double whoosh + steel shing */
+    whoosh(0, 0.24, 380, 3800); whoosh(0.03, 0.16, 900, 5200);
+    tone(2900, 0.16, "square", 0.05, 0.040, 1700);
   }
-  else if(kind === "clone"){ whoosh(0, 0.15, 500, 3000); whoosh(0.09, 0.15, 700, 3600); }
-  else if(kind === "whirl"){ /* big wind vortex */
-    noiseHit(0.62, 0, 0.22, "bandpass", 300, 2400, 2.2);
-    noiseHit(0.55, 0.08, 0.16, "bandpass", 1800, 420, 2.0);
-    tone(220, 0.55, "sawtooth", 0, 0.035, 660);
+  else if(kind === "flash"){ /* lightning tear + thunder crack + electric buzz */
+    noiseHit(0.18, 0, 0.26, "highpass", 2200, 6800, 0.8);
+    noiseHit(0.34, 0.02, 0.30, "lowpass", 1400, 160, 0.7);
+    tone(2100, 0.16, "sawtooth", 0, 0.07, 4600);
+    tone(120, 0.30, "sawtooth", 0.03, 0.12, 55);
+    whoosh(0.06, 0.20, 900, 4600);
+    for(var fi = 0; fi < 4; fi++) tone(3400 + fi * 500, 0.05, "square", 0.34 + fi * 0.07, 0.030, 2200);
   }
-  else if(kind === "finisher"){ /* a beat of silence, then one decisive cut */
-    whoosh(0.30, 0.22, 350, 4600);
-    tone(3200, 0.20, "square", 0.40, 0.05, 2100);
+  else if(kind === "clone"){ /* three staggered cuts */
+    whoosh(0, 0.20, 450, 3400); whoosh(0.11, 0.20, 650, 4000); whoosh(0.22, 0.22, 850, 4600);
+    tone(3000, 0.14, "square", 0.24, 0.04, 1900);
+  }
+  else if(kind === "ult"){ /* per-character ultimate voice */
+    var chId = opts.char || "swordsman";
+    if(chId === "swordsman"){ /* sky-splitting energy blade */
+      whoosh(0, 0.16, 300, 1600);
+      noiseHit(0.55, 0.22, 0.30, "bandpass", 240, 3600, 1.6);
+      tone(180, 0.55, "sawtooth", 0.22, 0.10, 720);
+      tone(3600, 0.30, "square", 0.34, 0.05, 2200);
+    } else if(chId === "ninja"){ /* five kunai whistles */
+      for(var ni = 0; ni < 5; ni++){
+        whoosh(ni * 0.055, 0.13, 1400 + ni * 260, 5200);
+        tone(3200 + ni * 320, 0.09, "square", ni * 0.055, 0.028, 2100);
+      }
+    } else if(chId === "samurai"){ /* stillness, click, one huge cut */
+      tone(1900, 0.05, "square", 0.30, 0.05, 1500);
+      whoosh(0.42, 0.34, 260, 5600);
+      tone(3400, 0.34, "square", 0.48, 0.055, 1600);
+      noiseHit(0.30, 0.46, 0.20, "lowpass", 1100, 200, 0.7);
+    } else if(chId === "mage"){ /* thunder from the moon */
+      noiseHit(0.22, 0.18, 0.30, "highpass", 2600, 7000, 0.8);
+      noiseHit(0.70, 0.20, 0.38, "lowpass", 1600, 90, 0.6);
+      tone(90, 0.65, "sine", 0.20, 0.42, 38);
+      tone(2400, 0.20, "sawtooth", 0.18, 0.06, 4800);
+    } else if(chId === "archer"){ /* rain of arrows */
+      for(var ai = 0; ai < 9; ai++) whoosh(0.12 + ai * 0.045, 0.10, 2200 + (ai % 3) * 500, 6400);
+      noiseHit(0.45, 0.30, 0.14, "bandpass", 900, 2600, 1.2);
+    } else { /* boxer: ground-shaking shockwave punch */
+      whoosh(0, 0.20, 300, 1800);
+      tone(64, 0.70, "sine", 0.30, 0.55, 30);
+      noiseHit(0.55, 0.30, 0.34, "lowpass", 1000, 90, 0.6);
+      noiseHit(0.20, 0.30, 0.22, "bandpass", 500, 2400, 1.0);
+    }
+  }
+  else if(kind === "whirl"){ /* legacy alias kept for safety */
+    noiseHit(0.62, 0, 0.26, "bandpass", 300, 2600, 2.2);
+    noiseHit(0.55, 0.08, 0.18, "bandpass", 1900, 420, 2.0);
+  }
+  else if(kind === "finisher"){ /* silence, then one enormous cut */
+    whoosh(0.42, 0.36, 240, 6200);
+    tone(3600, 0.34, "square", 0.52, 0.06, 1500);
+    tone(72, 0.60, "sine", 0.54, 0.40, 34);
+    noiseHit(0.40, 0.52, 0.26, "lowpass", 1300, 140, 0.6);
   }
   else if(kind === "impact"){ impactSound(0, !!opts.big); }
-  else if(kind === "hurt"){ impactSound(0, false); tone(190, 0.22, "sawtooth", 0, 0.10, 95); }
-  else if(kind === "hit"){ whoosh(0, 0.14, 500, 3200); impactSound(0.16, false); }
-  else if(kind === "shuriken"){ /* spinning throw */
-    for(var i = 0; i < 5; i++) tone(2600 + i * 260, 0.05, "square", i * 0.055, 0.035, 1900);
-    noiseHit(0.30, 0, 0.07, "bandpass", 3200, 5200, 3);
+  else if(kind === "hurt"){ impactSound(0, true); tone(170, 0.26, "sawtooth", 0, 0.13, 80); }
+  else if(kind === "hit"){ whoosh(0, 0.18, 450, 3600); impactSound(0.16, true); }
+  else if(kind === "shuriken"){ /* spinning throw, sharper */
+    for(var i = 0; i < 6; i++) tone(2600 + i * 300, 0.05, "square", i * 0.05, 0.04, 1800);
+    noiseHit(0.34, 0, 0.10, "bandpass", 3200, 5600, 3);
   }
-  else if(kind === "dive"){ whoosh(0, 0.18, 1600, 320); tone(520, 0.28, "sawtooth", 0, 0.04, 130); }
+  else if(kind === "dive"){ /* falling whistle into a ground slam */
+    whoosh(0, 0.24, 1900, 260);
+    tone(560, 0.32, "sawtooth", 0, 0.05, 110);
+    tone(80, 0.34, "sine", 0.36, 0.34, 40);
+    noiseHit(0.24, 0.36, 0.24, "lowpass", 900, 160, 0.7);
+  }
   else if(kind === "combo"){ /* chime rising with combo */
     var base = 660 * Math.pow(1.122, Math.min(12, combo));
     tone(base, 0.16, "triangle", 0, 0.13); tone(base * 1.5, 0.20, "triangle", 0.06, 0.10);
+    tone(base * 2, 0.22, "triangle", 0.12, 0.07);
   }
   else if(kind === "rage"){ tone(98, 0.55, "sawtooth", 0, 0.20, 65); tone(147, 0.5, "square", 0.05, 0.08, 98); }
   else if(kind === "tick"){ tone(1500, 0.045, "square", 0, 0.07); }
@@ -703,6 +753,7 @@ var stageCv = null, stageCtx = null, SW = 0, SH = 0, stageRAF = null;
 var animT = 0, stageLastTs = 0, freezeLeft = 0, shakeAmp = 0;
 var sparks = [], dmgNums = [], kanjiFx = null;
 var bolts = [], shurikens = [], enemyMoveCount = 0, qShownAt = 0;
+var dust = [], rings = [], flashes = [], afterimages = [], arrows = [], kunais = [], beams = [], cracks = [], bigSlashFx = null, moonCrackAt = 0;
 var STARS = [];
 (function(){ var seed = 42; function rnd(){ seed = (seed * 16807) % 2147483647; return seed / 2147483647; } for(var i = 0; i < 70; i++) STARS.push({ x: rnd(), y: rnd() * 0.55, r: rnd() * 1.3 + 0.4, p: rnd() * 6.28 }); })();
 function mkFighter(dir, color, glow, isPlayer){
@@ -805,6 +856,8 @@ function resetStageFighters(){
   [PF, EF].forEach(function(f){ f.mode = "idle"; f.xOff = 0; f.pending = null; f.impactDone = true; f.move = "normal"; });
   sparks = []; dmgNums = []; kanjiFx = null; freezeLeft = 0; shakeAmp = 0;
   bolts = []; shurikens = []; enemyMoveCount = 0;
+  dust = []; rings = []; flashes = []; afterimages = []; arrows = []; kunais = []; beams = []; cracks = [];
+  bigSlashFx = null; moonCrackAt = 0;
 }
 function startStage(){
   if(!stageCv){
@@ -823,20 +876,34 @@ function stopStage(){
 }
 if(window.addEventListener) window.addEventListener("resize", function(){ if(stageRAF) resizeStage(); });
 /* ---- Move set (visual only; damage/timing/rules unchanged) ----
-   Priority: finisher > combo-8 whirlwind > combo-5 clone > fast flash. */
+   Priority: finisher > combo-8 ULTIMATE (per character) > combo-5 clone > fast flash. */
+var ULT_INFO = {
+  swordsman: { kanji: "\u7834\u5929\u4e00\u5263", name: "Nhất Kiếm Phá Thiên" },
+  ninja:     { kanji: "\u5f71\u5206\u8eab",       name: "Ảnh Phân Thân Thuật" },
+  samurai:   { kanji: "\u5c45\u5408",             name: "Cư Hợp Trảm" },
+  mage:      { kanji: "\u5929\u96f7",             name: "Thiên Lôi" },
+  archer:    { kanji: "\u4e07\u7bad",             name: "Vạn Tiễn" },
+  boxer:     { kanji: "\u9738\u62f3",             name: "Bá Vương Quyền" }
+};
+function ultInfoFor(charId){ return ULT_INFO[charId] || ULT_INFO.swordsman; }
 function choosePlayerMove(comboAfter, answerMs, hpEAfter){
   if(hpEAfter <= 0) return "finisher";
-  if(comboAfter > 0 && comboAfter % 8 === 0) return "whirl";
+  if(comboAfter > 0 && comboAfter % 8 === 0) return "ult";
   if(comboAfter > 0 && comboAfter % 5 === 0) return "clone";
   if(answerMs < 2000) return "flash";
   return "normal";
 }
-function moveKanjiFor(move, combo){
+function moveKanjiFor(move, combo, charId){
   if(move === "flash") return "\u9583";
   if(move === "clone") return "\u5f71";
-  if(move === "whirl") return "\u65cb\u98a8\u65ac";
+  if(move === "ult") return ultInfoFor(charId || curCharId).kanji;
   if(move === "finisher") return "\u4e00\u9583";
   return comboKanjiFor(combo);
+}
+function moveNameFor(move, charId){
+  if(move === "ult") return ultInfoFor(charId || curCharId).name;
+  if(move === "finisher") return "Kết Liễu";
+  return null;
 }
 /* Enemy varies its attack from N3 up: slash -> diving slash -> shuriken. */
 function chooseEnemyMove(level, n){
@@ -844,24 +911,38 @@ function chooseEnemyMove(level, n){
     return ["normal", "dive", "shuriken"][((n % 3) + 3) % 3];
   return "normal";
 }
-var IMPACT_P = { normal: 0.40, clone: 0.40, flash: 0.45, whirl: 0.50, finisher: 0.50, dive: 0.48, shuriken: 0.42 };
-function stageAttack(atk, vic, dmgTxt, dmgColor, strong, kanji, move){
+var IMPACT_P = { normal: 0.40, clone: 0.46, flash: 0.45, ult: 0.52, finisher: 0.52, dive: 0.48, shuriken: 0.42 };
+var MOVE_DUR = { normal: 0.8, clone: 0.95, flash: 0.8, ult: 1.15, finisher: 1.15, dive: 0.85, shuriken: 0.8 };
+function stageAttack(atk, vic, dmgTxt, dmgColor, strong, kanji, move, kanjiSub){
   atk.mode = "attack"; atk.t0 = animT; atk.impactDone = false;
   atk.atkStrong = !!strong;
   atk.move = move || "normal";
-  atk.boltDone = false; atk.shurikenDone = false;
+  atk.dur = MOVE_DUR[atk.move] || 0.8;
+  atk.boltDone = false; atk.shurikenDone = false; atk.ultDone = false; atk.lastGhostAt = 0;
   atk.dashTo = vic.baseX - atk.baseX - atk.dir * 62 * figS();
-  atk.pending = { vic: vic, dmg: dmgTxt, color: dmgColor, strong: !!strong, kanji: kanji || null, move: atk.move };
+  atk.pending = { vic: vic, dmg: dmgTxt, color: dmgColor, strong: !!strong, kanji: kanji || null,
+                  kanjiSub: kanjiSub || null, move: atk.move, charId: atk.isPlayer ? curCharId : null };
 }
-function spawnBolt(x1, y1, x2, y2){
-  var pts = [[x1, y1]], n = 7;
+function spawnBolt(x1, y1, x2, y2, big){
+  var pts = [[x1, y1]], n = big ? 11 : 8;
   for(var i = 1; i < n; i++){
     var t = i / n;
-    pts.push([x1 + (x2 - x1) * t + (Math.random() - 0.5) * 26,
-              y1 + (y2 - y1) * t + (Math.random() - 0.5) * 30]);
+    pts.push([x1 + (x2 - x1) * t + (Math.random() - 0.5) * (big ? 30 : 17),
+              y1 + (y2 - y1) * t + (Math.random() - 0.5) * (big ? 34 : 20)]);
   }
   pts.push([x2, y2]);
-  bolts.push({ pts: pts, born: performance.now() });
+  bolts.push({ pts: pts, born: performance.now(), big: !!big });
+  /* side branches off the main bolt */
+  var branches = big ? 3 : 2;
+  for(var b = 0; b < branches; b++){
+    var src = pts[2 + Math.floor(Math.random() * (pts.length - 4))];
+    var bp = [src], bx = src[0], by = src[1];
+    for(var j = 0; j < 2; j++){
+      bx += (Math.random() - 0.5) * 38; by += 9 + Math.random() * 17;
+      bp.push([bx, by]);
+    }
+    bolts.push({ pts: bp, born: performance.now(), branch: true });
+  }
 }
 function comboKanjiFor(combo){
   if(combo >= 6) return "覇";
@@ -870,24 +951,97 @@ function comboKanjiFor(combo){
   if(combo === 3) return "連";
   return null;
 }
+function spawnDust(x, y, n, spread, up){
+  var s = figS();
+  for(var i = 0; i < n; i++){
+    dust.push({ x: x + (Math.random() - 0.5) * 26 * s, y: y - Math.random() * 5 * s,
+      vx: (Math.random() - 0.5) * (spread || 120) * s,
+      vy: -(10 + Math.random() * (up || 46)) * s,
+      r: (5 + Math.random() * 10) * s, life: 0, max: 0.45 + Math.random() * 0.4 });
+  }
+}
+function spawnRing(x, y, maxR, color){
+  rings.push({ x: x, y: y, maxR: maxR * figS(), color: color || "255,220,160", born: performance.now() });
+}
+function spawnFlash(x, y, r, color){
+  flashes.push({ x: x, y: y, r: r * figS(), color: color || "255,240,200", born: performance.now(),
+                 spikes: 6 + Math.floor(Math.random() * 3), rot: Math.random() * 3.14 });
+}
 function doImpact(atk){
   var p = atk.pending; if(!p) return;
-  var vic = p.vic;
+  var vic = p.vic, s = figS(), now = performance.now();
   vic.mode = "hit"; vic.t0 = animT;
   var special = p.move && p.move !== "normal";
-  freezeLeft = p.move === "finisher" ? 0.14 : (p.strong || special) ? 0.09 : 0.075;
-  shakeAmp = p.move === "finisher" ? 13 : (p.strong || special) ? 9 : 6;
+  var ult = p.move === "ult", fin = p.move === "finisher";
+  freezeLeft = fin ? 0.16 : ult ? 0.13 : (p.strong || special) ? 0.10 : 0.08;
+  shakeAmp = fin ? 17 : ult ? 15 : (p.strong || special) ? 11 : 8;
+  /* victim slides back a real distance, farther on special moves */
+  vic.hitSlide = (fin ? 74 : ult ? 68 : special ? 52 : 38) * s;
+  vic.hitDur = (ult || fin) ? 0.62 : 0.52;
   spawnSparks(vic, p.strong || special);
-  dmgNums.push({ x: vic.curX, y: vic.chestY - 34 * figS(), txt: p.dmg, color: p.color, born: performance.now() });
-  if(p.kanji) kanjiFx = { ch: p.kanji, born: performance.now() };
+  spawnFlash(vic.curX, vic.chestY, ult || fin ? 74 : special ? 58 : 46,
+             atk.isPlayer ? (atk.char || curChar()).trailRgb : "255,190,150");
+  spawnDust(vic.curX, groundY(), ult || fin ? 22 : 13, 190, 60);
+  spawnDust(atk.curX, groundY(), 8, 130, 40);
+  if(p.strong || special) spawnRing(vic.curX, groundY() + 4, ult || fin ? 120 : 84,
+                                     atk.isPlayer ? (atk.char || curChar()).trailRgb : "255,190,150");
+  dmgNums.push({ x: vic.curX, y: vic.chestY - 40 * s, txt: p.dmg, color: p.color, born: now,
+                 big: !!(ult || fin || special) });
+  if(p.kanji) kanjiFx = { ch: p.kanji, sub: p.kanjiSub || null, born: now };
+  /* ---- per-move impact extras ---- */
+  if(p.move === "flash"){
+    /* lingering bolt + victim electrocuted, jittering */
+    spawnBolt(atk.baseX, groundY() - 84 * s, vic.curX, vic.chestY);
+    vic.electroUntil = now + 520;
+  } else if(p.move === "clone"){
+    spawnFlash(vic.curX, vic.chestY - 26 * s, 52, (atk.char || curChar()).trailRgb);
+    spawnFlash(vic.curX, vic.chestY + 22 * s, 52, (atk.char || curChar()).trailRgb);
+  } else if(ult){
+    var cid = p.charId || "swordsman";
+    if(cid === "swordsman"){
+      beams.push({ x: vic.curX, born: now, color: (atk.char || curChar()).trailRgb });
+      spawnDust(vic.curX, groundY(), 26, 260, 90);
+    } else if(cid === "mage"){
+      spawnBolt(SW * 0.64, SH * 0.30, vic.curX, vic.chestY - 30 * s, true);
+      spawnBolt(SW * 0.64, SH * 0.30, vic.curX + 24 * s, groundY(), true);
+      spawnRing(vic.curX, groundY() + 4, 150, "205,165,255");
+      vic.electroUntil = now + 600;
+    } else if(cid === "boxer"){
+      spawnRing(atk.curX + atk.dir * 40 * s, groundY() + 4, 190, "255,200,140");
+      spawnRing(atk.curX + atk.dir * 40 * s, groundY() + 4, 130, "255,160,90");
+      spawnDust(vic.curX, groundY(), 30, 320, 110);
+      for(var ci = 0; ci < 7; ci++){
+        var cx0 = atk.curX + atk.dir * (20 + ci * 26) * s;
+        cracks.push({ x: cx0, y: groundY() + 3 + Math.random() * 7, len: (18 + Math.random() * 30) * s,
+                      dir: atk.dir, born: now });
+      }
+    } else if(cid === "samurai"){
+      /* victim stands frozen a beat before the reaction lands */
+      vic.standUntil = animT + 0.30;
+      spawnFlash(vic.curX, vic.chestY, 86, "150,195,255");
+    } else if(cid === "ninja" || cid === "archer"){
+      spawnSparks(vic, true);
+    }
+  } else if(fin){
+    bigSlashFx = { born: now };
+    moonCrackAt = now;
+    vic.fallDur = 0.95;
+    spawnRing(vic.curX, groundY() + 4, 160, "255,240,210");
+  } else if(p.move === "dive"){
+    spawnDust(vic.curX, groundY(), 24, 280, 80);
+    spawnRing(vic.curX, groundY() + 4, 110, "255,190,150");
+  } else if(p.move === "shuriken"){
+    spawnSparks(vic, true);
+    spawnFlash(vic.curX, vic.chestY, 54, "190,215,255");
+  }
   atk.pending = null;
 }
 function spawnSparks(vic, strong){
-  var n = strong ? 24 : 14, s = figS();
+  var n = strong ? 40 : 24, s = figS();
   for(var i = 0; i < n; i++){
-    var a = Math.random() * Math.PI * 2, sp = (60 + Math.random() * 190) * s;
-    sparks.push({ x: vic.curX, y: vic.chestY, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 30,
-                  life: 0, max: 0.32 + Math.random() * 0.25, strong: strong });
+    var a = Math.random() * Math.PI * 2, sp = (90 + Math.random() * 300) * s;
+    sparks.push({ x: vic.curX, y: vic.chestY, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 40,
+                  life: 0, max: 0.36 + Math.random() * 0.32, strong: strong });
   }
 }
 function setDeath(loser, winner){
@@ -912,7 +1066,7 @@ function mixPose(a, b, t){
 function fighterPose(f){
   var s = figS();
   if(f.mode === "attack"){
-    var p = (animT - f.t0) / 0.8;
+    var p = (animT - f.t0) / (f.dur || 0.8);
     if(p >= 1){ f.mode = "idle"; f.move = "normal"; return { pose: POSE_IDLE, xOff: 0 }; }
     var impactP = IMPACT_P[f.move] || 0.40;
     if(p >= impactP && !f.impactDone){ f.impactDone = true; doImpact(f); }
@@ -938,19 +1092,101 @@ function fighterPose(f){
       return { pose: pose, xOff: xOff, yOff: yOff, rot: rot, alpha: alpha, flip: flip,
                slashP: (p >= 0.30 && p < 0.60) ? (p - 0.30) / 0.22 : -1, strong: true };
     }
-    if(mv === "whirl"){
-      /* leap + spinning sword vortex sweeping across */
-      if(p < 0.16){ var kw = easeOut(p / 0.16); pose = mixPose(POSE_IDLE, POSE_WINDUP, kw);
-        xOff = -f.dir * 9 * s * kw; }
-      else if(p < 0.62){ var k2 = easeInOut((p - 0.16) / 0.46);
-        pose = mixPose(POSE_WINDUP, POSE_SLASH, Math.min(1, k2 * 1.6));
-        xOff = lerp(-f.dir * 9 * s, dashTarget, k2);
-        yOff = -Math.sin(Math.PI * k2) * 96 * s;
-        rot = f.dir * k2 * Math.PI * 4; }
-      else { var k5 = (p - 0.62) / 0.38; pose = mixPose(POSE_SLASH, POSE_IDLE, k5);
-        xOff = lerp(dashTarget, 0, easeOut(k5)); }
-      return { pose: pose, xOff: xOff, yOff: yOff, rot: rot, alpha: alpha, flip: flip,
-               slashP: (p >= 0.20 && p < 0.66) ? (p - 0.20) / 0.42 : -1, strong: true, whirl: p >= 0.16 && p < 0.66 };
+    if(mv === "ult"){
+      /* per-character ultimate (combo 8/16) */
+      var cid = (f.char || curChar()).id;
+      if(cid === "swordsman"){
+        /* charge, then a sky-splitting vertical energy slash */
+        if(p < 0.30){ var ku = easeOut(p / 0.30); pose = mixPose(POSE_IDLE, POSE_WINDUP, ku);
+          xOff = -f.dir * 16 * s * ku; yOff = -10 * s * ku; }
+        else if(p < 0.52){ var ku2 = easeInOut((p - 0.30) / 0.22);
+          pose = mixPose(POSE_WINDUP, POSE_SLASH, ku2);
+          xOff = lerp(-f.dir * 16 * s, dashTarget * 0.72, ku2); }
+        else { var ku3 = (p - 0.52) / 0.48; pose = mixPose(POSE_SLASH, POSE_IDLE, easeOut(ku3));
+          xOff = lerp(dashTarget * 0.72, 0, easeOut(ku3)); }
+        return { pose: pose, xOff: xOff, yOff: yOff, rot: 0, alpha: 1, flip: 1,
+                 slashP: (p >= 0.30 && p < 0.66) ? (p - 0.30) / 0.22 : -1, strong: true, ult: cid };
+      }
+      if(cid === "ninja"){
+        /* vanish, five shadow clones ring the enemy and throw kunai */
+        if(p < 0.22){ var kn = easeOut(p / 0.22); pose = mixPose(POSE_IDLE, POSE_WINDUP, kn);
+          xOff = -f.dir * 10 * s * kn; alpha = 1 - kn * 0.85; }
+        else if(p < 0.62){ pose = POSE_SLASH; xOff = dashTarget * 0.35;
+          alpha = Math.min(1, (p - 0.22) / 0.06);
+          if(p >= 0.34 && !f.ultDone){ f.ultDone = true;
+            var vicN = f.pending ? f.pending.vic : EF;
+            for(var ki = 0; ki < 5; ki++){
+              var ka = -2.4 + ki * 0.62;
+              kunais.push({ x: vicN.baseX + Math.cos(ka) * 116 * s,
+                            y: groundY() - 84 * s + Math.sin(ka) * 62 * s,
+                            tx: vicN.baseX, ty: groundY() - 82 * s,
+                            t: -ki * 0.045, dur: 0.20, rot: 0 });
+            } } }
+        else { var kn3 = (p - 0.62) / 0.38; pose = mixPose(POSE_SLASH, POSE_IDLE, kn3);
+          xOff = lerp(dashTarget * 0.35, 0, easeOut(kn3)); }
+        return { pose: pose, xOff: xOff, yOff: 0, rot: 0, alpha: alpha, flip: 1,
+                 slashP: (p >= 0.34 && p < 0.62) ? (p - 0.34) / 0.2 : -1, strong: true, ult: cid };
+      }
+      if(cid === "samurai"){
+        /* deep still crouch, then one instantaneous iaido cut through */
+        if(p < 0.44){ var ksa = easeOut(Math.min(1, p / 0.30));
+          pose = mixPose(POSE_IDLE, POSE_WINDUP, ksa);
+          pose.crouch = 6 + ksa * 9;
+          xOff = -f.dir * 12 * s * ksa + (p > 0.30 ? (Math.random() - 0.5) * 1.6 * s : 0); }
+        else if(p < 0.54){ var ksa2 = easeInOut((p - 0.44) / 0.10);
+          pose = mixPose(POSE_WINDUP, POSE_SLASH, ksa2);
+          xOff = lerp(-f.dir * 12 * s, dashTarget + f.dir * 96 * s, ksa2); }
+        else if(p < 0.72){ pose = POSE_SLASH; xOff = dashTarget + f.dir * 96 * s; flip = -1; }
+        else { var ksa3 = (p - 0.72) / 0.28; pose = mixPose(POSE_SLASH, POSE_IDLE, ksa3);
+          xOff = 0; alpha = Math.min(1, ksa3 / 0.3); }
+        return { pose: pose, xOff: xOff, yOff: 0, rot: 0, alpha: alpha, flip: flip,
+                 slashP: (p >= 0.44 && p < 0.62) ? (p - 0.44) / 0.10 : -1, strong: true, ult: cid };
+      }
+      if(cid === "mage"){
+        /* raise the staff; heaven's lightning answers at impact */
+        if(p < 0.40){ var km = easeOut(p / 0.40); pose = mixPose(POSE_IDLE, POSE_WINDUP, km);
+          pose.hand = [6, -34]; pose.elbow = [2, -18]; pose.sword = -1.5;
+          xOff = -f.dir * 8 * s * km; yOff = -14 * s * km; }
+        else if(p < 0.60){ var km2 = easeInOut((p - 0.40) / 0.20);
+          pose = mixPose(POSE_WINDUP, POSE_SLASH, km2);
+          xOff = lerp(-f.dir * 8 * s, dashTarget * 0.3, km2); yOff = -14 * s * (1 - km2); }
+        else { var km3 = (p - 0.60) / 0.40; pose = mixPose(POSE_SLASH, POSE_IDLE, km3);
+          xOff = lerp(dashTarget * 0.3, 0, easeOut(km3)); }
+        return { pose: pose, xOff: xOff, yOff: yOff, rot: 0, alpha: 1, flip: 1,
+                 slashP: (p >= 0.40 && p < 0.66) ? (p - 0.40) / 0.2 : -1, strong: true, ult: cid };
+      }
+      if(cid === "archer"){
+        /* leap back and loose a rain of arrows over the enemy */
+        if(p < 0.26){ var kar = easeOut(p / 0.26); pose = mixPose(POSE_IDLE, POSE_WINDUP, kar);
+          pose.sword = -0.9;
+          xOff = -f.dir * 30 * s * kar; yOff = -34 * s * kar; }
+        else if(p < 0.62){ pose = POSE_SLASH; pose.sword = -0.55;
+          xOff = -f.dir * 30 * s; yOff = -34 * s + (p - 0.26) * 60 * s;
+          if(p >= 0.30 && !f.ultDone){ f.ultDone = true;
+            var vicA = f.pending ? f.pending.vic : EF;
+            for(var ari = 0; ari < 30; ari++){
+              arrows.push({ x: vicA.baseX + (Math.random() - 0.5) * 230 * s,
+                            y: -16 - Math.random() * 150 * s,
+                            vx: (Math.random() - 0.5) * 40 * s,
+                            vy: (640 + Math.random() * 240) * s,
+                            delay: Math.random() * 0.14, stuck: 0 });
+            } } }
+        else { var kar3 = (p - 0.62) / 0.38; pose = mixPose(POSE_SLASH, POSE_IDLE, kar3);
+          xOff = lerp(-f.dir * 30 * s, 0, easeOut(kar3)); }
+        return { pose: pose, xOff: xOff, yOff: yOff, rot: 0, alpha: 1, flip: 1,
+                 slashP: (p >= 0.26 && p < 0.5) ? (p - 0.26) / 0.2 : -1, strong: true, ult: cid };
+      }
+      /* boxer: dash in, one ground-shaking shockwave punch */
+      if(p < 0.26){ var kb = easeOut(p / 0.26); pose = mixPose(POSE_IDLE, POSE_WINDUP, kb);
+        pose.crouch = 6 + kb * 7;
+        xOff = -f.dir * 18 * s * kb; }
+      else if(p < 0.52){ var kb2 = easeInOut((p - 0.26) / 0.26);
+        pose = mixPose(POSE_WINDUP, POSE_SLASH, kb2);
+        xOff = lerp(-f.dir * 18 * s, dashTarget, kb2); }
+      else { var kb3 = (p - 0.52) / 0.48; pose = mixPose(POSE_SLASH, POSE_IDLE, easeOut(kb3));
+        xOff = lerp(dashTarget, 0, easeOut(kb3)); }
+      return { pose: pose, xOff: xOff, yOff: 0, rot: 0, alpha: 1, flip: 1,
+               slashP: (p >= 0.26 && p < 0.62) ? (p - 0.26) / 0.26 : -1, strong: true, ult: cid };
     }
     if(mv === "finisher"){
       /* slow held windup, then one decisive cut */
@@ -962,7 +1198,7 @@ function fighterPose(f){
       else { var k7 = (p - 0.50) / 0.50; pose = mixPose(POSE_SLASH, POSE_IDLE, easeOut(k7));
         xOff = lerp(dashTarget, dashTarget * 0.35, easeOut(k7)); }
       return { pose: pose, xOff: xOff, yOff: yOff, rot: rot, alpha: alpha, flip: flip,
-               slashP: (p >= 0.34 && p < 0.62) ? (p - 0.34) / 0.16 : -1, strong: true, finisher: p < 0.62 };
+               slashP: (p >= 0.34 && p < 0.70) ? (p - 0.34) / 0.18 : -1, strong: true, finisher: p < 0.70 };
     }
     if(mv === "dive"){
       /* enemy leaps high and dives down onto the player */
@@ -1001,10 +1237,15 @@ function fighterPose(f){
              slashP: (p >= 0.36 && p < 0.60) ? (p - 0.36) / 0.16 : -1, strong: !!f.atkStrong };
   }
   if(f.mode === "hit"){
-    var hp = (animT - f.t0) / 0.45;
+    if(f.standUntil && animT < f.standUntil) return { pose: POSE_IDLE, xOff: 0 };
+    var hp = (animT - f.t0) / (f.hitDur || 0.52);
     if(hp >= 1){ f.mode = "idle"; return { pose: POSE_IDLE, xOff: 0 }; }
-    var env = Math.sin(Math.PI * Math.min(1, hp));
-    return { pose: mixPose(POSE_IDLE, POSE_HIT, env), xOff: -f.dir * 17 * s * env };
+    var env = Math.pow(Math.sin(Math.PI * Math.min(1, hp)), 0.65);
+    var slide = (f.hitSlide || 38 * s) * env;
+    var jitter = (f.electroUntil && performance.now() < f.electroUntil)
+      ? (Math.random() - 0.5) * 9 * s : 0;
+    return { pose: mixPose(POSE_IDLE, POSE_HIT, env),
+             xOff: -f.dir * slide + jitter, lean: -0.34 * env };
   }
   if(f.mode === "win") return { pose: POSE_REST, xOff: 0 };
   if(f.mode === "fallen") return { pose: POSE_IDLE, xOff: 0 };
@@ -1042,6 +1283,28 @@ function drawBackground(){
   stageCtx.fillStyle = "rgba(214,203,175,.5)";
   stageCtx.beginPath(); stageCtx.arc(mx - mr * 0.35, my - mr * 0.2, mr * 0.16, 0, 6.29); stageCtx.fill();
   stageCtx.beginPath(); stageCtx.arc(mx + mr * 0.3, my + mr * 0.35, mr * 0.11, 0, 6.29); stageCtx.fill();
+  if(moonCrackAt && performance.now() - moonCrackAt < 2300){
+    /* glowing crack split across the moon after the finisher */
+    var ck = Math.min(1, (performance.now() - moonCrackAt) / 220);
+    stageCtx.save();
+    stageCtx.strokeStyle = "rgba(255,250,230,.95)";
+    stageCtx.shadowColor = "rgba(255,240,200,1)"; stageCtx.shadowBlur = 18;
+    stageCtx.lineWidth = 4.6 * ts; stageCtx.lineCap = "round";
+    stageCtx.beginPath();
+    stageCtx.moveTo(mx - mr * 1.05 * ck, my - mr * 0.55 * ck);
+    stageCtx.lineTo(mx - mr * 0.35, my - mr * 0.12);
+    stageCtx.lineTo(mx + mr * 0.08, my + mr * 0.16);
+    stageCtx.lineTo(mx + mr * 1.08 * ck, my + mr * 0.62 * ck);
+    stageCtx.stroke();
+    stageCtx.lineWidth = 1.8 * ts;
+    stageCtx.beginPath();
+    stageCtx.moveTo(mx - mr * 0.35, my - mr * 0.12);
+    stageCtx.lineTo(mx - mr * 0.55, my + mr * 0.34);
+    stageCtx.moveTo(mx + mr * 0.08, my + mr * 0.16);
+    stageCtx.lineTo(mx + mr * 0.42, my - mr * 0.30);
+    stageCtx.stroke();
+    stageCtx.restore();
+  }
   /* torii silhouette, centred behind the fighters */
   var cx = SW * 0.5, tw = 118 * ts, th = gy - SH * 0.10;
   stageCtx.fillStyle = "#04060f";
@@ -1070,7 +1333,7 @@ function drawFighter(f, poseInfo){
   var ctx = stageCtx, s = figS(), gy = groundY();
   var pose = poseInfo.pose;
   var fallP = 0;
-  if(f.mode === "fallen"){ fallP = easeOut(Math.min(1, (animT - f.t0) / 0.6)); }
+  if(f.mode === "fallen"){ fallP = easeOut(Math.min(1, (animT - f.t0) / (f.fallDur || 0.6))); }
   /* drift toward centre while falling so the body stays inside the stage */
   var x = f.baseX + poseInfo.xOff + (fallP > 0 ? f.dir * fallP * 46 * s : 0);
   if(!f.ghost) f.curX = x;
@@ -1120,7 +1383,7 @@ function drawFighter(f, poseInfo){
   ctx.moveTo(hip[0], hip[1]); ctx.lineTo(kneeB[0], kneeB[1]); ctx.lineTo(footB[0], footB[1]);
   ctx.stroke();
   /* torso */
-  var lean = f.mode === "hit" ? -0.16 : 0.10;
+  var lean = poseInfo.lean != null ? poseInfo.lean : 0.10;
   var shoulder = [hip[0] + Math.sin(lean) * 34 * s, hip[1] - Math.cos(lean) * 34 * s];
   ctx.beginPath(); ctx.moveTo(hip[0], hip[1]); ctx.lineTo(shoulder[0], shoulder[1]); ctx.stroke();
   /* head */
@@ -1217,21 +1480,36 @@ function drawFighter(f, poseInfo){
   var tip = [hand[0] + Math.cos(a) * blade, hand[1] + Math.sin(a) * blade];
   var pch = f.isPlayer ? (f.char || curChar()) : null;
   if(poseInfo.slashP >= 0){
-    var ghosts = poseInfo.strong ? 5 : 3;
-    for(var gi = ghosts; gi >= 1; gi--){
-      var ga = a - gi * 0.22 * (poseInfo.slashP < 1 ? 1 : 0.4);
+    var trailCol = f.isPlayer ? pch.trail : "#ffb3a0";
+    var coreCol = f.isPlayer ? pch.trailCore : "#ffd9cc";
+    /* three stacked crescent slash arcs sweeping with the blade */
+    for(var layer = 0; layer < 3; layer++){
+      var arcR = blade * (1.02 + layer * 0.20);
+      var a0 = a - 1.55 + layer * 0.30, a1 = a + 0.28 - layer * 0.10;
       ctx.save();
-      ctx.globalAlpha = 0.10 + 0.05 * (ghosts - gi);
-      ctx.strokeStyle = f.isPlayer ? pch.trail : "#ffb3a0";
-      ctx.lineWidth = (poseInfo.strong ? 13 : 9) * s;
+      ctx.globalAlpha = (poseInfo.strong ? 0.55 : 0.42) - layer * 0.12;
+      ctx.strokeStyle = layer === 0 ? coreCol : trailCol;
+      ctx.shadowColor = trailCol; ctx.shadowBlur = 16;
+      ctx.lineWidth = (poseInfo.strong ? 15 : 11) * s * (1 - layer * 0.22);
+      ctx.beginPath(); ctx.arc(hand[0], hand[1], arcR, a0, a1); ctx.stroke();
+      ctx.restore();
+    }
+    var ghosts = poseInfo.strong ? 6 : 4;
+    for(var gi = ghosts; gi >= 1; gi--){
+      var ga = a - gi * 0.20 * (poseInfo.slashP < 1 ? 1 : 0.4);
+      ctx.save();
+      ctx.globalAlpha = 0.10 + 0.055 * (ghosts - gi);
+      ctx.strokeStyle = trailCol;
+      ctx.lineWidth = (poseInfo.strong ? 16 : 11) * s;
       ctx.beginPath(); ctx.moveTo(hand[0], hand[1]);
-      ctx.lineTo(hand[0] + Math.cos(ga) * blade * 1.12, hand[1] + Math.sin(ga) * blade * 1.12);
+      ctx.lineTo(hand[0] + Math.cos(ga) * blade * 1.18, hand[1] + Math.sin(ga) * blade * 1.18);
       ctx.stroke(); ctx.restore();
     }
     ctx.save();
-    ctx.globalAlpha = 0.30;
-    ctx.strokeStyle = f.isPlayer ? pch.trailCore : "#ffd9cc";
-    ctx.lineWidth = (poseInfo.strong ? 20 : 13) * s;
+    ctx.globalAlpha = 0.42;
+    ctx.strokeStyle = coreCol;
+    ctx.shadowColor = coreCol; ctx.shadowBlur = 18;
+    ctx.lineWidth = (poseInfo.strong ? 24 : 16) * s;
     ctx.beginPath(); ctx.moveTo(hand[0], hand[1]); ctx.lineTo(tip[0], tip[1]); ctx.stroke();
     ctx.restore();
   }
@@ -1291,21 +1569,30 @@ function drawFighter(f, poseInfo){
 function drawFx(now){
   var ctx = stageCtx;
   /* lightning bolts (flash move) */
-  bolts = bolts.filter(function(b){ return now - b.born < 380; });
+  bolts = bolts.filter(function(b){ return now - b.born < 720; });
   bolts.forEach(function(b){
-    var bp = (now - b.born) / 380;
+    var bp = (now - b.born) / 720;
     ctx.save();
     ctx.globalAlpha = Math.min(1, 1.25 - bp);
     ctx.strokeStyle = "#ffe94d"; ctx.shadowColor = "rgba(255,220,60,.95)"; ctx.shadowBlur = 16;
-    ctx.lineWidth = 4.4; ctx.lineJoin = "round";
+    ctx.lineWidth = b.big ? 7.5 : b.branch ? 2.4 : 4.6; ctx.lineJoin = "round";
     ctx.beginPath();
     b.pts.forEach(function(pt, i){ if(i === 0) ctx.moveTo(pt[0], pt[1]); else ctx.lineTo(pt[0], pt[1]); });
     ctx.stroke();
-    ctx.strokeStyle = "#fffbe0"; ctx.lineWidth = 1.4; ctx.stroke();
+    ctx.strokeStyle = "#fffbe0"; ctx.lineWidth = b.big ? 2.6 : 1.4; ctx.stroke();
     ctx.restore();
   });
-  /* thrown shurikens */
+  /* thrown shurikens (with a spinning trail) */
   shurikens.forEach(function(sh){
+    if(sh.trail && sh.trail.length > 1){
+      ctx.save();
+      ctx.strokeStyle = "rgba(190,215,255,.55)"; ctx.lineWidth = 5; ctx.lineCap = "round";
+      ctx.shadowColor = "rgba(190,215,255,.9)"; ctx.shadowBlur = 8;
+      ctx.beginPath();
+      sh.trail.forEach(function(tp, ti){ if(ti === 0) ctx.moveTo(tp[0], tp[1]); else ctx.lineTo(tp[0], tp[1]); });
+      ctx.lineTo(sh.x, sh.y); ctx.stroke();
+      ctx.restore();
+    }
     ctx.save();
     ctx.translate(sh.x, sh.y); ctx.rotate(sh.rot);
     ctx.fillStyle = "#d7e3f5"; ctx.shadowColor = "rgba(190,215,255,.9)"; ctx.shadowBlur = 10;
@@ -1336,24 +1623,27 @@ function drawFx(now){
   dmgNums = dmgNums.filter(function(d){ return now - d.born < 900; });
   dmgNums.forEach(function(d){
     var p = (now - d.born) / 900;
+    var pop = p < 0.16 ? 1 + Math.sin(p / 0.16 * Math.PI) * 0.55 : 1;
     ctx.save();
     ctx.globalAlpha = 1 - p * p;
-    ctx.font = "800 " + Math.round(25 * figS()) + "px 'Be Vietnam Pro',sans-serif";
+    ctx.translate(d.x, d.y - p * 52);
+    ctx.scale(pop, pop);
+    ctx.font = "800 " + Math.round((d.big ? 36 : 29) * figS()) + "px 'Be Vietnam Pro',sans-serif";
     ctx.textAlign = "center";
-    ctx.lineWidth = 4; ctx.strokeStyle = "rgba(0,0,0,.55)";
-    var y = d.y - p * 46;
-    ctx.strokeText(d.txt, d.x, y);
-    ctx.fillStyle = d.color; ctx.fillText(d.txt, d.x, y);
+    ctx.shadowColor = d.color; ctx.shadowBlur = 14;
+    ctx.lineWidth = 5; ctx.strokeStyle = "rgba(0,0,0,.6)";
+    ctx.strokeText(d.txt, 0, 0);
+    ctx.fillStyle = d.color; ctx.fillText(d.txt, 0, 0);
     ctx.restore();
   });
   /* combo kanji burst */
   if(kanjiFx){
     var age = now - kanjiFx.born;
-    if(age > 800){ kanjiFx = null; }
+    if(age > 1050){ kanjiFx = null; }
     else {
-      var kp = age / 800, scale = kp < 0.18 ? easeOut(kp / 0.18) : 1;
+      var kp = age / 1050, scale = kp < 0.14 ? easeOut(kp / 0.14) : 1;
       ctx.save();
-      ctx.globalAlpha = kp > 0.6 ? 1 - (kp - 0.6) / 0.4 : 1;
+      ctx.globalAlpha = kp > 0.68 ? 1 - (kp - 0.68) / 0.32 : 1;
       ctx.translate(SW / 2, SH * 0.36); ctx.scale(scale, scale);
       ctx.font = "800 " + Math.round((kanjiFx.ch.length > 2 ? 44 : kanjiFx.ch.length > 1 ? 56 : 64) * figS()) + "px 'Noto Sans JP',sans-serif";
       ctx.textAlign = "center"; ctx.textBaseline = "middle";
@@ -1361,6 +1651,162 @@ function drawFx(now){
       ctx.lineWidth = 7; ctx.strokeStyle = "rgba(20,6,10,.85)";
       ctx.strokeText(kanjiFx.ch, 0, 0);
       ctx.fillStyle = "#ff4757"; ctx.fillText(kanjiFx.ch, 0, 0);
+      if(kanjiFx.sub){
+        ctx.font = "700 " + Math.round(17 * figS()) + "px 'Be Vietnam Pro',sans-serif";
+        ctx.shadowBlur = 10;
+        ctx.lineWidth = 4;
+        var subY = Math.round(52 * figS());
+        ctx.strokeText(kanjiFx.sub, 0, subY);
+        ctx.fillStyle = "#ffe9ec"; ctx.fillText(kanjiFx.sub, 0, subY);
+      }
+      ctx.restore();
+    }
+  }
+  /* dust clouds */
+  dust = dust.filter(function(d){ return d.life < d.max; });
+  dust.forEach(function(d){
+    var dp = d.life / d.max;
+    ctx.save();
+    ctx.globalAlpha = 0.34 * (1 - dp);
+    ctx.fillStyle = "#b8a888";
+    ctx.beginPath(); ctx.arc(d.x, d.y, d.r * (0.6 + dp * 1.5), 0, 6.29); ctx.fill();
+    ctx.restore();
+  });
+  /* ground shockwave rings */
+  rings = rings.filter(function(r){ return now - r.born < 520; });
+  rings.forEach(function(r){
+    var rp = Math.max(0, Math.min(1, (now - r.born) / 520)), rr = Math.max(0.1, r.maxR * easeOut(rp));
+    ctx.save();
+    ctx.globalAlpha = 0.75 * (1 - rp);
+    ctx.strokeStyle = "rgba(" + r.color + ",1)";
+    ctx.shadowColor = "rgba(" + r.color + ",.9)"; ctx.shadowBlur = 12;
+    ctx.lineWidth = 5 * (1 - rp) + 1.5;
+    ctx.beginPath(); ctx.ellipse(r.x, r.y, rr, rr * 0.22, 0, 0, 6.29); ctx.stroke();
+    ctx.restore();
+  });
+  /* ground cracks (boxer ultimate) */
+  cracks = cracks.filter(function(c){ return now - c.born < 1400; });
+  cracks.forEach(function(c){
+    ctx.save();
+    ctx.globalAlpha = Math.min(1, 1.6 - (now - c.born) / 1400);
+    ctx.strokeStyle = "#ffd9a0"; ctx.lineWidth = 2.4; ctx.lineCap = "round";
+    ctx.shadowColor = "rgba(255,170,80,.9)"; ctx.shadowBlur = 8;
+    ctx.beginPath();
+    ctx.moveTo(c.x, c.y);
+    ctx.lineTo(c.x + c.dir * c.len * 0.4, c.y + 4);
+    ctx.lineTo(c.x + c.dir * c.len * 0.7, c.y - 2);
+    ctx.lineTo(c.x + c.dir * c.len, c.y + 5);
+    ctx.stroke();
+    ctx.restore();
+  });
+  /* impact flashes: star burst */
+  flashes = flashes.filter(function(fl){ return now - fl.born < 300; });
+  flashes.forEach(function(fl){
+    var fp = Math.max(0, Math.min(1, (now - fl.born) / 300));
+    ctx.save();
+    ctx.translate(fl.x, fl.y); ctx.rotate(fl.rot + fp * 0.7);
+    ctx.globalAlpha = 0.9 * (1 - fp);
+    var gr = ctx.createRadialGradient(0, 0, 2, 0, 0, fl.r * (0.5 + fp));
+    gr.addColorStop(0, "rgba(255,255,255,.95)");
+    gr.addColorStop(0.35, "rgba(" + fl.color + ",.75)");
+    gr.addColorStop(1, "rgba(" + fl.color + ",0)");
+    ctx.fillStyle = gr;
+    ctx.beginPath(); ctx.arc(0, 0, fl.r * (0.5 + fp), 0, 6.29); ctx.fill();
+    ctx.strokeStyle = "rgba(255,255,255,.9)"; ctx.lineWidth = 3; ctx.lineCap = "round";
+    for(var si = 0; si < fl.spikes; si++){
+      var sa = si / fl.spikes * Math.PI * 2;
+      var sl = fl.r * (0.7 + fp * 0.9) * (si % 2 ? 0.62 : 1);
+      ctx.beginPath();
+      ctx.moveTo(Math.cos(sa) * fl.r * 0.18, Math.sin(sa) * fl.r * 0.18);
+      ctx.lineTo(Math.cos(sa) * sl, Math.sin(sa) * sl);
+      ctx.stroke();
+    }
+    ctx.restore();
+  });
+  /* swordsman ultimate: vertical energy blade */
+  beams = beams.filter(function(bm){ return now - bm.born < 460; });
+  beams.forEach(function(bm){
+    var bp2 = Math.max(0, Math.min(1, (now - bm.born) / 460)), bw = (1 - bp2) * 52 * figS() + 8;
+    ctx.save();
+    ctx.globalAlpha = 0.92 * (1 - bp2 * 0.7);
+    var bg = ctx.createLinearGradient(bm.x - bw, 0, bm.x + bw, 0);
+    bg.addColorStop(0, "rgba(" + bm.color + ",0)");
+    bg.addColorStop(0.5, "rgba(255,255,255,.96)");
+    bg.addColorStop(1, "rgba(" + bm.color + ",0)");
+    ctx.fillStyle = bg;
+    ctx.shadowColor = "rgba(" + bm.color + ",1)"; ctx.shadowBlur = 30;
+    ctx.beginPath();
+    ctx.moveTo(bm.x, -10);
+    ctx.lineTo(bm.x + bw, groundY() * 0.55);
+    ctx.lineTo(bm.x + bw * 0.4, groundY() + 6);
+    ctx.lineTo(bm.x - bw * 0.4, groundY() + 6);
+    ctx.lineTo(bm.x - bw, groundY() * 0.55);
+    ctx.closePath(); ctx.fill();
+    ctx.restore();
+  });
+  /* archer ultimate: arrows raining down, sticking in the ground */
+  arrows.forEach(function(ar){
+    if(ar.delay > 0) return;
+    ctx.save();
+    ctx.translate(ar.x, ar.y);
+    ctx.rotate(Math.atan2(ar.vy, ar.vx || 0.001));
+    ctx.strokeStyle = "#e8eef7"; ctx.lineWidth = 2.6; ctx.lineCap = "round";
+    ctx.shadowColor = "rgba(150,240,180,.9)"; ctx.shadowBlur = 7;
+    ctx.beginPath(); ctx.moveTo(-17, 0); ctx.lineTo(13, 0); ctx.stroke();
+    ctx.fillStyle = "#8fe3a8";
+    ctx.beginPath(); ctx.moveTo(18, 0); ctx.lineTo(9, -4); ctx.lineTo(9, 4); ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = "#1d9e57"; ctx.lineWidth = 2.2;
+    ctx.beginPath(); ctx.moveTo(-17, 0); ctx.lineTo(-22, -5); ctx.moveTo(-17, 0); ctx.lineTo(-22, 5); ctx.stroke();
+    ctx.restore();
+  });
+  /* ninja ultimate: kunai converging on the enemy */
+  kunais.forEach(function(ku){
+    if(ku.t < 0) return;
+    ctx.save();
+    ctx.translate(ku.x, ku.y);
+    ctx.rotate(Math.atan2(ku.ty - ku.y, ku.tx - ku.x) + ku.rot);
+    ctx.strokeStyle = "rgba(205,160,255,.6)"; ctx.lineWidth = 4; ctx.lineCap = "round";
+    ctx.beginPath(); ctx.moveTo(-30, 0); ctx.lineTo(-8, 0); ctx.stroke();
+    ctx.fillStyle = "#e8eef7"; ctx.shadowColor = "rgba(205,160,255,.95)"; ctx.shadowBlur = 10;
+    ctx.beginPath(); ctx.moveTo(17, 0); ctx.lineTo(0, -5); ctx.lineTo(-6, 0); ctx.lineTo(0, 5); ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = "#b06bff"; ctx.lineWidth = 2.2;
+    ctx.beginPath(); ctx.arc(-11, 0, 4, 0, 6.29); ctx.stroke();
+    ctx.restore();
+  });
+  /* electro arcs crawling over a shocked victim */
+  [PF, EF].forEach(function(f){
+    if(f.electroUntil && now < f.electroUntil){
+      ctx.save();
+      ctx.strokeStyle = "#ffe94d"; ctx.lineWidth = 2.2; ctx.lineCap = "round";
+      ctx.shadowColor = "rgba(255,220,60,.95)"; ctx.shadowBlur = 10;
+      for(var ei2 = 0; ei2 < 4; ei2++){
+        var ex0 = f.curX + (Math.random() - 0.5) * 44 * figS();
+        var ey0 = f.chestY + (Math.random() - 0.5) * 70 * figS();
+        ctx.beginPath(); ctx.moveTo(ex0, ey0);
+        ctx.lineTo(ex0 + (Math.random() - 0.5) * 34, ey0 + (Math.random() - 0.5) * 34);
+        ctx.lineTo(ex0 + (Math.random() - 0.5) * 44, ey0 + (Math.random() - 0.5) * 44);
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+  });
+  /* finisher: one slash band across the whole screen */
+  if(bigSlashFx){
+    var bsp = (now - bigSlashFx.born) / 580;
+    if(bsp >= 1) bigSlashFx = null;
+    else {
+      ctx.save();
+      ctx.translate(SW / 2, SH * 0.44); ctx.rotate(-0.32);
+      var bw2 = SW * 1.5, bh = (1 - bsp) * 46 * figS() + 5;
+      var sg = ctx.createLinearGradient(0, -bh, 0, bh);
+      sg.addColorStop(0, "rgba(255,240,210,0)");
+      sg.addColorStop(0.5, "rgba(255,255,255," + (0.96 * (1 - bsp)) + ")");
+      sg.addColorStop(1, "rgba(255,240,210,0)");
+      ctx.fillStyle = sg;
+      ctx.shadowColor = "rgba(255,240,200,1)"; ctx.shadowBlur = 34;
+      ctx.fillRect(-bw2 / 2, -bh, bw2, bh * 2);
+      ctx.fillStyle = "rgba(255,255,255," + (1 - bsp) + ")";
+      ctx.fillRect(-bw2 / 2, -1.6, bw2, 3.2);
       ctx.restore();
     }
   }
@@ -1376,8 +1822,25 @@ function stageLoop(ts){
   if(freezeLeft > 0){ freezeLeft -= dt; } else { animT += dt; }
   /* particles always flow in real time */
   sparks.forEach(function(p){ p.life += dt; p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 320 * dt; });
+  dust.forEach(function(d){ d.life += dt; d.x += d.vx * dt; d.y += d.vy * dt; d.vx *= 0.92; d.vy -= 26 * dt; });
+  arrows = arrows.filter(function(ar){
+    if(ar.delay > 0){ ar.delay -= dt; return true; }
+    if(ar.stuck > 0){ ar.stuck += dt; return ar.stuck < 0.85; }
+    ar.x += ar.vx * dt; ar.y += ar.vy * dt; ar.vy += 260 * dt;
+    if(ar.y >= groundY() - 2){ ar.y = groundY() - 2; ar.stuck = 0.001; }
+    return ar.y < SH + 40;
+  });
+  kunais = kunais.filter(function(ku){
+    ku.t += dt; ku.rot += dt * 26;
+    if(ku.t < 0) return true;
+    var kk = Math.min(1, dt / Math.max(0.001, ku.dur - ku.t + dt));
+    ku.x = lerp(ku.x, ku.tx, kk); ku.y = lerp(ku.y, ku.ty, kk);
+    return ku.t < ku.dur;
+  });
   shurikens = shurikens.filter(function(sh){
     sh.t += dt; sh.rot += dt * 34;
+    if(!sh.trail) sh.trail = [];
+    sh.trail.push([sh.x, sh.y]); if(sh.trail.length > 9) sh.trail.shift();
     var k = Math.min(1, sh.t / sh.dur);
     sh.x = lerp(sh.x, sh.tx, Math.min(1, dt / Math.max(0.001, sh.dur - sh.t + dt)));
     sh.y = lerp(sh.y, sh.ty, Math.min(1, dt / Math.max(0.001, sh.dur - sh.t + dt)));
@@ -1393,42 +1856,77 @@ function stageLoop(ts){
   drawBackground();
   var pi = fighterPose(PF), ei = fighterPose(EF);
   if(pi.finisher){
-    /* finisher: arena darkens around the held windup */
-    ctx.fillStyle = "rgba(2,3,10,.45)";
+    /* finisher: arena darkens hard around the held windup */
+    ctx.fillStyle = "rgba(1,2,8,.62)";
     ctx.fillRect(0, 0, SW, SH);
   }
+  /* afterimages trailing a dashing attacker */
+  [ [PF, pi], [EF, ei] ].forEach(function(pair){
+    var f = pair[0], info = pair[1];
+    if(f.mode === "attack" && info.slashP >= -0.5 && (info.xOff || 0) !== 0){
+      if(now - (f.lastGhostAt || 0) > 42){
+        f.lastGhostAt = now;
+        afterimages.push({ born: now,
+          fighter: { dir: f.dir, color: f.isPlayer ? (f.char || curChar()).clone : "rgba(255,120,110,.85)",
+                     glow: f.glow, char: f.char, isPlayer: f.isPlayer, ghost: true,
+                     baseX: f.baseX, mode: "attack", t0: 0, phase: f.phase, curX: f.curX, chestY: f.chestY },
+          poseInfo: { pose: info.pose, xOff: info.xOff, yOff: info.yOff, rot: info.rot,
+                      flip: info.flip, slashP: -1, strong: info.strong } });
+        if(afterimages.length > 26) afterimages.shift();
+      }
+    }
+  });
+  afterimages = afterimages.filter(function(ai){ return now - ai.born < 300; });
+  afterimages.forEach(function(ai){
+    var ap = (now - ai.born) / 300;
+    ai.poseInfo.alpha = 0.42 * (1 - ap);
+    drawFighter(ai.fighter, ai.poseInfo);
+  });
   drawFighter(PF, pi);
   if(PF.mode === "attack" && PF.move === "clone"){
-    /* shadow clone striking from the enemy's other side */
-    var cp = (animT - PF.t0) / 0.8;
-    if(cp >= 0.10 && cp < 0.85){
-      var cch = PF.char || curChar();
-      var ghost = { dir: -1, color: cch.clone, glow: cch.glow, char: cch,
-                    isPlayer: true, ghost: true, baseX: EF.baseX + 86 * figS(),
-                    mode: "idle", t0: 0, phase: PF.phase + 2 };
-      var gPose = cp < 0.36 ? mixPose(POSE_IDLE, POSE_WINDUP, easeOut(Math.min(1, cp / 0.36)))
-                : cp < 0.52 ? mixPose(POSE_WINDUP, POSE_SLASH, easeInOut((cp - 0.36) / 0.16))
-                : mixPose(POSE_SLASH, POSE_IDLE, (cp - 0.52) / 0.33);
-      drawFighter(ghost, { pose: gPose, xOff: 0, alpha: 0.5,
-        slashP: (cp >= 0.36 && cp < 0.60) ? (cp - 0.36) / 0.16 : -1, strong: true });
+    /* THREE shadow clones striking in sequence: front, behind, from above */
+    var cp = (animT - PF.t0) / (PF.dur || 0.95);
+    var cch = PF.char || curChar();
+    var cloneDefs = [
+      { baseX: EF.baseX - 148 * figS(), dir: 1,  yOff: 0,              off: 0.00 },
+      { baseX: EF.baseX + 92 * figS(),  dir: -1, yOff: 0,              off: 0.13 },
+      { baseX: EF.baseX + 10 * figS(),  dir: -1, yOff: -118 * figS(), off: 0.26 }
+    ];
+    cloneDefs.forEach(function(cd, idx){
+      var lp = cp - cd.off;
+      if(lp < 0.02 || lp > 0.78) return;
+      var ghost = { dir: cd.dir, color: cch.clone, glow: cch.glow, char: cch,
+                    isPlayer: true, ghost: true, baseX: cd.baseX,
+                    mode: "idle", t0: 0, phase: PF.phase + 2 + idx };
+      var gPose = lp < 0.30 ? mixPose(POSE_IDLE, POSE_WINDUP, easeOut(Math.min(1, lp / 0.30)))
+                : lp < 0.48 ? mixPose(POSE_WINDUP, POSE_SLASH, easeInOut((lp - 0.30) / 0.18))
+                : mixPose(POSE_SLASH, POSE_IDLE, Math.min(1, (lp - 0.48) / 0.30));
+      drawFighter(ghost, { pose: gPose, xOff: 0, yOff: cd.yOff,
+        alpha: 0.62 * Math.min(1, lp / 0.08) * (lp > 0.62 ? 1 - (lp - 0.62) / 0.16 : 1),
+        slashP: (lp >= 0.30 && lp < 0.58) ? (lp - 0.30) / 0.18 : -1, strong: true });
+    });
+  }
+  if(PF.mode === "attack" && PF.move === "ult" && pi.ult === "ninja"){
+    /* five shadow clones ringing the enemy during the ultimate */
+    var np = (animT - PF.t0) / (PF.dur || 1.15);
+    if(np >= 0.20 && np < 0.80){
+      var nch = PF.char || curChar();
+      for(var nci = 0; nci < 5; nci++){
+        var na = -2.4 + nci * 0.62;
+        var ngx = EF.baseX + Math.cos(na) * 116 * figS();
+        var ngy = Math.sin(na) * 62 * figS();
+        var ng = { dir: ngx < EF.baseX ? 1 : -1, color: nch.clone, glow: nch.glow, char: nch,
+                   isPlayer: true, ghost: true, baseX: ngx,
+                   mode: "idle", t0: 0, phase: PF.phase + nci };
+        var nPose = np < 0.40 ? mixPose(POSE_IDLE, POSE_WINDUP, easeOut((np - 0.20) / 0.20))
+                              : mixPose(POSE_WINDUP, POSE_SLASH, easeInOut(Math.min(1, (np - 0.40) / 0.22)));
+        drawFighter(ng, { pose: nPose, xOff: 0, yOff: ngy - 84 * figS(),
+          alpha: 0.55 * Math.min(1, (np - 0.20) / 0.08) * (np > 0.66 ? 1 - (np - 0.66) / 0.14 : 1),
+          slashP: (np >= 0.40 && np < 0.66) ? (np - 0.40) / 0.22 : -1, strong: true });
+      }
     }
   }
   drawFighter(EF, ei);
-  if(pi.whirl){
-    /* sword vortex rings around the spinning player */
-    ctx.save();
-    ctx.strokeStyle = "rgba(" + (PF.char || curChar()).trailRgb + ",.75)";
-    ctx.shadowColor = "rgba(" + (PF.char || curChar()).trailRgb + ",.9)"; ctx.shadowBlur = 14;
-    for(var vi = 0; vi < 3; vi++){
-      ctx.lineWidth = (5 - vi) * figS();
-      ctx.beginPath();
-      ctx.ellipse(PF.curX, groundY() + (pi.yOff || 0) - 62 * figS(),
-                  (58 + vi * 17) * figS(), (20 + vi * 7) * figS(),
-                  Math.sin(animT * 22 + vi) * 0.35, animT * 26 + vi * 2.1, animT * 26 + vi * 2.1 + 4.4);
-      ctx.stroke();
-    }
-    ctx.restore();
-  }
   drawFx(now);
   ctx.restore();
 }
@@ -1626,22 +2124,29 @@ function answer(i){
   });
   var answerMs = Date.now() - qShownAt;
   applyAnswer(state, curQ, ok);
+  var koNow = state.hpE <= 0 || state.hpP <= 0;
   if(ok){
     var mv = choosePlayerMove(state.combo, answerMs, state.hpE);
-    sfx(mv === "normal" ? "slash" : mv);
-    setTimeout(function(){ sfx("impact", { big: mv !== "normal" || state.combo >= 3 }); }, mv === "finisher" ? 470 : 320);
-    if(state.combo >= 3) setTimeout(function(){ sfx("combo", { combo: state.combo }); }, 380);
+    sfx(mv === "normal" ? "slash" : mv, { char: curCharId, combo: state.combo });
+    var impactMs = Math.round((IMPACT_P[mv] || 0.4) * (MOVE_DUR[mv] || 0.8) * 1000);
+    setTimeout(function(){ sfx("impact", { big: mv !== "normal" || state.combo >= 3 }); }, impactMs);
+    if(state.combo >= 3) setTimeout(function(){ sfx("combo", { combo: state.combo }); }, impactMs + 60);
     stageAttack(PF, EF, "-" + DMG_CORRECT, "#ff6b6b",
-                state.combo >= 3 || mv !== "normal", moveKanjiFor(mv, state.combo), mv);
+                state.combo >= 3 || mv !== "normal",
+                moveKanjiFor(mv, state.combo, curCharId), mv, moveNameFor(mv, curCharId));
+    if(state.hpE <= 0) setTimeout(function(){ setDeath(EF, PF); }, impactMs + 160);
   } else {
     var emv = chooseEnemyMove(curLevel, enemyMoveCount++);
     sfx(emv === "normal" ? "slash" : emv);
-    setTimeout(function(){ sfx("hurt"); }, emv === "shuriken" ? 340 : 380);
+    var eImpactMs = Math.round((IMPACT_P[emv] || 0.4) * (MOVE_DUR[emv] || 0.8) * 1000);
+    setTimeout(function(){ sfx("hurt"); }, eImpactMs);
     if(state.hpP > 0 && state.hpP < 30 && !rageWarned){ rageWarned = true; setTimeout(function(){ sfx("rage"); }, 650); }
     stageAttack(EF, PF, "-" + DMG_WRONG, "#ffb84d", emv !== "normal", null, emv);
+    if(state.hpP <= 0) setTimeout(function(){ setDeath(PF, EF); }, eImpactMs + 160);
   }
   updateHp(); updateMeta();
-  setTimeout(nextQuestion, 950);
+  /* next question on the old rhythm; a KO only trims the result wait */
+  setTimeout(nextQuestion, koNow ? 800 : 950);
 }
 function onTimeout(){
   if(answering || !curQ) return;
@@ -1652,10 +2157,12 @@ function endMatch(out){
   var elapsed = fmtClock(Date.now() - matchStart);
   var ko = state.hpP <= 0 || state.hpE <= 0;
   if(ko){
-    /* Loser falls, winner sheathes — watch it for a beat, then results. */
-    setDeath(state.hpP <= 0 ? PF : EF, state.hpP <= 0 ? EF : PF);
+    /* Loser already falling from the killing blow; winner sheathes. */
+    var loser = state.hpP <= 0 ? PF : EF, winner = state.hpP <= 0 ? EF : PF;
+    if(loser.mode !== "fallen") setDeath(loser, winner);
+    else if(winner.mode !== "win"){ winner.mode = "win"; winner.t0 = animT; }
     sfx(out);
-    setTimeout(function(){ fillResult(out, elapsed); showScreen("result"); stopStage(); }, 1050);
+    setTimeout(function(){ fillResult(out, elapsed); showScreen("result"); stopStage(); }, 700);
     return;
   }
   sfx(out);
@@ -1752,7 +2259,7 @@ loadData().then(function(){
   el.loadMsg.textContent = "Không tải được dữ liệu từ vựng. Kiểm tra mạng rồi tải lại trang nhé.";
 });
 if(typeof module !== "undefined" && module.exports){
-  module.exports = { meaningsOverlap: meaningsOverlap, buildQuestion: buildQuestion, newMatch: newMatch, applyAnswer: applyAnswer, matchOutcome: matchOutcome, premiumIsActive: premiumIsActive, levelLocked: levelLocked, poolFor: poolFor, audioSettings: audioSettings, sfx: sfx, homeTarget: homeTarget, isMobileDevice: isMobileDevice, QTYPE_LABEL: QTYPE_LABEL, choosePlayerMove: choosePlayerMove, chooseEnemyMove: chooseEnemyMove, moveKanjiFor: moveKanjiFor, CHARACTERS: CHARACTERS, curChar: curChar, applyCharacter: applyCharacter };
+  module.exports = { meaningsOverlap: meaningsOverlap, buildQuestion: buildQuestion, newMatch: newMatch, applyAnswer: applyAnswer, matchOutcome: matchOutcome, premiumIsActive: premiumIsActive, levelLocked: levelLocked, poolFor: poolFor, audioSettings: audioSettings, sfx: sfx, homeTarget: homeTarget, isMobileDevice: isMobileDevice, QTYPE_LABEL: QTYPE_LABEL, choosePlayerMove: choosePlayerMove, chooseEnemyMove: chooseEnemyMove, moveKanjiFor: moveKanjiFor, moveNameFor: moveNameFor, ultInfoFor: ultInfoFor, CHARACTERS: CHARACTERS, curChar: curChar, applyCharacter: applyCharacter };
 }
 </script>
 </body>
