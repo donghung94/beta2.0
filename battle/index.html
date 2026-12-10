@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Đấu từ vựng — SoraKanji</title>
-<!-- SORA_BATTLE_V5 -->
+<!-- SORA_BATTLE_V6 -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&family=Noto+Sans+JP:wght@500;700&display=swap" rel="stylesheet">
 <style>
@@ -120,6 +120,75 @@
     .avatar{ width:36px; height:36px; } .avatar svg{ width:31px; height:31px; }
     .hudname{ font-size:12px; } .clock{ min-width:46px; font-size:14.5px; }
   }
+
+  /* ===== V6: mobile full-screen layout =====
+     Phone (narrow / coarse pointer): the game fills the whole viewport like
+     a real game — fixed 100dvh shell, no page scroll, no overscroll bounce,
+     safe-area padding for notch/home bar. The arena flexes to fill the
+     leftover height so tall phones (844-932px) have no dead band.
+     Desktop layout is untouched. */
+  #btnExit{ display:none; }
+  #app:fullscreen{ max-width:none; width:100%; height:100%; background:var(--paper); }
+  #app:-webkit-full-screen{ max-width:none; width:100%; height:100%; background:var(--paper); }
+  @media (max-width:640px){
+    html,body{ height:100dvh; overflow:hidden; overscroll-behavior:none; }
+    body{ position:fixed; inset:0; width:100%; touch-action:manipulation; }
+    #app{ max-width:none; width:100%; height:100vh; height:100dvh; min-height:0;
+      padding:calc(6px + env(safe-area-inset-top)) calc(10px + env(safe-area-inset-right))
+              calc(8px + env(safe-area-inset-bottom)) calc(10px + env(safe-area-inset-left)); }
+    header{ flex:0 0 auto; gap:6px; }
+    header .home{ padding:7px 8px; }
+    h1{ font-size:15.5px; white-space:nowrap; }
+    .topright{ gap:6px; }
+    .topright .hbtn{ padding:7px 8px; }
+    #btnLevel{ display:none; } /* X button takes over the leave-match role on mobile */
+    body.in-game #btnExit{ display:inline-flex; align-items:center; justify-content:center;
+      width:38px; height:38px; padding:0; border-radius:12px; font-size:17px; font-weight:800;
+      color:#fff; background:var(--verm); border-color:var(--verm); }
+    /* select screen: fills the shell, scrolls internally only if too short */
+    #levelScreen{ flex:1 1 auto; min-height:0; margin-top:8px; overflow-y:auto;
+      overscroll-behavior:contain; -webkit-overflow-scrolling:touch;
+      display:flex; flex-direction:column; justify-content:center; padding-bottom:4px; }
+    .chargrid{ width:100%; gap:8px; margin-bottom:12px; }
+    .charbtn svg{ width:46px; height:51px; }
+    #levelScreen p.sub{ margin:4px 0 12px; }
+    .lvgrid{ width:100%; grid-template-columns:repeat(5,1fr); gap:8px; }
+    .lvbtn{ padding:16px 2px 11px; font-size:21px; border-radius:15px; }
+    .lvbtn small{ font-size:10px; }
+    /* match screen: HUD + arena (flex) + question panel fill the height */
+    #gameScreen{ min-height:0; }
+    .hud{ flex:0 0 auto; margin-top:6px; }
+    .arena{ flex:1 1 auto; min-height:0; max-height:none; margin-top:6px; border-radius:16px; }
+    .qpanel{ flex:0 0 auto; margin-top:8px; padding:10px 12px 12px; border-radius:16px; }
+    .timerbar{ margin:7px 0 2px; }
+    .qtype{ margin-top:5px; }
+    .qword{ font-size:28px; padding:5px 4px 9px; }
+    .opts{ gap:8px; }
+    .opt{ min-height:50px; padding:11px 7px; }
+    /* result screen: missed-words list scrolls internally */
+    #resultScreen{ flex:1 1 auto; min-height:0; margin-top:10px; overflow-y:auto;
+      overscroll-behavior:contain; -webkit-overflow-scrolling:touch; }
+    #resultScreen.on{ display:block; }
+  }
+  /* Real fullscreen (Android Chrome / iPad): same fill-the-screen rules
+     even if the fullscreen viewport is wider than 640px. */
+  #app:fullscreen #gameScreen{ min-height:0; }
+  #app:fullscreen .arena{ flex:1 1 auto; min-height:0; max-height:none; }
+  #app:fullscreen #levelScreen{ flex:1 1 auto; min-height:0; overflow-y:auto; overscroll-behavior:contain; }
+  #app:fullscreen body.in-game #btnExit{ display:inline-flex; }
+  @media (max-width:640px) and (min-height:760px){
+    .selh{ font-size:16px; margin-bottom:12px; }
+    .charbtn{ padding:14px 4px 12px; border-radius:18px; }
+    .charbtn svg{ width:64px; height:72px; }
+    .charbtn .cn{ font-size:15px; margin-top:6px; }
+    #levelScreen p.sub{ font-size:15px; margin:8px 0 16px; }
+    .lvbtn{ padding:24px 2px 16px; font-size:25px; }
+    .lvbtn small{ font-size:11px; margin-top:7px; }
+    #loadMsg{ font-size:14.5px; margin-top:18px; }
+  }
+  body.fs #btnExit{ display:inline-flex; align-items:center; justify-content:center;
+    width:38px; height:38px; padding:0; font-size:17px; font-weight:800;
+    color:#fff; background:var(--verm); border-color:var(--verm); }
 </style>
 </head>
 <body>
@@ -136,6 +205,7 @@
         <div class="sndrow"><label><span>⚔️ Hiệu ứng chiêu thức</span><span id="sfxVolVal"></span></label><input type="range" id="sfxVol" min="0" max="100" step="1"></div>
         <div class="sndtog"><button type="button" id="bgmToggle">Nhạc: Bật</button><button type="button" id="sfxToggle">Hiệu ứng: Bật</button></div>
       </div></span>
+      <button class="hbtn" id="btnExit" type="button" aria-label="Thoát trận, về màn chọn">✕</button>
     </div>
   </header>
 
@@ -1367,7 +1437,7 @@ function stageLoop(ts){
 var LEVELS = ["N5", "N4", "N3", "N2", "N1"];
 var LV_COUNT = { N5: "1.209 từ", N4: "1.346 từ", N3: "881 từ", N2: "2.284 từ", N1: "4.813 từ" };
 var el = {};
-["lvGrid","loadMsg","levelScreen","gameScreen","resultScreen","qNow","qRight","qType","qWord","opts","timerFill","hpP","hpE","hpPv","hpEv","clock","hudTop","hudNameP","hudNameE","comboTag","arena","stage","rTitle","rSub","missedBox","btnAgain","btnChange","btnLevel","btnSound","charGrid","hudAvatarP"].forEach(function(id){ el[id] = document.getElementById(id); });
+["lvGrid","loadMsg","levelScreen","gameScreen","resultScreen","qNow","qRight","qType","qWord","opts","timerFill","hpP","hpE","hpPv","hpEv","clock","hudTop","hudNameP","hudNameE","comboTag","arena","stage","rTitle","rSub","missedBox","btnAgain","btnChange","btnLevel","btnSound","charGrid","hudAvatarP","btnExit"].forEach(function(id){ el[id] = document.getElementById(id); });
 var curLevel = null, pool = [], state = null, curQ = null, usedIdx = {}, answering = false;
 var ENEMY_NAMES = { N5: "Tiểu Quỷ", N4: "Tengu", N3: "Quỷ Đỏ", N2: "Hắc Tướng", N1: "Ma Vương" };
 var playerName = "Bạn";
@@ -1385,7 +1455,9 @@ function renderLevels(){
 }
 function showScreen(name){
   setBgmState(name === "game" ? "battle" : "menu");
-  el.levelScreen.style.display = name === "level" ? "block" : "none";
+  if(document.body && document.body.classList)
+    document.body.classList.toggle("in-game", name === "game");
+  el.levelScreen.style.display = name === "level" ? "" : "none"; /* "" lets CSS decide: block on desktop, flex column on mobile */
   el.gameScreen.classList.toggle("on", name === "game");
   el.resultScreen.classList.toggle("on", name === "result");
 }
@@ -1409,14 +1481,71 @@ function startMatch(lv){
   }
   beginMatch(lv);
 }
+
+/* ================= V6: mobile full-screen =================
+   Entering a match on a touch device requests real fullscreen on #app
+   (Android Chrome / iPad: browser chrome disappears). iPhone Safari does
+   not allow element fullscreen — there the fixed 100dvh layout already
+   fills the viewport, and no promise beyond that is made.
+   Leaving via the X button exits fullscreen and returns to level select;
+   leaving via the system gesture (fullscreenchange) just restores the
+   normal layout — the match keeps running, nothing gets stuck. */
+function isTouchDevice(){
+  try{ return !!(window.matchMedia && window.matchMedia("(pointer:coarse)").matches); }
+  catch(_){ return false; }
+}
+function fsElement(){
+  return document.fullscreenElement || document.webkitFullscreenElement || null;
+}
+function enterFullscreen(){
+  if(!isTouchDevice() || fsElement()) return;
+  var app = document.getElementById("app");
+  if(!app) return;
+  try{
+    var req = app.requestFullscreen || app.webkitRequestFullscreen;
+    if(!req) return; /* iPhone Safari: 100dvh layout is the fullscreen */
+    var r = req.call(app, { navigationUI: "hide" });
+    if(r && r.catch) r.catch(function(){});
+  }catch(_){}
+}
+function exitFullscreen(){
+  try{
+    if(!fsElement()) return;
+    var ex = document.exitFullscreen || document.webkitExitFullscreen;
+    if(!ex) return;
+    var r = ex.call(document);
+    if(r && r.catch) r.catch(function(){});
+  }catch(_){}
+}
+function onFsChange(){
+  var on = !!fsElement();
+  if(document.body && document.body.classList)
+    document.body.classList.toggle("fs", on);
+  /* viewport size changed: re-fit the canvas to its new box */
+  setTimeout(function(){ if(stageRAF) resizeStage(); }, 60);
+  setTimeout(function(){ if(stageRAF) resizeStage(); }, 300);
+}
+if(document.addEventListener){
+  document.addEventListener("fullscreenchange", onFsChange);
+  document.addEventListener("webkitfullscreenchange", onFsChange);
+}
+if(window.addEventListener && window.visualViewport && window.visualViewport.addEventListener)
+  window.visualViewport.addEventListener("resize", function(){ if(stageRAF) resizeStage(); });
+function leaveMatch(){
+  sfx("click"); stopQTimer(); stopClock(); stopStage();
+  exitFullscreen(); renderLevels(); showScreen("level");
+}
+
 function beginMatch(lv){
   curLevel = lv;
   pool = poolFor(lv);
   state = newMatch(); rageWarned = false;
   usedIdx = {};
+  enterFullscreen();
   showScreen("game");
   resetStageFighters();
   startStage();
+  setTimeout(function(){ if(stageRAF) resizeStage(); }, 350);
   updateHudIdentity();
   el.hudNameE.textContent = (ENEMY_NAMES[lv] || lv) + " · " + lv;
   updateHp(true); updateMeta();
@@ -1557,8 +1686,9 @@ document.addEventListener("keydown", function(ev){
   if(n >= 1 && n <= 4) answer(n - 1);
 });
 el.btnAgain.addEventListener("click", function(){ sfx("click"); startMatch(curLevel); });
-el.btnChange.addEventListener("click", function(){ sfx("click"); stopQTimer(); stopClock(); stopStage(); renderLevels(); showScreen("level"); });
-el.btnLevel.addEventListener("click", function(){ sfx("click"); stopQTimer(); stopClock(); stopStage(); renderLevels(); showScreen("level"); });
+el.btnChange.addEventListener("click", leaveMatch);
+el.btnLevel.addEventListener("click", leaveMatch);
+if(el.btnExit) el.btnExit.addEventListener("click", leaveMatch);
 /* ---- Sound settings panel ---- */
 (function initSoundPanel(){
   var panel = document.getElementById("soundPanel");
