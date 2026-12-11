@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Đấu từ vựng — SoraKanji</title>
-<!-- SORA_BATTLE_V13 -->
+<!-- SORA_BATTLE_V14 -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&family=Noto+Sans+JP:wght@500;700&display=swap" rel="stylesheet">
 <style>
@@ -220,7 +220,8 @@
   .sceneBg svg{ width:100%; height:100%; display:block; }
   .sceneBg::after{ content:""; position:absolute; inset:0;
     background:linear-gradient(180deg, rgba(4,6,14,.30), rgba(4,6,14,.08) 34%, rgba(4,6,14,.55) 82%, rgba(3,5,11,.92)); }
-  header, #levelScreen, #modeScreen, #gameScreen, #resultScreen{ position:relative; z-index:2; }
+  #levelScreen, #modeScreen, #gameScreen, #resultScreen{ position:relative; z-index:2; }
+  header{ position:relative; z-index:40; } /* above screens so the sound panel dropdown receives touches */
   header .hbtn{ background:rgba(10,16,38,.72); border-color:rgba(120,140,220,.45); color:#eef1ff;
     backdrop-filter:blur(4px); -webkit-backdrop-filter:blur(4px); padding:7px 10px; }
   h1{ color:#fff; text-shadow:0 2px 10px rgba(0,0,0,.85), 0 0 18px rgba(80,110,255,.35); }
@@ -720,7 +721,17 @@ function ensureAudio(){
     /* iOS may park the context in "interrupted" (call/Siri) as well as
        "suspended" — resume from any non-running state, synchronously
        inside the gesture handler that called ensureAudio(). */
-    if(actx.state !== "running"){ try{ actx.resume(); }catch(_){} }
+    if(actx.state !== "running"){
+      try{
+        var rp = actx.resume();
+        if(rp && rp.then) rp.then(function(){
+          applyAudioGains(0.1);
+          if(typeof decodeGroupSounds === "function") decodeGroupSounds();
+          startBgm();
+        }).catch(function(){});
+      }catch(_){}
+    }
+    if(typeof decodeGroupSounds === "function") decodeGroupSounds();
     startBgm();
     return true;
   }catch(_){ return false; }
@@ -732,9 +743,11 @@ function applyAudioGains(fadeSec){
   var bgmTarget = (audioSettings.bgmOn && !bgmPausedByVis) ? audioSettings.bgmVol * (bgmState === "battle" ? 0.72 : 0.60) * bgmDuck : 0;
   [ [sfxGain, sfxTarget], [bgmGain, bgmTarget] ].forEach(function(pair){
     if(!pair[0]) return;
-    pair[0].gain.cancelScheduledValues(t);
-    pair[0].gain.setValueAtTime(pair[0].gain.value, t);
-    pair[0].gain.linearRampToValueAtTime(pair[1], t + (fadeSec == null ? 0.25 : fadeSec));
+    /* Direct assignment: scheduled automation on these master gains was
+       observed to be ignored (slider moved, gain stayed), which made the
+       sound settings appear dead. Instant set always takes effect. */
+    try{ pair[0].gain.cancelScheduledValues(t); }catch(_){}
+    pair[0].gain.value = pair[1];
   });
   updateSoundButton();
 }
@@ -789,8 +802,8 @@ function decodeGroupSounds(){
     try{
       actx.decodeAudioData(b64ToBuffer(window.BATTLE_SOUNDS[key].b64), function(buf){
         soundBuffers[key] = buf; audioLog.push("snd-ready:" + key);
-      }, function(){ audioLog.push("snd-fail:" + key); });
-    }catch(_){ audioLog.push("snd-fail:" + key); }
+      }, function(){ delete soundLoading[key]; audioLog.push("snd-fail:" + key); });
+    }catch(_){ delete soundLoading[key]; audioLog.push("snd-fail:" + key); }
   });
 }
 function preloadSounds(groups){
@@ -798,9 +811,16 @@ function preloadSounds(groups){
     if(soundGroupsLoaded[g]) { decodeGroupSounds(); return; }
     soundGroupsLoaded[g] = true;
     var sc = document.createElement("script");
-    sc.src = "sounds/" + g + ".js";
+    sc.src = "/battle/sounds/" + g + ".js";
     sc.onload = function(){ audioLog.push("snd-group:" + g); decodeGroupSounds(); };
-    sc.onerror = function(){ audioLog.push("snd-group-fail:" + g); };
+    sc.onerror = function(){
+      audioLog.push("snd-group-fail:" + g);
+      var sc2 = document.createElement("script");
+      sc2.src = "sounds/" + g + ".js";
+      sc2.onload = function(){ audioLog.push("snd-group:" + g); decodeGroupSounds(); };
+      sc2.onerror = function(){ delete soundGroupsLoaded[g]; audioLog.push("snd-group-fail2:" + g); };
+      document.head.appendChild(sc2);
+    };
     document.head.appendChild(sc);
   });
 }
@@ -995,6 +1015,7 @@ function shakuhachi(freq, t, vol, dur){
 }
 function bgmSchedule(){
   if(!actx) return;
+  if(bgmNextAt < actx.currentTime - 0.12) bgmNextAt = actx.currentTime + 0.06;
   var targetDur = bgmState === "battle" ? 0.265 : 0.42;
   while(bgmNextAt < actx.currentTime + 0.35){
     bgmStepDur += (targetDur - bgmStepDur) * 0.08; /* smooth tempo crossfade */
@@ -1240,6 +1261,7 @@ function renderChars(){
     b.addEventListener("click", function(){
       if(selectBusy) return;
       applyCharacter(ch.id, true, true);
+      ensureAudio(); preloadSounds(["common", ch.id]);
       grid.querySelectorAll(".charbtn").forEach(function(x){ x.classList.toggle("sel", x === b); });
       flashPick(b, el.charStep, function(){ showSelectStep("level"); });
     });
