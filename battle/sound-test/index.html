@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Đấu từ vựng — Thử tiếng chiêu</title>
+<style>
+*{box-sizing:border-box} body{margin:0;background:#070b1d;color:#eef2ff;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;padding:12px}
+h1{font-size:20px;margin:4px 0} .sub{color:#9fb0d8;font-size:13px;margin-bottom:10px}
+#stage{width:100%;max-width:760px;height:240px;display:block;margin:0 auto;background:linear-gradient(#060a1c,#131c3d 70%,#0a0f22);border-radius:14px;border:1px solid #26325e}
+#now{text-align:center;min-height:26px;font-size:18px;font-weight:700;margin:8px 0;color:#ffc21f}
+h2{font-size:16px;margin:18px 0 8px} .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px;max-width:1100px;margin:0 auto}
+.card{background:#101736;border:1px solid #26325e;border-radius:12px;padding:10px}
+button.mv{width:100%;padding:12px;border-radius:10px;border:1px solid #3a4a8a;background:#1a2450;color:#fff;font-size:16px;font-weight:700;cursor:pointer;text-align:left}
+button.mv:active,button.mv.playing{background:#8a6d1d;border-color:#ffc21f}
+.kanji{font-size:20px} .files{font-size:11.5px;color:#9fb0d8;margin-top:7px;line-height:1.5;word-break:break-all}
+table{width:100%;max-width:1100px;margin:14px auto;border-collapse:collapse;font-size:11.5px}
+td,th{border:1px solid #26325e;padding:5px 7px;text-align:left;word-break:break-all} th{background:#101736}
+a{color:#ffc21f}
+</style></head><body>
+<h1>⚔️ Thử tiếng chiêu — Đấu từ vựng</h1>
+<div class="sub">Bấm một chiêu: người que diễn động tác kèm tiếng thu âm thật CC0 (ra đòn + trúng đòn đúng nhịp).
+<a href="../">← Về game</a></div>
+<canvas id="stage" width="760" height="240"></canvas>
+<div id="now">Chọn một chiêu bên dưới</div>
+<h2 style="color:#ffffff">Kiếm Sĩ</h2><div class="grid"><div class="card"><button class="mv" data-move="swordsman1" data-char="swordsman" data-tier="1">
+<span class="kanji">斬</span> Chém <small>bậc 1</small></button>
+<div class="files">Ra đòn: swish-9.wav<br>Trúng đòn: sword_clash.5.ogg</div></div><div class="card"><button class="mv" data-move="swordsman2" data-char="swordsman" data-tier="2">
+<span class="kanji">疾風斬</span> Chém Gió <small>bậc 2</small></button>
+<div class="files">Ra đòn: swish-9.wav, swish-7.wav<br>Trúng đòn: sword_clash.5.ogg</div></div><div class="card"><button class="mv" data-move="swordsman3" data-char="swordsman" data-tier="3">
+<span class="kanji">分身斬</span> Phân Thân Trảm <small>bậc 3</small></button>
+<div class="files">Ra đòn: plop_01.ogg, swish-9.wav, swish-7.wav<br>Trúng đòn: sword_clash.5.ogg</div></div><div class="card"><button class="mv" data-move="swordsman4" data-char="swordsman" data-tier="4">
+<span class="kanji">一刀両断</span> Nhất Đao Lưỡng Đoạn <small>bậc 4</small></button>
+<div class="files">Ra đòn: cloth2.ogg, sword.6.ogg<br>Trúng đòn: sword_clash.6.ogg, lowFrequency_explosion_001.ogg</div></div></div><h2 style="color:#b18cff">Ninja</h2><div class="grid"><div class="card"><button class="mv" data-move="ninja1" data-char="ninja" data-tier="1">
+<span class="kanji">手裏剣</span> Phi Tiêu <small>bậc 1</small></button>
+<div class="files">Ra đòn: swish-11.wav<br>Trúng đòn: impactMetal_light_001.ogg</div></div><div class="card"><button class="mv" data-move="ninja2" data-char="ninja" data-tier="2">
+<span class="kanji">影縫い</span> Ảnh Phược <small>bậc 2</small></button>
+<div class="files">Ra đòn: clothBelt.ogg, swish-11.wav<br>Trúng đòn: impactWood_heavy_000.ogg</div></div><div class="card"><button class="mv" data-move="ninja3" data-char="ninja" data-tier="3">
+<span class="kanji">影分身</span> Ảnh Phân Thân <small>bậc 3</small></button>
+<div class="files">Ra đòn: plop_01.ogg, swish-11.wav<br>Trúng đòn: impactMetal_light_001.ogg</div></div><div class="card"><button class="mv" data-move="ninja4" data-char="ninja" data-tier="4">
+<span class="kanji">火遁</span> Hỏa Độn <small>bậc 4</small></button>
+<div class="files">Ra đòn: cloth2.ogg, spell_fire_07.ogg<br>Trúng đòn: explosion.ogg, explosionCrunch_000.ogg</div></div></div><h2 style="color:#6db3ff">Samurai</h2><div class="grid"><div class="card"><button class="mv" data-move="samurai1" data-char="samurai" data-tier="1">
+<span class="kanji">袈裟斬り</span> Kesa Trảm <small>bậc 1</small></button>
+<div class="files">Ra đòn: drawKnife1.ogg, knifeSlice.ogg<br>Trúng đòn: chop.ogg, sword_clash.5.ogg</div></div><div class="card"><button class="mv" data-move="samurai2" data-char="samurai" data-tier="2">
+<span class="kanji">燕返し</span> Yến Phản <small>bậc 2</small></button>
+<div class="files">Ra đòn: knifeSlice.ogg, knifeSlice2.ogg<br>Trúng đòn: sword_clash.5.ogg</div></div><div class="card"><button class="mv" data-move="samurai3" data-char="samurai" data-tier="3">
+<span class="kanji">居合</span> Cư Hợp <small>bậc 3</small></button>
+<div class="files">Ra đòn: drawKnife1.ogg, knifeSlice2.ogg<br>Trúng đòn: sword_clash.6.ogg</div></div><div class="card"><button class="mv" data-move="samurai4" data-char="samurai" data-tier="4">
+<span class="kanji">桜吹雪</span> Anh Hoa Bạo <small>bậc 4</small></button>
+<div class="files">Ra đòn: cloth1.ogg, knifeSlice.ogg, knifeSlice2.ogg<br>Trúng đòn: sword_clash.6.ogg, cloth1.ogg</div></div></div><h2 style="color:#ff9ff3">Pháp Sư</h2><div class="grid"><div class="card"><button class="mv" data-move="mage1" data-char="mage" data-tier="1">
+<span class="kanji">火球</span> Hỏa Cầu <small>bậc 1</small></button>
+<div class="files">Ra đòn: spell_fire_07.ogg, spell_fire_06.ogg<br>Trúng đòn: explosionCrunch_001.ogg</div></div><div class="card"><button class="mv" data-move="mage2" data-char="mage" data-tier="2">
+<span class="kanji">氷槍</span> Băng Thương <small>bậc 2</small></button>
+<div class="files">Ra đòn: impactGlass_light_000.ogg, swish-11.wav<br>Trúng đòn: LedasLuzta2.ogg</div></div><div class="card"><button class="mv" data-move="mage3" data-char="mage" data-tier="3">
+<span class="kanji">雷撃</span> Lôi Kích <small>bậc 3</small></button>
+<div class="files">Ra đòn: forceField_000.ogg<br>Trúng đòn: oga-rain-thunder.ogg</div></div><div class="card"><button class="mv" data-move="mage4" data-char="mage" data-tier="4">
+<span class="kanji">隕石</span> Vẫn Thạch <small>bậc 4</small></button>
+<div class="files">Ra đòn: thrusterFire_000.ogg<br>Trúng đòn: cannon_03.ogg, lowFrequency_explosion_001.ogg</div></div></div><h2 style="color:#7dff9a">Cung Thủ</h2><div class="grid"><div class="card"><button class="mv" data-move="archer1" data-char="archer" data-tier="1">
+<span class="kanji">射</span> Bắn <small>bậc 1</small></button>
+<div class="files">Ra đòn: creak3.ogg, spring_03.ogg, swish-5.wav<br>Trúng đòn: impactWood_medium_000.ogg</div></div><div class="card"><button class="mv" data-move="archer2" data-char="archer" data-tier="2">
+<span class="kanji">三連矢</span> Tam Liên Tiễn <small>bậc 2</small></button>
+<div class="files">Ra đòn: creak3.ogg, spring_03.ogg, impactWood_medium_000.ogg<br>Trúng đòn: impactWood_medium_000.ogg</div></div><div class="card"><button class="mv" data-move="archer3" data-char="archer" data-tier="3">
+<span class="kanji">矢の雨</span> Mưa Tên <small>bậc 3</small></button>
+<div class="files">Ra đòn: creak3.ogg, spring_03.ogg, swish-5.wav, impactWood_medium_000.ogg<br>Trúng đòn: impactWood_medium_000.ogg</div></div><div class="card"><button class="mv" data-move="archer4" data-char="archer" data-tier="4">
+<span class="kanji">破魔矢</span> Phá Ma Tiễn <small>bậc 4</small></button>
+<div class="files">Ra đòn: creak3.ogg, forceField_000.ogg, spring_03.ogg, swish-5.wav<br>Trúng đòn: impactWood_medium_000.ogg, explosionCrunch_000.ogg</div></div></div><h2 style="color:#ffb03c">Võ Sĩ</h2><div class="grid"><div class="card"><button class="mv" data-move="boxer1" data-char="boxer" data-tier="1">
+<span class="kanji">正拳</span> Trực Quyền <small>bậc 1</small></button>
+<div class="files">Ra đòn: swish-3.wav<br>Trúng đòn: impactPunch_medium_002.ogg</div></div><div class="card"><button class="mv" data-move="boxer2" data-char="boxer" data-tier="2">
+<span class="kanji">回し蹴り</span> Hồi Toàn Cước <small>bậc 2</small></button>
+<div class="files">Ra đòn: swish-3.wav<br>Trúng đòn: impactPunch_heavy_000.ogg</div></div><div class="card"><button class="mv" data-move="boxer3" data-char="boxer" data-tier="3">
+<span class="kanji">百裂拳</span> Bách Liệt Quyền <small>bậc 3</small></button>
+<div class="files">Ra đòn: swish-3.wav, impactPunch_medium_002.ogg<br>Trúng đòn: impactPunch_medium_002.ogg</div></div><div class="card"><button class="mv" data-move="boxer4" data-char="boxer" data-tier="4">
+<span class="kanji">昇龍拳</span> Thăng Long Quyền <small>bậc 4</small></button>
+<div class="files">Ra đòn: cloth2.ogg, spell_02.ogg, swish-3.wav<br>Trúng đòn: impactPunch_heavy_000.ogg, explosionCrunch_000.ogg</div></div></div>
+<h2>Nguồn &amp; giấy phép (toàn bộ CC0)</h2>
+<table><tr><th>File gốc</th><th>Khóa tiếng</th><th>Nguồn</th><th>Giấy phép</th></tr><tr><td>swish-5.wav</td><td>arrowRain</td><td>OpenGameArt Swishes Sound Pack — artisticdude (opengameart.org/content/swishes-sound-pack)</td><td>CC0</td></tr><tr><td>impactWood_medium_000.ogg</td><td>arrowStick</td><td>Kenney Impact Sounds (kenney.nl/assets/impact-sounds)</td><td>CC0</td></tr><tr><td>explosionCrunch_000.ogg</td><td>boom</td><td>Kenney Sci-fi Sounds (kenney.nl/assets/sci-fi-sounds)</td><td>CC0</td></tr><tr><td>lowFrequency_explosion_001.ogg</td><td>boomBig</td><td>Kenney Sci-fi Sounds (kenney.nl/assets/sci-fi-sounds)</td><td>CC0</td></tr><tr><td>creak3.ogg</td><td>bowDraw</td><td>Kenney RPG Audio (kenney.nl/assets/rpg-audio)</td><td>CC0</td></tr><tr><td>spring_03.ogg</td><td>bowRelease</td><td>OpenGameArt 100 CC0 SFX — rubberduck (opengameart.org/content/100-cc0-sfx)</td><td>CC0</td></tr><tr><td>chop.ogg</td><td>chop</td><td>Kenney RPG Audio (kenney.nl/assets/rpg-audio)</td><td>CC0</td></tr><tr><td>cloth2.ogg</td><td>cloth</td><td>Kenney RPG Audio (kenney.nl/assets/rpg-audio)</td><td>CC0</td></tr><tr><td>spell_02.ogg</td><td>dragon</td><td>OpenGameArt 80 CC0 RPG SFX — rubberduck (opengameart.org/content/80-cc0-rpg-sfx)</td><td>CC0</td></tr><tr><td>drawKnife1.ogg</td><td>draw</td><td>Kenney RPG Audio (kenney.nl/assets/rpg-audio)</td><td>CC0</td></tr><tr><td>forceField_000.ogg</td><td>elec</td><td>Kenney Sci-fi Sounds (kenney.nl/assets/sci-fi-sounds)</td><td>CC0</td></tr><tr><td>explosion.ogg</td><td>fireBoom</td><td>OpenGameArt 100 CC0 SFX — rubberduck (opengameart.org/content/100-cc0-sfx)</td><td>CC0</td></tr><tr><td>spell_fire_07.ogg</td><td>fireCast</td><td>OpenGameArt 80 CC0 RPG SFX — rubberduck (opengameart.org/content/80-cc0-rpg-sfx)</td><td>CC0</td></tr><tr><td>explosionCrunch_001.ogg</td><td>fireHit</td><td>Kenney Sci-fi Sounds (kenney.nl/assets/sci-fi-sounds)</td><td>CC0</td></tr><tr><td>spell_fire_06.ogg</td><td>fireLaunch</td><td>OpenGameArt 80 CC0 RPG SFX — rubberduck (opengameart.org/content/80-cc0-rpg-sfx)</td><td>CC0</td></tr><tr><td>gong_02.ogg</td><td>gong</td><td>OpenGameArt 100 CC0 SFX — rubberduck (opengameart.org/content/100-cc0-sfx)</td><td>CC0</td></tr><tr><td>LedasLuzta2.ogg</td><td>iceBreak</td><td>OpenGameArt Ice breaking/shattering — IgnasD (opengameart.org/content/ice-breakingshattering)</td><td>CC0</td></tr><tr><td>impactGlass_light_000.ogg</td><td>iceCast</td><td>Kenney Impact Sounds (kenney.nl/assets/impact-sounds)</td><td>CC0</td></tr><tr><td>impactPunch_heavy_000.ogg</td><td>kickHit</td><td>Kenney Impact Sounds (kenney.nl/assets/impact-sounds)</td><td>CC0</td></tr><tr><td>cannon_03.ogg</td><td>meteorBoom</td><td>OpenGameArt 25 CC0 bang/firework SFX — rubberduck (opengameart.org/content/25-cc0-bang-firework-sfx)</td><td>CC0</td></tr><tr><td>thrusterFire_000.ogg</td><td>meteorFall</td><td>Kenney Sci-fi Sounds (kenney.nl/assets/sci-fi-sounds)</td><td>CC0</td></tr><tr><td>cloth1.ogg</td><td>petals</td><td>Kenney RPG Audio (kenney.nl/assets/rpg-audio)</td><td>CC0</td></tr><tr><td>impactWood_heavy_000.ogg</td><td>pinHit</td><td>Kenney Impact Sounds (kenney.nl/assets/impact-sounds)</td><td>CC0</td></tr><tr><td>plop_01.ogg</td><td>poof</td><td>OpenGameArt 100 CC0 SFX — rubberduck (opengameart.org/content/100-cc0-sfx)</td><td>CC0</td></tr><tr><td>impactPunch_medium_002.ogg</td><td>punchHit</td><td>Kenney Impact Sounds (kenney.nl/assets/impact-sounds)</td><td>CC0</td></tr><tr><td>swish-3.wav</td><td>punchWhoosh</td><td>OpenGameArt Swishes Sound Pack — artisticdude (opengameart.org/content/swishes-sound-pack)</td><td>CC0</td></tr><tr><td>clothBelt.ogg</td><td>shadow</td><td>Kenney RPG Audio (kenney.nl/assets/rpg-audio)</td><td>CC0</td></tr><tr><td>impactMetal_light_001.ogg</td><td>shurikenHit</td><td>Kenney Impact Sounds (kenney.nl/assets/impact-sounds)</td><td>CC0</td></tr><tr><td>knifeSlice.ogg</td><td>slice</td><td>Kenney RPG Audio (kenney.nl/assets/rpg-audio)</td><td>CC0</td></tr><tr><td>knifeSlice2.ogg</td><td>slice2</td><td>Kenney RPG Audio (kenney.nl/assets/rpg-audio)</td><td>CC0</td></tr><tr><td>swish-9.wav</td><td>swish</td><td>OpenGameArt Swishes Sound Pack — artisticdude (opengameart.org/content/swishes-sound-pack)</td><td>CC0</td></tr><tr><td>swish-7.wav</td><td>swish2</td><td>OpenGameArt Swishes Sound Pack — artisticdude (opengameart.org/content/swishes-sound-pack)</td><td>CC0</td></tr><tr><td>sword.6.ogg</td><td>swishBig</td><td>OpenGameArt 20 Sword Sound Effects — StarNinjas (opengameart.org/content/20-sword-sound-effects-attacks-and-clashes)</td><td>CC0</td></tr><tr><td>sword_clash.6.ogg</td><td>swordDeep</td><td>OpenGameArt 20 Sword Sound Effects — StarNinjas (opengameart.org/content/20-sword-sound-effects-attacks-and-clashes)</td><td>CC0</td></tr><tr><td>sword_clash.5.ogg</td><td>swordHit</td><td>OpenGameArt 20 Sword Sound Effects — StarNinjas (opengameart.org/content/20-sword-sound-effects-attacks-and-clashes)</td><td>CC0</td></tr><tr><td>impactSoft_heavy_001.ogg</td><td>taiko</td><td>Kenney Impact Sounds (kenney.nl/assets/impact-sounds)</td><td>CC0</td></tr><tr><td>swish-11.wav</td><td>throwSwish</td><td>OpenGameArt Swishes Sound Pack — artisticdude (opengameart.org/content/swishes-sound-pack)</td><td>CC0</td></tr><tr><td>oga-rain-thunder.ogg</td><td>thunder</td><td>OpenGameArt Rain + Long Thunder — WuxiaScrub (opengameart.org/content/rain-long-thunder)</td><td>CC0</td></tr></table>
+<p class="sub">Nhạc nền và tiếng giao diện (chọn/đúng/sai/thắng/thua) vẫn là âm thanh tổng hợp trong game; chỉ tiếng chiêu là file thu âm thật.
+Một số tiếng thay thế gần nhất: kéo cung = tiếng gỗ kẽo kẹt (creak3), bật dây = tiếng lò xo (spring_03),
+trống taiko = impactSoft_heavy hạ cao độ, điện rè = forceField cắt ngắn, thiên thạch rơi = thrusterFire cắt ngắn.</p>
+<script>
+var MOVE_CUES={"swordsman1": [[0.33, "swish"]], "swordsman2": [[0.25, "swish"], [0.43, "swish2", 1.15]], "swordsman3": [[0.15, "poof", 0.9, 0.7], [0.31, "swish"], [0.39, "swish2", 1.1], [0.45, "swish", 1.25]], "swordsman4": [[0.1, "cloth", 0.8, 0.6], [0.43, "swishBig"]], "ninja1": [[0.26, "throwSwish", 1.5]], "ninja2": [[0.24, "shadow", 1.1], [0.24, "throwSwish", 1.4, 0.8]], "ninja3": [[0.16, "poof"], [0.34, "poof", 1.15], [0.36, "throwSwish", 1.5, 0.8], [0.4, "throwSwish", 1.6, 0.8], [0.44, "throwSwish", 1.5, 0.8], [0.48, "throwSwish", 1.65, 0.8], [0.52, "throwSwish", 1.55, 0.8]], "ninja4": [[0.1, "cloth", 1.2, 0.7], [0.28, "fireCast"]], "samurai1": [[0.2, "draw", 1.1, 0.8], [0.33, "slice"]], "samurai2": [[0.29, "slice"], [0.47, "slice2", 1.1]], "samurai3": [[0.36, "draw", 1.25], [0.42, "slice2", 0.9]], "samurai4": [[0.24, "petals"], [0.35, "slice"], [0.47, "slice2", 1.1], [0.59, "slice", 1.2]], "mage1": [[0.12, "fireCast", 1.2, 0.7], [0.26, "fireLaunch"]], "mage2": [[0.12, "iceCast"], [0.26, "throwSwish", 1.3, 0.7]], "mage3": [[0.14, "elec"]], "mage4": [[0.16, "meteorFall"]], "archer1": [[0.04, "bowDraw"], [0.3, "bowRelease"], [0.3, "arrowRain", 1.2, 0.8]], "archer2": [[0.02, "bowDraw", 1.3, 0.8], [0.18, "bowRelease"], [0.244, "arrowStick", 1.1, 0.85], [0.2, "bowDraw", 1.3, 0.8], [0.34, "bowRelease", 1.05], [0.404, "arrowStick", 1.15, 0.85], [0.36, "bowDraw", 1.3, 0.8], [0.5, "bowRelease", 1.1], [0.564, "arrowStick", 1.2, 0.85]], "archer3": [[0.04, "bowDraw", 0.9], [0.3, "bowRelease", 0.9], [0.38, "arrowRain", 1.1, 0.7], [0.44, "arrowRain", 1.25, 0.7], [0.5, "arrowRain", 1.4, 0.7], [0.48, "arrowStick", 1.2, 0.6], [0.54, "arrowStick", 1.3, 0.6], [0.6, "arrowStick", 1.1, 0.6], [0.66, "arrowStick", 1.25, 0.6]], "archer4": [[0.06, "bowDraw", 0.75], [0.22, "elec", 0.7, 0.5], [0.44, "bowRelease", 0.8], [0.44, "arrowRain", 0.8]], "boxer1": [[0.3, "punchWhoosh"]], "boxer2": [[0.26, "punchWhoosh", 0.85]], "boxer3": [[0.34, "punchWhoosh", 1.2, 0.85], [0.34, "punchHit", 1.15, 0.8], [0.4, "punchWhoosh", 1.3, 0.85], [0.4, "punchHit", 1.25, 0.8], [0.46, "punchWhoosh", 1.2, 0.85], [0.46, "punchHit", 1.35, 0.8], [0.52, "punchWhoosh", 1.35, 0.85], [0.52, "punchHit", 1.2, 0.8], [0.58, "punchWhoosh", 1.25, 0.85], [0.58, "punchHit", 1.3, 0.8], [0.64, "punchWhoosh", 1.4, 0.85], [0.64, "punchHit", 1.1, 0.9]], "boxer4": [[0.06, "cloth", 0.8, 0.7], [0.28, "dragon"], [0.3, "punchWhoosh", 0.7]]};
+var IMPACT_SOUNDS={"swordsman1": [["swordHit"]], "swordsman2": [["swordHit", 1.1]], "swordsman3": [["swordHit", 1.2]], "swordsman4": [["swordDeep"], ["boomBig", 1, 0.8]], "ninja1": [["shurikenHit"]], "ninja2": [["pinHit"]], "ninja3": [["shurikenHit", 1.2]], "ninja4": [["fireBoom"], ["boom", 1, 0.7]], "samurai1": [["chop"], ["swordHit", 0.9, 0.7]], "samurai2": [["swordHit", 1.05]], "samurai3": [["swordDeep", 0.9]], "samurai4": [["swordDeep", 1.1], ["petals", 1.2, 0.6]], "mage1": [["fireHit"]], "mage2": [["iceBreak"]], "mage3": [["thunder"]], "mage4": [["meteorBoom"], ["boomBig", 1, 0.9]], "archer1": [["arrowStick"]], "archer2": [["arrowStick", 1.25]], "archer3": [["arrowStick", 1.3]], "archer4": [["arrowStick", 0.8], ["boom", 1, 0.8]], "boxer1": [["punchHit"]], "boxer2": [["kickHit"]], "boxer3": [["punchHit", 1.05]], "boxer4": [["kickHit", 0.85], ["boom", 1, 0.7]], "dive": [["kickHit", 0.9]], "shuriken": [["shurikenHit"]]};
+var MOVE_SETS={"swordsman": [{"kanji": "斬", "name": "Chém"}, {"kanji": "疾風斬", "name": "Chém Gió"}, {"kanji": "分身斬", "name": "Phân Thân Trảm"}, {"kanji": "一刀両断", "name": "Nhất Đao Lưỡng Đoạn"}], "ninja": [{"kanji": "手裏剣", "name": "Phi Tiêu"}, {"kanji": "影縫い", "name": "Ảnh Phược"}, {"kanji": "影分身", "name": "Ảnh Phân Thân"}, {"kanji": "火遁", "name": "Hỏa Độn"}], "samurai": [{"kanji": "袈裟斬り", "name": "Kesa Trảm"}, {"kanji": "燕返し", "name": "Yến Phản"}, {"kanji": "居合", "name": "Cư Hợp"}, {"kanji": "桜吹雪", "name": "Anh Hoa Bạo"}], "mage": [{"kanji": "火球", "name": "Hỏa Cầu"}, {"kanji": "氷槍", "name": "Băng Thương"}, {"kanji": "雷撃", "name": "Lôi Kích"}, {"kanji": "隕石", "name": "Vẫn Thạch"}], "archer": [{"kanji": "射", "name": "Bắn"}, {"kanji": "三連矢", "name": "Tam Liên Tiễn"}, {"kanji": "矢の雨", "name": "Mưa Tên"}, {"kanji": "破魔矢", "name": "Phá Ma Tiễn"}], "boxer": [{"kanji": "正拳", "name": "Trực Quyền"}, {"kanji": "回し蹴り", "name": "Hồi Toàn Cước"}, {"kanji": "百裂拳", "name": "Bách Liệt Quyền"}, {"kanji": "昇龍拳", "name": "Thăng Long Quyền"}]};
+var GROUP_OF={"taiko": "common", "gong": "common", "poof": "common", "cloth": "common", "boom": "common", "boomBig": "common", "elec": "common", "swish": "swordsman", "swish2": "swordsman", "swishBig": "swordsman", "swordHit": "swordsman", "swordDeep": "swordsman", "draw": "samurai", "slice": "samurai", "slice2": "samurai", "chop": "samurai", "petals": "samurai", "throwSwish": "ninja", "shurikenHit": "ninja", "shadow": "ninja", "pinHit": "ninja", "fireCast": "ninja", "fireBoom": "ninja", "fireLaunch": "mage", "fireHit": "mage", "iceCast": "mage", "iceBreak": "mage", "thunder": "mage", "meteorFall": "mage", "meteorBoom": "mage", "bowDraw": "archer", "bowRelease": "archer", "arrowStick": "archer", "arrowRain": "archer", "punchWhoosh": "boxer", "punchHit": "boxer", "kickHit": "boxer", "dragon": "boxer"};
+var actx=null,buffers={},loaded={},gain=null;
+function ensure(){ if(actx){ if(actx.state!=="running")actx.resume(); return; }
+  actx=new (window.AudioContext||window.webkitAudioContext)();
+  gain=actx.createGain(); gain.gain.value=0.9; gain.connect(actx.destination); }
+function loadGroup(g,cb){ if(loaded[g])return cb&&cb(); loaded[g]=true;
+  var sc=document.createElement("script"); sc.src="../sounds/"+g+".js";
+  sc.onload=function(){ decodeAll(); cb&&cb(); }; document.head.appendChild(sc); }
+function decodeAll(){ if(!actx||!window.BATTLE_SOUNDS)return;
+  Object.keys(window.BATTLE_SOUNDS).forEach(function(k){ if(buffers[k])return; buffers[k]="loading";
+    var bin=atob(window.BATTLE_SOUNDS[k].b64),bytes=new Uint8Array(bin.length);
+    for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+    actx.decodeAudioData(bytes.buffer,function(b){buffers[k]=b;},function(){buffers[k]=null;}); }); }
+function play(key,rate,vol,delay){ ensure(); var b=buffers[key];
+  if(!b||b==="loading"){ decodeAll(); return; }
+  var s=actx.createBufferSource(); s.buffer=b; s.playbackRate.value=rate||1;
+  var g=actx.createGain(); g.gain.value=vol==null?1:vol;
+  s.connect(g); g.connect(gain); s.start(actx.currentTime+(delay||0)); }
+var cv=document.getElementById("stage"),ctx=cv.getContext("2d");
+var anim=null;
+function fig(x,y,color,dir,pose){ ctx.strokeStyle=color;ctx.lineWidth=5;ctx.lineCap="round";
+  ctx.shadowColor=color;ctx.shadowBlur=10;
+  ctx.beginPath();ctx.arc(x,y-62,13,0,6.29);ctx.stroke();
+  ctx.beginPath();ctx.moveTo(x,y-49);ctx.lineTo(x,y-14);
+  ctx.moveTo(x,y-14);ctx.lineTo(x-14*dir,y+22);ctx.moveTo(x,y-14);ctx.lineTo(x+16*dir,y+22);
+  var hx=x+dir*(pose?34:24),hy=y-40+(pose?-14:6);
+  ctx.moveTo(x,y-42);ctx.lineTo(hx,hy);ctx.moveTo(x,y-42);ctx.lineTo(x-dir*16,y-26);
+  ctx.stroke();ctx.beginPath();ctx.moveTo(hx,hy);ctx.lineTo(hx+dir*34,hy-(pose?18:-8));ctx.stroke();
+  ctx.shadowBlur=0; }
+function draw(p,move,tier){ var W=cv.width,H=cv.height;ctx.clearRect(0,0,W,H);
+  ctx.fillStyle="#f5eeda";ctx.shadowColor="#f5eeda";ctx.shadowBlur=26;
+  ctx.beginPath();ctx.arc(W*0.64,H*0.30,28,0,6.29);ctx.fill();ctx.shadowBlur=0;
+  ctx.fillStyle="#0c1226";ctx.fillRect(0,H-34,W,34);
+  ctx.strokeStyle="#123f27";ctx.lineWidth=7;
+  [26,48,W-26,W-48].forEach(function(x){ctx.beginPath();ctx.moveTo(x,H-34);ctx.lineTo(x+6,10);ctx.stroke();});
+  var gy=H-56,ax=W*0.30,ex=W*0.72,impact=tier===4?0.52:tier===3?0.46:tier===2?0.42:0.40;
+  var dash=p<0.3?0:p<impact?(p-0.3)/(impact-0.3):1;
+  var back=p>impact?Math.max(0,1-(p-impact)/0.4):0;
+  var x=ax+(ex-ax-70)*dash*back+ (p>=impact&&p<impact+0.3?(ex-ax-70)*0:0);
+  if(p<impact)x=ax+(ex-ax-70)*dash; else x=ax+(ex-ax-70)*Math.max(0,1-(p-impact)/0.45);
+  var shake=p>=impact&&p<impact+0.18?(Math.random()-0.5)*10:0;
+  fig(x,gy,"#ffffff",1,p>0.25&&p<impact+0.15);
+  fig(ex+shake+(p>=impact?26*Math.sin(Math.min(1,(p-impact)/0.4)*3.14):0),gy,"#ff3b30",-1,false);
+  if(p>=0.26&&p<impact){ var t=(p-0.26)/Math.max(0.01,impact-0.26);
+    ctx.fillStyle="#ffc21f";ctx.shadowColor="#ffc21f";ctx.shadowBlur=14;
+    ctx.beginPath();ctx.arc(ax+50+(ex-ax-90)*t,gy-72,7,0,6.29);ctx.fill();ctx.shadowBlur=0; }
+  if(p>=impact&&p<impact+0.25){ ctx.strokeStyle="rgba(255,220,140,.9)";ctx.lineWidth=4;
+    ctx.beginPath();ctx.arc(ex,gy-64,34*(p-impact)/0.25+8,0,6.29);ctx.stroke(); }
+}
+draw(0,"",1);
+var COLORS={1:"#fff",2:"#2fe673",3:"#c05cff",4:"#ffc21f"};
+document.querySelectorAll("button.mv").forEach(function(btn){
+  btn.addEventListener("click",function(){
+    ensure();
+    var move=btn.dataset.move,charId=btn.dataset.char,tier=+btn.dataset.tier;
+    var dur=tier===4?1.15:tier===3?0.88:0.8;
+    var impact=tier===4?0.52:tier===3?0.46:tier===2?0.42:0.40;
+    if(move==="archer2")impact=0.58; if(move==="ninja1"||move==="archer1")impact=0.42;
+    if(move==="ninja2"||move==="archer3")impact=0.46; if(move==="archer4")impact=0.52;
+    if(move==="samurai3")impact=0.48;
+    var m=MOVE_SETS[charId][tier-1];
+    document.getElementById("now").textContent=m.kanji+" "+m.name;
+    document.querySelectorAll("button.mv.playing").forEach(function(b){b.classList.remove("playing");});
+    btn.classList.add("playing");
+    loadGroup("common"); loadGroup(charId,function(){});
+    if(tier===4)[0,0.11,0.21,0.30,0.38,0.45,0.51].forEach(function(d,i){play("taiko",0.72+i*0.05,0.55+i*0.09,d);});
+    (MOVE_CUES[move]||[]).forEach(function(c){ play(c[1],c[2],c[3],c[0]*dur); });
+    (IMPACT_SOUNDS[move]||[]).forEach(function(c){ play(c[0],c[1],c[2],impact*dur); });
+    if(anim)cancelAnimationFrame(anim);
+    var t0=performance.now();
+    (function frame(){ var p=(performance.now()-t0)/(dur*1000);
+      if(p>=1){draw(1,move,tier);btn.classList.remove("playing");return;}
+      draw(p,move,tier); anim=requestAnimationFrame(frame); })();
+    window.__soundTestPlayed=(window.__soundTestPlayed||0)+1;
+    window.__soundTestLast=move;
+  });
+});
+</script></body></html>

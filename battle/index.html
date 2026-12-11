@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Đấu từ vựng — SoraKanji</title>
-<!-- SORA_BATTLE_V12 -->
+<!-- SORA_BATTLE_V13 -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&family=Noto+Sans+JP:wght@500;700&display=swap" rel="stylesheet">
 <style>
@@ -672,7 +672,8 @@ var SK_FB_CONFIG = {
     appId: "1:753379492663:web:baff34f2c0bac00e02d0b2"
   };
 
-/* ================= Sound: synthesized SFX + BGM (WebAudio, no audio files) =================
+/* ================= Sound: REAL CC0 recorded move SFX (battle/sounds/*.js,
+   base64-embedded MP3) + synthesized BGM/UI (WebAudio) =================
    Settings persist in localStorage "sk_battle_audio":
    { bgmVol:0..1, sfxVol:0..1, bgmOn:bool, sfxOn:bool } (BGM quieter by default).
    AudioContext is created/resumed only after the first user interaction. */
@@ -691,6 +692,7 @@ function saveAudioSettings(){
   try{ window.localStorage.setItem(AUDIO_KEY, JSON.stringify(audioSettings)); }catch(_){}
 }
 var actx = null, sfxGain = null, bgmGain = null, noiseBuf = null;
+var bgmDuck = 1; /* <1 while an ultimate plays (BGM ducking) */
 var audioLog = []; /* harness-visible event log of requested SFX/BGM states */
 function ensureAudio(){
   try{
@@ -727,7 +729,7 @@ function applyAudioGains(fadeSec){
   if(!actx) return;
   var t = actx.currentTime;
   var sfxTarget = audioSettings.sfxOn ? audioSettings.sfxVol : 0;
-  var bgmTarget = (audioSettings.bgmOn && !bgmPausedByVis) ? audioSettings.bgmVol * (bgmState === "battle" ? 0.72 : 0.60) : 0;
+  var bgmTarget = (audioSettings.bgmOn && !bgmPausedByVis) ? audioSettings.bgmVol * (bgmState === "battle" ? 0.72 : 0.60) * bgmDuck : 0;
   [ [sfxGain, sfxTarget], [bgmGain, bgmTarget] ].forEach(function(pair){
     if(!pair[0]) return;
     pair[0].gain.cancelScheduledValues(t);
@@ -763,39 +765,151 @@ function noiseHit(dur, when, vol, filterType, f0, f1, q){
   src.connect(fl); fl.connect(g); g.connect(sfxGain);
   src.start(t); src.stop(t + dur + 0.05);
 }
-function whoosh(when, vol, f0, f1){ noiseHit(0.22, when || 0, vol || 0.16, "bandpass", f0 || 500, f1 || 3200, 1.4); }
-function impactSound(when, big){
-  var w = when || 0;
-  tone(big ? 78 : 105, 0.26, "sine", w, big ? 0.62 : 0.44, 34);            /* deep body thump */
-  noiseHit(0.14, w, big ? 0.40 : 0.27, "lowpass", 1200, 160, 0.7);         /* flesh/cloth crack */
-  noiseHit(0.07, w, big ? 0.22 : 0.14, "bandpass", 2600, 5200, 1.6);       /* blade bite */
-  tone(2450, 0.20, "square", w, 0.055, 1650);                              /* steel ring */
-  tone(3670, 0.13, "square", w + 0.01, 0.038, 2600);
-  tone(5200, 0.08, "square", w + 0.02, 0.022, 3900);
+/* ---- Move SFX: real CC0 recordings, frame-synced cues ----
+   Files live in battle/sounds/<character>.js + common.js as base64 MP3
+   (the GitHub push connector only carries UTF-8 text, so binary audio
+   travels embedded; decoded once into AudioBuffers). Only the two
+   fighters in the match (player character + enemy character) plus
+   common are preloaded. Cue phases are animation-phase fractions taken
+   from the same constants fighterPose uses for projectile spawns and
+   slash arcs; the impact sound fires inside doImpact(), the exact
+   frame the hit lands. No setTimeout estimates for move sounds. */
+var soundBuffers = {}, soundLoading = {}, soundGroupsLoaded = {};
+var cueLog = []; /* harness-visible: {move, phase, key, t} per fired cue */
+function b64ToBuffer(b64){
+  var bin = atob(b64), bytes = new Uint8Array(bin.length);
+  for(var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  return bytes.buffer;
 }
-function bowDrawSfx(when, dur){ /* string + limb creak while drawing */
-  noiseHit(dur, when, 0.10, "bandpass", 420, 1150, 2.4);
-  tone(196, dur, "triangle", when, 0.045, 294);
-}
-function bowReleaseSfx(when, big){ /* string snap/twang + arrow whistle */
-  tone(big ? 147 : 220, 0.16, "triangle", when, big ? 0.22 : 0.14, big ? 73 : 110);
-  noiseHit(0.05, when, 0.16, "highpass", 2400, 5200, 0.8);
-  whoosh(when + 0.01, big ? 0.30 : 0.16, 2400, 6400);
-}
-function arrowStickSfx(when, big){ /* thunk as the arrow sticks */
-  tone(big ? 82 : 118, 0.16, "sine", when, big ? 0.42 : 0.26, 46);
-  noiseHit(0.07, when, 0.18, "bandpass", 1500, 700, 1.4);
-}
-function poofSfx(when){ /* clone smoke burst */
-  noiseHit(0.30, when, 0.26, "lowpass", 1100, 180, 0.7);
-  tone(240, 0.22, "sine", when, 0.16, 90);
-}
-function taikoRollSfx(){ /* ultimate: accelerating taiko hits into impact */
-  var hits = [0.04, 0.15, 0.25, 0.34, 0.42, 0.49, 0.55];
-  hits.forEach(function(w, i){
-    tone(128, 0.24, "sine", w, 0.16 + i * 0.045, 52);
-    noiseHit(0.09, w, 0.10 + i * 0.02, "lowpass", 700, 160, 0.8);
+function decodeGroupSounds(){
+  if(!actx || !window.BATTLE_SOUNDS) return;
+  Object.keys(window.BATTLE_SOUNDS).forEach(function(key){
+    if(soundBuffers[key] || soundLoading[key]) return;
+    soundLoading[key] = true;
+    try{
+      actx.decodeAudioData(b64ToBuffer(window.BATTLE_SOUNDS[key].b64), function(buf){
+        soundBuffers[key] = buf; audioLog.push("snd-ready:" + key);
+      }, function(){ audioLog.push("snd-fail:" + key); });
+    }catch(_){ audioLog.push("snd-fail:" + key); }
   });
+}
+function preloadSounds(groups){
+  (groups || []).forEach(function(g){
+    if(soundGroupsLoaded[g]) { decodeGroupSounds(); return; }
+    soundGroupsLoaded[g] = true;
+    var sc = document.createElement("script");
+    sc.src = "sounds/" + g + ".js";
+    sc.onload = function(){ audioLog.push("snd-group:" + g); decodeGroupSounds(); };
+    sc.onerror = function(){ audioLog.push("snd-group-fail:" + g); };
+    document.head.appendChild(sc);
+  });
+}
+/* Enemy character per level — enemy attacks use that character's sounds:
+   N5 Tiểu Quỷ = boxer, N4 Tengu = ninja, N3 Quỷ Đỏ = swordsman,
+   N2 Hắc Tướng = samurai, N1 Ma Vương = mage. */
+var ENEMY_CHAR = { N5: "boxer", N4: "ninja", N3: "swordsman", N2: "samurai", N1: "mage" };
+function enemyCharForLevel(lv){ return ENEMY_CHAR[lv] || "swordsman"; }
+function preloadMatchSounds(playerChar, enemyChar){
+  preloadSounds(["common", playerChar, enemyChar]);
+}
+function playFile(key, opt){
+  opt = opt || {};
+  audioLog.push("file:" + key);
+  if(!audioSettings.sfxOn) return;
+  if(!ensureAudio()) return;
+  var buf = soundBuffers[key];
+  if(!buf){ decodeGroupSounds(); return; } /* not decoded yet: skip, never synth */
+  var src = actx.createBufferSource(); src.buffer = buf;
+  src.playbackRate.value = opt.rate || 1;
+  var g = actx.createGain(); g.gain.value = opt.vol != null ? opt.vol : 1;
+  src.connect(g); g.connect(sfxGain);
+  src.start(actx.currentTime + (opt.delay || 0));
+}
+/* Cue table: [phase, soundKey, rate?, vol?] — cast/launch/strike sounds.
+   Impact sounds are separate (IMPACT_SOUNDS) and fire in doImpact(). */
+var MOVE_CUES = {
+  swordsman1: [[0.33,"swish"]],
+  swordsman2: [[0.25,"swish"],[0.43,"swish2",1.15]],
+  swordsman3: [[0.15,"poof",0.9,0.7],[0.31,"swish"],[0.39,"swish2",1.1],[0.45,"swish",1.25]],
+  swordsman4: [[0.10,"cloth",0.8,0.6],[0.43,"swishBig"]],
+  ninja1: [[0.26,"throwSwish",1.5]],
+  ninja2: [[0.24,"shadow",1.1],[0.24,"throwSwish",1.4,0.8]],
+  ninja3: [[0.16,"poof"],[0.34,"poof",1.15],[0.36,"throwSwish",1.5,0.8],[0.40,"throwSwish",1.6,0.8],[0.44,"throwSwish",1.5,0.8],[0.48,"throwSwish",1.65,0.8],[0.52,"throwSwish",1.55,0.8]],
+  ninja4: [[0.10,"cloth",1.2,0.7],[0.28,"fireCast"]],
+  samurai1: [[0.20,"draw",1.1,0.8],[0.33,"slice"]],
+  samurai2: [[0.29,"slice"],[0.47,"slice2",1.1]],
+  samurai3: [[0.36,"draw",1.25],[0.42,"slice2",0.9]],
+  samurai4: [[0.24,"petals"],[0.35,"slice"],[0.47,"slice2",1.1],[0.59,"slice",1.2]],
+  mage1: [[0.12,"fireCast",1.2,0.7],[0.26,"fireLaunch"]],
+  mage2: [[0.12,"iceCast"],[0.26,"throwSwish",1.3,0.7]],
+  mage3: [[0.14,"elec"]],
+  mage4: [[0.16,"meteorFall"]],
+  archer1: [[0.04,"bowDraw"],[0.30,"bowRelease"],[0.30,"arrowRain",1.2,0.8]],
+  archer2: [[0.02,"bowDraw",1.3,0.8],[0.18,"bowRelease"],[0.244,"arrowStick",1.1,0.85],
+            [0.20,"bowDraw",1.3,0.8],[0.34,"bowRelease",1.05],[0.404,"arrowStick",1.15,0.85],
+            [0.36,"bowDraw",1.3,0.8],[0.50,"bowRelease",1.1],[0.564,"arrowStick",1.2,0.85]],
+  archer3: [[0.04,"bowDraw",0.9],[0.30,"bowRelease",0.9],
+            [0.38,"arrowRain",1.1,0.7],[0.44,"arrowRain",1.25,0.7],[0.50,"arrowRain",1.4,0.7],
+            [0.48,"arrowStick",1.2,0.6],[0.54,"arrowStick",1.3,0.6],[0.60,"arrowStick",1.1,0.6],[0.66,"arrowStick",1.25,0.6]],
+  archer4: [[0.06,"bowDraw",0.75],[0.22,"elec",0.7,0.5],[0.44,"bowRelease",0.8],[0.44,"arrowRain",0.8]],
+  boxer1: [[0.30,"punchWhoosh"]],
+  boxer2: [[0.26,"punchWhoosh",0.85]],
+  boxer3: [[0.34,"punchWhoosh",1.2,0.85],[0.34,"punchHit",1.15,0.8],
+           [0.40,"punchWhoosh",1.3,0.85],[0.40,"punchHit",1.25,0.8],
+           [0.46,"punchWhoosh",1.2,0.85],[0.46,"punchHit",1.35,0.8],
+           [0.52,"punchWhoosh",1.35,0.85],[0.52,"punchHit",1.2,0.8],
+           [0.58,"punchWhoosh",1.25,0.85],[0.58,"punchHit",1.3,0.8],
+           [0.64,"punchWhoosh",1.4,0.85],[0.64,"punchHit",1.1,0.9]],
+  boxer4: [[0.06,"cloth",0.8,0.7],[0.28,"dragon"],[0.30,"punchWhoosh",0.7]]
+};
+var IMPACT_SOUNDS = {
+  swordsman1: [["swordHit"]], swordsman2: [["swordHit",1.1]],
+  swordsman3: [["swordHit",1.2]], swordsman4: [["swordDeep"],["boomBig",1,0.8]],
+  ninja1: [["shurikenHit"]], ninja2: [["pinHit"]],
+  ninja3: [["shurikenHit",1.2]], ninja4: [["fireBoom"],["boom",1,0.7]],
+  samurai1: [["chop"],["swordHit",0.9,0.7]], samurai2: [["swordHit",1.05]],
+  samurai3: [["swordDeep",0.9]], samurai4: [["swordDeep",1.1],["petals",1.2,0.6]],
+  mage1: [["fireHit"]], mage2: [["iceBreak"]],
+  mage3: [["thunder"]], mage4: [["meteorBoom"],["boomBig",1,0.9]],
+  archer1: [["arrowStick"]], archer2: [["arrowStick",1.25]],
+  archer3: [["arrowStick",1.3]], archer4: [["arrowStick",0.8],["boom",1,0.8]],
+  boxer1: [["punchHit"]], boxer2: [["kickHit"]],
+  boxer3: [["punchHit",1.05]], boxer4: [["kickHit",0.85],["boom",1,0.7]],
+  dive: [["kickHit",0.9]], shuriken: [["shurikenHit"]]
+};
+/* Enemy normal attack = tier-1 move of the enemy character. */
+var ENEMY_TIER1 = { boxer: "boxer1", ninja: "ninja1", swordsman: "swordsman1",
+                    samurai: "samurai1", mage: "mage1" };
+function cuesForMove(moveId, isPlayer, level){
+  if(isPlayer) return MOVE_CUES[moveId] || [];
+  if(moveId === "normal") return MOVE_CUES[ENEMY_TIER1[enemyCharForLevel(level)]] || [];
+  if(moveId === "dive") return [[0.28,"punchWhoosh",0.8]];
+  if(moveId === "shuriken") return [[0.24,"throwSwish",1.5]];
+  return [];
+}
+function impactSoundsFor(moveId, isPlayer, level){
+  if(isPlayer) return IMPACT_SOUNDS[moveId] || [];
+  if(moveId === "normal") return IMPACT_SOUNDS[ENEMY_TIER1[enemyCharForLevel(level)]] || [];
+  return IMPACT_SOUNDS[moveId] || [];
+}
+function fireCues(f, p){
+  if(!f.cues) return;
+  while(f.cueIdx < f.cues.length && p >= f.cues[f.cueIdx][0]){
+    var c = f.cues[f.cueIdx++];
+    cueLog.push({ move: f.move, phase: c[0], key: c[1], t: performance.now() });
+    playFile(c[1], { rate: c[2], vol: c[3] });
+  }
+}
+function taikoRoll(){
+  /* accelerating recorded drum hits into the ultimate impact */
+  [0,0.11,0.21,0.30,0.38,0.45,0.51].forEach(function(d, i){
+    playFile("taiko", { delay: d, rate: 0.72 + i * 0.05, vol: 0.55 + i * 0.09 });
+  });
+}
+function duckBgmForUlt(){
+  bgmDuck = 0.32; applyAudioGains(0.12);
+  audioLog.push("bgm:duck");
+  setTimeout(function(){ bgmDuck = 1; applyAudioGains(0.5); audioLog.push("bgm:unduck"); }, 1250);
 }
 function sfx(kind, opts){
   opts = opts || {};
@@ -808,76 +922,12 @@ function sfx(kind, opts){
     tone(2093, 0.22, "sine", 0.14, 0.10); noiseHit(0.16, 0.02, 0.05, "highpass", 4200, 7600, 0.8);
   }
   else if(kind === "click"){ tone(1250, 0.05, "triangle", 0, 0.10, 900); }
-  else if(kind === "slash"){ /* thick double whoosh + steel shing */
-    whoosh(0, 0.24, 380, 3800); whoosh(0.03, 0.16, 900, 5200);
-    tone(2900, 0.16, "square", 0.05, 0.040, 1700);
-  }
-  else if(kind === "move"){ /* per-character, per-tier move voice */
-    var mid = opts.moveId || "", tier = opts.tier || 1;
-    var base = mid.replace(/[0-9]+$/, "");
-    if(mid === "ninja1"){ for(var ni1 = 0; ni1 < 6; ni1++) tone(2600 + ni1 * 300, 0.05, "square", ni1 * 0.05, 0.04, 1800); noiseHit(0.34, 0, 0.10, "bandpass", 3200, 5600, 3); }
-    else if(mid === "ninja2"){ noiseHit(0.55, 0, 0.20, "lowpass", 700, 90, 0.8); tone(130, 0.55, "sawtooth", 0, 0.10, 60);
-      for(var ni2 = 0; ni2 < 5; ni2++) tone(2600 + ni2 * 320, 0.05, "square", 0.19 + ni2 * 0.04, 0.035, 1800);
-      arrowStickSfx(0.40, false); }
-    else if(mid === "ninja3"){ /* poof + clones' shurikens whistling in */
-      poofSfx(0.10); poofSfx(0.30);
-      for(var ni3 = 0; ni3 < 8; ni3++) tone(2400 + ni3 * 280, 0.05, "square", 0.30 + ni3 * 0.035, 0.032, 1700);
-      whoosh(0.34, 0.16, 900, 4600); }
-    else if(mid === "ninja4"){ /* fire breath roar */
-      noiseHit(0.85, 0.05, 0.34, "lowpass", 2400, 300, 0.6);
-      noiseHit(0.70, 0.12, 0.22, "bandpass", 500, 1800, 0.9);
-      tone(85, 0.80, "sawtooth", 0.05, 0.16, 45); }
-    else if(mid === "mage1"){ whoosh(0, 0.20, 600, 2400); noiseHit(0.45, 0.10, 0.26, "lowpass", 1800, 220, 0.7); tone(160, 0.40, "sawtooth", 0.10, 0.10, 70); }
-    else if(mid === "mage2"){ for(var mi2 = 0; mi2 < 5; mi2++) tone(3400 + mi2 * 620, 0.14, "triangle", 0.05 + mi2 * 0.045, 0.07, 2400); whoosh(0, 0.14, 1800, 5200);
-      noiseHit(0.22, 0.34, 0.30, "highpass", 3200, 6800, 0.7); /* ice shatter at impact */
-      for(var mi2b = 0; mi2b < 4; mi2b++) tone(4200 + mi2b * 700, 0.10, "triangle", 0.34 + mi2b * 0.03, 0.05, 2600); }
-    else if(mid === "mage3"){ noiseHit(0.20, 0.16, 0.30, "highpass", 2600, 7000, 0.8); noiseHit(0.60, 0.18, 0.36, "lowpass", 1500, 90, 0.6); tone(95, 0.55, "sine", 0.18, 0.40, 38); }
-    else if(mid === "mage4"){ whoosh(0, 0.26, 2600, 240); tone(720, 0.55, "sawtooth", 0, 0.06, 90); noiseHit(0.80, 0.42, 0.42, "lowpass", 1300, 60, 0.6); tone(58, 0.85, "sine", 0.42, 0.55, 28); }
-    else if(mid === "archer1"){ bowDrawSfx(0.03, 0.20); bowReleaseSfx(0.24, false); arrowStickSfx(0.34, false); }
-    else if(mid === "archer2"){ for(var ar2 = 0; ar2 < 3; ar2++){
-        bowDrawSfx(0.02 + ar2 * 0.128, 0.10); bowReleaseSfx(0.144 + ar2 * 0.128, false);
-        arrowStickSfx(0.20 + ar2 * 0.128, false); } }
-    else if(mid === "archer3"){ bowDrawSfx(0.03, 0.22); bowReleaseSfx(0.26, false);
-      for(var ar3 = 0; ar3 < 9; ar3++) whoosh(0.28 + ar3 * 0.03, 0.09, 2200 + (ar3 % 3) * 500, 6400);
-      noiseHit(0.40, 0.40, 0.15, "bandpass", 900, 2600, 1.2);
-      for(var ar3b = 0; ar3b < 5; ar3b++) arrowStickSfx(0.40 + ar3b * 0.035, false); }
-    else if(mid === "archer4"){ bowDrawSfx(0.07, 0.38); tone(440, 0.42, "triangle", 0.10, 0.10, 1320);
-      bowReleaseSfx(0.51, true); arrowStickSfx(0.60, true);
-      noiseHit(0.45, 0.60, 0.24, "lowpass", 1200, 140, 0.7); }
-    else if(mid === "boxer1"){ whoosh(0.10, 0.22, 500, 2600); tone(120, 0.22, "sine", 0.24, 0.40, 50); }
-    else if(mid === "boxer2"){ noiseHit(0.42, 0.08, 0.24, "bandpass", 400, 3200, 1.6); whoosh(0.30, 0.20, 700, 3800);
-      tone(105, 0.22, "sine", 0.34, 0.42, 44); }
-    else if(mid === "boxer3"){ for(var bx3 = 0; bx3 < 7; bx3++){ whoosh(0.16 + bx3 * 0.055, 0.13, 700, 3000); tone(150, 0.10, "sine", 0.20 + bx3 * 0.055, 0.24, 70); } }
-    else if(mid === "boxer4"){ tone(220, 0.55, "sawtooth", 0.10, 0.10, 880); noiseHit(0.65, 0.30, 0.30, "bandpass", 300, 2400, 1.4); tone(70, 0.70, "sine", 0.42, 0.50, 30); }
-    else if(mid === "samurai3"){ tone(1900, 0.05, "square", 0.26, 0.05, 1500); whoosh(0.34, 0.34, 260, 5600); tone(3400, 0.32, "square", 0.40, 0.055, 1600); }
-    else if(mid === "samurai4"){ for(var sa4 = 0; sa4 < 5; sa4++) whoosh(0.10 + sa4 * 0.11, 0.16, 600 + sa4 * 260, 4800); noiseHit(0.80, 0.10, 0.14, "bandpass", 1200, 3400, 1.1); tone(1180, 0.60, "triangle", 0.16, 0.08, 1760); }
-    else if(mid === "swordsman4"){ whoosh(0, 0.16, 300, 1600); noiseHit(0.60, 0.30, 0.34, "bandpass", 240, 3800, 1.6); tone(180, 0.60, "sawtooth", 0.30, 0.11, 760); tone(3600, 0.34, "square", 0.44, 0.05, 2200); }
-    else if(tier === 3){ /* clone strikes: three staggered cuts */
-      whoosh(0, 0.20, 450, 3400); whoosh(0.11, 0.20, 650, 4000); whoosh(0.22, 0.22, 850, 4600);
-      tone(3000, 0.14, "square", 0.24, 0.04, 1900); }
-    else if(tier === 2){ whoosh(0, 0.22, 500, 4200); whoosh(0.14, 0.18, 900, 5200); tone(3100, 0.16, "square", 0.16, 0.04, 1800); }
-    else { whoosh(0, 0.24, 380, 3800); whoosh(0.03, 0.16, 900, 5200); tone(2900, 0.16, "square", 0.05, 0.040, 1700); }
-    if(tier === 4) taikoRollSfx();
-  }
-  else if(kind === "impact"){ impactSound(0, !!opts.big); }
-  else if(kind === "hurt"){ impactSound(0, true); tone(170, 0.26, "sawtooth", 0, 0.13, 80); }
-  else if(kind === "hit"){ whoosh(0, 0.18, 450, 3600); impactSound(0.16, true); }
-  else if(kind === "shuriken"){ /* spinning throw, sharper */
-    for(var i = 0; i < 6; i++) tone(2600 + i * 300, 0.05, "square", i * 0.05, 0.04, 1800);
-    noiseHit(0.34, 0, 0.10, "bandpass", 3200, 5600, 3);
-  }
-  else if(kind === "dive"){ /* falling whistle into a ground slam */
-    whoosh(0, 0.24, 1900, 260);
-    tone(560, 0.32, "sawtooth", 0, 0.05, 110);
-    tone(80, 0.34, "sine", 0.36, 0.34, 40);
-    noiseHit(0.24, 0.36, 0.24, "lowpass", 900, 160, 0.7);
-  }
   else if(kind === "combo"){ /* chime rising with combo */
     var base = 660 * Math.pow(1.122, Math.min(12, combo));
     tone(base, 0.16, "triangle", 0, 0.13); tone(base * 1.5, 0.20, "triangle", 0.06, 0.10);
     tone(base * 2, 0.22, "triangle", 0.12, 0.07);
   }
-  else if(kind === "rage"){ tone(98, 0.55, "sawtooth", 0, 0.20, 65); tone(147, 0.5, "square", 0.05, 0.08, 98); }
+  else if(kind === "rage"){ playFile("gong", { rate: 0.7, vol: 0.8 }); }
   else if(kind === "correct"){ tone(1319, 0.14, "triangle", 0, 0.12); tone(1976, 0.18, "triangle", 0.05, 0.09); }
   else if(kind === "wrong"){ tone(196, 0.30, "sawtooth", 0, 0.13, 131); tone(147, 0.34, "square", 0.04, 0.07, 98); }
   else if(kind === "tick"){ tone(1500, 0.045, "square", 0, 0.07); }
@@ -1015,7 +1065,10 @@ if(typeof window !== "undefined" && window.addEventListener){
     get bgmPaused(){ return bgmPausedByVis; },
     get bgmGainVal(){ return bgmGain ? bgmGain.gain.value : 0; },
     get sfxGainVal(){ return sfxGain ? sfxGain.gain.value : 0; },
-    ensure: ensureAudio, setBgmState: setBgmState, sfx: sfx };
+    ensure: ensureAudio, setBgmState: setBgmState, sfx: sfx, playFile: playFile,
+    preloadSounds: preloadSounds, preloadMatchSounds: preloadMatchSounds,
+    cueLog: cueLog, soundBuffers: soundBuffers,
+    get bgmDuck(){ return bgmDuck; } };
   ["pointerdown", "keydown", "touchstart", "touchend", "click"].forEach(function(ev){
     window.addEventListener(ev, function(){ ensureAudio(); }, { passive: true });
   });
@@ -1365,6 +1418,10 @@ function stageAttack(atk, vic, dmgTxt, dmgColor, strong, info){
   atk.atkMain = info.main; atk.atkCore = info.core; atk.atkRgb = info.rgb;
   atk.dur = moveDur(info);
   atk.fx = {};
+  atk.cues = cuesForMove(info.move, atk.isPlayer, curLevel);
+  atk.cueIdx = 0;
+  atk.sndLevel = curLevel;
+  if(info.tier === 4){ duckBgmForUlt(); taikoRoll(); }
   atk.dashTo = vic.baseX - atk.baseX - atk.dir * 62 * figS();
   atk.pending = { vic: vic, dmg: dmgTxt, color: dmgColor, strong: !!strong,
                   kanji: info.kanji, kanjiSub: info.name, move: info.move,
@@ -1522,6 +1579,13 @@ function doImpact(atk){
     spawnSparks(vic, true);
     spawnFlash(vic.curX, vic.chestY, 54, p.rgb);
   }
+  /* impact sound fires on this exact frame — projectile/melee contact */
+  impactSoundsFor(mv, atk.isPlayer, atk.sndLevel).forEach(function(c){
+    cueLog.push({ move: mv, phase: "impact", key: c[0], t: now });
+    playFile(c[0], { rate: c[1], vol: c[2] });
+  });
+  if(p.result === "correct"){ sfx("correct"); if(p.combo >= 3) sfx("combo", { combo: p.combo }); }
+  if(p.result === "wrong"){ sfx("wrong"); if(p.rage) sfx("rage"); }
   atk.pending = null;
 }
 function spawnSparks(vic, strong){
@@ -1650,6 +1714,7 @@ function fighterPose(f){
     var p = (animT - f.t0) / (f.dur || 0.8);
     if(p >= 1){ f.mode = "idle"; f.move = "normal"; return { pose: POSE_IDLE, xOff: 0 }; }
     var impactP = IMPACT_P[f.move] || 0.40;
+    fireCues(f, p);
     if(p >= impactP && !f.impactDone){ f.impactDone = true; doImpact(f); }
     var dashTarget = f.dashTo || 0;
     var pose, xOff, yOff = 0, rot = 0, alpha = 1, flip = 1;
@@ -3099,6 +3164,7 @@ function leaveMatch(step){
 
 function beginMatch(lv, mode){
   curLevel = lv; curMode = mode || "vocab";
+  preloadMatchSounds(curCharId, enemyCharForLevel(lv));
   pool = poolForMode(lv, curMode);
   state = newMatch(); rageWarned = false;
   usedIdx = {};
@@ -3220,20 +3286,17 @@ function answer(i){
   if(ok){
     /* move decided ONLY by the combo after this answer */
     var info = moveInfoFor(state.combo, curCharId);
-    sfx("move", { moveId: info.move, tier: info.tier, combo: state.combo, char: curCharId });
     var impactMs = Math.round(impactP(info) * moveDur(info) * 1000);
-    setTimeout(function(){ sfx("impact", { big: info.tier >= 2 }); sfx("correct"); }, impactMs);
-    if(state.combo >= 3) setTimeout(function(){ sfx("combo", { combo: state.combo }); }, impactMs + 60);
     stageAttack(PF, EF, "-" + state.lastDmg, info.main, info.tier >= 2, info);
+    if(PF.pending){ PF.pending.result = "correct"; PF.pending.combo = state.combo; }
     if(state.hpE <= 0) setTimeout(function(){ setDeath(EF, PF); }, impactMs + 160);
   } else {
     var emv = chooseEnemyMove(curLevel, enemyMoveCount++);
     var einfo = enemyMoveInfo(emv);
-    sfx(emv === "normal" ? "slash" : emv);
     var eImpactMs = Math.round(impactP(einfo) * moveDur(einfo) * 1000);
-    setTimeout(function(){ sfx("hurt"); sfx("wrong"); }, eImpactMs);
-    if(state.hpP > 0 && state.hpP < 30 && !rageWarned){ rageWarned = true; setTimeout(function(){ sfx("rage"); }, 650); }
     stageAttack(EF, PF, "-" + DMG_WRONG, "#ff3b30", emv !== "normal", einfo);
+    if(EF.pending){ EF.pending.result = "wrong";
+      if(state.hpP > 0 && state.hpP < 30 && !rageWarned){ rageWarned = true; EF.pending.rage = true; } }
     if(state.hpP <= 0) setTimeout(function(){ setDeath(PF, EF); }, eImpactMs + 160);
   }
   updateHp(); updateMeta();
@@ -3352,7 +3415,7 @@ if(el.btnExit) el.btnExit.addEventListener("click", function(){ leaveMatch("char
     if(audioSettings.sfxVol > 0) audioSettings.sfxOn = true;
     saveAudioSettings(); ensureAudio(); applyAudioGains(0.05); syncUi();
     var now = Date.now();
-    if(now - sfxPreviewAt > 180){ sfxPreviewAt = now; sfx("slash"); }
+    if(now - sfxPreviewAt > 180){ sfxPreviewAt = now; preloadSounds(["common", curCharId]); playFile("swish"); }
   });
   bgmTog.addEventListener("click", function(){
     audioSettings.bgmOn = !audioSettings.bgmOn;
@@ -3377,7 +3440,7 @@ loadData().then(function(){
   el.loadMsg.textContent = "Không tải được dữ liệu từ vựng. Kiểm tra mạng rồi tải lại trang nhé.";
 });
 if(typeof module !== "undefined" && module.exports){
-  module.exports = { meaningsOverlap: meaningsOverlap, buildQuestion: buildQuestion, newMatch: newMatch, applyAnswer: applyAnswer, matchOutcome: matchOutcome, premiumIsActive: premiumIsActive, levelLocked: levelLocked, poolFor: poolFor, audioSettings: audioSettings, sfx: sfx, homeTarget: homeTarget, isMobileDevice: isMobileDevice, QTYPE_LABEL: QTYPE_LABEL, choosePlayerMove: choosePlayerMove, chooseEnemyMove: chooseEnemyMove, moveKanjiFor: moveKanjiFor, moveNameFor: moveNameFor, ultInfoFor: ultInfoFor, tierForCombo: tierForCombo, nextMoveIn: nextMoveIn, moveInfoFor: moveInfoFor, enemyMoveInfo: enemyMoveInfo, moveDur: moveDur, impactP: impactP, MOVE_SETS: MOVE_SETS, TIER_COLORS: TIER_COLORS, CHARACTERS: CHARACTERS, curChar: curChar, applyCharacter: applyCharacter, dmgForCombo: dmgForCombo, buildFixedQuestion: buildFixedQuestion, renderFuri: renderFuri, stripFuri: stripFuri };
+  module.exports = { meaningsOverlap: meaningsOverlap, buildQuestion: buildQuestion, newMatch: newMatch, applyAnswer: applyAnswer, matchOutcome: matchOutcome, premiumIsActive: premiumIsActive, levelLocked: levelLocked, poolFor: poolFor, audioSettings: audioSettings, sfx: sfx, homeTarget: homeTarget, isMobileDevice: isMobileDevice, QTYPE_LABEL: QTYPE_LABEL, choosePlayerMove: choosePlayerMove, chooseEnemyMove: chooseEnemyMove, moveKanjiFor: moveKanjiFor, moveNameFor: moveNameFor, ultInfoFor: ultInfoFor, tierForCombo: tierForCombo, nextMoveIn: nextMoveIn, moveInfoFor: moveInfoFor, enemyMoveInfo: enemyMoveInfo, MOVE_CUES: MOVE_CUES, IMPACT_SOUNDS: IMPACT_SOUNDS, enemyCharForLevel: enemyCharForLevel, cuesForMove: cuesForMove, impactSoundsFor: impactSoundsFor, moveDur: moveDur, impactP: impactP, MOVE_SETS: MOVE_SETS, TIER_COLORS: TIER_COLORS, CHARACTERS: CHARACTERS, curChar: curChar, applyCharacter: applyCharacter, dmgForCombo: dmgForCombo, buildFixedQuestion: buildFixedQuestion, renderFuri: renderFuri, stripFuri: stripFuri };
 }
 </script>
 </body>
