@@ -136,8 +136,9 @@
         font-size: .85rem; color: var(--ink-soft); line-height: 1.45;
       }
       .auto-name b { color: var(--ink); font-size: .95rem; }
-      /* Chọn cấp ngay ở màn vào: lưới 2 cột dọc xuống, 3 hàng —
-         N5 N4 / N3 N2 / N1 Xáo trộn. Thẻ to, chạm chọn một thẻ. */
+      /* Chọn cấp ngay ở trang hướng dẫn: lưới 2 cột dọc xuống —
+         N5 N4 / N3 N2 / N1 (thẻ N1 trải hết hàng cuối). "Xáo trộn" không
+         nằm ở đây nữa: nó là một lựa chọn tiết học bên trong game. */
       .level-select { margin-bottom: .9rem; }
       .level-label { display: block; font-size: .8rem; font-weight: 700; margin-bottom: .45rem; }
       .level-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: .6rem; }
@@ -153,8 +154,8 @@
       }
       .level-chip .level-name { font-size: 1.28rem; font-weight: 900; line-height: 1.1; }
       .level-chip .level-desc { font-size: .76rem; font-weight: 600; line-height: 1.25; color: var(--ink-soft); }
-      /* Thẻ Xáo trộn viền đứt để phân biệt với các cấp cố định */
-      .level-chip.mix { border-style: dashed; }
+      /* Thẻ cấp cuối (N1) trải hết bề ngang hàng cuối của lưới */
+      .level-chip:last-child { grid-column: 1 / -1; flex-direction: row; gap: .6rem; }
       .level-chip:hover { border-color: var(--vermillion); }
       .level-chip:focus-visible { outline: 2.5px solid var(--vermillion); outline-offset: 2px; }
       .level-chip.selected {
@@ -191,53 +192,56 @@
          không các quy tắc gốc (ảnh min-height 240px, con dấu, đệm nút…)
          ghi đè mất phần thu gọn và đẩy nút "Bắt đầu học" tràn khỏi đáy.
          Chiều cao tính theo svh (phần màn hình còn thấy khi thanh công cụ
-         Safari hiện) và trừ thêm vùng an toàn / thanh tab của app chủ;
-         nút bắt đầu được GHIM cố định phía trên các thanh đó nên không
-         bao giờ bị lấp, dù nội dung phía trên cao bao nhiêu. */
+         Safari hiện) và trừ thêm vùng an toàn / thanh tab của app chủ.
+         Nút "Bắt đầu học" nằm trong luồng trang ngay DƯỚI lưới cấp (không
+         ghim cố định — bản ghim từng đè lên hàng N3/N2); ảnh phía trên là
+         phần co giãn duy nhất nên nút luôn hiện trọn, không bị lấp. */
       @media (max-width: 720px) {
         #join-screen {
-          height: 100vh; height: 100svh; height: 100lvh;
+          /* svh = phần màn hình còn thấy khi thanh Safari hiện: cả trang
+             hướng dẫn + chọn cấp + nút Bắt đầu vừa đúng một màn, không cuộn */
+          height: 100vh; height: 100svh;
           min-height: 0;
           align-items: stretch;
-          padding: max(.75rem, env(safe-area-inset-top, 0px)) .75rem calc(max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)) + .75rem);
-          padding-bottom: calc(100lvh - 100svh + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)) + .75rem);
+          padding: max(.6rem, env(safe-area-inset-top, 0px)) .75rem calc(max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)) + .6rem);
         }
         .join-card {
           height: 100%; min-height: 0;
           display: flex; flex-direction: column;
         }
-        /* Lưới chọn cấp nay 3 hàng nên ảnh nhường chiều cao cho thẻ chọn */
-        .join-photo { flex: 1 1 15svh; min-height: 80px; max-height: 24svh; }
+        /* Ảnh là phần co giãn duy nhất: màn ngắn thì ảnh thấp lại, nhường
+           chỗ cho hướng dẫn + lưới cấp + nút Bắt đầu nằm dưới lưới */
+        .join-photo { flex: 1 1 0; min-height: 54px; max-height: 34svh; }
+        .join-seal { display: none; }
         .join-photo .photo-tag {
           font-size: .68rem; padding: .25rem .6rem;
           white-space: nowrap; max-width: calc(100% - 1.6rem);
           overflow: hidden; text-overflow: ellipsis;
         }
         .join-form-side {
-          flex: 1 1 auto; min-height: 0; overflow: hidden;
+          flex: 0 1 auto; min-height: 0; overflow: hidden;
           display: flex; flex-direction: column;
-          /* Chừa sẵn khoảng cho thanh nút ghim cố định ở đáy thẻ */
-          padding: .8rem 1.1rem 5rem;
+          padding: .7rem 1.05rem .85rem;
         }
-        .join-seal { width: 44px; height: 44px; font-size: 1.3rem; margin-bottom: .55rem; }
-        .join-form-side h1 { font-size: 1.28rem; margin-bottom: .3rem; }
+        .join-form-side h1 { font-size: 1.24rem; margin-bottom: .35rem; }
         .join-form-side p.lede { display: none; }
-        .rule-list { gap: .28rem; margin-bottom: .6rem; }
-        .rule-list li { font-size: .77rem; line-height: 1.32; }
-        #join-form { margin-top: auto; }
-        .auto-name { margin-bottom: .55rem; padding: .42rem .7rem; font-size: .8rem; }
+        .rule-list { gap: .26rem; margin-bottom: .55rem; }
+        .rule-list li { font-size: .76rem; line-height: 1.3; }
+        #join-form { margin-top: 0; }
+        .auto-name { margin-bottom: .5rem; padding: .4rem .7rem; font-size: .79rem; }
         .level-select { margin-bottom: 0; }
-        .level-label { margin-bottom: .4rem; }
-        .level-row { gap: .55rem; }
-        .level-chip { min-height: 3.55rem; padding: .5rem .4rem; }
-        .level-chip .level-name { font-size: 1.2rem; }
-        .level-chip .level-desc { font-size: .72rem; }
+        .level-label { margin-bottom: .38rem; }
+        .level-row { gap: .5rem; }
+        .level-chip { min-height: 3.05rem; padding: .42rem .4rem; }
+        .level-chip .level-name { font-size: 1.16rem; }
+        .level-chip .level-desc { font-size: .71rem; }
+        /* Nút Bắt đầu nằm TRONG luồng trang, ngay dưới lưới cấp — không ghim
+           cố định nữa nên không bao giờ đè lên thẻ cấp nào; ảnh phía trên
+           co lại để nút luôn hiện trọn phía trên thanh Safari */
         .btn-primary {
-          position: fixed; z-index: 60;
-          left: calc(.75rem + 1.1rem); right: calc(.75rem + 1.1rem); width: auto;
-          bottom: calc(max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)) + 1.65rem);
-          bottom: calc(100lvh - 100svh + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)) + 1.65rem);
-          min-height: 3.4rem; font-size: 1.08rem; padding: .85rem 1rem; margin: 0;
+          position: static; width: 100%;
+          min-height: 3.35rem; font-size: 1.06rem; padding: .8rem 1rem;
+          margin-top: .6rem;
           box-shadow: 0 6px 18px rgba(200, 16, 46, .35);
         }
         .join-note { display: none; }
@@ -245,33 +249,32 @@
       /* Màn ngắn (iPhone SE / Safari còn thanh công cụ): bỏ con dấu,
          ảnh thấp lại, chữ và ô cấp gọn hơn để mọi thứ vẫn vừa một màn */
       @media (max-width: 720px) and (max-height: 740px) {
-        .join-photo { flex-basis: 12svh; min-height: 68px; max-height: 20svh; }
-        .join-seal { display: none; }
-        .join-form-side { padding-top: .65rem; }
-        .join-form-side h1 { font-size: 1.16rem; margin-bottom: .25rem; }
-        .rule-list { gap: .22rem; margin-bottom: .45rem; }
-        .rule-list li { font-size: .74rem; line-height: 1.28; }
-        .auto-name { margin-bottom: .45rem; padding: .36rem .6rem; font-size: .75rem; }
-        .level-label { margin-bottom: .32rem; }
-        .level-row { gap: .45rem; }
-        .level-chip { min-height: 3.1rem; padding: .4rem .35rem; }
-        .level-chip .level-name { font-size: 1.12rem; }
-        .level-chip .level-desc { font-size: .69rem; }
+        .join-photo { min-height: 44px; }
+        .join-form-side { padding: .6rem 1rem .75rem; }
+        .join-form-side h1 { font-size: 1.14rem; margin-bottom: .28rem; }
+        .rule-list { gap: .2rem; margin-bottom: .45rem; }
+        .rule-list li { font-size: .73rem; line-height: 1.26; }
+        .auto-name { margin-bottom: .42rem; padding: .34rem .6rem; font-size: .74rem; }
+        .level-label { margin-bottom: .3rem; }
+        .level-row { gap: .42rem; }
+        .level-chip { min-height: 2.8rem; padding: .36rem .35rem; }
+        .level-chip .level-name { font-size: 1.08rem; }
+        .level-chip .level-desc { font-size: .68rem; }
+        .btn-primary { min-height: 3.1rem; margin-top: .5rem; }
       }
       /* Rất ngắn / nằm ngang: ưu tiên tuyệt đối cho chọn cấp + nút bắt đầu */
       @media (max-width: 1023.98px) and (max-height: 540px) {
         #join-screen {
-          height: 100vh; height: 100svh; height: 100lvh;
+          height: 100vh; height: 100svh;
           min-height: 0; align-items: stretch;
           padding: max(.6rem, env(safe-area-inset-top, 0px)) .75rem calc(max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)) + .6rem);
-          padding-bottom: calc(100lvh - 100svh + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)) + .6rem);
         }
         .join-card { height: 100%; min-height: 0; display: flex; flex-direction: column; }
         .join-photo, .join-seal, .join-form-side p.lede, .rule-list, .join-note { display: none; }
         .join-form-side {
           flex: 1 1 auto; min-height: 0; overflow: hidden;
           display: flex; flex-direction: column; justify-content: center;
-          padding: .7rem 1.1rem 4.8rem;
+          padding: .7rem 1.1rem .8rem;
         }
         .join-form-side h1 { font-size: 1.18rem; margin-bottom: .4rem; }
         #join-form { margin-top: 0; }
@@ -283,11 +286,9 @@
         .level-chip .level-name { font-size: 1.1rem; }
         .level-chip .level-desc { font-size: .68rem; }
         .btn-primary {
-          position: fixed; z-index: 60;
-          left: calc(.75rem + 1.1rem); right: calc(.75rem + 1.1rem); width: auto;
-          bottom: calc(max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)) + 1.5rem);
-          bottom: calc(100lvh - 100svh + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)) + 1.5rem);
-          min-height: 3.3rem; font-size: 1.05rem; padding: .8rem 1rem; margin: 0;
+          position: static; width: 100%;
+          min-height: 3.2rem; font-size: 1.05rem; padding: .75rem 1rem;
+          margin-top: .55rem;
           box-shadow: 0 6px 18px rgba(200, 16, 46, .35);
         }
       }
@@ -458,40 +459,71 @@
       .board-result-row .medal { width: 3.4cqw; text-align: center; }
       .board-result-row .nm { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: left; }
 
-      /* Bảng chọn bài hiện TRÊN MÀN HÌNH (không còn trên bảng đen): 5 thanh
-         ngang nổi trong dock đáy sân khấu, cùng kiểu và cùng khu vực với các
-         thanh đáp án — người chơi chạm chọn ngay trên màn hình. */
+      /* Bảng chọn tiết hiện TRÊN MÀN HÌNH (không còn trên bảng đen): lưới
+         thẻ 2 cột × 3 hàng nổi trong dock đáy sân khấu — Từ vựng / Hán tự /
+         Ngữ pháp / Luyện nghe / Luyện JLPT / Xáo trộn. Chọn xong, các thẻ
+         trượt ra hai bên (cột trái sang trái, cột phải sang phải) so le từ
+         hàng trên xuống hàng dưới rồi mới lộ cảnh câu hỏi. */
       .sc-vote { display: none; flex-direction: column; gap: .85cqw; width: 88%; }
       .sc-vote.show { display: flex; }
+      .sc-vote-head, .sc-vote-foot { transition: opacity .45s ease; }
+      .sc-vote.leaving .sc-vote-head, .sc-vote.leaving .sc-vote-foot { opacity: 0; }
       .sc-vote-head {
         background: rgba(20, 18, 12, .72); border-radius: 1.3cqw;
         padding: .8cqw 1.6cqw; box-shadow: 0 .4cqw 1cqw rgba(0, 0, 0, .3);
       }
       .sc-vote-title { font-size: 2.7cqw; font-weight: 800; color: #FFE9A8; line-height: 1.2; }
       .sc-vote-sub { font-size: 2cqw; color: rgba(255, 247, 230, .85); margin-top: .25cqw; line-height: 1.35; }
-      #vote-options { display: flex; flex-direction: column; gap: .85cqw; }
+      #vote-options { display: grid; grid-template-columns: repeat(2, 1fr); gap: .85cqw; }
       .vote-bar {
         position: relative; overflow: hidden; width: 100%;
-        display: flex; align-items: center;
+        display: flex; align-items: stretch;
         background: rgba(255, 248, 225, .97); color: #4A2C0E;
-        border: .3cqw solid #8A5A33; border-radius: 1.3cqw;
+        border: .3cqw solid #8A5A33; border-radius: 1.8cqw;
         box-shadow: 0 .4cqw 0 #6B4423, 0 .7cqw 1.2cqw rgba(0, 0, 0, .28);
-        padding: .65cqw 1.6cqw; font: inherit; cursor: pointer; text-align: left;
-        min-height: 0; -webkit-tap-highlight-color: transparent;
-        transition: background .12s ease, border-color .12s ease;
+        padding: 1.5cqw 1.4cqw 1.3cqw; font: inherit; cursor: pointer; text-align: center;
+        min-height: 14.5cqw; -webkit-tap-highlight-color: transparent;
+        transition: background .12s ease, border-color .12s ease,
+          transform .65s cubic-bezier(.45, 0, .25, 1), opacity .65s ease;
+        will-change: transform, opacity;
       }
+      /* Thẻ Xáo trộn viền đứt để phân biệt với các tiết cố định */
+      .vote-bar.mix { border-style: dashed; }
       .vote-bar:hover:not(:disabled) { background: #FFF3CF; }
-      .vote-bar .vote-fill { position: absolute; inset: 0 auto 0 0; width: 0%; background: rgba(200, 16, 46, .14); transition: width .5s ease; }
-      .vote-bar .vote-row { position: relative; display: flex; align-items: center; gap: 1cqw; width: 100%; }
-      .vote-bar .vote-name { font-size: 2.6cqw; font-weight: 700; }
-      .vote-bar .vote-count { margin-left: auto; font-size: 2.3cqw; font-weight: 800; color: var(--vermillion); white-space: nowrap; }
+      .vote-bar .vote-fill { position: absolute; inset: auto 0 0 0; height: 0%; background: rgba(200, 16, 46, .14); transition: height .5s ease; }
+      .vote-bar .vote-row {
+        position: relative; display: flex; flex-direction: column; align-items: center;
+        justify-content: center; gap: .35cqw; width: 100%;
+      }
+      .vote-bar .vote-name { font-size: 3.05cqw; font-weight: 800; line-height: 1.15; }
+      .vote-bar .vote-desc { font-size: 2cqw; font-weight: 600; line-height: 1.25; color: #8A6A3A; }
+      .vote-bar .vote-count {
+        margin-top: .5cqw; font-size: 2.05cqw; font-weight: 800; color: var(--vermillion);
+        background: rgba(200, 16, 46, .1); border-radius: 999px; padding: .15cqw 1.6cqw;
+        white-space: nowrap; font-variant-numeric: tabular-nums;
+      }
       .vote-bar.mine { border-color: var(--blue); background: #DCE9FA; }
-      .vote-bar.winner { border-color: var(--gold); background: #FBF3DC; }
+      .vote-bar.mine .vote-count { color: var(--blue); background: rgba(36, 86, 166, .14); }
+      .vote-bar.winner { border-color: var(--gold); background: #FBF3DC; box-shadow: 0 .4cqw 0 #8A6A10, 0 0 0 .7cqw rgba(242, 193, 78, .55), 0 .7cqw 1.2cqw rgba(0, 0, 0, .28); }
       .vote-bar:disabled { cursor: default; }
+      /* Chuyển cảnh sau khi chốt tiết: cột trái trượt hẳn sang trái, cột
+         phải trượt hẳn sang phải, so le từ hàng trên xuống hàng dưới
+         (mỗi hàng chậm hơn hàng trên 110ms; mỗi thẻ chạy 650ms nên cả
+         cụm xong trong khoảng 870ms), mờ dần rồi cảnh câu hỏi hiện ra. */
+      .sc-vote.leaving .vote-bar { opacity: 0; pointer-events: none; }
+      .sc-vote.leaving .vote-bar:nth-child(odd) { transform: translateX(-118%) rotate(-2deg); }
+      .sc-vote.leaving .vote-bar:nth-child(even) { transform: translateX(118%) rotate(2deg); }
+      .sc-vote.leaving .vote-bar:nth-child(1), .sc-vote.leaving .vote-bar:nth-child(2) { transition-delay: 0s, 0s, 0s, 0s; }
+      .sc-vote.leaving .vote-bar:nth-child(3), .sc-vote.leaving .vote-bar:nth-child(4) { transition-delay: 0s, 0s, .11s, .11s; }
+      .sc-vote.leaving .vote-bar:nth-child(5), .sc-vote.leaving .vote-bar:nth-child(6) { transition-delay: 0s, 0s, .22s, .22s; }
+      @media (prefers-reduced-motion: reduce) {
+        .vote-bar, .sc-vote-head, .sc-vote-foot { transition: none; }
+        .sc-vote.leaving .vote-bar { transform: none; }
+      }
       .sc-vote-foot { font-size: 2cqw; line-height: 1.4; color: rgba(255, 247, 230, .92); text-shadow: 0 1px 3px rgba(0, 0, 0, .85); }
       .sc-vote-foot b { color: #FFE680; }
-      /* Đang chọn bài: thu hẹp vùng bình luận và ẩn dòng nhắc để cụm chọn bài gọn trên màn hình */
-      .live-dock.voting .live-comments { height: 16cqw; }
+      /* Đang chọn tiết: thu hẹp vùng bình luận và ẩn dòng nhắc để lưới thẻ gọn trên màn hình */
+      .live-dock.voting .live-comments { height: 14cqw; }
       .live-dock.voting .live-hint { display: none; }
 
       /* Cô giáo áo dài trắng đứng trái bảng */
@@ -907,13 +939,14 @@
         #room-screen.playing:not(.ended) .sc-answers,
         #room-screen.playing:not(.ended) .sc-vote { width: 100%; }
         #room-screen.playing:not(.ended) .sc-answers { height: calc(4 * 2.45rem + 3 * .85cqw); }
-        #room-screen.playing:not(.ended) .opt-btn,
-        #room-screen.playing:not(.ended) .vote-bar { padding: 2.1cqw 1.8cqw; min-height: 2.45rem; }
+        #room-screen.playing:not(.ended) .opt-btn { padding: 2.1cqw 1.8cqw; min-height: 2.45rem; }
+        #room-screen.playing:not(.ended) .vote-bar { padding: 1.7cqw 1.4cqw 1.5cqw; min-height: 15.5cqw; }
+        #room-screen.playing:not(.ended) .live-dock.voting .live-comments { height: 15cqw; }
         #room-screen.playing:not(.ended) .opt-letter { width: 4.6cqw; height: 4.6cqw; font-size: 2.6cqw; }
         /* Bình luận trong suốt kiểu live: khoảng 5 dòng mới nhất, gọn ngay
            phía trên ô chat, không bị thanh đáp án cắt mất dòng trên. */
         #room-screen.playing:not(.ended) .live-comments { max-width: 82%; height: 36cqw; gap: .7cqw; }
-        #room-screen.playing:not(.ended) .live-dock.voting .live-comments { height: 19cqw; }
+        #room-screen.playing:not(.ended) .live-dock.voting .live-comments { height: 15cqw; }
         #room-screen.playing:not(.ended) .msg { gap: 1.1cqw; align-items: center; }
         #room-screen.playing:not(.ended) .msg .avatar { width: 4.3cqw; height: 4.3cqw; font-size: 1.7cqw; }
         #room-screen.playing:not(.ended) .msg-body { display: flex; align-items: baseline; gap: 1.2cqw; flex-wrap: wrap; }
@@ -1304,12 +1337,14 @@
         .right-col .sc-vote-sub { font-size: .88rem; }
         .right-col #vote-options { gap: .55rem; }
         .right-col .vote-bar {
-          padding: .68rem .9rem; border-width: 2px; border-radius: 13px;
+          padding: .7rem .6rem .65rem; border-width: 2px; border-radius: 14px;
+          min-height: 6.4rem;
           box-shadow: 0 3px 0 #6B4423, 0 5px 10px rgba(0, 0, 0, .16);
         }
-        .right-col .vote-bar .vote-row { gap: .6rem; }
-        .right-col .vote-bar .vote-name { font-size: 1rem; }
-        .right-col .vote-bar .vote-count { font-size: .92rem; }
+        .right-col .vote-bar .vote-row { gap: .22rem; }
+        .right-col .vote-bar .vote-name { font-size: 1.02rem; }
+        .right-col .vote-bar .vote-desc { font-size: .78rem; }
+        .right-col .vote-bar .vote-count { font-size: .85rem; padding: .08rem .7rem; margin-top: .3rem; }
         .right-col .sc-vote-foot { font-size: .88rem; color: var(--ink-soft); text-shadow: none; }
         .right-col .sc-vote-foot b { color: var(--vermillion); }
         .right-col .live-hint {
@@ -1345,7 +1380,7 @@
           </ul>
           <form id="join-form">
             <p class="auto-name"><span>Tên trong lớp:</span><b id="join-auto-name">Học viên mới</b><span id="join-auto-note">tự lấy từ tài khoản Google — không cần đặt tên</span></p>
-            <div class="level-select" role="group" aria-label="Chọn cấp độ hoặc xáo trộn">
+            <div class="level-select" role="group" aria-label="Chọn cấp độ từ N5 đến N1">
               <span class="level-label">Chọn cấp độ của bạn</span>
               <div class="level-row" id="level-row">
                 <button type="button" class="level-chip selected" data-level="N5" aria-pressed="true"><span class="level-name">N5</span><span class="level-desc">Sơ cấp</span></button>
@@ -1353,12 +1388,11 @@
                 <button type="button" class="level-chip" data-level="N3" aria-pressed="false"><span class="level-name">N3</span><span class="level-desc">Trung cấp</span></button>
                 <button type="button" class="level-chip" data-level="N2" aria-pressed="false"><span class="level-name">N2</span><span class="level-desc">Trung cao cấp</span></button>
                 <button type="button" class="level-chip" data-level="N1" aria-pressed="false"><span class="level-name">N1</span><span class="level-desc">Cao cấp</span></button>
-                <button type="button" class="level-chip mix" data-level="Xáo trộn" aria-pressed="false"><span class="level-name">Xáo trộn</span><span class="level-desc">Trộn mọi cấp độ</span></button>
               </div>
             </div>
             <button type="submit" class="btn-primary">Bắt đầu học</button>
           </form>
-          <p class="join-note">Trong bản thử này, lớp <b>lúc nào cũng sẵn 10 bạn học ảo đang học</b>. Ngay khi bạn — người thật — vào phòng, <b>bảng xếp hạng được làm mới từ đầu cho cả lớp</b> (mọi điểm về 0). Bấm <b>“Bắt đầu học”</b> là vào thẳng trong lớp (full màn hình game); vào lớp xong, trên màn hình mới hiện 5 lựa chọn bài học (Từ vựng / Hán tự / Ngữ pháp / Luyện nghe / Luyện JLPT) dạng các thanh ngang nổi ngay phía trên phần bình luận — cùng kiểu với các thanh đáp án — để bạn chạm chọn: <b>bạn chọn trước</b>, các bạn học ảo không bỏ phiếu trước mà chỉ bầu theo phần bạn đã chọn sau đó, chọn xong là tiết học bắt đầu ngay — bài của tiết là đúng phần bạn chọn. Khi lớp có 1 người thật, các bạn học ảo tự trò chuyện qua lại với nhau trong phần bình luận cho lớp sôi nổi; từ 2 người thật online trở lên, các bạn ảo sẽ giảm hẳn bình luận để người thật tự trò chuyện. Khi đưa vào app thật, các bạn học ảo được thay bằng học viên thật vào phòng và nhận chỗ ngồi qua đồng bộ trực tuyến.</p>
+          <p class="join-note">Trong bản thử này, lớp <b>lúc nào cũng sẵn 10 bạn học ảo đang học</b>. Ngay khi bạn — người thật — vào phòng, <b>bảng xếp hạng được làm mới từ đầu cho cả lớp</b> (mọi điểm về 0). Bấm <b>“Bắt đầu học”</b> là vào thẳng trong lớp (full màn hình game); vào lớp xong, trên màn hình mới hiện lưới thẻ 2 cột lựa chọn tiết học (Từ vựng / Hán tự / Ngữ pháp / Luyện nghe / Luyện JLPT / Xáo trộn) nổi ngay phía trên phần bình luận để bạn chạm chọn: <b>bạn chọn trước</b>, các bạn học ảo không bỏ phiếu trước mà chỉ bầu theo phần bạn đã chọn sau đó, chọn xong là tiết học bắt đầu ngay — bài của tiết là đúng phần bạn chọn. Khi lớp có 1 người thật, các bạn học ảo tự trò chuyện qua lại với nhau trong phần bình luận cho lớp sôi nổi; từ 2 người thật online trở lên, các bạn ảo sẽ giảm hẳn bình luận để người thật tự trò chuyện. Khi đưa vào app thật, các bạn học ảo được thay bằng học viên thật vào phòng và nhận chỗ ngồi qua đồng bộ trực tuyến.</p>
         </div>
       </div>
     </section>
@@ -1443,13 +1477,13 @@
               <div id="scene-seats"></div>
               <span class="scene-viewers"><span class="live-dot"></span><span id="viewer-count">11</span> bạn trong lớp</span>
               <div class="live-dock" id="live-dock">
-                <div class="sc-vote" id="vote-panel" role="group" aria-label="Chọn bài học: năm thanh ngang nổi trên màn hình, phía trên phần bình luận">
+                <div class="sc-vote" id="vote-panel" role="group" aria-label="Chọn tiết học: lưới thẻ 2 cột gồm Từ vựng, Hán tự, Ngữ pháp, Luyện nghe, Luyện JLPT và Xáo trộn, nổi trên màn hình phía trên phần bình luận">
                   <div class="sc-vote-head">
                     <div class="sc-vote-title" id="vote-title">Cả lớp chọn bài cho tiết này</div>
                     <div class="sc-vote-sub">Cô cho học bài gì? — bạn chọn trước, cả lớp sẽ bầu theo bạn</div>
                   </div>
                   <div id="vote-options"></div>
-                  <div class="sc-vote-foot" id="vote-foot">Chạm vào một thanh phía trên để bầu · còn <b id="vote-time">20</b>s</div>
+                  <div class="sc-vote-foot" id="vote-foot">Chạm vào một thẻ phía trên để bầu · còn <b id="vote-time">20</b>s</div>
                 </div>
                 <div class="sc-answers" id="options" role="group" aria-label="Bốn đáp án dạng thanh ngang, nằm ngay phía trên phần bình luận"></div>
                 <div class="live-comments" id="chat-log" aria-live="polite"></div>
@@ -1466,7 +1500,7 @@
             <div class="stage-body" id="stage-body">
               <div id="stage-idle" class="stage-idle">
                 <p class="big" id="idle-title">Cả lớp đã vào chỗ ngồi</p>
-                <p id="idle-desc">Bấm “Bắt đầu học” là vào thẳng trong lớp. Vào lớp xong, trên màn hình sẽ hiện 5 lựa chọn bài (Từ vựng / Hán tự / Ngữ pháp / Luyện nghe / Luyện JLPT) dạng thanh ngang nổi phía trên phần bình luận, giống các thanh đáp án — bạn chạm chọn trước, các bạn học ảo bầu theo bạn, chọn xong là vào tiết ngay.</p>
+                <p id="idle-desc">Bấm “Bắt đầu học” là vào thẳng trong lớp. Vào lớp xong, trên màn hình sẽ hiện lưới thẻ 2 cột lựa chọn tiết học (Từ vựng / Hán tự / Ngữ pháp / Luyện nghe / Luyện JLPT / Xáo trộn) nổi phía trên phần bình luận — bạn chạm chọn trước, các bạn học ảo bầu theo bạn, chọn xong là vào tiết ngay.</p>
                 <button type="button" class="btn-start" id="btn-start">Bắt đầu học</button>
               </div>
 
@@ -1478,7 +1512,7 @@
                 <p class="big">Buổi học kết thúc</p>
                 <p id="end-summary" style="margin-bottom:.6rem"></p>
                 <div class="top5-list" id="top5-list"></div>
-                <p id="end-vote-note" style="color:var(--ink-soft);font-size:.9rem;margin:0 auto .4rem;max-width:460px;line-height:1.55">Phần chọn bài cho tiết sau đang hiện ngay trên <b>màn hình</b>, phía trên phần bình luận — bạn chạm chọn trước một trong 5 phần (Từ vựng / Hán tự / Ngữ pháp / Luyện nghe / Luyện JLPT), các bạn học ảo sẽ bỏ phiếu theo bạn và tiết sau học đúng phần bạn chọn.</p>
+                <p id="end-vote-note" style="color:var(--ink-soft);font-size:.9rem;margin:0 auto .4rem;max-width:460px;line-height:1.55">Phần chọn bài cho tiết sau đang hiện ngay trên <b>màn hình</b>, phía trên phần bình luận — bạn chạm chọn trước một thẻ trong lưới 2 cột (Từ vựng / Hán tự / Ngữ pháp / Luyện nghe / Luyện JLPT / Xáo trộn), các bạn học ảo sẽ bỏ phiếu theo bạn và tiết sau học đúng phần bạn chọn.</p>
                 <div style="margin-top:1.1rem">
                   <button type="button" class="btn-start" id="btn-restart">Chơi lại từ đầu</button>
                 </div>
@@ -1706,13 +1740,16 @@
         { name: "Gia Huy", color: "#9333EA", skill: 0.58, girl: false }
       ];
 
-      // 5 phần học cả lớp bầu chọn trên màn hình: lúc mới vào lớp và sau mỗi tiết.
+      // 6 lựa chọn tiết học cả lớp bầu chọn trên màn hình, xếp lưới thẻ
+      // 2 cột × 3 hàng: lúc mới vào lớp và sau mỗi tiết. "Xáo trộn" là một
+      // tiết trộn câu của mọi phần học (không phải cấp độ ở trang vào).
       var TOPICS = [
-        { key: "vocab", name: "Từ vựng" },
-        { key: "kanji", name: "Hán tự" },
-        { key: "grammar", name: "Ngữ pháp" },
-        { key: "listening", name: "Luyện nghe" },
-        { key: "jlpt", name: "Luyện JLPT" }
+        { key: "vocab", name: "Từ vựng", desc: "Từ mới và nghĩa" },
+        { key: "kanji", name: "Hán tự", desc: "Đọc chữ Hán" },
+        { key: "grammar", name: "Ngữ pháp", desc: "Trợ từ, mẫu câu" },
+        { key: "listening", name: "Luyện nghe", desc: "Nghe hiểu câu" },
+        { key: "jlpt", name: "Luyện JLPT", desc: "Câu chuẩn JLPT" },
+        { key: "mix", name: "Xáo trộn", desc: "Trộn mọi phần học" }
       ];
       var VOTE_TOPICS = TOPICS.map(function (t) { return t.name; });
       function topicName(key) {
@@ -1729,28 +1766,27 @@
         return a;
       }
       function bankForTopic(key) {
-        var bank = key === "jlpt"
+        if (key === "mix") {
+          /* Tiết Xáo trộn: rút câu từ MỌI phần học (Từ vựng / Hán tự /
+             Ngữ pháp / Luyện nghe), xáo riêng từng phần rồi đan xen vòng
+             tròn giữa các phần để không dồn một phần một lúc; lấy 12 câu
+             như một tiết JLPT, mỗi tiết một thứ tự khác nhau. */
+          var cats = ["vocab", "kanji", "grammar", "listening"];
+          var groups = cats.map(function (cat) {
+            return shuffledCopy(QUESTIONS.filter(function (q) { return q.cat === cat; }));
+          });
+          var mixed = [], added = true;
+          while (added && mixed.length < 12) {
+            added = false;
+            for (var gi = 0; gi < groups.length && mixed.length < 12; gi++) {
+              if (groups[gi].length) { mixed.push(groups[gi].shift()); added = true; }
+            }
+          }
+          return mixed;
+        }
+        return key === "jlpt"
           ? QUESTIONS.filter(function (q) { return !!q.voice; })
           : QUESTIONS.filter(function (q) { return q.cat === key; });
-        /* Chọn "Xáo trộn" ở màn vào: câu của phần học được trộn ngẫu nhiên
-           và đan xen giữa các cấp (N5/N4/…) để không dồn một cấp một lúc,
-           mỗi tiết một thứ tự khác nhau. */
-        if (typeof state === "undefined" || state.level !== "Xáo trộn") return bank;
-        var groups = {}, order = [];
-        shuffledCopy(bank).forEach(function (q) {
-          var g = String(q.level || "").split("·")[0].trim() || "Khác";
-          if (!groups[g]) { groups[g] = []; order.push(g); }
-          groups[g].push(q);
-        });
-        order = shuffledCopy(order);
-        var mixed = [], added = true;
-        while (added) {
-          added = false;
-          order.forEach(function (g) {
-            if (groups[g].length) { mixed.push(groups[g].shift()); added = true; }
-          });
-        }
-        return mixed;
       }
 
       var CHAT_LINES = {
@@ -1814,16 +1850,15 @@
         nextTopicKey: "",
         currentTopicKey: "",
         nextLessonKey: "",  // tiết sau người chơi đã chốt bằng tab phía trên sân khấu (PC)
-        level: "N5",        // cấp đã chọn ở màn chọn cấp (N5–N1 hoặc "Xáo trộn"), mang theo suốt phiên học
+        level: "N5",        // cấp đã chọn ở trang hướng dẫn (N5–N1), mang theo suốt phiên học
         autoNextTimer: null,
         realHumans: 1,  // số người thật đang online trong phòng (bản thử: 1 — chính bạn)
         chatterTimer: null
       };
       function bankLen() { return state.bank && state.bank.length ? state.bank.length : QUESTIONS.length; }
-      /* Nhãn buổi học trên biển lớp: "Cấp N5" như cũ, riêng lựa chọn trộn
-         hiện là "Xáo trộn". levelPhrase dùng trong câu văn thường. */
-      function levelLabel() { return state.level === "Xáo trộn" ? "Xáo trộn" : "Cấp " + state.level; }
-      function levelPhrase() { return state.level === "Xáo trộn" ? "xáo trộn" : "cấp " + state.level; }
+      /* Nhãn buổi học trên biển lớp theo cấp đã chọn ở trang hướng dẫn. */
+      function levelLabel() { return "Cấp " + state.level; }
+      function levelPhrase() { return "cấp " + state.level; }
       var QUESTION_SECONDS = 20;
       var PUNISH_QUESTIONS = 5;
 
@@ -2190,12 +2225,14 @@
       /* Cụm chọn bài nằm trên màn hình (dock đáy sân khấu): hiện/ẩn tại đây,
          bảng đen không còn dính dáng gì tới phần chọn bài nữa. */
       function showVotePanel() {
+        $("vote-panel").classList.remove("leaving");
         $("vote-panel").classList.add("show");
         $("live-dock").classList.add("voting");
         $("options").style.display = "none"; // nhường chỗ cho các thanh chọn bài
       }
       function hideVotePanel() {
         $("vote-panel").classList.remove("show");
+        $("vote-panel").classList.remove("leaving");
         $("live-dock").classList.remove("voting");
         $("options").style.display = "";
       }
@@ -2449,7 +2486,9 @@
         if (!row) return;
         var cur = currentLessonKey();
         row.innerHTML = "";
-        TOPICS.forEach(function (topic) {
+        /* Thanh tab PC giữ nguyên 5 tiết như cũ; Xáo trộn chỉ nằm trong
+           lưới thẻ chọn tiết trên màn hình game. */
+        TOPICS.filter(function (t) { return t.key !== "mix"; }).forEach(function (topic) {
           var btn = document.createElement("button");
           btn.type = "button";
           var isCur = topic.key === cur && state.phase !== "idle";
@@ -2985,12 +3024,12 @@
         TOPICS.forEach(function (topic, i) {
           var btn = document.createElement("button");
           btn.type = "button";
-          btn.className = "vote-bar";
-          btn.innerHTML = '<span class="vote-fill"></span><span class="vote-row"><span class="vote-name">' + esc(topic.name) + '</span><span class="vote-count">0 phiếu</span></span>';
+          btn.className = "vote-bar" + (topic.key === "mix" ? " mix" : "");
+          btn.innerHTML = '<span class="vote-fill"></span><span class="vote-row"><span class="vote-name">' + esc(topic.name) + '</span><span class="vote-desc">' + esc(topic.desc) + '</span><span class="vote-count">0 phiếu</span></span>';
           btn.addEventListener("click", function () { castVote(i); });
           box.appendChild(btn);
         });
-        $("vote-foot").innerHTML = 'Bạn chọn trước một thanh phía trên — các bạn sẽ bầu theo bạn · còn <b id="vote-time">' + state.vote.left + "</b>s";
+        $("vote-foot").innerHTML = 'Bạn chạm chọn một thẻ phía trên — các bạn sẽ bầu theo bạn · còn <b id="vote-time">' + state.vote.left + "</b>s";
         renderVote();
         // Bot KHÔNG bỏ phiếu ở bước này: cụm chọn chờ người chơi chọn trước đã.
         state.vote.timerId = setInterval(function () {
@@ -3065,7 +3104,7 @@
         var opts = $("vote-options").children;
         for (var i = 0; i < opts.length; i++) {
           opts[i].querySelector(".vote-count").textContent = state.vote.counts[i] + " phiếu";
-          opts[i].querySelector(".vote-fill").style.width = (total ? (state.vote.counts[i] / total * 100) : 0) + "%";
+          opts[i].querySelector(".vote-fill").style.height = (total ? (state.vote.counts[i] / total * 100) : 0) + "%";
           opts[i].classList.toggle("mine", state.vote.mine === i);
           opts[i].disabled = state.vote.done || state.vote.mine >= 0;
         }
@@ -3090,11 +3129,6 @@
           state.currentTopicKey = winKey;
           $("vote-foot").innerHTML = "Bạn chọn <b>" + esc(winName) + "</b> và cả lớp đã bầu theo bạn (" + counts[winIdx] + " phiếu) — vào tiết “" + esc(winName) + "” ngay đây!";
           teacherSay("Cả lớp đã chọn học “" + winName + "”. Vào bài nào cả lớp!", null);
-          // Đã ở trong lớp rồi: chọn xong là tiết học bắt đầu ngay tại chỗ,
-          // không bắt người chơi bấm thêm nút "Bắt đầu" nào nữa.
-          setTimeout(function () {
-            if (roomScreen.style.display === "flex" && state.phase === "vote") startSession(winKey);
-          }, 1500);
         } else {
           state.nextTopic = winName;
           state.nextTopicKey = winKey;
@@ -3104,6 +3138,25 @@
         renderVote();
         for (var j = 0; j < opts.length; j++) opts[j].classList.toggle("winner", j === winIdx);
         renderNextLessonTabs();
+        /* Chuyển cảnh mượt: giữ thẻ thắng sáng lên một nhịp cho rõ kết quả,
+           rồi các thẻ trượt ra hai bên so le từ hàng trên xuống hàng dưới
+           (CSS .leaving, tổng khoảng 870ms) mới lộ cảnh tiếp theo — vào
+           tiết ngay nếu là lúc mới vào lớp, hoặc ẩn lưới để hiện tổng kết
+           + nút học tiết sau nếu là chọn bài cuối buổi. */
+        var voteRef = state.vote;
+        var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        voteRef.exitTimer = setTimeout(function () {
+          if (state.vote !== voteRef) return;
+          $("vote-panel").classList.add("leaving");
+          voteRef.exitTimer = setTimeout(function () {
+            if (state.vote !== voteRef) return;
+            if (isEntry) {
+              if (roomScreen.style.display === "flex" && state.phase === "vote") startSession(winKey);
+            } else {
+              hideVotePanel();
+            }
+          }, reduced ? 60 : 900);
+        }, reduced ? 150 : 650);
       }
 
       /* ================= Bot tự trò chuyện theo số người thật =================
@@ -3272,7 +3325,7 @@
 
       /* ================= Màn chọn cấp + Join / leave =================
          Mở game là vào màn chọn cấp: vừa một màn hình, khoá cuộn, tên tự
-         động, chọn N5–N1 hoặc Xáo trộn rồi ấn "Bắt đầu học" là vào full màn game. */
+         động, chọn cấp N5–N1 rồi ấn "Bắt đầu học" là vào full màn game. */
       function setSelectLock(on) {
         document.documentElement.classList.toggle("select-lock", !!on);
         document.body.classList.toggle("select-lock", !!on);
@@ -3360,7 +3413,7 @@
           resetClassBoard();
           if (state.phase === "idle") {
             $("idle-title").textContent = "Bảng top đã làm mới — sẵn sàng vào lớp";
-            $("idle-desc").textContent = "Điểm của cả lớp (kể cả 10 bạn học ảo đang học dở) đã về 0 hết. Bấm “Bắt đầu học” là vào thẳng trong lớp; vào lớp xong, trên màn hình sẽ hiện 5 lựa chọn bài (Từ vựng / Hán tự / Ngữ pháp / Luyện nghe / Luyện JLPT) dạng thanh ngang nổi phía trên phần bình luận để bạn chạm chọn trước — các bạn học ảo bầu theo bạn, chọn xong là tiết học bắt đầu ngay.";
+            $("idle-desc").textContent = "Điểm của cả lớp (kể cả 10 bạn học ảo đang học dở) đã về 0 hết. Bấm “Bắt đầu học” là vào thẳng trong lớp; vào lớp xong, trên màn hình sẽ hiện lưới thẻ 2 cột lựa chọn tiết học (Từ vựng / Hán tự / Ngữ pháp / Luyện nghe / Luyện JLPT / Xáo trộn) nổi phía trên phần bình luận để bạn chạm chọn trước — các bạn học ảo bầu theo bạn, chọn xong là tiết học bắt đầu ngay.";
           }
           scheduleChatter();
         }, 1600);
@@ -3429,7 +3482,7 @@
         $("stage-idle").style.display = "none";
         $("stage-end").style.display = "none";
         $("stage-live").style.display = "block";
-        setFeedback('<span class="explain">Đã vào lớp ' + levelPhrase() + '! ' + (pcLayout.matches ? "Chọn phần bạn muốn học ở các thanh bên phải" : "Chạm chọn phần bạn muốn học ở các thanh phía trên phần bình luận") + ' — các bạn sẽ bầu theo bạn, chọn xong là vào tiết ngay.</span>');
+        setFeedback('<span class="explain">Đã vào lớp ' + levelPhrase() + '! ' + (pcLayout.matches ? "Chọn tiết bạn muốn học ở lưới thẻ bên phải" : "Chạm chọn tiết bạn muốn học ở lưới thẻ 2 cột phía trên phần bình luận") + ' — các bạn sẽ bầu theo bạn, chọn xong là vào tiết ngay.</span>');
         $("topbar-progress").textContent = "Đang chọn bài";
         startVote("entry");
         // Đã chốt sẵn bằng tab phía trên sân khấu thì chọn luôn phần đó,
