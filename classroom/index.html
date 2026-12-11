@@ -1761,6 +1761,60 @@
         }
       ]);
 
+      /* Ngân hàng thật theo cấp: assets/bank-{level}-v1.json (tải lười khi
+         chọn cấp/bấm bắt đầu). QUESTIONS trỏ vào ngân hàng của cấp đang
+         học; tải lỗi thì giữ bộ câu thử ở trên để game không vỡ.
+         bankIds host publish là chỉ số trong file ngân hàng của cấp đó. */
+      var TRIAL_QUESTIONS = QUESTIONS;
+      var BANK_VER = 1;
+      /* Audio luyện nghe để trên Cloudflare R2 (90 file, không đẩy vào repo);
+         bank JSON vẫn ghi đường dẫn assets/audio/nghe/*.mp3, đổi tại đây. */
+      var NGHE_BASE = "https://pub-0607caf5edbd46e886725b0de2195f0f.r2.dev/classroom-nghe/";
+      var bankCache = {};   // level -> {counts, questions}
+      var bankCounts = null; // counts của cấp đang học (null = bộ thử)
+      var bankLevelLoaded = "";
+      function loadBankLevel(level) {
+        level = String(level || "N5").toUpperCase();
+        if (bankCache[level]) {
+          QUESTIONS = bankCache[level].questions;
+          bankCounts = bankCache[level].counts;
+          bankLevelLoaded = level;
+          return Promise.resolve(true);
+        }
+        return fetch("assets/bank-" + level.toLowerCase() + "-v" + BANK_VER + ".json")
+          .then(function (r) { if (!r.ok) throw new Error("bank " + r.status); return r.json(); })
+          .then(function (data) {
+            var catName = { vocab: "Từ vựng", kanji: "Hán tự", grammar: "Ngữ pháp", listening: "Luyện nghe", jlpt: "Luyện JLPT" };
+            var qs = (data.q || []).map(function (a) {
+              return {
+                cat: a[0], level: level + " · " + (catName[a[0]] || a[0]),
+                prompt: a[1], main: a[2], sub: a[3] || "", options: a[4],
+                answer: a[5], explain: a[6] || "",
+                audio: a[7] ? String(a[7]).replace(/^assets\/audio\/nghe\//, NGHE_BASE) : null,
+                dur: a[8] || 0, voice: null
+              };
+            });
+            if (!qs.length) throw new Error("bank empty");
+            bankCache[level] = { counts: data.counts || {}, questions: qs };
+            QUESTIONS = qs;
+            bankCounts = bankCache[level].counts;
+            bankLevelLoaded = level;
+            return true;
+          })
+          .catch(function (e) {
+            console.warn("[bank] load failed, dùng bộ câu thử", e);
+            QUESTIONS = TRIAL_QUESTIONS;
+            bankCounts = null;
+            bankLevelLoaded = "";
+            return false;
+          });
+      }
+      function topicAvailable(key) {
+        if (!bankCounts) return true;
+        if (key === "mix") return TOPICS.some(function (t) { return t.key !== "mix" && (bankCounts[t.key] || 0) > 0; });
+        return (bankCounts[key] || 0) > 0;
+      }
+
       var BOTS = [
         { name: "Minh Anh", color: "#7C4DBD", skill: 0.82, girl: true },
         { name: "Tuấn Kiệt", color: "#0E7C86", skill: 0.74, girl: false },
@@ -1799,13 +1853,30 @@
         }
         return a;
       }
-      function bankForTopic(key) {
+      /* Tránh mở đầu tiết mới bằng đúng câu mở đầu/câu cuối của tiết
+         trước trong cùng phòng (nếu ngân hàng còn câu khác để đổi). */
+      function avoidOpeningRepeat(bank, avoidIds) {
+        if (!bank.length || bank.length < 2 || !avoidIds || !avoidIds.length) return bank;
+        var firstId = QUESTIONS.indexOf(bank[0]);
+        if (avoidIds.indexOf(firstId) < 0) return bank;
+        var swap = -1;
+        for (var i = 1; i < bank.length; i++) {
+          if (avoidIds.indexOf(QUESTIONS.indexOf(bank[i])) >= 0) continue;
+          if (bank[i].cat === bank[0].cat) { swap = i; break; }
+          if (swap < 0) swap = i;
+        }
+        if (swap > 0) { var t = bank[0]; bank[0] = bank[swap]; bank[swap] = t; }
+        return bank;
+      }
+      function bankForTopic(key, avoidIds) {
         if (key === "mix") {
           /* Tiết Xáo trộn: rút câu từ MỌI phần học (Từ vựng / Hán tự /
              Ngữ pháp / Luyện nghe), xáo riêng từng phần rồi đan xen vòng
              tròn giữa các phần để không dồn một phần một lúc; lấy 12 câu
              như một tiết JLPT, mỗi tiết một thứ tự khác nhau. */
-          var cats = ["vocab", "kanji", "grammar", "listening"];
+          var cats = ["vocab", "kanji", "grammar", "listening", "jlpt"].filter(function (c) {
+            return QUESTIONS.some(function (q) { return q.cat === c; });
+          });
           var groups = cats.map(function (cat) {
             return shuffledCopy(QUESTIONS.filter(function (q) { return q.cat === cat; }));
           });
@@ -1816,11 +1887,15 @@
               if (groups[gi].length) { mixed.push(groups[gi].shift()); added = true; }
             }
           }
-          return mixed;
+          return avoidOpeningRepeat(mixed, avoidIds);
         }
-        return key === "jlpt"
-          ? QUESTIONS.filter(function (q) { return !!q.voice; })
-          : QUESTIONS.filter(function (q) { return q.cat === key; });
+        /* Mọi tiết đều xáo trộn thứ tự câu mỗi lần bắt đầu (Fisher-Yates),
+           không lặp câu trong một tiết. Thứ tự ĐÁP ÁN giữ nguyên như soạn
+           vì clip giọng cô đọc tên đáp án đúng theo chữ cái (A/B/C/D). */
+        var pool = QUESTIONS.filter(function (q) { return q.cat === key; });
+        if (!pool.length && key === "jlpt") pool = QUESTIONS.filter(function (q) { return !!q.voice; });
+        if (!pool.length) pool = QUESTIONS.slice();
+        return avoidOpeningRepeat(shuffledCopy(pool).slice(0, 12), avoidIds);
       }
 
       var CHAT_LINES = {
@@ -1895,6 +1970,17 @@
       function levelLabel() { return "Cấp " + state.level; }
       function levelPhrase() { return "cấp " + state.level; }
       var QUESTION_SECONDS = 20;
+      function questionSeconds(q) {
+        if (q && q.audio) return Math.max(25, Math.ceil((q.dur || 26) + 15));
+        return QUESTION_SECONDS;
+      }
+      var listenEl = new Audio();
+      listenEl.preload = "auto";
+      function playListening(q) {
+        if (!q || !q.audio || !soundOn) return;
+        try { listenEl.pause(); listenEl.src = q.audio; listenEl.currentTime = 0; listenEl.play().catch(function () {}); } catch (e) {}
+      }
+      function stopListening() { try { listenEl.pause(); } catch (e) {} }
       var PUNISH_QUESTIONS = 5;
 
       /* ================= Âm thanh như bản gốc =================
@@ -2894,7 +2980,23 @@
         state.currentTopicKey = state.topicKey;
         if (state.nextLessonKey === state.topicKey) state.nextLessonKey = "";
         renderNextLessonTabs();
-        state.bank = bankForTopic(state.topicKey);
+        var avoidIds = [];
+        if (typeof MP !== "undefined" && MP.active) {
+          if (typeof MP.lastFirstId === "number" && MP.lastFirstId >= 0) avoidIds.push(MP.lastFirstId);
+          if (typeof MP.lastLastId === "number" && MP.lastLastId >= 0 && avoidIds.indexOf(MP.lastLastId) < 0) avoidIds.push(MP.lastLastId);
+        } else {
+          if (typeof state.lastFirstId === "number" && state.lastFirstId >= 0) avoidIds.push(state.lastFirstId);
+          if (typeof state.lastLastId === "number" && state.lastLastId >= 0 && avoidIds.indexOf(state.lastLastId) < 0) avoidIds.push(state.lastLastId);
+        }
+        state.bank = bankForTopic(state.topicKey, avoidIds);
+        if (state.bank.length) {
+          state.lastFirstId = QUESTIONS.indexOf(state.bank[0]);
+          state.lastLastId = QUESTIONS.indexOf(state.bank[state.bank.length - 1]);
+          if (typeof MP !== "undefined" && MP.active && MP.isHost) {
+            MP.lastFirstId = state.lastFirstId;
+            MP.lastLastId = state.lastLastId;
+          }
+        }
         state.qIndex = -1;
         state.punished = null;
         state.fastest = [];
@@ -2927,7 +3029,7 @@
         state.phase = "live";
         renderQuestionUI(true);
         if (typeof MP !== "undefined" && MP.active && MP.isHost) {
-          MP.phaseEndsAtMs = Date.now() + QUESTION_SECONDS * 1000;
+          MP.phaseEndsAtMs = Date.now() + questionSeconds(q) * 1000;
           MP.phaseSeq++;
           state.players.forEach(function (p) { mpPublishPlayer(p, false); });
           mpPublishRoom();
@@ -2946,7 +3048,8 @@
           var delay = 1200 + Math.random() * 11000;
           later(function () { botAnswer(bot); }, delay);
         });
-        state.timeLeft = QUESTION_SECONDS;
+        state.timeLeft = questionSeconds(q);
+        state.qSeconds = state.timeLeft;
         updateTimer();
         clearInterval(state.timerId);
         if (!(typeof MP !== "undefined" && MP.active)) {
@@ -2974,6 +3077,7 @@
         $("answer-tag").style.display = "none";
         $("time-bar").style.display = "block";
         setTeacher("04-chi-phai"); // cô chỉ tay về phía bảng khi ra câu hỏi
+        state.qSeconds = questionSeconds(q);
         $("q-badge").textContent = "Câu " + (state.qIndex + 1) + "/" + state.bank.length;
         $("q-level").textContent = q.level;
         $("topbar-progress").textContent = "Câu " + (state.qIndex + 1) + "/" + state.bank.length;
@@ -2987,6 +3091,7 @@
         exEl.style.display = "none"; exEl.textContent = "";
         setFeedback('<span class="explain">' + (pcLayout.matches ? "Bấm hoặc nhấn phím A-D để trả lời — đáp án bạn chọn sẽ nhấp nháy 3 lần để xác nhận rồi biến mất." : "Chạm thanh đáp án để trả lời — chọn xong sẽ nhấp nháy xác nhận.") + '</span>');
         if (withVoice) teacherSay("Câu " + (state.qIndex + 1) + " — " + q.level + ". Nghe cô đọc đề rồi giơ tay nào!", q.voice ? clipName("q", q.voice) : null);
+        if (q.audio) setTimeout(function () { playListening(q); }, q.voice ? 2500 : 600);
 
         var opts = $("options");
         opts.innerHTML = "";
@@ -3005,7 +3110,7 @@
       function updateTimer() {
         var bar = $("time-bar");
         var fill = $("time-bar-fill");
-        var pct = Math.max(0, Math.min(100, (state.timeLeft / QUESTION_SECONDS) * 100));
+        var pct = Math.max(0, Math.min(100, (state.timeLeft / (state.qSeconds || QUESTION_SECONDS)) * 100));
         if (fill) fill.style.width = pct + "%";
         if (bar) bar.className = "time-bar" + (state.timeLeft <= 5 ? " low" : "");
         var whole = Math.ceil(state.timeLeft);
@@ -3355,7 +3460,9 @@
           var btn = document.createElement("button");
           btn.type = "button";
           btn.className = "vote-bar" + (topic.key === "mix" ? " mix" : "");
-          btn.innerHTML = '<span class="vote-fill"></span><span class="vote-row"><span class="vote-name">' + esc(topic.name) + '</span><span class="vote-desc">' + esc(topic.desc) + '</span><span class="vote-count">0 phiếu</span></span>';
+          var avail = topicAvailable(topic.key);
+          btn.innerHTML = '<span class="vote-fill"></span><span class="vote-row"><span class="vote-name">' + esc(topic.name) + '</span><span class="vote-desc">' + esc(avail ? topic.desc : "Chưa có câu ở cấp này") + '</span><span class="vote-count">0 phiếu</span></span>';
+          if (!avail) { btn.disabled = true; btn.style.opacity = ".45"; }
           btn.addEventListener("click", function () { castVote(i); });
           box.appendChild(btn);
         });
@@ -3425,7 +3532,7 @@
           opts[i].querySelector(".vote-count").textContent = state.vote.counts[i] + " phiếu";
           opts[i].querySelector(".vote-fill").style.height = (total ? (state.vote.counts[i] / total * 100) : 0) + "%";
           opts[i].classList.toggle("mine", state.vote.mine === i);
-          opts[i].disabled = state.vote.done || state.vote.mine >= 0;
+          opts[i].disabled = state.vote.done || state.vote.mine >= 0 || !topicAvailable(TOPICS[i].key);
         }
       }
       function finishVote(winIdxArg, remote) {
@@ -3675,6 +3782,7 @@
             c.setAttribute("aria-pressed", on ? "true" : "false");
           });
           sfx("click");
+          loadBankLevel(state.level);
         });
       });
 
@@ -3686,8 +3794,11 @@
         /* Ưu tiên phòng thật nhiều người (Firestore theo cấp N5–N1). Mạng
            lỗi / Firebase không tải được / bị từ chối quyền thì rơi về chế
            độ một người với 10 bạn ảo như cũ — game không bao giờ vỡ. */
+        var joinBtn0 = e.target.querySelector(".btn-primary");
+        if (joinBtn0) { joinBtn0.disabled = true; joinBtn0.textContent = "Đang tải ngân hàng câu…"; }
+        loadBankLevel(state.level).then(function () {
         if (typeof MP !== "undefined" && mpShouldTry()) {
-          var joinBtn = e.target.querySelector(".btn-primary");
+          var joinBtn = joinBtn0;
           if (joinBtn) { joinBtn.disabled = true; joinBtn.textContent = "Đang vào phòng…"; }
           mpJoin(name).then(function (ok) {
             if (joinBtn) { joinBtn.disabled = false; joinBtn.textContent = "Bắt đầu học"; }
@@ -3698,7 +3809,9 @@
           });
           return;
         }
+        if (joinBtn0) { joinBtn0.disabled = false; joinBtn0.textContent = "Bắt đầu học"; }
         startSinglePlayer(name);
+        });
       });
 
       function startSinglePlayer(name) {
@@ -3898,6 +4011,7 @@
         active: false, joining: false, isHost: false, uid: null, level: null,
         db: null, auth: null, roomRef: null, playersRef: null, chatRef: null,
         epoch: 0, phaseSeq: 0, phaseEndsAtMs: 0, lessonId: "", bankIds: [],
+        lastFirstId: -1, lastLastId: -1,
         voteState: null, room: null, offset: 0, myName: "", myColor: "#C8102E",
         claimAt: 0, unsubs: [], answersUnsub: null, votesUnsub: null,
         answersKey: "", votesKey: "", chatSeen: {}, chatInit: false,
@@ -3916,6 +4030,7 @@
         applySeatOrder: applySeatOrder, reseatByPerformance: reseatByPerformance,
         seatPosBox: seatPosBox
       };
+      window.__bank = { bankForTopic: bankForTopic, QUESTIONS: QUESTIONS };
       var MP_HUMAN_COLORS = ["#C8102E", "#0E7C86", "#7C4DBD", "#C2571B", "#2E6B30", "#A63D7A", "#3D5AFE", "#8D6E00", "#5D4037", "#0F766E", "#9333EA"];
 
       function mpShouldTry() {
@@ -3962,6 +4077,9 @@
           lessonId: MP.lessonId || "",
           qIndex: state.qIndex,
           bankIds: MP.bankIds || [],
+          bankVer: BANK_VER,
+          lastFirstId: (typeof MP.lastFirstId === "number" ? MP.lastFirstId : -1),
+          lastLastId: (typeof MP.lastLastId === "number" ? MP.lastLastId : -1),
           correctCount: state.correctCount,
           fastest: state.fastest.map(function (f) { return { pid: f.player.pid, pts: f.pts }; }),
           punished: state.punished ? { pid: state.punished.player.pid, left: state.punished.left } : null,
@@ -4556,6 +4674,8 @@
         MP.phaseSeq = room.phaseSeq || 0;
         MP.lessonId = room.lessonId || MP.lessonId;
         MP.bankIds = room.bankIds || [];
+        if (typeof room.lastFirstId === "number") MP.lastFirstId = room.lastFirstId;
+        if (typeof room.lastLastId === "number") MP.lastLastId = room.lastLastId;
         if (MP.bankIds.length) {
           state.bank = MP.bankIds.map(function (id) { return QUESTIONS[id]; }).filter(Boolean);
         }
@@ -4772,6 +4892,8 @@
                 hostUid: MP.uid, hostEpoch: epoch, hostSeen: mpServerTs(),
                 phase: "idle", phaseSeq: 0, phaseEndsAt: null, topicKey: "",
                 lessonId: "", qIndex: -1, bankIds: [], correctCount: 0,
+                lastFirstId: (room && typeof room.lastFirstId === "number" ? room.lastFirstId : -1),
+                lastLastId: (room && typeof room.lastLastId === "number" ? room.lastLastId : -1),
                 fastest: [], punished: null, vote: null, updatedAt: mpServerTs()
               });
               return { mode: "reset", room: room, epoch: epoch };
