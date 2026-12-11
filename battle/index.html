@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Đấu từ vựng — SoraKanji</title>
-<!-- SORA_BATTLE_V16 -->
+<!-- SORA_BATTLE_V17 -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&family=Noto+Sans+JP:wght@500;700&display=swap" rel="stylesheet">
 <style>
@@ -338,6 +338,67 @@
     padding:4px 10px; border-radius:999px; text-shadow:0 1px 3px #000;
     box-shadow:0 4px 14px rgba(0,0,0,.45); white-space:nowrap; }
   @media (max-width:640px){ .matchBadge{ top:104px; left:8px; font-size:11.5px; } }
+
+  /* ===== V17: Thách đấu PvP — entry + challenge board (dark, in-scene) ===== */
+  .pvpEntry{ display:block; width:100%; max-width:560px; margin:14px auto 0; appearance:none;
+    border:2px solid rgba(255,194,31,.75); border-radius:16px; padding:15px 14px; cursor:pointer;
+    background:linear-gradient(180deg, rgba(120,10,32,.92), rgba(64,6,20,.94)); color:#fff;
+    font:800 19px "Be Vietnam Pro",sans-serif; letter-spacing:.02em;
+    box-shadow:0 10px 26px rgba(0,0,0,.5), 0 0 18px rgba(255,51,85,.28); }
+  .pvpEntry small{ display:block; font:600 12.5px "Be Vietnam Pro",sans-serif; color:#ffd9a8; margin-top:4px; }
+  .pvpEntry:active{ transform:scale(.98); }
+  .pvpCtxNote{ display:none; max-width:560px; margin:0 auto 12px; padding:10px 14px; border-radius:13px;
+    background:rgba(64,6,20,.88); border:1.5px solid rgba(255,194,31,.6); color:#ffe9c4;
+    font:700 13.5px "Be Vietnam Pro",sans-serif; line-height:1.5; text-align:center; }
+  .pvpCtxNote.show{ display:block; }
+  #btnPvpBackSel{ display:none; margin:12px auto 0; background:rgba(10,16,38,.72);
+    border-color:rgba(120,140,220,.45); color:#eef1ff; }
+  #btnPvpBackSel.show{ display:inline-flex; }
+  #pvpScreen{ display:none; position:relative; z-index:2; flex:1 1 auto; min-height:0;
+    width:100%; max-width:560px; margin:8px auto 0; flex-direction:column; }
+  #pvpScreen.on{ display:flex; }
+  #pvpScreen h2{ color:#fff; font-size:21px; font-weight:800; text-align:center;
+    text-shadow:0 2px 10px rgba(0,0,0,.9); }
+  #pvpScreen .sub{ color:#d5dbf7; font-size:13px; text-align:center; margin:5px 0 10px; line-height:1.5;
+    text-shadow:0 1px 6px rgba(0,0,0,.9); }
+  .pvpFilters{ display:flex; gap:8px; margin-bottom:9px; }
+  .pvpFilters select{ flex:1 1 0; min-width:0; appearance:none; border:1.5px solid rgba(120,140,220,.5);
+    background:rgba(10,16,38,.88); color:#eef1ff; border-radius:11px; padding:9px 8px;
+    font:700 13px "Be Vietnam Pro",sans-serif; }
+  .pvpFilters button{ flex:0 0 auto; }
+  #pvpStatus{ color:#ffd9a8; font:600 13px "Be Vietnam Pro",sans-serif; text-align:center;
+    min-height:18px; margin-bottom:8px; line-height:1.45; }
+  .pvpList{ flex:1 1 auto; min-height:90px; overflow-y:auto; overscroll-behavior:contain;
+    -webkit-overflow-scrolling:touch; padding-right:2px; }
+  .pvpRow{ display:flex; align-items:center; gap:10px; background:rgba(10,16,38,.88);
+    border:1.5px solid #2a3357; border-radius:15px; padding:11px 12px; margin-bottom:9px; }
+  .pvpRow .who{ flex:1 1 auto; min-width:0; }
+  .pvpRow .nm{ font:800 15px "Be Vietnam Pro",sans-serif; color:#fff; white-space:nowrap;
+    overflow:hidden; text-overflow:ellipsis; }
+  .pvpRow .meta{ font:600 12.5px "Be Vietnam Pro",sans-serif; color:#aeb8dd; margin-top:3px; line-height:1.5; }
+  .pvpRow .meta .realm{ color:#ffd166; }
+  .pvpRow .left{ color:#8fe3a8; }
+  .pvpClaim{ flex:0 0 auto; appearance:none; border:none; border-radius:12px; padding:11px 14px;
+    background:var(--verm); color:#fff; font:800 14px "Be Vietnam Pro",sans-serif; cursor:pointer; }
+  .pvpClaim:disabled{ opacity:.45; cursor:default; }
+  .pvpClaim:active{ transform:scale(.97); }
+  .pvpEmpty{ text-align:center; color:#c3cbf0; font-size:14px; line-height:1.6; padding:26px 10px; }
+  .pvpActions{ display:flex; gap:10px; margin-top:10px; }
+  .pvpActions button{ flex:1 1 0; min-width:0; appearance:none; border-radius:13px; padding:13px 8px;
+    font:800 15px "Be Vietnam Pro",sans-serif; cursor:pointer; }
+  #btnPvpCreate{ border:2px solid rgba(255,194,31,.75); color:#fff;
+    background:linear-gradient(180deg, rgba(120,10,32,.92), rgba(64,6,20,.94)); }
+  #btnPvpBack, #btnPvpChar{ border:1.5px solid rgba(120,140,220,.45); background:rgba(10,16,38,.85); color:#eef1ff; }
+  #pvpLoginBox{ display:none; text-align:center; background:rgba(10,16,38,.9); border:1.5px solid #2a3357;
+    border-radius:16px; padding:22px 16px; margin-top:6px; }
+  #pvpLoginBox.show{ display:block; }
+  #pvpLoginBox p{ color:#e8ecff; font-size:14.5px; line-height:1.65; margin-bottom:16px; }
+  #pvpLoginBox a{ display:inline-block; background:var(--verm); color:#fff; text-decoration:none;
+    border-radius:12px; padding:12px 20px; font:800 14.5px "Be Vietnam Pro",sans-serif; }
+  #btnPvpRetry{ display:none; width:100%; margin-top:10px; appearance:none; border:1.5px solid rgba(255,194,31,.7);
+    background:rgba(64,6,20,.92); color:#ffe9c4; border-radius:12px; padding:11px;
+    font:800 14px "Be Vietnam Pro",sans-serif; cursor:pointer; }
+  #btnPvpRetry.show{ display:block; }
 </style>
 </head>
 <body>
@@ -409,11 +470,15 @@
 
   <section id="levelScreen">
     <div class="selstep" id="charStep">
+      <p class="pvpCtxNote" id="pvpCtxNoteChar"></p>
       <p class="selh">Chọn nhân vật <span class="dim">— chỉ số như nhau, khác ngoại hình &amp; vũ khí</span></p>
       <div class="chargrid" id="charGrid"></div>
       <p class="sub">Chạm vào nhân vật để vào chọn trình độ</p>
+      <button class="pvpEntry" id="btnPvpEntry" type="button">⚔️ Thách đấu<small>Đấu 20 câu với người thật — mở kèo hoặc nhận kèo trên bảng</small></button>
+      <button class="hbtn" id="btnPvpBackSel" type="button">← Bảng thách đấu</button>
     </div>
     <div class="selstep" id="levelStep" hidden>
+      <p class="pvpCtxNote" id="pvpCtxNoteLevel"></p>
       <p class="selh">Chọn trình độ</p>
       <p class="sub">Đánh đến khi một bên hết 100 máu. Sát thương tăng theo combo, tuyệt chiêu ở combo 7/14/21… · Sai/hết giờ: bạn −10 máu.</p>
       <div class="lvgrid" id="lvGrid"></div>
@@ -423,6 +488,7 @@
   </section>
 
   <section id="modeScreen">
+    <p class="pvpCtxNote" id="pvpCtxNoteMode"></p>
     <h2 id="modeTitle">Chọn chế độ</h2>
     <p class="sub">Đánh đến khi một bên hết 100 máu</p>
     <div class="modegrid">
@@ -432,6 +498,33 @@
     </div>
     <button class="hbtn" id="btnModeBack" type="button">← Chọn lại cấp</button>
     <p id="modeMsg"></p>
+  </section>
+
+  <section id="pvpScreen">
+    <h2>⚔️ Bảng thách đấu</h2>
+    <p class="sub" id="pvpSub">20 câu · mỗi bên 100 máu · thua 1 câu mất 5 máu · kèo hết hạn sau 48 giờ</p>
+    <div id="pvpLoginBox">
+      <p>Bạn cần <b>đăng nhập</b> mới xem và nhận kèo thách đấu được.<br>Khách chưa đăng nhập vẫn đấu máy bình thường nhé.</p>
+      <a id="pvpLoginLink" href="/">← Trang chủ / Đăng nhập</a>
+    </div>
+    <div class="pvpFilters" id="pvpFilters">
+      <select id="pvpFilterLevel" aria-label="Lọc theo cấp">
+        <option value="">Mọi cấp</option><option value="N5">N5</option><option value="N4">N4</option>
+        <option value="N3">N3</option><option value="N2">N2</option><option value="N1">N1</option>
+      </select>
+      <select id="pvpFilterMode" aria-label="Lọc theo chế độ">
+        <option value="">Mọi chế độ</option><option value="vocab">Từ vựng</option>
+        <option value="grammar">Ngữ pháp</option><option value="particles">Trợ từ</option>
+      </select>
+      <button class="hbtn" id="btnPvpRefresh" type="button">↻ Làm mới</button>
+    </div>
+    <p id="pvpStatus"></p>
+    <div class="pvpList" id="pvpList"></div>
+    <div class="pvpActions" id="pvpActions">
+      <button id="btnPvpCreate" type="button">＋ Mở kèo mới</button>
+      <button id="btnPvpChar" type="button">Đổi nhân vật</button>
+      <button id="btnPvpBack" type="button">← Màn chọn</button>
+    </div>
   </section>
 
   <section id="gameScreen">
@@ -464,6 +557,7 @@
       <div class="qtype" id="qType">Từ → Nghĩa</div>
       <div class="qword" id="qWord">—</div>
       <div class="opts" id="opts"></div>
+      <button id="btnPvpRetry" type="button">↻ Thử lại</button>
     </div>
 
   </section>
@@ -473,6 +567,7 @@
     <p class="rsub" id="rSub"></p>
     <div class="rbtns">
       <button class="again" id="btnAgain" type="button">↻ Chơi lại</button>
+      <button class="again" id="btnPvpBoard" type="button" style="display:none">⚔️ Bảng thách đấu</button>
       <button class="chg" id="btnChange" type="button">Đổi trình độ</button>
     </div>
     <div class="missed" id="missedBox"></div>
@@ -1207,6 +1302,8 @@ function homeTarget(){ return isMobileDevice() ? "/mobile/" : "/"; }
 function applyHomeTargets(){
   var h = document.getElementById("btnHome");
   if(h) h.setAttribute("href", homeTarget());
+  var pl = document.getElementById("pvpLoginLink");
+  if(pl) pl.setAttribute("href", homeTarget());
 }
 
 
@@ -1373,19 +1470,24 @@ function drawFighterLabels(){
 var FB_SDK = [
   "https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js",
   "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js",
-  "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"
+  "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js",
+  "https://www.gstatic.com/firebasejs/10.12.2/firebase-functions-compat.js"
 ];
+var authUser = null, authReady = false, fbBootPromise = null;
 function bootFirebaseSync(){
+  if(fbBootPromise) return fbBootPromise;
   var chain = Promise.resolve();
   FB_SDK.forEach(function(src){ chain = chain.then(function(){ return loadScript(src); }); });
-  return chain.then(function(){
+  fbBootPromise = chain.then(function(){
     if(typeof firebase === "undefined" || !firebase.initializeApp || !firebase.auth) return;
     if(!(firebase.apps && firebase.apps.length)) firebase.initializeApp(SK_FB_CONFIG);
     firebase.auth().onAuthStateChanged(function(user){
+      authUser = user || null; authReady = true;
       playerIdentity = { name: displayNameFromUser(user), tuVi: 0 };
       playerName = playerIdentity.name;
-      syncMachineLabels();
+      if(!pvp) syncMachineLabels(); /* never clobber PvP opponent label */
       updateHudIdentity();
+      if(typeof onAuthForPvp === "function") onAuthForPvp();
       if(user && user.uid && !user.isAnonymous && firebase.firestore){
         /* real tu vi when a battle_players doc exists; missing doc or
            blocked read simply keeps the Luyện Khí tầng 1 default */
@@ -1393,13 +1495,14 @@ function bootFirebaseSync(){
           .then(function(snap){
             if(snap && snap.exists){
               playerIdentity.tuVi = tuViFromDoc(snap.data());
-              syncMachineLabels();
+              if(!pvp) syncMachineLabels();
               updateHudIdentity();
             }
           }).catch(function(){});
       }
     });
   }).catch(function(){ /* offline / SDK blocked: guest name still applies */ });
+  return fbBootPromise;
 }
 function refreshLoadMsg(){
   el.loadMsg.textContent = "Đã tải dữ liệu từ vựng (N5–N1 mở full). Chọn cấp để vào trận!";
@@ -1503,7 +1606,10 @@ function renderChars(){
       applyCharacter(ch.id, true, true);
       ensureAudio(); preloadSounds(["common", ch.id]);
       grid.querySelectorAll(".charbtn").forEach(function(x){ x.classList.toggle("sel", x === b); });
-      flashPick(b, el.charStep, function(){ showSelectStep("level"); });
+      flashPick(b, el.charStep, function(){
+        if(pvpIntent === "board"){ pvpIntent = null; updatePvpContextUi(); openPvpBoard(); }
+        else showSelectStep("level"); /* machine, or PvP create: pick level next */
+      });
     });
     grid.appendChild(b);
   });
@@ -3247,7 +3353,7 @@ function stageLoop(ts){
 var LEVELS = ["N5", "N4", "N3", "N2", "N1"];
 var LV_COUNT = { N5: "1.209 từ", N4: "1.346 từ", N3: "881 từ", N2: "2.284 từ", N1: "4.813 từ" };
 var el = {};
-["lvGrid","loadMsg","levelScreen","gameScreen","resultScreen","qNow","qRight","qType","qWord","opts","timerFill","hpP","hpE","hpPv","hpEv","clock","hudTop","hudNameP","hudNameE","comboTag","arena","stage","rTitle","rSub","missedBox","btnAgain","btnChange","btnLevel","btnSound","charGrid","hudAvatarP","btnExit","modeScreen","modeTitle","modeMsg","btnModeBack","btnHira","charStep","levelStep","btnCharBack","matchBadge"].forEach(function(id){ el[id] = document.getElementById(id); });
+["lvGrid","loadMsg","levelScreen","gameScreen","resultScreen","qNow","qRight","qType","qWord","opts","timerFill","hpP","hpE","hpPv","hpEv","clock","hudTop","hudNameP","hudNameE","comboTag","arena","stage","rTitle","rSub","missedBox","btnAgain","btnChange","btnLevel","btnSound","charGrid","hudAvatarP","btnExit","modeScreen","modeTitle","modeMsg","btnModeBack","btnHira","charStep","levelStep","btnCharBack","matchBadge","pvpScreen","pvpList","pvpStatus","pvpSub","pvpLoginBox","pvpFilters","pvpActions","pvpFilterLevel","pvpFilterMode","btnPvpRefresh","btnPvpCreate","btnPvpChar","btnPvpBack","btnPvpEntry","btnPvpBackSel","btnPvpBoard","btnPvpRetry","pvpCtxNoteChar","pvpCtxNoteLevel","pvpCtxNoteMode"].forEach(function(id){ el[id] = document.getElementById(id); });
 var curLevel = null, curMode = "vocab", pool = [], state = null, curQ = null, usedIdx = {}, answering = false, lastPick = -1;
 var MODE_LABEL = { vocab: "Từ vựng", grammar: "Ngữ pháp", particles: "Trợ từ" };
 var hiraOn = true;
@@ -3308,6 +3414,8 @@ function showScreen(name, step){
   el.gameScreen.classList.toggle("on", name === "game");
   el.resultScreen.classList.toggle("on", name === "result");
   if(el.modeScreen) el.modeScreen.classList.toggle("on", name === "mode");
+  if(el.pvpScreen) el.pvpScreen.classList.toggle("on", name === "pvp");
+  if(name !== "pvp" && typeof stopPvpBoardTimers === "function") stopPvpBoardTimers();
   if(name === "level") showSelectStep(step || selectStep || "char");
   if(name === "mode" && el.modeScreen){
     el.modeScreen.classList.remove("leaving", "screen-out", "screen-in");
@@ -3333,8 +3441,9 @@ function startClock(){
 function stopClock(){ if(clockId){ clearInterval(clockId); clockId = null; } }
 function showModeSelect(lv){
   curLevel = lv;
-  el.modeTitle.textContent = "Cấp " + lv + " — chọn chế độ";
+  el.modeTitle.textContent = (pvpIntent === "create" ? "⚔️ Mở kèo · Cấp " : "Cấp ") + lv + " — chọn chế độ";
   el.modeMsg.textContent = "";
+  if(typeof updatePvpContextUi === "function") updatePvpContextUi();
   showScreen("mode");
 }
 var modeDataLoading = {};
@@ -3421,12 +3530,16 @@ if(document.addEventListener){
 if(window.addEventListener && window.visualViewport && window.visualViewport.addEventListener)
   window.visualViewport.addEventListener("resize", function(){ if(stageRAF) resizeStage(); });
 function leaveMatch(step){
+  var wasPvpMatch = !!pvp && !pvpResult;
+  if(pvp){ pvp = null; pvpResult = false; pvpGen++; hidePvpRetry(); }
   sfx("click"); stopQTimer(); stopClock(); stopStage();
   exitFullscreen(); renderLevels(); renderChars();
+  if(wasPvpMatch){ openPvpBoard(); return; } /* abandoning a challenge returns to the board */
   showScreen("level", step === "level" ? "level" : "char");
 }
 
 function beginMatch(lv, mode){
+  pvp = null; pvpResult = false; hidePvpRetry(); /* machine mode */
   curLevel = lv; curMode = mode || "vocab";
   preloadMatchSounds(curCharId, enemyCharForLevel(lv));
   pool = poolForMode(lv, curMode);
@@ -3512,11 +3625,12 @@ function renderOptions(){
       label = renderFuri(opt, hiraOn);
     }
     b.innerHTML = '<span class="k">' + (i + 1) + "</span>" + label;
-    b.addEventListener("click", function(){ answer(i); });
+    b.addEventListener("click", function(){ if(pvp) pvpAnswer(i); else answer(i); });
     if(answering){
       b.disabled = true;
-      if(i === curQ.correctIndex) b.classList.add("correct");
-      else if(i === lastPick) b.classList.add("wrong");
+      if(curQ.correctIndex >= 0 && i === curQ.correctIndex) b.classList.add("correct");
+      else if(curQ.correctIndex >= 0 && i === lastPick) b.classList.add("wrong");
+      else if(i === lastPick) b.classList.add("pick-flash-opt");
     }
     el.opts.appendChild(b);
   });
@@ -3591,7 +3705,7 @@ function answer(i){
 }
 function onTimeout(){
   if(answering || !curQ) return;
-  answer(-1);
+  if(pvp) pvpAnswer(-1); else answer(-1);
 }
 function endMatch(out){
   stopQTimer(); stopClock();
@@ -3612,6 +3726,9 @@ function endMatch(out){
   stopStage();
 }
 function fillResult(out, t){
+  el.btnAgain.style.display = "";
+  if(el.btnPvpBoard) el.btnPvpBoard.style.display = "none";
+  el.btnChange.textContent = "Đổi trình độ";
   el.rTitle.textContent = out === "win" ? "🏆 THẮNG!" : out === "lose" ? "💥 THUA" : "🤝 HÒA";
   el.rTitle.style.color = out === "win" ? "#1d9e57" : out === "lose" ? "#C8102E" : "#8a6d1d";
   el.rSub.innerHTML = "Cấp " + curLevel + " · " + MODE_LABEL[curMode] + " · Đúng " + state.right + "/" + state.asked + " câu · Máu của bạn " + state.hpP + " — địch " + state.hpE + " · Thời gian " + t;
@@ -3636,11 +3753,14 @@ function escHtml(s){
 document.addEventListener("keydown", function(ev){
   if(!el.gameScreen.classList.contains("on") || answering) return;
   var n = parseInt(ev.key, 10);
-  if(n >= 1 && n <= 4) answer(n - 1);
+  if(n >= 1 && n <= 4){ if(pvp) pvpAnswer(n - 1); else answer(n - 1); }
 });
 el.btnAgain.addEventListener("click", function(){
-  if(selectBusy) return;
+  if(selectBusy || pvpResult) return;
   flashPick(el.btnAgain, el.resultScreen, function(){ startMatch(curLevel, curMode); });
+});
+if(el.btnPvpBoard) el.btnPvpBoard.addEventListener("click", function(){
+  sfx("click"); pvp = null; pvpResult = false; pvpGen++; openPvpBoard();
 });
 if(el.btnModeBack) el.btnModeBack.addEventListener("click", function(){ sfx("click"); renderLevels(); showScreen("level", "level"); });
 if(el.btnCharBack) el.btnCharBack.addEventListener("click", function(){ sfx("click"); renderChars(); showSelectStep("char"); });
@@ -3648,8 +3768,9 @@ if(el.modeScreen) el.modeScreen.querySelectorAll(".modebtn").forEach(function(b)
   b.addEventListener("click", function(){
     if(selectBusy || el.modeScreen.classList.contains("leaving")) return;
     var mode = b.getAttribute("data-mode");
-    loadModeData(mode).catch(function(){}); /* load in parallel with the flash */
+    if(pvpIntent !== "create") loadModeData(mode).catch(function(){}); /* load in parallel with the flash */
     flashPick(b, el.modeScreen, function(){
+      if(pvpIntent === "create"){ startPvpCreate(curLevel, mode); return; }
       el.modeScreen.classList.add("leaving"); /* stay faded while data loads */
       startMatch(curLevel, mode);
     });
@@ -3658,11 +3779,546 @@ if(el.modeScreen) el.modeScreen.querySelectorAll(".modebtn").forEach(function(b)
 if(el.btnHira) el.btnHira.addEventListener("click", function(){
   hiraOn = !hiraOn;
   try{ window.localStorage.setItem("sk_battle_hira", hiraOn ? "1" : "0"); }catch(_){}
-  sfx("click"); syncHiraBtn(); renderPrompt(answering); renderOptions();
+  sfx("click"); syncHiraBtn();
+  /* PvP: furigana reveal only after the server result, never while submitting */
+  renderPrompt(answering && (!pvp || pvpRevealed)); renderOptions();
 });
 el.btnChange.addEventListener("click", function(){ leaveMatch("level"); });
 el.btnLevel.addEventListener("click", function(){ leaveMatch("level"); });
 if(el.btnExit) el.btnExit.addEventListener("click", function(){ leaveMatch("char"); });
+/* ================= V17: Thách đấu PvP (async challenge board) =================
+   Server contract (Cloud Functions, asia-northeast1, httpsCallable):
+     battleCreateChallenge({level,mode,char}) -> {id}
+     battleNextQuestion({id}) -> {done,role,qIndex,question:{type,prompt,
+        options,word,reading},hpOpener,hpReceiver,timeoutResult?,needNext?}
+     battleSubmitAnswer({id,qIndex,choice,claimedMs}) -> {correct,
+        correctIndex,outcome:'win'|'lose'|'draw'|null,hpOpener,hpReceiver,
+        finished,winnerUid,right,totalMs}
+     battleListChallenges({level,mode}) -> {items:[{id,openerName,
+        openerRealm,level,mode,expiresAt,msLeft,openerChar}]}
+     battleClaimChallenge({id,char}) -> {}
+     battleGetChallenge({id}) -> {status,role,level,mode,openerName,
+        openerRealm,receiverName,receiverRealm,hpOpener,hpReceiver,
+        current,winnerUid}
+   The server sends ONE question at a time and its clock starts when the
+   client asks — so the next question is only requested after the move
+   animation (~950ms). If the client stays away >15s the server times the
+   pending question out and returns timeoutResult + needNext: play that
+   losing blow, then ask again. Submits are idempotent per qIndex, so a
+   dropped connection simply resubmits the same payload. */
+var pvp = null;          /* active challenge match */
+var pvpResult = false;   /* result screen is showing a PvP outcome */
+var pvpIntent = null;    /* null | "create" (opening a challenge) | "board" (pick char, return to board) */
+var pvpGen = 0;          /* invalidates in-flight PvP async work on leave */
+var pvpRevealed = false; /* server result in: furigana may be revealed */
+var pvpRetryAction = null;
+var pvpTickId = null, pvpRefreshId = null;
+
+function pvpLoggedIn(){ return !!(authUser && !authUser.isAnonymous); }
+function pvpCall(name, data){
+  return bootFirebaseSync().then(function(){
+    if(typeof firebase === "undefined" || !firebase.app || typeof firebase.functions !== "function")
+      throw new Error("Chưa kết nối được máy chủ thách đấu. Kiểm tra mạng rồi thử lại nhé.");
+    return firebase.app().functions("asia-northeast1").httpsCallable(name)(data || {});
+  }).then(function(res){ return (res && res.data) || {}; });
+}
+function pvpErrMsg(e){
+  var code = String((e && e.code) || "");
+  if(code.indexOf("unauthenticated") !== -1) return "Bạn cần đăng nhập mới thách đấu được.";
+  if(code.indexOf("permission-denied") !== -1) return "Bạn cần đăng nhập mới thách đấu được.";
+  var m = String((e && e.message) || "").replace(/^Firebase:\s*/i, "").trim();
+  return m || "Có lỗi xảy ra. Thử lại nhé.";
+}
+function isRetryablePvpError(e){
+  var code = String((e && e.code) || "");
+  if(!code) return true; /* network-level failure: no Functions error code */
+  return /unavailable|deadline-exceeded|unknown|internal/.test(code);
+}
+function realmText(v){
+  if(v == null) return "Luyện Khí tầng 1";
+  if(typeof v === "number") return realmForTuVi(v).label;
+  if(typeof v === "string") return v;
+  if(typeof v === "object"){
+    if(v.label) return String(v.label);
+    if(v.name) return String(v.name) + (v.tier ? " tầng " + v.tier : "");
+    if(typeof v.tuVi === "number") return realmForTuVi(v.tuVi).label;
+  }
+  return "Luyện Khí tầng 1";
+}
+function realmColorOf(v){
+  if(v && typeof v === "object" && v.color) return String(v.color);
+  var t = realmText(v);
+  if(t.indexOf("Đại Đế") === 0) return DAI_DE_COLOR;
+  for(var i = 0; i < REALMS.length; i++)
+    if(t.indexOf(REALMS[i].name) === 0) return REALMS[i].color;
+  return "#b8c4d8";
+}
+function charNameById(id){
+  for(var i = 0; i < CHARACTERS.length; i++) if(CHARACTERS[i].id === id) return CHARACTERS[i].name;
+  return "";
+}
+function fmtPvpLeft(ms){
+  if(!(ms > 0)) return "đã hết hạn";
+  var s = Math.floor(ms / 1000), h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60);
+  if(h >= 1) return "còn " + h + " giờ " + m + " phút";
+  if(m >= 1) return "còn " + m + " phút " + (s % 60) + " giây";
+  return "còn " + s + " giây";
+}
+function pvpDeadline(item){
+  if(typeof item.msLeft === "number") return Date.now() + item.msLeft;
+  var ex = item.expiresAt;
+  if(typeof ex === "number") return ex < 1e12 ? ex * 1000 : ex;
+  if(typeof ex === "string"){ var t = Date.parse(ex); return isNaN(t) ? 0 : t; }
+  if(ex && typeof ex.seconds === "number") return ex.seconds * 1000;
+  if(ex && typeof ex.toMillis === "function"){ try{ return ex.toMillis(); }catch(_){ return 0; } }
+  return 0;
+}
+function updatePvpContextUi(){
+  var txt = pvpIntent === "create"
+    ? "⚔️ Đang mở kèo thách đấu: chọn nhân vật → cấp → chế độ, rồi đấu 20 câu. Xong kèo sẽ lên bảng chờ người nhận (hạn 48 giờ)."
+    : pvpIntent === "board"
+    ? "⚔️ Chọn nhân vật của bạn, xong sẽ quay lại bảng thách đấu."
+    : "";
+  [el.pvpCtxNoteChar, el.pvpCtxNoteLevel, el.pvpCtxNoteMode].forEach(function(n){
+    if(!n) return;
+    n.textContent = txt;
+    n.classList.toggle("show", !!txt);
+  });
+  if(el.btnPvpBackSel) el.btnPvpBackSel.classList.toggle("show", !!pvpIntent);
+  if(el.btnPvpEntry) el.btnPvpEntry.style.display = pvpIntent ? "none" : "";
+}
+function showPvpRetry(action){
+  pvpRetryAction = action;
+  if(el.btnPvpRetry) el.btnPvpRetry.classList.add("show");
+}
+function hidePvpRetry(){
+  pvpRetryAction = null;
+  if(el.btnPvpRetry) el.btnPvpRetry.classList.remove("show");
+}
+
+/* ---- Challenge board ---- */
+function stopPvpBoardTimers(){
+  if(pvpTickId){ clearInterval(pvpTickId); pvpTickId = null; }
+  if(pvpRefreshId){ clearInterval(pvpRefreshId); pvpRefreshId = null; }
+}
+function onAuthForPvp(){
+  if(el.pvpScreen && el.pvpScreen.classList.contains("on")) refreshPvpBoard();
+}
+function openPvpBoard(){
+  showScreen("pvp");
+  refreshPvpBoard();
+}
+function refreshPvpBoard(){
+  if(el.pvpSub) el.pvpSub.textContent =
+    "20 câu · mỗi bên 100 máu · thua 1 câu mất 5 máu · kèo hết hạn sau 48 giờ · Nhân vật của bạn: " + curChar().name;
+  if(!authReady){
+    if(el.pvpStatus) el.pvpStatus.textContent = "Đang kiểm tra đăng nhập…";
+    if(el.pvpLoginBox) el.pvpLoginBox.classList.remove("show");
+    bootFirebaseSync().then(function(){
+      if(el.pvpScreen && el.pvpScreen.classList.contains("on") && !authReady){
+        authReady = true; authUser = null; refreshPvpBoard();
+      }
+    });
+    return;
+  }
+  if(!pvpLoggedIn()){
+    stopPvpBoardTimers();
+    if(el.pvpLoginBox) el.pvpLoginBox.classList.add("show");
+    if(el.pvpFilters) el.pvpFilters.style.display = "none";
+    if(el.pvpActions) el.pvpActions.style.display = "none";
+    if(el.pvpList) el.pvpList.style.display = "none";
+    if(el.pvpStatus) el.pvpStatus.textContent = "";
+    return;
+  }
+  if(el.pvpLoginBox) el.pvpLoginBox.classList.remove("show");
+  if(el.pvpFilters) el.pvpFilters.style.display = "";
+  if(el.pvpActions) el.pvpActions.style.display = "";
+  if(el.pvpList) el.pvpList.style.display = "";
+  loadPvpList();
+  stopPvpBoardTimers();
+  pvpTickId = setInterval(tickPvpCountdowns, 1000);
+  pvpRefreshId = setInterval(function(){
+    if(el.pvpScreen && el.pvpScreen.classList.contains("on")) loadPvpList(true);
+  }, 30000);
+}
+function loadPvpList(quiet){
+  if(!pvpLoggedIn()) return;
+  var lv = el.pvpFilterLevel ? el.pvpFilterLevel.value : "";
+  var md = el.pvpFilterMode ? el.pvpFilterMode.value : "";
+  if(!quiet && el.pvpStatus) el.pvpStatus.textContent = "Đang tải bảng kèo…";
+  pvpCall("battleListChallenges", { level: lv || null, mode: md || null })
+    .then(function(res){
+      if(!(el.pvpScreen && el.pvpScreen.classList.contains("on"))) return;
+      renderPvpList(Array.isArray(res.items) ? res.items : []);
+      if(!quiet && el.pvpStatus) el.pvpStatus.textContent = ""; /* quiet refresh keeps claim messages */
+    })
+    .catch(function(e){
+      if(el.pvpStatus) el.pvpStatus.textContent = "Chưa tải được bảng kèo: " + pvpErrMsg(e);
+    });
+}
+function renderPvpList(items){
+  var list = el.pvpList;
+  if(!list) return;
+  list.innerHTML = "";
+  if(!items.length){
+    var empty = document.createElement("div");
+    empty.className = "pvpEmpty";
+    empty.textContent = "Chưa có kèo nào đang chờ. Bấm “Mở kèo mới” để thách đấu trước nhé!";
+    list.appendChild(empty);
+    return;
+  }
+  items.forEach(function(item){
+    var row = document.createElement("div"); row.className = "pvpRow";
+    var who = document.createElement("div"); who.className = "who";
+    var nm = document.createElement("div"); nm.className = "nm";
+    nm.textContent = cleanDisplayName(item.openerName) || "Người chơi";
+    var meta = document.createElement("div"); meta.className = "meta";
+    var realm = document.createElement("span"); realm.className = "realm";
+    realm.textContent = realmText(item.openerRealm);
+    meta.appendChild(realm);
+    var cn = charNameById(item.openerChar);
+    meta.appendChild(document.createTextNode(
+      " · " + (item.level || "") + " · " + (MODE_LABEL[item.mode] || item.mode || "") +
+      (cn ? " · " + cn : "")));
+    meta.appendChild(document.createElement("br"));
+    var left = document.createElement("span"); left.className = "pvp-left left";
+    var dl = pvpDeadline(item);
+    left.setAttribute("data-deadline", String(dl));
+    left.textContent = "⏳ " + fmtPvpLeft(dl - Date.now());
+    meta.appendChild(left);
+    who.appendChild(nm); who.appendChild(meta);
+    var btn = document.createElement("button");
+    btn.type = "button"; btn.className = "pvpClaim"; btn.textContent = "Nhận kèo";
+    if(dl && dl <= Date.now()) btn.disabled = true;
+    btn.addEventListener("click", function(){ claimPvp(item, btn); });
+    row.appendChild(who); row.appendChild(btn);
+    list.appendChild(row);
+  });
+}
+function tickPvpCountdowns(){
+  if(!el.pvpList || !el.pvpList.querySelectorAll) return;
+  el.pvpList.querySelectorAll(".pvp-left").forEach(function(sp){
+    var dl = Number(sp.getAttribute("data-deadline")) || 0;
+    if(!dl) return;
+    sp.textContent = "⏳ " + fmtPvpLeft(dl - Date.now());
+    if(dl <= Date.now()){
+      var row = sp.parentNode && sp.parentNode.parentNode;
+      var btn = row && row.querySelector ? row.querySelector(".pvpClaim") : null;
+      if(btn) btn.disabled = true;
+    }
+  });
+}
+function claimPvp(item, btn){
+  if(btn) btn.disabled = true;
+  if(el.pvpStatus) el.pvpStatus.textContent = "Đang nhận kèo…";
+  pvpCall("battleClaimChallenge", { id: item.id, char: curCharId })
+    .then(function(){
+      beginPvpMatch({ id: item.id, role: "receiver", level: item.level, mode: item.mode,
+                      oppName: cleanDisplayName(item.openerName) || "Đối thủ",
+                      oppRealm: item.openerRealm });
+    })
+    .catch(function(e){
+      var raw = String((e && e.code) || "") + " " + String((e && e.message) || "");
+      if(el.pvpStatus) el.pvpStatus.textContent =
+        /already|claimed|taken|đã có người/i.test(raw)
+          ? "Kèo đã có người nhận rồi — bảng đã được làm mới."
+          : "Chưa nhận được kèo: " + pvpErrMsg(e);
+      loadPvpList(true);
+    });
+}
+
+/* ---- Opening a challenge (opener plays their 20 first) ---- */
+function startPvpCreate(lv, mode){
+  el.modeMsg.textContent = "⚔️ Đang mở kèo " + lv + " · " + MODE_LABEL[mode] + "…";
+  pvpCall("battleCreateChallenge", { level: lv, mode: mode, char: curCharId })
+    .then(function(res){
+      if(!res.id) throw new Error("Máy chủ chưa trả mã kèo. Thử lại nhé.");
+      pvpIntent = null; updatePvpContextUi();
+      el.modeScreen.classList.remove("leaving");
+      beginPvpMatch({ id: res.id, role: "opener", level: lv, mode: mode,
+                      oppName: "Người nhận kèo", oppRealm: "Chờ người nhận…" });
+    })
+    .catch(function(e){
+      el.modeScreen.classList.remove("leaving");
+      el.modeMsg.textContent = "Chưa mở được kèo: " + pvpErrMsg(e);
+    });
+}
+
+/* ---- Playing a challenge: one server question at a time ---- */
+function beginPvpMatch(cfg){
+  pvp = { id: cfg.id, role: cfg.role, level: cfg.level, mode: cfg.mode,
+          oppName: cfg.oppName, oppRealm: cfg.oppRealm,
+          qIndex: 0, right: 0, gen: ++pvpGen, qLabel: "" };
+  pvpResult = false; pvpRevealed = false; hidePvpRetry();
+  curLevel = cfg.level; curMode = cfg.mode || "vocab";
+  preloadMatchSounds(curCharId, enemyCharForLevel(cfg.level));
+  state = newMatch(); rageWarned = false; usedIdx = {};
+  enterFullscreen();
+  showScreen("game");
+  resetStageFighters();
+  startStage();
+  setTimeout(function(){ if(stageRAF) resizeStage(); }, 350);
+  setFighterLabels(
+    { name: playerIdentity.name, tuVi: playerIdentity.tuVi },
+    { name: cfg.oppName, realmLabel: realmText(cfg.oppRealm), realmColor: realmColorOf(cfg.oppRealm) });
+  updateHudIdentity(); syncHiraBtn();
+  if(el.matchBadge) el.matchBadge.textContent = cfg.level + " · " + MODE_LABEL[curMode];
+  updateHp(true); updateMeta();
+  startClock();
+  el.qType.textContent = "⚔️ Thách đấu · đang tải câu hỏi…";
+  el.qWord.className = "qword"; el.qWord.textContent = "…";
+  el.opts.innerHTML = "";
+  fetchPvpQuestion(0);
+}
+function syncPvpHp(resp){
+  if(!pvp || pvp.role !== "receiver") return; /* opener HP is a local visual, see applyPvpResult */
+  if(typeof resp.hpReceiver === "number") state.hpP = Math.max(0, Math.min(100, resp.hpReceiver));
+  if(typeof resp.hpOpener === "number") state.hpE = Math.max(0, Math.min(100, resp.hpOpener));
+}
+function fetchPvpQuestion(attempt){
+  if(!pvp || pvpResult) return;
+  var gen = pvp.gen;
+  attempt = attempt || 0;
+  stopQTimer();
+  el.qType.textContent = attempt
+    ? "⚔️ Mất kết nối — đang xin lại câu hỏi…"
+    : "⚔️ Thách đấu · đang tải câu hỏi…";
+  pvpCall("battleNextQuestion", { id: pvp.id })
+    .then(function(resp){
+      if(!pvp || pvp.gen !== gen) return;
+      resp = resp || {};
+      if(resp.timeoutResult){
+        /* Away too long: server timed the pending question out. Play the
+           losing blow first, then ask for the next question (needNext). */
+        var fin = applyPvpResult(resp.timeoutResult, -1);
+        setTimeout(function(){
+          if(!pvp || pvp.gen !== gen) return;
+          if(fin || resp.done) finishPvp(resp.timeoutResult);
+          else fetchPvpQuestion(0);
+        }, 950);
+        return;
+      }
+      if(resp.done || !resp.question){ finishPvp(resp); return; }
+      showPvpQuestion(resp);
+    })
+    .catch(function(e){
+      if(!pvp || pvp.gen !== gen) return;
+      if(isRetryablePvpError(e)){
+        setTimeout(function(){ if(pvp && pvp.gen === gen) fetchPvpQuestion(attempt + 1); },
+                   Math.min(2000 * (attempt + 1), 6000));
+      } else {
+        el.qType.textContent = "⚔️ Chưa tải được câu hỏi: " + pvpErrMsg(e);
+        showPvpRetry(function(){ fetchPvpQuestion(0); });
+      }
+    });
+}
+function showPvpQuestion(resp){
+  var q = resp.question || {};
+  if(typeof resp.qIndex === "number") pvp.qIndex = resp.qIndex;
+  state.asked = pvp.qIndex;
+  syncPvpHp(resp);
+  curQ = { type: q.type || "fixed", prompt: q.prompt || "",
+           options: Array.isArray(q.options) ? q.options : [],
+           correctIndex: -1, /* server never sends the answer up front */
+           entry: { word: q.word || q.prompt || "", reading: q.reading || "" },
+           optionReadings: Array.isArray(q.optionReadings) ? q.optionReadings : null,
+           pvp: true };
+  answering = false; lastPick = -1; pvpRevealed = false; hidePvpRetry();
+  pvp.qLabel = "⚔️ " + (QTYPE_LABEL[curQ.type] ||
+    (curMode === "grammar" ? "Ngữ pháp · điền vào chỗ trống"
+     : curMode === "particles" ? "Trợ từ · chọn trợ từ đúng"
+     : MODE_LABEL[curMode]));
+  el.qType.textContent = pvp.qLabel;
+  renderPrompt(false);
+  renderOptions();
+  updateHp(); updateMeta();
+  qShownAt = Date.now();
+  startQTimer();
+}
+function pvpAnswer(i){
+  if(!pvp || pvpResult || answering || !curQ) return;
+  answering = true; lastPick = i;
+  stopQTimer(); hidePvpRetry();
+  var claimedMs = i < 0 ? Q_SECONDS * 1000 : Math.max(0, Date.now() - qShownAt);
+  el.opts.querySelectorAll(".opt").forEach(function(b, bi){
+    b.disabled = true;
+    if(bi === i) b.classList.add("pick-flash-opt");
+  });
+  submitPvp({ id: pvp.id, qIndex: pvp.qIndex, choice: i, claimedMs: claimedMs }, pvp.gen, 0);
+}
+function submitPvp(payload, gen, attempt){
+  pvpCall("battleSubmitAnswer", payload)
+    .then(function(resp){
+      if(!pvp || pvp.gen !== gen) return;
+      resp = resp || {};
+      var fin = applyPvpResult(resp, payload.choice);
+      /* next question only after the move has played (~950ms) */
+      setTimeout(function(){
+        if(!pvp || pvp.gen !== gen) return;
+        if(fin) finishPvp(resp); else fetchPvpQuestion(0);
+      }, 950);
+    })
+    .catch(function(e){
+      if(!pvp || pvp.gen !== gen) return;
+      if(isRetryablePvpError(e)){
+        /* idempotent per qIndex: resubmit the exact same payload */
+        el.qType.textContent = "⚔️ Mất kết nối — đang nộp lại câu này…";
+        setTimeout(function(){ if(pvp && pvp.gen === gen) submitPvp(payload, gen, attempt + 1); },
+                   Math.min(2000 * (attempt + 1), 6000));
+      } else {
+        el.qType.textContent = "⚔️ Nộp câu chưa được: " + pvpErrMsg(e);
+        showPvpRetry(function(){ submitPvp(payload, gen, 0); });
+      }
+    });
+}
+/* Play one server-decided question result. Returns finished.
+   Opener: correct -> I slash, wrong -> enemy slashes; HP is a local
+   visual (-5 per lost question, mirroring the eventual scoring) because
+   there is no opponent yet. Receiver: outcome win -> I slash, lose ->
+   enemy slashes, draw -> clash flash, nobody loses HP; HP from server. */
+function applyPvpResult(resp, choice){
+  pvpRevealed = true;
+  if(pvp.qLabel) el.qType.textContent = pvp.qLabel;
+  if(curQ && typeof resp.correctIndex === "number") curQ.correctIndex = resp.correctIndex;
+  renderPrompt(true);
+  el.opts.querySelectorAll(".opt").forEach(function(b, bi){
+    b.disabled = true;
+    if(curQ && bi === curQ.correctIndex) b.classList.add("correct");
+    else if(bi === choice && choice >= 0) b.classList.add("wrong");
+  });
+  var iWin, iLose, draw = false;
+  if(pvp.role === "opener"){
+    /* No opponent yet: HP stays 100-100 until a receiver plays the
+       challenge; the slash is only feedback for right/wrong. */
+    iWin = !!resp.correct; iLose = !resp.correct;
+  } else {
+    iWin = resp.outcome === "win";
+    iLose = resp.outcome === "lose";
+    draw = !iWin && !iLose;
+    var beforeP = state.hpP, beforeE = state.hpE;
+    syncPvpHp(resp);
+    if(state.hpP === beforeP && state.hpE === beforeE && !draw){
+      if(iWin) state.hpE = Math.max(0, state.hpE - 5);
+      else state.hpP = Math.max(0, state.hpP - 5);
+    }
+  }
+  if(typeof resp.right === "number"){ state.right = resp.right; pvp.right = resp.right; }
+  else if(resp.correct){ state.right++; pvp.right = state.right; }
+  state.asked = pvp.qIndex;
+  if(iWin){
+    state.combo++;
+    var info = moveInfoFor(state.combo, curCharId);
+    stageAttack(PF, EF, pvp.role === "opener" ? "✓" : "-5", info.main, info.tier >= 2, info);
+    if(PF.pending){ PF.pending.result = "correct"; PF.pending.combo = state.combo; }
+  } else if(iLose){
+    state.combo = 0;
+    var emv = chooseEnemyMove(curLevel, enemyMoveCount++);
+    var einfo = enemyMoveInfo(emv);
+    stageAttack(EF, PF, pvp.role === "opener" ? "✗" : "-5", "#ff3b30", emv !== "normal", einfo);
+    if(EF.pending) EF.pending.result = "wrong";
+  } else {
+    state.combo = 0;
+    sfx("click");
+    if(SW > 0 && typeof spawnFlash === "function")
+      spawnFlash(SW / 2, groundY() - 84 * figS(), 46, "255,220,160");
+    if(typeof spawnRing === "function" && SW > 0)
+      spawnRing(SW / 2, groundY() - 84 * figS(), 70, "255,220,160");
+  }
+  updateHp(); updateMeta();
+  if(draw){
+    el.comboTag.textContent = "🤝 Hòa câu — không ai mất máu";
+    el.comboTag.classList.add("show");
+  }
+  if(resp.finished && (state.hpP <= 0 || state.hpE <= 0)){
+    var loser = state.hpP <= 0 ? PF : EF, winner = state.hpP <= 0 ? EF : PF;
+    setTimeout(function(){ if(loser.mode !== "fallen") setDeath(loser, winner); }, 620);
+  }
+  return !!resp.finished;
+}
+function finishPvp(resp){
+  if(!pvp) return;
+  resp = resp || {};
+  pvpResult = true;
+  stopQTimer(); stopClock(); hidePvpRetry();
+  var elapsed = fmtClock(Date.now() - matchStart);
+  if(pvp.role === "opener"){ fillPvpResult(null, resp, elapsed); return; }
+  if(resp.winnerUid !== undefined){ fillPvpResult(resp.winnerUid, resp, elapsed); return; }
+  /* finished via battleNextQuestion done: ask the server who won */
+  var gen = pvp.gen;
+  pvpCall("battleGetChallenge", { id: pvp.id })
+    .then(function(info){
+      if(!pvp || pvp.gen !== gen) return;
+      syncPvpHp(info || {});
+      fillPvpResult(info && info.winnerUid !== undefined ? info.winnerUid : null,
+                    resp, elapsed);
+    })
+    .catch(function(){
+      if(!pvp || pvp.gen !== gen) return;
+      fillPvpResult(state.hpP > state.hpE ? (authUser && authUser.uid)
+                    : state.hpP < state.hpE ? "__opp__" : null, resp, elapsed);
+    });
+}
+function fillPvpResult(winnerUid, resp, elapsed){
+  el.btnAgain.style.display = "none";
+  if(el.btnPvpBoard) el.btnPvpBoard.style.display = "";
+  el.btnChange.textContent = "Về màn chọn";
+  var right = typeof resp.right === "number" ? resp.right : state.right;
+  if(pvp.role === "opener"){
+    sfx("win");
+    el.rTitle.textContent = "📜 KÈO ĐÃ LÊN BẢNG!";
+    el.rTitle.style.color = "#ffd166";
+    el.rSub.innerHTML = "Cấp " + pvp.level + " · " + MODE_LABEL[pvp.mode] +
+      " · Đúng " + right + "/20 câu<br>Kèo của bạn đã lên bảng thách đấu, chờ người nhận trong <b>48 giờ</b>. " +
+      "Ai nhận kèo sẽ đấu đúng bộ 20 câu này — kết quả sẽ có khi họ đấu xong.";
+    el.missedBox.innerHTML = "<h3>Chúc kèo sớm có người nhận! ⚔️</h3>";
+  } else {
+    var out = !winnerUid ? "draw"
+      : (authUser && winnerUid === authUser.uid) ? "win" : "lose";
+    sfx(out);
+    el.rTitle.textContent = out === "win" ? "🏆 THẮNG THÁCH ĐẤU!"
+      : out === "lose" ? "💥 THUA THÁCH ĐẤU" : "🤝 HÒA THÁCH ĐẤU";
+    el.rTitle.style.color = out === "win" ? "#1d9e57" : out === "lose" ? "#C8102E" : "#8a6d1d";
+    var total = typeof resp.totalMs === "number"
+      ? " · Tổng thời gian trả lời " + (resp.totalMs / 1000).toFixed(1) + " giây" : "";
+    el.rSub.innerHTML = "Đấu với " + escHtml(pvp.oppName) + " (" + escHtml(realmText(pvp.oppRealm)) + ")" +
+      " · Cấp " + pvp.level + " · " + MODE_LABEL[pvp.mode] +
+      "<br>Đúng " + right + "/20 câu · Máu của bạn " + state.hpP + " — đối thủ " + state.hpE +
+      total + " · Thời gian trận " + elapsed;
+    el.missedBox.innerHTML = out === "win"
+      ? "<h3>Thắng đẹp! Mở kèo mới để giữ phong độ nhé ⚔️</h3>"
+      : out === "draw" ? "<h3>Ngang tài ngang sức! Thử kèo khác xem sao ⚔️</h3>"
+      : "<h3>Thua kèo này, gỡ kèo sau nhé! ⚔️</h3>";
+  }
+  showScreen("result");
+  stopStage();
+}
+/* PvP entry / board wiring */
+if(el.btnPvpEntry) el.btnPvpEntry.addEventListener("click", function(){
+  ensureAudio(); sfx("click"); pvpIntent = null; updatePvpContextUi(); openPvpBoard();
+});
+if(el.btnPvpBackSel) el.btnPvpBackSel.addEventListener("click", function(){
+  sfx("click"); pvpIntent = null; updatePvpContextUi(); openPvpBoard();
+});
+if(el.btnPvpBack) el.btnPvpBack.addEventListener("click", function(){
+  sfx("click"); renderChars(); showScreen("level", "char");
+});
+if(el.btnPvpCreate) el.btnPvpCreate.addEventListener("click", function(){
+  sfx("click"); pvpIntent = "create"; updatePvpContextUi();
+  renderChars(); showScreen("level", "char");
+});
+if(el.btnPvpChar) el.btnPvpChar.addEventListener("click", function(){
+  sfx("click"); pvpIntent = "board"; updatePvpContextUi();
+  renderChars(); showScreen("level", "char");
+});
+if(el.btnPvpRefresh) el.btnPvpRefresh.addEventListener("click", function(){
+  sfx("click"); loadPvpList();
+});
+if(el.pvpFilterLevel) el.pvpFilterLevel.addEventListener("change", function(){ loadPvpList(); });
+if(el.pvpFilterMode) el.pvpFilterMode.addEventListener("change", function(){ loadPvpList(); });
+if(el.btnPvpRetry) el.btnPvpRetry.addEventListener("click", function(){
+  var fn = pvpRetryAction; hidePvpRetry(); sfx("click"); if(fn) fn();
+});
+
 /* ---- Sound settings panel ---- */
 (function initSoundPanel(){
   var panel = document.getElementById("soundPanel");
@@ -3726,7 +4382,7 @@ loadData().then(function(){
   el.loadMsg.textContent = "Không tải được dữ liệu từ vựng. Kiểm tra mạng rồi tải lại trang nhé.";
 });
 if(typeof module !== "undefined" && module.exports){
-  module.exports = { meaningsOverlap: meaningsOverlap, buildQuestion: buildQuestion, newMatch: newMatch, applyAnswer: applyAnswer, matchOutcome: matchOutcome, premiumIsActive: premiumIsActive, levelLocked: levelLocked, poolFor: poolFor, audioSettings: audioSettings, sfx: sfx, homeTarget: homeTarget, isMobileDevice: isMobileDevice, QTYPE_LABEL: QTYPE_LABEL, choosePlayerMove: choosePlayerMove, chooseEnemyMove: chooseEnemyMove, moveKanjiFor: moveKanjiFor, moveNameFor: moveNameFor, ultInfoFor: ultInfoFor, tierForCombo: tierForCombo, nextMoveIn: nextMoveIn, moveInfoFor: moveInfoFor, enemyMoveInfo: enemyMoveInfo, MOVE_CUES: MOVE_CUES, IMPACT_SOUNDS: IMPACT_SOUNDS, enemyCharForLevel: enemyCharForLevel, cuesForMove: cuesForMove, impactSoundsFor: impactSoundsFor, moveDur: moveDur, impactP: impactP, MOVE_SETS: MOVE_SETS, TIER_COLORS: TIER_COLORS, CHARACTERS: CHARACTERS, curChar: curChar, applyCharacter: applyCharacter, dmgForCombo: dmgForCombo, buildFixedQuestion: buildFixedQuestion, renderFuri: renderFuri, stripFuri: stripFuri, wordRubyHtml: wordRubyHtml, realmForTuVi: realmForTuVi, displayNameFromUser: displayNameFromUser, cleanDisplayName: cleanDisplayName, tuViFromDoc: tuViFromDoc, truncateToWidth: truncateToWidth, layoutLabels: layoutLabels, REALMS: REALMS };
+  module.exports = { meaningsOverlap: meaningsOverlap, buildQuestion: buildQuestion, newMatch: newMatch, applyAnswer: applyAnswer, matchOutcome: matchOutcome, premiumIsActive: premiumIsActive, levelLocked: levelLocked, poolFor: poolFor, audioSettings: audioSettings, sfx: sfx, homeTarget: homeTarget, isMobileDevice: isMobileDevice, QTYPE_LABEL: QTYPE_LABEL, choosePlayerMove: choosePlayerMove, chooseEnemyMove: chooseEnemyMove, moveKanjiFor: moveKanjiFor, moveNameFor: moveNameFor, ultInfoFor: ultInfoFor, tierForCombo: tierForCombo, nextMoveIn: nextMoveIn, moveInfoFor: moveInfoFor, enemyMoveInfo: enemyMoveInfo, MOVE_CUES: MOVE_CUES, IMPACT_SOUNDS: IMPACT_SOUNDS, enemyCharForLevel: enemyCharForLevel, cuesForMove: cuesForMove, impactSoundsFor: impactSoundsFor, moveDur: moveDur, impactP: impactP, MOVE_SETS: MOVE_SETS, TIER_COLORS: TIER_COLORS, CHARACTERS: CHARACTERS, curChar: curChar, applyCharacter: applyCharacter, dmgForCombo: dmgForCombo, buildFixedQuestion: buildFixedQuestion, renderFuri: renderFuri, stripFuri: stripFuri, wordRubyHtml: wordRubyHtml, realmForTuVi: realmForTuVi, displayNameFromUser: displayNameFromUser, cleanDisplayName: cleanDisplayName, tuViFromDoc: tuViFromDoc, truncateToWidth: truncateToWidth, layoutLabels: layoutLabels, REALMS: REALMS, fmtPvpLeft: fmtPvpLeft, realmText: realmText, pvpDeadline: pvpDeadline };
 }
 </script>
 </body>
