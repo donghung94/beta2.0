@@ -136,19 +136,36 @@
         font-size: .85rem; color: var(--ink-soft); line-height: 1.45;
       }
       .auto-name b { color: var(--ink); font-size: .95rem; }
-      /* Chọn cấp N5–N1 ngay ở màn vào: 5 ô to, chạm chọn một cấp */
+      /* Chọn cấp ngay ở màn vào: lưới 2 cột dọc xuống, 3 hàng —
+         N5 N4 / N3 N2 / N1 Xáo trộn. Thẻ to, chạm chọn một thẻ. */
       .level-select { margin-bottom: .9rem; }
-      .level-label { display: block; font-size: .8rem; font-weight: 700; margin-bottom: .4rem; }
-      .level-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: .45rem; }
+      .level-label { display: block; font-size: .8rem; font-weight: 700; margin-bottom: .45rem; }
+      .level-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: .6rem; }
       .level-chip {
-        border: 1.5px solid var(--line); border-radius: 12px;
+        position: relative;
+        display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .12rem;
+        min-height: 4rem;
+        border: 1.5px solid var(--line); border-radius: 14px;
         background: var(--paper); color: var(--ink);
-        font: inherit; font-size: 1rem; font-weight: 800;
-        padding: .7rem 0; cursor: pointer; -webkit-tap-highlight-color: transparent;
-        transition: background .12s ease, border-color .12s ease, color .12s ease;
+        font: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent;
+        padding: .65rem .5rem;
+        transition: background .12s ease, border-color .12s ease, color .12s ease, box-shadow .12s ease;
       }
+      .level-chip .level-name { font-size: 1.28rem; font-weight: 900; line-height: 1.1; }
+      .level-chip .level-desc { font-size: .76rem; font-weight: 600; line-height: 1.25; color: var(--ink-soft); }
+      /* Thẻ Xáo trộn viền đứt để phân biệt với các cấp cố định */
+      .level-chip.mix { border-style: dashed; }
       .level-chip:hover { border-color: var(--vermillion); }
-      .level-chip.selected { background: var(--vermillion); border-color: var(--vermillion); color: #fff; }
+      .level-chip:focus-visible { outline: 2.5px solid var(--vermillion); outline-offset: 2px; }
+      .level-chip.selected {
+        background: var(--vermillion); border-color: var(--vermillion); border-style: solid; color: #fff;
+        box-shadow: 0 4px 14px rgba(200, 16, 46, .3);
+      }
+      .level-chip.selected .level-desc { color: rgba(255, 255, 255, .88); }
+      .level-chip.selected::after {
+        content: "✓"; position: absolute; top: .3rem; right: .55rem;
+        font-size: .9rem; font-weight: 900; line-height: 1; color: #fff;
+      }
       /* Màn chọn cấp khoá cuộn tuyệt đối: vừa đúng một màn hình */
       html.select-lock, body.select-lock { overflow: hidden; height: 100%; overscroll-behavior: none; }
       body.select-lock { padding-bottom: 0; }
@@ -189,7 +206,8 @@
           height: 100%; min-height: 0;
           display: flex; flex-direction: column;
         }
-        .join-photo { flex: 1 1 20svh; min-height: 96px; max-height: 34svh; }
+        /* Lưới chọn cấp nay 3 hàng nên ảnh nhường chiều cao cho thẻ chọn */
+        .join-photo { flex: 1 1 15svh; min-height: 80px; max-height: 24svh; }
         .join-photo .photo-tag {
           font-size: .68rem; padding: .25rem .6rem;
           white-space: nowrap; max-width: calc(100% - 1.6rem);
@@ -199,17 +217,21 @@
           flex: 1 1 auto; min-height: 0; overflow: hidden;
           display: flex; flex-direction: column;
           /* Chừa sẵn khoảng cho thanh nút ghim cố định ở đáy thẻ */
-          padding: .85rem 1.1rem 5rem;
+          padding: .8rem 1.1rem 5rem;
         }
+        .join-seal { width: 44px; height: 44px; font-size: 1.3rem; margin-bottom: .55rem; }
         .join-form-side h1 { font-size: 1.28rem; margin-bottom: .3rem; }
         .join-form-side p.lede { display: none; }
-        .rule-list { gap: .3rem; margin-bottom: .7rem; }
-        .rule-list li { font-size: .78rem; line-height: 1.35; }
+        .rule-list { gap: .28rem; margin-bottom: .6rem; }
+        .rule-list li { font-size: .77rem; line-height: 1.32; }
         #join-form { margin-top: auto; }
-        .auto-name { margin-bottom: .65rem; padding: .45rem .7rem; font-size: .8rem; }
+        .auto-name { margin-bottom: .55rem; padding: .42rem .7rem; font-size: .8rem; }
         .level-select { margin-bottom: 0; }
-        .level-label { margin-bottom: .35rem; }
-        .level-chip { min-height: 3.1rem; font-size: 1.05rem; padding: .65rem 0; }
+        .level-label { margin-bottom: .4rem; }
+        .level-row { gap: .55rem; }
+        .level-chip { min-height: 3.55rem; padding: .5rem .4rem; }
+        .level-chip .level-name { font-size: 1.2rem; }
+        .level-chip .level-desc { font-size: .72rem; }
         .btn-primary {
           position: fixed; z-index: 60;
           left: calc(.75rem + 1.1rem); right: calc(.75rem + 1.1rem); width: auto;
@@ -223,13 +245,18 @@
       /* Màn ngắn (iPhone SE / Safari còn thanh công cụ): bỏ con dấu,
          ảnh thấp lại, chữ và ô cấp gọn hơn để mọi thứ vẫn vừa một màn */
       @media (max-width: 720px) and (max-height: 740px) {
-        .join-photo { flex-basis: 16svh; min-height: 84px; max-height: 27svh; }
+        .join-photo { flex-basis: 12svh; min-height: 68px; max-height: 20svh; }
         .join-seal { display: none; }
-        .join-form-side { padding-top: .7rem; }
-        .join-form-side h1 { font-size: 1.18rem; }
-        .rule-list { margin-bottom: .55rem; }
-        .auto-name { margin-bottom: .55rem; padding: .4rem .65rem; font-size: .76rem; }
-        .level-chip { min-height: 2.9rem; padding: .55rem 0; }
+        .join-form-side { padding-top: .65rem; }
+        .join-form-side h1 { font-size: 1.16rem; margin-bottom: .25rem; }
+        .rule-list { gap: .22rem; margin-bottom: .45rem; }
+        .rule-list li { font-size: .74rem; line-height: 1.28; }
+        .auto-name { margin-bottom: .45rem; padding: .36rem .6rem; font-size: .75rem; }
+        .level-label { margin-bottom: .32rem; }
+        .level-row { gap: .45rem; }
+        .level-chip { min-height: 3.1rem; padding: .4rem .35rem; }
+        .level-chip .level-name { font-size: 1.12rem; }
+        .level-chip .level-desc { font-size: .69rem; }
       }
       /* Rất ngắn / nằm ngang: ưu tiên tuyệt đối cho chọn cấp + nút bắt đầu */
       @media (max-width: 1023.98px) and (max-height: 540px) {
@@ -246,11 +273,15 @@
           display: flex; flex-direction: column; justify-content: center;
           padding: .7rem 1.1rem 4.8rem;
         }
-        .join-form-side h1 { font-size: 1.18rem; margin-bottom: .45rem; }
+        .join-form-side h1 { font-size: 1.18rem; margin-bottom: .4rem; }
         #join-form { margin-top: 0; }
-        .auto-name { margin-bottom: .55rem; padding: .4rem .65rem; font-size: .76rem; }
+        .auto-name { margin-bottom: .45rem; padding: .36rem .65rem; font-size: .76rem; }
         .level-select { margin-bottom: 0; }
-        .level-chip { min-height: 2.9rem; padding: .55rem 0; }
+        .level-label { margin-bottom: .3rem; }
+        .level-row { gap: .45rem; }
+        .level-chip { min-height: 2.85rem; padding: .38rem .35rem; }
+        .level-chip .level-name { font-size: 1.1rem; }
+        .level-chip .level-desc { font-size: .68rem; }
         .btn-primary {
           position: fixed; z-index: 60;
           left: calc(.75rem + 1.1rem); right: calc(.75rem + 1.1rem); width: auto;
@@ -962,10 +993,16 @@
           overflow-y: auto; scrollbar-width: thin;
           padding: 1.15rem 1.5rem;
         }
-        .join-seal { width: 46px; height: 46px; font-size: 1.4rem; margin-bottom: .7rem; }
+        .join-seal { width: 44px; height: 44px; font-size: 1.35rem; margin-bottom: .6rem; }
         .join-form-side h1 { font-size: 1.35rem; }
-        .join-form-side p.lede { font-size: .9rem; line-height: 1.5; margin-bottom: .85rem; }
-        .rule-list { gap: .3rem; margin-bottom: .95rem; }
+        .join-form-side p.lede { font-size: .9rem; line-height: 1.5; margin-bottom: .75rem; }
+        .rule-list { gap: .3rem; margin-bottom: .8rem; }
+        /* PC: thẻ cấp nằm ngang tên + mô tả để lưới 3 hàng không đẩy nút
+           "Bắt đầu học" khỏi khung thẻ */
+        .auto-name { margin-bottom: .7rem; }
+        .level-select { margin-bottom: .7rem; }
+        .level-chip { flex-direction: row; gap: .55rem; min-height: 3.15rem; padding: .5rem .6rem; }
+        .level-chip .level-name { font-size: 1.18rem; }
         .rule-list li { font-size: .82rem; }
         .field { margin-bottom: .7rem; }
         .field input { padding: .55rem .8rem; }
@@ -1308,14 +1345,15 @@
           </ul>
           <form id="join-form">
             <p class="auto-name"><span>Tên trong lớp:</span><b id="join-auto-name">Học viên mới</b><span id="join-auto-note">tự lấy từ tài khoản Google — không cần đặt tên</span></p>
-            <div class="level-select" role="group" aria-label="Chọn cấp độ">
+            <div class="level-select" role="group" aria-label="Chọn cấp độ hoặc xáo trộn">
               <span class="level-label">Chọn cấp độ của bạn</span>
               <div class="level-row" id="level-row">
-                <button type="button" class="level-chip selected" data-level="N5" aria-pressed="true">N5</button>
-                <button type="button" class="level-chip" data-level="N4" aria-pressed="false">N4</button>
-                <button type="button" class="level-chip" data-level="N3" aria-pressed="false">N3</button>
-                <button type="button" class="level-chip" data-level="N2" aria-pressed="false">N2</button>
-                <button type="button" class="level-chip" data-level="N1" aria-pressed="false">N1</button>
+                <button type="button" class="level-chip selected" data-level="N5" aria-pressed="true"><span class="level-name">N5</span><span class="level-desc">Sơ cấp</span></button>
+                <button type="button" class="level-chip" data-level="N4" aria-pressed="false"><span class="level-name">N4</span><span class="level-desc">Sơ trung cấp</span></button>
+                <button type="button" class="level-chip" data-level="N3" aria-pressed="false"><span class="level-name">N3</span><span class="level-desc">Trung cấp</span></button>
+                <button type="button" class="level-chip" data-level="N2" aria-pressed="false"><span class="level-name">N2</span><span class="level-desc">Trung cao cấp</span></button>
+                <button type="button" class="level-chip" data-level="N1" aria-pressed="false"><span class="level-name">N1</span><span class="level-desc">Cao cấp</span></button>
+                <button type="button" class="level-chip mix" data-level="Xáo trộn" aria-pressed="false"><span class="level-name">Xáo trộn</span><span class="level-desc">Trộn mọi cấp độ</span></button>
               </div>
             </div>
             <button type="submit" class="btn-primary">Bắt đầu học</button>
@@ -1682,9 +1720,37 @@
         return "Luyện JLPT";
       }
       // Ngân hàng câu hỏi của một tiết theo phần học được bầu chọn nhiều nhất.
+      function shuffledCopy(arr) {
+        var a = arr.slice();
+        for (var i = a.length - 1; i > 0; i--) {
+          var j = Math.floor(Math.random() * (i + 1));
+          var t = a[i]; a[i] = a[j]; a[j] = t;
+        }
+        return a;
+      }
       function bankForTopic(key) {
-        if (key === "jlpt") return QUESTIONS.filter(function (q) { return !!q.voice; });
-        return QUESTIONS.filter(function (q) { return q.cat === key; });
+        var bank = key === "jlpt"
+          ? QUESTIONS.filter(function (q) { return !!q.voice; })
+          : QUESTIONS.filter(function (q) { return q.cat === key; });
+        /* Chọn "Xáo trộn" ở màn vào: câu của phần học được trộn ngẫu nhiên
+           và đan xen giữa các cấp (N5/N4/…) để không dồn một cấp một lúc,
+           mỗi tiết một thứ tự khác nhau. */
+        if (typeof state === "undefined" || state.level !== "Xáo trộn") return bank;
+        var groups = {}, order = [];
+        shuffledCopy(bank).forEach(function (q) {
+          var g = String(q.level || "").split("·")[0].trim() || "Khác";
+          if (!groups[g]) { groups[g] = []; order.push(g); }
+          groups[g].push(q);
+        });
+        order = shuffledCopy(order);
+        var mixed = [], added = true;
+        while (added) {
+          added = false;
+          order.forEach(function (g) {
+            if (groups[g].length) { mixed.push(groups[g].shift()); added = true; }
+          });
+        }
+        return mixed;
       }
 
       var CHAT_LINES = {
@@ -1748,12 +1814,16 @@
         nextTopicKey: "",
         currentTopicKey: "",
         nextLessonKey: "",  // tiết sau người chơi đã chốt bằng tab phía trên sân khấu (PC)
-        level: "N5",        // cấp đã chọn ở màn chọn cấp (N5–N1), mang theo suốt phiên học
+        level: "N5",        // cấp đã chọn ở màn chọn cấp (N5–N1 hoặc "Xáo trộn"), mang theo suốt phiên học
         autoNextTimer: null,
         realHumans: 1,  // số người thật đang online trong phòng (bản thử: 1 — chính bạn)
         chatterTimer: null
       };
       function bankLen() { return state.bank && state.bank.length ? state.bank.length : QUESTIONS.length; }
+      /* Nhãn buổi học trên biển lớp: "Cấp N5" như cũ, riêng lựa chọn trộn
+         hiện là "Xáo trộn". levelPhrase dùng trong câu văn thường. */
+      function levelLabel() { return state.level === "Xáo trộn" ? "Xáo trộn" : "Cấp " + state.level; }
+      function levelPhrase() { return state.level === "Xáo trộn" ? "xáo trộn" : "cấp " + state.level; }
       var QUESTION_SECONDS = 20;
       var PUNISH_QUESTIONS = 5;
 
@@ -2132,10 +2202,10 @@
       function updateSignSub() {
         var n = state.players.length;
         var txt;
-        if (state.phase === "end") txt = "Cấp " + state.level + " · Tổng kết · " + n + " bạn";
-        else if (state.phase === "vote") txt = "Cấp " + state.level + " · Chọn bài · " + n + " bạn";
-        else if (state.qIndex >= 0) txt = "Cấp " + state.level + " · " + topicName(state.topicKey) + " · Câu " + (state.qIndex + 1) + "/" + bankLen();
-        else txt = "Cấp " + state.level + " · Sắp vào học · " + n + " bạn";
+        if (state.phase === "end") txt = levelLabel() + " · Tổng kết · " + n + " bạn";
+        else if (state.phase === "vote") txt = levelLabel() + " · Chọn bài · " + n + " bạn";
+        else if (state.qIndex >= 0) txt = levelLabel() + " · " + topicName(state.topicKey) + " · Câu " + (state.qIndex + 1) + "/" + bankLen();
+        else txt = levelLabel() + " · Sắp vào học · " + n + " bạn";
         $("sign-sub").textContent = txt;
       }
       /* Người thật vào phòng -> bảng top của buổi làm mới từ đầu cho CẢ lớp:
@@ -2590,7 +2660,7 @@
         state.fastest = [];
         state.players.forEach(function (p) { p.points = 0; p.right = 0; p.wrong = 0; p.picked = -1; p.lastPunishWrong = 0; p.lastPts = 0; p.answeredState = ""; p.lastActive = 0; p.scoredQ = -1; });
         state.correctCount = 0;
-        addSystem("Buổi học cấp " + state.level + " bắt đầu! Phần " + topicName(state.topicKey) + " — " + state.bank.length + " câu, đúng càng sớm điểm càng cao.", "red");
+        addSystem("Buổi học " + levelPhrase() + " bắt đầu! Phần " + topicName(state.topicKey) + " — " + state.bank.length + " câu, đúng càng sớm điểm càng cao.", "red");
         sfx("bell");
         teacherSay("Vào bài nào cả lớp! Nhìn lên bảng, giơ tay bằng A/B/C/D — ai nhanh tay nhất được +5 điểm.", "start");
         renderBoard();
@@ -3202,7 +3272,7 @@
 
       /* ================= Màn chọn cấp + Join / leave =================
          Mở game là vào màn chọn cấp: vừa một màn hình, khoá cuộn, tên tự
-         động, chọn N5–N1 rồi ấn "Bắt đầu học" là vào full màn game. */
+         động, chọn N5–N1 hoặc Xáo trộn rồi ấn "Bắt đầu học" là vào full màn game. */
       function setSelectLock(on) {
         document.documentElement.classList.toggle("select-lock", !!on);
         document.body.classList.toggle("select-lock", !!on);
@@ -3359,7 +3429,7 @@
         $("stage-idle").style.display = "none";
         $("stage-end").style.display = "none";
         $("stage-live").style.display = "block";
-        setFeedback('<span class="explain">Đã vào lớp cấp ' + state.level + '! ' + (pcLayout.matches ? "Chọn phần bạn muốn học ở các thanh bên phải" : "Chạm chọn phần bạn muốn học ở các thanh phía trên phần bình luận") + ' — các bạn sẽ bầu theo bạn, chọn xong là vào tiết ngay.</span>');
+        setFeedback('<span class="explain">Đã vào lớp ' + levelPhrase() + '! ' + (pcLayout.matches ? "Chọn phần bạn muốn học ở các thanh bên phải" : "Chạm chọn phần bạn muốn học ở các thanh phía trên phần bình luận") + ' — các bạn sẽ bầu theo bạn, chọn xong là vào tiết ngay.</span>');
         $("topbar-progress").textContent = "Đang chọn bài";
         startVote("entry");
         // Đã chốt sẵn bằng tab phía trên sân khấu thì chọn luôn phần đó,
