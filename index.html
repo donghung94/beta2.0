@@ -3810,6 +3810,12 @@ function renderHome(){
      bài mở đầu 75 (tile cũ ghi 10.605 là số cũ, lệch 3). Đọc hiểu 200 bài
      JLPT (+50 bài AI ở #/dokkai, link từ #/doc). Đề thi 46 = 45 Test 1–9
      + Đề chuẩn N3. */
+  /* Mục Game: Lớp học + Đấu từ vựng (thay ô Đấu trường cũ). */
+  h += '<div class="aio-sec-head"><h2>Game</h2><p>Vừa chơi vừa học.</p></div>';
+  h += '<section class="aio-cards-more">' +
+    aioCard("/classroom/", "c-mint", "LỚP HỌC", "Lớp học", "Vào phòng học · trả lời A/B/C/D cùng lớp", "🏫") +
+    aioCard("/battle/", "c-pink", "ĐÁNH ĐẾN HẾT MÁU", "Đấu từ vựng", "Trả lời đúng để ra chiêu chém địch · sai hoặc hết giờ mất máu", "⚔️") +
+    '</section>';
   h += '<div class="aio-sec-head"><h2>Hôm nay học gì?</h2><p>Mỗi ngày một chút, đều đặn là được.</p></div>';
   function aioCard(href, cls, count, name, sub, illus){
     return '<a class="aio-card ' + cls + '" href="' + href + '"><span class="aio-tape"></span><span class="aio-count">' + count + '</span><h3>' + name + '</h3><p>' + sub + '</p><div class="aio-illus"><div class="aio-bubble">' + illus + '</div></div></a>';
@@ -3819,7 +3825,6 @@ function renderHome(){
     aioCard("#/kana/kata", "c-peach", "107 CHỮ", "Katakana", "Bảng chữ cứng · bấm chữ để nghe, luyện viết từng chữ", '<span class="aio-big-kanji">アイウ</span>') +
     aioCard("#/kanji", "c-blue", totalKanji.toLocaleString("vi-VN") + " CHỮ", "Kanji", "Học chữ Hán theo cấp độ, có mẹo nhớ &amp; nét viết", '<span class="aio-big-kanji">日月火</span>') +
     aioCard("#/tuvung", "c-lav", "10.608 TỪ", "Từ vựng", "Minna no Nihongo · N5–N1, kèm hình minh họa", "🗂️") +
-    aioCard("/battle", "c-pink", "20 CÂU/TRẬN", "Đấu từ vựng", "Game đấu từ vựng · trả lời đúng để chém địch, sai hoặc hết giờ mất máu", "⚔️") +
     aioCard("#/nguphap", "c-peach", "375 MẪU", "Ngữ pháp", "Học từng bước, đủ mọi cấp N5 → N1", "✅📝") +
     aioCard("#/doc", "c-mint", "200 BÀI", "Đọc hiểu", "Bài đọc JLPT · N5–N1 + Thư viện Đọc hiểu AI 50 bài", "📄📄") +
     aioCard("#/shadowing", "c-pink", "191 BÀI", "Shadowing", "Một video, luyện nghe &amp; nói theo từng câu", "▶️🎞️") +
@@ -3832,7 +3837,6 @@ function renderHome(){
   h += '<section class="aio-cards-more">' +
     aioCard("#/nghe", "c-sky", "149 HỘI THOẠI", "Luyện nghe", "Nghe hiểu JLPT · N5–N1, có lời thoại", "🎧") +
     aioCard("#/tuvung/cn", "c-cream", "1.056 TỪ", "Tokutei", "Từ vựng chuyên ngành · 14 ngành", "🏗️") +
-    aioCard("#/xephang", "c-pink", "ĐẤU TRƯỜNG", "Đấu trường", "Xem hạng đấu · Đấu trên app di động", "⚔️") +
     aioCard("#/xephang", "c-lav", "XẾP HẠNG", "Xếp hạng", "Bảng xếp hạng EXP · cấp quân đội", "🏆") +
     aioCard("#/daluu", "c-mint", countSavedWords().toLocaleString("vi-VN") + " TỪ ĐÃ LƯU", "Ôn tập", "Ôn thẻ đã lưu khi sắp quên", "🔖") +
     aioCard("#/congdong", "c-blue", "CỘNG ĐỒNG", "Cộng đồng", "Cộng đồng học viên SoraKanji", "👥") +
