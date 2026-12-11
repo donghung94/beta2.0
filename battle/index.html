@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Đấu từ vựng — SoraKanji</title>
-<!-- SORA_BATTLE_V15 -->
+<!-- SORA_BATTLE_V16 -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&family=Noto+Sans+JP:wght@500;700&display=swap" rel="stylesheet">
 <style>
@@ -331,6 +331,13 @@
     .chargrid{ gap:9px; }
     .lvgrid{ gap:9px; }
   }
+  /* V16: JLPT level + mode badge in arena corner (separate from realm) */
+  .matchBadge{ position:absolute; top:112px; left:10px; z-index:6; pointer-events:none;
+    font:800 12px "Be Vietnam Pro",sans-serif; color:#dbe4ff; letter-spacing:.02em;
+    background:rgba(5,8,20,.78); border:1.5px solid rgba(120,140,220,.55);
+    padding:4px 10px; border-radius:999px; text-shadow:0 1px 3px #000;
+    box-shadow:0 4px 14px rgba(0,0,0,.45); white-space:nowrap; }
+  @media (max-width:640px){ .matchBadge{ top:104px; left:8px; font-size:11.5px; } }
 </style>
 </head>
 <body>
@@ -448,6 +455,7 @@
       </div>
     </div>
       <div class="comboTag" id="comboTag">Combo 0 · còn 1 câu nữa tới chiêu sau</div>
+      <div class="matchBadge" id="matchBadge">N5 · Từ vựng</div>
     </div>
 
     <div class="qpanel">
@@ -1201,22 +1209,194 @@ function applyHomeTargets(){
   if(h) h.setAttribute("href", homeTarget());
 }
 
-/* Firebase session (same origin) — only to show the player's name on the HUD.
+
+/* ================= V16: fighter name + realm labels =================
+   Name shown is the Google/Gmail account DISPLAY NAME (e.g. "Hung Dong"),
+   never the email address. Fallback order: account displayName ->
+   the part of the email before "@" -> "Khách" when signed out.
+   Realm/tier derive from tu vi with the locked table; Đại Đế from 83,700.
+   Labels are drawn on canvas with fillText (plain text only, user names
+   can never inject HTML) and follow each fighter every frame.
+   setFighterLabels() is the shared entry point: machine mode uses it now,
+   Thách đấu will reuse it with the challenger's name/realm snapshot taken
+   when the challenge was opened. */
+var REALMS = [
+  { name: "Luyện Khí", cost: 100,  color: "#b8c4d8" },
+  { name: "Trúc Cơ",   cost: 200,  color: "#7fe3a8" },
+  { name: "Kim Đan",   cost: 300,  color: "#ffd166" },
+  { name: "Nguyên Anh",cost: 500,  color: "#ff9f6e" },
+  { name: "Hóa Thần",  cost: 700,  color: "#ff6b9d" },
+  { name: "Luyện Hư",  cost: 1000, color: "#c05cff" },
+  { name: "Hợp Thể",   cost: 1500, color: "#6ea8ff" },
+  { name: "Đại Thừa",  cost: 2000, color: "#4de3ff" },
+  { name: "Độ Kiếp",   cost: 3000, color: "#ff3b30" }
+];
+var DAI_DE_TU_VI = 83700, DAI_DE_COLOR = "#ffe94d";
+function realmForTuVi(tuVi){
+  var v = Math.max(0, Math.floor(Number(tuVi) || 0));
+  if(v >= DAI_DE_TU_VI)
+    return { name: "Đại Đế", tier: null, label: "Đại Đế", color: DAI_DE_COLOR, tuVi: v };
+  var acc = 0;
+  for(var i = 0; i < REALMS.length; i++){
+    var span = REALMS[i].cost * 9;
+    if(v < acc + span){
+      var tier = Math.floor((v - acc) / REALMS[i].cost) + 1;
+      return { name: REALMS[i].name, tier: tier,
+               label: REALMS[i].name + " tầng " + tier,
+               color: REALMS[i].color, tuVi: v };
+    }
+    acc += span;
+  }
+  return { name: "Đại Đế", tier: null, label: "Đại Đế", color: DAI_DE_COLOR, tuVi: v };
+}
+function cleanDisplayName(raw){
+  var n = String(raw == null ? "" : raw).replace(/[\u0000-\u001f\u007f]/g, " ").replace(/\s+/g, " ").trim();
+  /* never show an email address: an email-shaped value collapses to its local part */
+  if(n.indexOf("@") !== -1) n = n.split("@")[0].trim();
+  return n;
+}
+function displayNameFromUser(user){
+  if(!user) return "Khách";
+  var n = cleanDisplayName(user.displayName);
+  if(n) return n;
+  n = cleanDisplayName(user.email);
+  if(n) return n;
+  return "Khách";
+}
+function tuViFromDoc(data){
+  if(!data || typeof data !== "object") return 0;
+  var keys = ["tuVi", "totalTuVi", "tuViTotal", "tu_vi", "total", "exp", "xp"];
+  for(var i = 0; i < keys.length; i++){
+    var v = Number(data[keys[i]]);
+    if(isFinite(v) && v > 0) return Math.floor(v);
+  }
+  return 0;
+}
+var playerIdentity = { name: "Khách", tuVi: 0 };
+function normalizeLabel(src, fallbackName){
+  src = src || {};
+  var realm = (src.realmLabel)
+    ? { label: String(src.realmLabel), color: src.realmColor || "#b8c4d8",
+        name: src.realmName || String(src.realmLabel), tier: src.realmTier || null }
+    : realmForTuVi(src.tuVi);
+  return { name: cleanDisplayName(src.name) || fallbackName || "Khách",
+           tuVi: Math.max(0, Math.floor(Number(src.tuVi) || 0)),
+           realmLabel: realm.label, realmColor: realm.color,
+           realmName: realm.name, realmTier: realm.tier };
+}
+function setFighterLabels(player, enemy){
+  PF.label = normalizeLabel(player, "Khách");
+  EF.label = normalizeLabel(enemy, "Yêu Thú");
+  return { player: PF.label, enemy: EF.label };
+}
+function syncMachineLabels(){
+  /* machine mode: enemy is Yêu Thú at the SAME realm as the player */
+  return setFighterLabels(
+    { name: playerIdentity.name, tuVi: playerIdentity.tuVi },
+    { name: "Yêu Thú", tuVi: playerIdentity.tuVi });
+}
+function truncateToWidth(text, maxW, measure){
+  var t = String(text == null ? "" : text);
+  if(measure(t) <= maxW) return t;
+  var ell = "...";
+  var lo = 0, hi = t.length;
+  while(lo < hi){
+    var mid = Math.ceil((lo + hi) / 2);
+    if(measure(t.slice(0, mid).trimEnd() + ell) <= maxW) lo = mid; else hi = mid - 1;
+  }
+  return t.slice(0, lo).trimEnd() + ell;
+}
+/* Pure label layout: centres follow fighters, clamped inside the arena;
+   when fighters close in, labels separate horizontally and stagger
+   vertically so the two never overlap on a 390px screen. */
+function layoutLabels(pX, pY, pW, eX, eY, eW, arenaW){
+  var h = 36;
+  function clampX(x, w){ return Math.max(w / 2 + 3, Math.min(arenaW - w / 2 - 3, x)); }
+  var pc = clampX(pX, pW), ec = clampX(eX, eW);
+  var py = pY, ey = eY;
+  var need = (pW + eW) / 2 + 8;
+  if(Math.abs(ec - pc) < need){
+    var mid = (pc + ec) / 2;
+    pc = clampX(mid - need / 2, pW);
+    ec = clampX(mid + need / 2, eW);
+    if(Math.abs(ec - pc) < need){ ey = Math.min(py, ey) - (h + 6); }
+  }
+  return { p: { cx: pc, top: py, w: pW, h: h }, e: { cx: ec, top: ey, w: eW, h: h } };
+}
+function drawFighterLabels(){
+  if(!stageCtx || !PF.label || !EF.label) return;
+  var ctx = stageCtx;
+  var nameFont = "800 13px 'Be Vietnam Pro',sans-serif";
+  var realmFont = "700 11.5px 'Be Vietnam Pro',sans-serif";
+  function measureWith(font){ return function(t){ ctx.font = font; return ctx.measureText(t).width; }; }
+  function prep(f){
+    var maxTextW = Math.min(142, SW * 0.42);
+    var name = truncateToWidth(f.label.name, maxTextW, measureWith(nameFont));
+    var realm = truncateToWidth(f.label.realmLabel, maxTextW, measureWith(realmFont));
+    var w = Math.max(ctx.measureText(name).width, 0);
+    ctx.font = realmFont; w = Math.max(w, ctx.measureText(realm).width);
+    w = Math.ceil(Math.min(maxTextW, w) + 20);
+    var headY = (typeof f.labelY === "number" && f.labelY > 0) ? f.labelY : groundY() - 128 * figS();
+    return { f: f, name: name, realm: realm, w: w,
+             x: (typeof f.labelX === "number" && f.labelX) ? f.labelX : f.curX,
+             top: Math.max(104, headY - 48) };
+  }
+  var a = prep(PF), b = prep(EF);
+  var lay = layoutLabels(a.x, a.top, a.w, b.x, b.top, b.w, SW);
+  [ [a, lay.p], [b, lay.e] ].forEach(function(pair){
+    var d = pair[0], box = pair[1];
+    ctx.save();
+    ctx.beginPath();
+    var x0 = box.cx - box.w / 2, y0 = box.top, r = 9;
+    ctx.moveTo(x0 + r, y0);
+    ctx.arcTo(x0 + box.w, y0, x0 + box.w, y0 + box.h, r);
+    ctx.arcTo(x0 + box.w, y0 + box.h, x0, y0 + box.h, r);
+    ctx.arcTo(x0, y0 + box.h, x0, y0, r);
+    ctx.arcTo(x0, y0, x0 + box.w, y0, r);
+    ctx.closePath();
+    ctx.fillStyle = "rgba(4,7,18,.78)"; ctx.fill();
+    ctx.strokeStyle = d.f.label.realmColor; ctx.globalAlpha = .85; ctx.lineWidth = 1.2; ctx.stroke();
+    ctx.globalAlpha = 1;
+    ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    ctx.shadowColor = "rgba(0,0,0,.9)"; ctx.shadowBlur = 4;
+    ctx.font = nameFont; ctx.fillStyle = "#ffffff";
+    ctx.fillText(d.name, box.cx, y0 + 11);
+    ctx.font = realmFont; ctx.fillStyle = d.f.label.realmColor;
+    ctx.fillText(d.realm, box.cx, y0 + 26);
+    ctx.restore();
+    d.f.labelBox = box; d.f.labelShownName = d.name;
+  });
+}
+
+/* Firebase session (same origin) — account display name + tu vi for labels.
    No Premium check in the game anymore: every level is open to everyone. */
 var FB_SDK = [
   "https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js",
-  "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"
+  "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js",
+  "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"
 ];
 function bootFirebaseSync(){
   var chain = Promise.resolve();
-  FB_SDK.slice(0, 2).forEach(function(src){ chain = chain.then(function(){ return loadScript(src); }); });
+  FB_SDK.forEach(function(src){ chain = chain.then(function(){ return loadScript(src); }); });
   return chain.then(function(){
     if(typeof firebase === "undefined" || !firebase.initializeApp || !firebase.auth) return;
     if(!(firebase.apps && firebase.apps.length)) firebase.initializeApp(SK_FB_CONFIG);
     firebase.auth().onAuthStateChanged(function(user){
-      if(user && user.displayName && String(user.displayName).trim()){
-        playerName = String(user.displayName).trim();
-        updateHudIdentity();
+      playerIdentity = { name: displayNameFromUser(user), tuVi: 0 };
+      playerName = playerIdentity.name;
+      syncMachineLabels();
+      updateHudIdentity();
+      if(user && user.uid && !user.isAnonymous && firebase.firestore){
+        /* real tu vi when a battle_players doc exists; missing doc or
+           blocked read simply keeps the Luyện Khí tầng 1 default */
+        firebase.firestore().collection("battle_players").doc(user.uid).get()
+          .then(function(snap){
+            if(snap && snap.exists){
+              playerIdentity.tuVi = tuViFromDoc(snap.data());
+              syncMachineLabels();
+              updateHudIdentity();
+            }
+          }).catch(function(){});
       }
     });
   }).catch(function(){ /* offline / SDK blocked: guest name still applies */ });
@@ -1296,7 +1476,9 @@ function updateHudIdentity(){
   var hn = document.getElementById("hudNameP");
   /* Player name stays primary when logged in; character name rides along.
      Guests (no displayName) see the character name. */
-  if(hn) hn.textContent = (playerName && playerName !== "Bạn") ? playerName + " · " + ch.name : ch.name;
+  if(hn) hn.textContent = playerIdentity.name; /* account display name, never email; guest = Khách */
+  var he = document.getElementById("hudNameE");
+  if(he && EF.label) he.textContent = EF.label.name;
 }
 function applyCharacter(id, save, skipRender){
   curCharId = id;
@@ -2339,6 +2521,7 @@ function drawFighter(f, poseInfo){
   }
   ctx.beginPath(); ctx.moveTo(shoulder[0], shoulder[1]); ctx.lineTo(elbow2[0], elbow2[1]); ctx.lineTo(hand2[0], hand2[1]); ctx.stroke();
   if(!f.ghost) f.chestY = gy + yOff + shoulder[1] + 8 * s;
+  if(!f.ghost){ f.labelX = x + f.dir * head[0]; f.labelY = gy + yOff + head[1] - 14 * s; }
   /* weapon + slash trail (per character for the player; enemy keeps katana) */
   var wpn = f.isPlayer ? (f.char || curChar()).weapon : "katana";
   var blade = (wpn === "shuriken" ? 16 : wpn === "staff" ? 48 : wpn === "fist" ? 13 : 42) * s, a = pose.sword;
@@ -3055,6 +3238,7 @@ function stageLoop(ts){
     }
   }
   drawFighter(EF, ei);
+  drawFighterLabels();
   drawFx(now);
   ctx.restore();
 }
@@ -3063,13 +3247,13 @@ function stageLoop(ts){
 var LEVELS = ["N5", "N4", "N3", "N2", "N1"];
 var LV_COUNT = { N5: "1.209 từ", N4: "1.346 từ", N3: "881 từ", N2: "2.284 từ", N1: "4.813 từ" };
 var el = {};
-["lvGrid","loadMsg","levelScreen","gameScreen","resultScreen","qNow","qRight","qType","qWord","opts","timerFill","hpP","hpE","hpPv","hpEv","clock","hudTop","hudNameP","hudNameE","comboTag","arena","stage","rTitle","rSub","missedBox","btnAgain","btnChange","btnLevel","btnSound","charGrid","hudAvatarP","btnExit","modeScreen","modeTitle","modeMsg","btnModeBack","btnHira","charStep","levelStep","btnCharBack"].forEach(function(id){ el[id] = document.getElementById(id); });
+["lvGrid","loadMsg","levelScreen","gameScreen","resultScreen","qNow","qRight","qType","qWord","opts","timerFill","hpP","hpE","hpPv","hpEv","clock","hudTop","hudNameP","hudNameE","comboTag","arena","stage","rTitle","rSub","missedBox","btnAgain","btnChange","btnLevel","btnSound","charGrid","hudAvatarP","btnExit","modeScreen","modeTitle","modeMsg","btnModeBack","btnHira","charStep","levelStep","btnCharBack","matchBadge"].forEach(function(id){ el[id] = document.getElementById(id); });
 var curLevel = null, curMode = "vocab", pool = [], state = null, curQ = null, usedIdx = {}, answering = false, lastPick = -1;
 var MODE_LABEL = { vocab: "Từ vựng", grammar: "Ngữ pháp", particles: "Trợ từ" };
 var hiraOn = true;
 try{ var savedHira = window.localStorage.getItem("sk_battle_hira"); if(savedHira != null) hiraOn = savedHira === "1"; }catch(_){}
-var ENEMY_NAMES = { N5: "Tiểu Quỷ", N4: "Tengu", N3: "Quỷ Đỏ", N2: "Hắc Tướng", N1: "Ma Vương" };
-var playerName = "Bạn";
+var ENEMY_NAMES = { N5: "Yêu Thú", N4: "Yêu Thú", N3: "Yêu Thú", N2: "Yêu Thú", N1: "Yêu Thú" }; /* V16: machine enemy is Yêu Thú at the player realm; JLPT level goes to the corner badge */
+var playerName = "Khách";
 var qTimerId = null, qDeadline = 0, clockId = null, matchStart = 0, rageWarned = false, lastTickSec = -1;
 
 function renderLevels(){
@@ -3254,7 +3438,9 @@ function beginMatch(lv, mode){
   startStage();
   setTimeout(function(){ if(stageRAF) resizeStage(); }, 350);
   updateHudIdentity(); syncHiraBtn();
-  el.hudNameE.textContent = (ENEMY_NAMES[lv] || lv) + " · " + lv;
+  syncMachineLabels();
+  el.hudNameE.textContent = "Yêu Thú";
+  if(el.matchBadge) el.matchBadge.textContent = lv + " · " + MODE_LABEL[curMode];
   updateHp(true); updateMeta();
   startClock();
   nextQuestion();
@@ -3540,7 +3726,7 @@ loadData().then(function(){
   el.loadMsg.textContent = "Không tải được dữ liệu từ vựng. Kiểm tra mạng rồi tải lại trang nhé.";
 });
 if(typeof module !== "undefined" && module.exports){
-  module.exports = { meaningsOverlap: meaningsOverlap, buildQuestion: buildQuestion, newMatch: newMatch, applyAnswer: applyAnswer, matchOutcome: matchOutcome, premiumIsActive: premiumIsActive, levelLocked: levelLocked, poolFor: poolFor, audioSettings: audioSettings, sfx: sfx, homeTarget: homeTarget, isMobileDevice: isMobileDevice, QTYPE_LABEL: QTYPE_LABEL, choosePlayerMove: choosePlayerMove, chooseEnemyMove: chooseEnemyMove, moveKanjiFor: moveKanjiFor, moveNameFor: moveNameFor, ultInfoFor: ultInfoFor, tierForCombo: tierForCombo, nextMoveIn: nextMoveIn, moveInfoFor: moveInfoFor, enemyMoveInfo: enemyMoveInfo, MOVE_CUES: MOVE_CUES, IMPACT_SOUNDS: IMPACT_SOUNDS, enemyCharForLevel: enemyCharForLevel, cuesForMove: cuesForMove, impactSoundsFor: impactSoundsFor, moveDur: moveDur, impactP: impactP, MOVE_SETS: MOVE_SETS, TIER_COLORS: TIER_COLORS, CHARACTERS: CHARACTERS, curChar: curChar, applyCharacter: applyCharacter, dmgForCombo: dmgForCombo, buildFixedQuestion: buildFixedQuestion, renderFuri: renderFuri, stripFuri: stripFuri, wordRubyHtml: wordRubyHtml };
+  module.exports = { meaningsOverlap: meaningsOverlap, buildQuestion: buildQuestion, newMatch: newMatch, applyAnswer: applyAnswer, matchOutcome: matchOutcome, premiumIsActive: premiumIsActive, levelLocked: levelLocked, poolFor: poolFor, audioSettings: audioSettings, sfx: sfx, homeTarget: homeTarget, isMobileDevice: isMobileDevice, QTYPE_LABEL: QTYPE_LABEL, choosePlayerMove: choosePlayerMove, chooseEnemyMove: chooseEnemyMove, moveKanjiFor: moveKanjiFor, moveNameFor: moveNameFor, ultInfoFor: ultInfoFor, tierForCombo: tierForCombo, nextMoveIn: nextMoveIn, moveInfoFor: moveInfoFor, enemyMoveInfo: enemyMoveInfo, MOVE_CUES: MOVE_CUES, IMPACT_SOUNDS: IMPACT_SOUNDS, enemyCharForLevel: enemyCharForLevel, cuesForMove: cuesForMove, impactSoundsFor: impactSoundsFor, moveDur: moveDur, impactP: impactP, MOVE_SETS: MOVE_SETS, TIER_COLORS: TIER_COLORS, CHARACTERS: CHARACTERS, curChar: curChar, applyCharacter: applyCharacter, dmgForCombo: dmgForCombo, buildFixedQuestion: buildFixedQuestion, renderFuri: renderFuri, stripFuri: stripFuri, wordRubyHtml: wordRubyHtml, realmForTuVi: realmForTuVi, displayNameFromUser: displayNameFromUser, cleanDisplayName: cleanDisplayName, tuViFromDoc: tuViFromDoc, truncateToWidth: truncateToWidth, layoutLabels: layoutLabels, REALMS: REALMS };
 }
 </script>
 </body>
