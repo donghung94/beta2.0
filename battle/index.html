@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Đấu từ vựng — SoraKanji</title>
-<!-- SORA_BATTLE_V9 -->
+<!-- SORA_BATTLE_V10 -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&family=Noto+Sans+JP:wght@500;700&display=swap" rel="stylesheet">
 <style>
@@ -866,13 +866,13 @@ function stopStage(){
   if(stageRAF){ cancelAnimationFrame(stageRAF); stageRAF = null; }
 }
 if(window.addEventListener) window.addEventListener("resize", function(){ if(stageRAF) resizeStage(); });
-/* ---- Move set V9 (visual only; damage/timing/rules unchanged) ----
+/* ---- Move set V10 (visual only; damage/timing/rules unchanged) ----
    The player's move is decided ONLY by the combo (correct answers in a
    row, counting the answer just given). No answer-speed condition, no
    killing-blow override, no hidden condition:
-     combo 1-2 -> tier 1 (white)    combo 3-4 -> tier 2 (green)
-     combo 5-6 -> tier 3 (purple)   combo 7, 14, 20 -> ULTIMATE (gold)
-     combo 8-13, 15-19 -> tier 3 (purple)
+     combo 1 -> tier 1 (white)      combo 2 -> tier 2 (green)
+     combo 3-4 -> tier 3 (purple)   combo 5, 10, 15, 20 -> ULTIMATE (gold)
+     combo 6-9, 11-14, 16-19 -> tier 3 (purple)
    Wrong answer / timeout -> enemy counter-attack (red), combo back to 0.
    Each of the 6 characters has its own 4 moves with distinct motion. */
 var TIER_COLORS = {
@@ -921,16 +921,16 @@ var MOVE_SETS = {
   ]
 };
 function tierForCombo(combo){
-  if(combo === 7 || combo === 14 || combo === 20) return 4;
-  if(combo >= 5) return 3;
-  if(combo >= 3) return 2;
+  if(combo >= 5 && combo % 5 === 0) return 4;
+  if(combo >= 3) return 3;
+  if(combo === 2) return 2;
   return 1;
 }
 /* Correct answers still needed to reach the next move milestone
-   (1 -> tier1, 3 -> tier2, 5 -> tier3, 7/14/20 -> ultimate).
+   (1 -> tier1, 2 -> tier2, 3 -> tier3, 5/10/15/20 -> ultimate).
    Returns 0 when already at the top (combo 20). */
 function nextMoveIn(combo){
-  var marks = [1, 3, 5, 7, 14, 20];
+  var marks = [1, 2, 3, 5, 10, 15, 20];
   for(var i = 0; i < marks.length; i++) if(combo < marks[i]) return marks[i] - combo;
   return 0;
 }
