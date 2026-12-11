@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Đấu từ vựng — SoraKanji</title>
-<!-- SORA_BATTLE_V14 -->
+<!-- SORA_BATTLE_V15 -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&family=Noto+Sans+JP:wght@500;700&display=swap" rel="stylesheet">
 <style>
@@ -289,6 +289,10 @@
   .qtype{ color:#ff5c73; }
   .qword{ color:#fff; text-shadow:0 2px 10px rgba(0,0,0,.65); }
   .qword ruby rt{ color:#ffd166; }
+  /* V15: furigana everywhere (options + missed list too), gold on black */
+  .opt ruby rt, .missed .mrow ruby rt{ color:#ffd166; font-size:.55em; font-weight:600; }
+  .opt{ line-height:1.55; }
+  .qword.sentence{ line-height:1.85; }
   .opt{ background:rgba(17,24,52,.94); border-color:#34406e; color:#f5f7ff;
     transition:opacity .2s ease, filter .2s ease, transform .12s ease; }
   .opt .k{ background:#2a3357; color:#dbe2ff; }
@@ -447,7 +451,7 @@
     </div>
 
     <div class="qpanel">
-      <div class="qmeta"><span>Câu <b id="qNow">1</b></span><button class="hiratog" id="btnHira" type="button">Hiragana: Bật</button><span>Đúng: <b id="qRight">0</b></span></div>
+      <div class="qmeta"><span>Câu <b id="qNow">1</b></span><button class="hiratog" id="btnHira" type="button">Furigana: Bật</button><span>Đúng: <b id="qRight">0</b></span></div>
       <div class="timerbar"><i id="timerFill"></i></div>
       <div class="qtype" id="qType">Từ → Nghĩa</div>
       <div class="qword" id="qWord">—</div>
@@ -564,18 +568,18 @@ function buildQuestion(pool, rnd, usedIdx){
       if(normStr(cand.word) === normStr(cand.reading)) continue;
       if(!cand.reading) continue;
     }
-    entry = cand; break;
+    entry = fixEntry(cand); break;
   }
   if(!entry){
     for(var k = 0; k < pool.length; k++){
       var c2 = pool[k];
-      if(c2 && c2.word && c2.meaning && (type !== "reading" || normStr(c2.word) !== normStr(c2.reading))){ entry = c2; idx = k; break; }
+      if(c2 && c2.word && c2.meaning && (type !== "reading" || normStr(c2.word) !== normStr(c2.reading))){ entry = fixEntry(c2); idx = k; break; }
     }
   }
   if(!entry) return null;
   if(usedIdx){ usedIdx[idx] = true; usedIdx.__last = idx; }
   var correct = answerOf(entry, type);
-  var chosen = [], seenVal = {};
+  var chosen = [], chosenEntries = [], seenVal = {};
   seenVal[normStr(correct)] = true;
   var order = shuffle(pool.map(function(_, i){ return i; }), rnd);
   for(var oi = 0; oi < order.length && chosen.length < 3; oi++){
@@ -586,10 +590,16 @@ function buildQuestion(pool, rnd, usedIdx){
     if(seenVal[nv]) continue;
     seenVal[nv] = true;
     chosen.push(v);
+    chosenEntries.push(fixEntry(c));
   }
   if(chosen.length < 3) return null;
-  var options = shuffle([correct].concat(chosen), rnd);
-  return { entry: entry, type: type, prompt: promptOf(entry, type), correct: correct, options: options, correctIndex: options.indexOf(correct) };
+  /* V15: keep each option's reading so Nghĩa → Từ options get furigana too. */
+  var pairs = shuffle([{ v: correct, e: entry }].concat(
+    chosen.map(function(v, i){ return { v: v, e: chosenEntries[i] }; })), rnd);
+  var options = pairs.map(function(p){ return p.v; });
+  return { entry: entry, type: type, prompt: promptOf(entry, type), correct: correct,
+           options: options, correctIndex: options.indexOf(correct),
+           optionReadings: pairs.map(function(p){ return p.e ? (p.e.reading || "") : ""; }) };
 }
 
 /* Fixed-bank question (grammar / particles): {q, o[4], a, ex}.
@@ -621,8 +631,10 @@ function buildFixedQuestion(pool, rnd, usedIdx){
 function escHtmlEarly(s){
   return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){ return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; });
 }
-/* Render 《漢字|かな》 furigana markup as <ruby>; everything else escaped. */
-function renderFuri(text){
+/* Render 《漢字|かな》 furigana markup as <ruby>; everything else escaped.
+   V15: on === false strips the readings (Hiragana toggle off, all modes). */
+function renderFuri(text, on){
+  if(on === false) return escHtmlEarly(stripFuri(text));
   var parts = String(text == null ? "" : text).split(/(《[^|》]+\|[^》]+》)/g), out = "";
   for(var i = 0; i < parts.length; i++){
     var m = parts[i].match(/^《([^|》]+)\|([^》]+)》$/);
@@ -633,6 +645,52 @@ function renderFuri(text){
 }
 function stripFuri(text){
   return String(text == null ? "" : text).replace(/《([^|》]+)\|[^》]+》/g, "$1");
+}
+/* V15: ruby for a vocab word from its reading, aligned so the reading sits
+   only over the kanji part (食|た + べる), never over okurigana.
+   Falls back to whole-word ruby when alignment is impossible. */
+var KANJI_RE = /[\u4e00-\u9fff\u3400-\u4dbf々ヶ]/;
+function wordRubyHtml(word, reading){
+  word = String(word == null ? "" : word);
+  reading = String(reading == null ? "" : reading);
+  if(!reading || reading === word || !KANJI_RE.test(word)) return escHtmlEarly(word);
+  var segs = [], cur = "", curK = null;
+  for(var i = 0; i < word.length; i++){
+    var k = KANJI_RE.test(word[i]);
+    if(curK === null || k === curK){ cur += word[i]; curK = k; }
+    else { segs.push([curK, cur]); cur = word[i]; curK = k; }
+  }
+  if(cur) segs.push([curK, cur]);
+  function rec(si, pos){
+    if(si === segs.length) return pos === reading.length ? [] : null;
+    var seg = segs[si][1];
+    if(!segs[si][0]){
+      if(reading.substr(pos, seg.length) === seg){
+        var r = rec(si + 1, pos + seg.length);
+        if(r) return [escHtmlEarly(seg)].concat(r);
+      }
+      return null;
+    }
+    for(var end = pos + 1; end <= reading.length; end++){
+      var r2 = rec(si + 1, end);
+      if(r2) return ["<ruby>" + escHtmlEarly(seg) + "<rt>" +
+        escHtmlEarly(reading.slice(pos, end)) + "</rt></ruby>"].concat(r2);
+    }
+    return null;
+  }
+  var out = rec(0, 0);
+  if(out) return out.join("");
+  return "<ruby>" + escHtmlEarly(word) + "<rt>" + escHtmlEarly(reading) + "</rt></ruby>";
+}
+/* One vocab entry in app data has reading === word despite kanji
+   (おなかが痛い); patch its reading so furigana can show. */
+var READING_FIX = { "おなかが痛い": "おなかがいたい" };
+function fixEntry(e){
+  if(e && READING_FIX[e.word] && e.reading === e.word){
+    var c = {}; for(var k in e) c[k] = e[k];
+    c.reading = READING_FIX[e.word]; return c;
+  }
+  return e;
 }
 
 /* ================= Combat rules (pure, testable) ================= */
@@ -3006,7 +3064,7 @@ var LEVELS = ["N5", "N4", "N3", "N2", "N1"];
 var LV_COUNT = { N5: "1.209 từ", N4: "1.346 từ", N3: "881 từ", N2: "2.284 từ", N1: "4.813 từ" };
 var el = {};
 ["lvGrid","loadMsg","levelScreen","gameScreen","resultScreen","qNow","qRight","qType","qWord","opts","timerFill","hpP","hpE","hpPv","hpEv","clock","hudTop","hudNameP","hudNameE","comboTag","arena","stage","rTitle","rSub","missedBox","btnAgain","btnChange","btnLevel","btnSound","charGrid","hudAvatarP","btnExit","modeScreen","modeTitle","modeMsg","btnModeBack","btnHira","charStep","levelStep","btnCharBack"].forEach(function(id){ el[id] = document.getElementById(id); });
-var curLevel = null, curMode = "vocab", pool = [], state = null, curQ = null, usedIdx = {}, answering = false;
+var curLevel = null, curMode = "vocab", pool = [], state = null, curQ = null, usedIdx = {}, answering = false, lastPick = -1;
 var MODE_LABEL = { vocab: "Từ vựng", grammar: "Ngữ pháp", particles: "Trợ từ" };
 var hiraOn = true;
 try{ var savedHira = window.localStorage.getItem("sk_battle_hira"); if(savedHira != null) hiraOn = savedHira === "1"; }catch(_){}
@@ -3229,27 +3287,53 @@ function updateMeta(){
 }
 function syncHiraBtn(){
   if(!el.btnHira) return;
-  el.btnHira.style.display = curMode === "vocab" ? "" : "none";
-  el.btnHira.textContent = "Hiragana: " + (hiraOn ? "Bật" : "Tắt");
+  /* V15: toggle applies to every mode (vocab, grammar, particles). */
+  el.btnHira.style.display = "";
+  el.btnHira.textContent = "Furigana: " + (hiraOn ? "Bật" : "Tắt");
   el.btnHira.classList.toggle("off", !hiraOn);
 }
-function renderPrompt(){
+function renderPrompt(revealed){
   if(!curQ) return;
   if(curMode !== "vocab"){
     el.qWord.className = "qword sentence";
-    el.qWord.innerHTML = renderFuri(curQ.prompt);
+    el.qWord.innerHTML = renderFuri(curQ.prompt, hiraOn);
     return;
   }
   el.qWord.className = "qword";
-  /* Reading questions NEVER show hiragana (it would leak the answer),
-     whatever the toggle says. Meaning questions show furigana when on. */
-  if(curQ.type === "meaning" && hiraOn && curQ.entry && curQ.entry.reading &&
-     normStr(curQ.entry.word) !== normStr(curQ.entry.reading)){
-    el.qWord.innerHTML = "<ruby>" + escHtmlEarly(curQ.entry.word) + "<rt>" +
-      escHtmlEarly(curQ.entry.reading) + "</rt></ruby>";
+  /* V15 furigana rule: when Hiragana is ON every kanji word shows its
+     reading — with ONE deliberate exception: a Từ → Cách đọc question
+     hides the asked word's furigana BEFORE answering (it would leak the
+     answer); after answering it is revealed for learning. */
+  var hideForReading = curQ.type === "reading" && !revealed;
+  if(hiraOn && !hideForReading && curQ.type !== "word" &&
+     curQ.entry && curQ.entry.reading){
+    el.qWord.innerHTML = wordRubyHtml(curQ.entry.word, curQ.entry.reading);
   } else {
     el.qWord.textContent = curQ.prompt;
   }
+}
+function renderOptions(){
+  if(!curQ) return;
+  el.opts.innerHTML = "";
+  curQ.options.forEach(function(opt, i){
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "opt";
+    var label;
+    if(curMode === "vocab" && curQ.type === "word" && hiraOn &&
+       curQ.optionReadings && curQ.optionReadings[i]){
+      label = wordRubyHtml(opt, curQ.optionReadings[i]);
+    } else {
+      label = renderFuri(opt, hiraOn);
+    }
+    b.innerHTML = '<span class="k">' + (i + 1) + "</span>" + label;
+    b.addEventListener("click", function(){ answer(i); });
+    if(answering){
+      b.disabled = true;
+      if(i === curQ.correctIndex) b.classList.add("correct");
+      else if(i === lastPick) b.classList.add("wrong");
+    }
+    el.opts.appendChild(b);
+  });
 }
 function nextQuestion(){
   var out = matchOutcome(state);
@@ -3258,18 +3342,11 @@ function nextQuestion(){
                              : buildFixedQuestion(pool, Math.random, usedIdx);
   if(!curQ){ usedIdx = {}; curQ = curMode === "vocab" ? buildQuestion(pool, Math.random, usedIdx) : buildFixedQuestion(pool, Math.random, usedIdx); }
   if(!curQ){ endMatch(matchOutcome(state) || "draw"); return; }
-  answering = false;
+  answering = false; lastPick = -1;
   el.qType.textContent = curMode === "vocab" ? QTYPE_LABEL[curQ.type]
     : (curMode === "grammar" ? "Ngữ pháp · điền vào chỗ trống" : "Trợ từ · chọn trợ từ đúng");
-  renderPrompt();
-  el.opts.innerHTML = "";
-  curQ.options.forEach(function(opt, i){
-    var b = document.createElement("button");
-    b.type = "button"; b.className = "opt";
-    b.innerHTML = '<span class="k">' + (i + 1) + "</span>" + renderFuri(opt);
-    b.addEventListener("click", function(){ answer(i); });
-    el.opts.appendChild(b);
-  });
+  renderPrompt(false);
+  renderOptions();
   updateMeta();
   qShownAt = Date.now();
   startQTimer();
@@ -3293,8 +3370,9 @@ function startQTimer(){
 function stopQTimer(){ if(qTimerId){ clearInterval(qTimerId); qTimerId = null; } }
 function answer(i){
   if(answering || !curQ) return;
-  answering = true;
+  answering = true; lastPick = i;
   stopQTimer();
+  renderPrompt(true); /* reveal furigana after answering (reading questions) */
   var ok = i === curQ.correctIndex;
   var btns = el.opts.querySelectorAll(".opt");
   btns.forEach(function(b, bi){
@@ -3355,10 +3433,10 @@ function fillResult(out, t){
     var h = "<h3>Câu đã sai (" + state.missed.length + ") — ôn lại nhé:</h3>";
     state.missed.forEach(function(e){
       if(e && e.q){
-        h += '<div class="mrow"><span class="jp">' + escHtml(stripFuri(e.q)) + '</span><br>Đáp án: <span class="rd">' +
-             escHtml(e.o[e.a]) + "</span>" + (e.ex ? " — " + escHtml(e.ex) : "") + "</div>";
+        h += '<div class="mrow"><span class="jp">' + renderFuri(e.q, true) + '</span><br>Đáp án: <span class="rd">' +
+             renderFuri(e.o[e.a], true) + "</span>" + (e.ex ? " — " + renderFuri(e.ex, true) : "") + "</div>";
       } else {
-        h += '<div class="mrow"><span class="jp">' + escHtml(e.word) + '</span> <span class="rd">' + escHtml(e.reading || "") + "</span> — " + escHtml(e.meaning || "") + "</div>";
+        h += '<div class="mrow"><span class="jp">' + wordRubyHtml(e.word, e.reading || "") + '</span> <span class="rd">' + escHtml(e.reading || "") + "</span> — " + escHtml(e.meaning || "") + "</div>";
       }
     });
     el.missedBox.innerHTML = h;
@@ -3394,7 +3472,7 @@ if(el.modeScreen) el.modeScreen.querySelectorAll(".modebtn").forEach(function(b)
 if(el.btnHira) el.btnHira.addEventListener("click", function(){
   hiraOn = !hiraOn;
   try{ window.localStorage.setItem("sk_battle_hira", hiraOn ? "1" : "0"); }catch(_){}
-  sfx("click"); syncHiraBtn(); renderPrompt();
+  sfx("click"); syncHiraBtn(); renderPrompt(answering); renderOptions();
 });
 el.btnChange.addEventListener("click", function(){ leaveMatch("level"); });
 el.btnLevel.addEventListener("click", function(){ leaveMatch("level"); });
@@ -3462,7 +3540,7 @@ loadData().then(function(){
   el.loadMsg.textContent = "Không tải được dữ liệu từ vựng. Kiểm tra mạng rồi tải lại trang nhé.";
 });
 if(typeof module !== "undefined" && module.exports){
-  module.exports = { meaningsOverlap: meaningsOverlap, buildQuestion: buildQuestion, newMatch: newMatch, applyAnswer: applyAnswer, matchOutcome: matchOutcome, premiumIsActive: premiumIsActive, levelLocked: levelLocked, poolFor: poolFor, audioSettings: audioSettings, sfx: sfx, homeTarget: homeTarget, isMobileDevice: isMobileDevice, QTYPE_LABEL: QTYPE_LABEL, choosePlayerMove: choosePlayerMove, chooseEnemyMove: chooseEnemyMove, moveKanjiFor: moveKanjiFor, moveNameFor: moveNameFor, ultInfoFor: ultInfoFor, tierForCombo: tierForCombo, nextMoveIn: nextMoveIn, moveInfoFor: moveInfoFor, enemyMoveInfo: enemyMoveInfo, MOVE_CUES: MOVE_CUES, IMPACT_SOUNDS: IMPACT_SOUNDS, enemyCharForLevel: enemyCharForLevel, cuesForMove: cuesForMove, impactSoundsFor: impactSoundsFor, moveDur: moveDur, impactP: impactP, MOVE_SETS: MOVE_SETS, TIER_COLORS: TIER_COLORS, CHARACTERS: CHARACTERS, curChar: curChar, applyCharacter: applyCharacter, dmgForCombo: dmgForCombo, buildFixedQuestion: buildFixedQuestion, renderFuri: renderFuri, stripFuri: stripFuri };
+  module.exports = { meaningsOverlap: meaningsOverlap, buildQuestion: buildQuestion, newMatch: newMatch, applyAnswer: applyAnswer, matchOutcome: matchOutcome, premiumIsActive: premiumIsActive, levelLocked: levelLocked, poolFor: poolFor, audioSettings: audioSettings, sfx: sfx, homeTarget: homeTarget, isMobileDevice: isMobileDevice, QTYPE_LABEL: QTYPE_LABEL, choosePlayerMove: choosePlayerMove, chooseEnemyMove: chooseEnemyMove, moveKanjiFor: moveKanjiFor, moveNameFor: moveNameFor, ultInfoFor: ultInfoFor, tierForCombo: tierForCombo, nextMoveIn: nextMoveIn, moveInfoFor: moveInfoFor, enemyMoveInfo: enemyMoveInfo, MOVE_CUES: MOVE_CUES, IMPACT_SOUNDS: IMPACT_SOUNDS, enemyCharForLevel: enemyCharForLevel, cuesForMove: cuesForMove, impactSoundsFor: impactSoundsFor, moveDur: moveDur, impactP: impactP, MOVE_SETS: MOVE_SETS, TIER_COLORS: TIER_COLORS, CHARACTERS: CHARACTERS, curChar: curChar, applyCharacter: applyCharacter, dmgForCombo: dmgForCombo, buildFixedQuestion: buildFixedQuestion, renderFuri: renderFuri, stripFuri: stripFuri, wordRubyHtml: wordRubyHtml };
 }
 </script>
 </body>
