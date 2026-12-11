@@ -470,7 +470,7 @@ function applyAudioGains(fadeSec){
   if(!actx) return;
   var t = actx.currentTime;
   var sfxTarget = audioSettings.sfxOn ? audioSettings.sfxVol : 0;
-  var bgmTarget = audioSettings.bgmOn ? audioSettings.bgmVol * (bgmState === "battle" ? 0.72 : 0.60) : 0;
+  var bgmTarget = (audioSettings.bgmOn && !bgmPausedByVis) ? audioSettings.bgmVol * (bgmState === "battle" ? 0.72 : 0.60) : 0;
   [ [sfxGain, sfxTarget], [bgmGain, bgmTarget] ].forEach(function(pair){
     if(!pair[0]) return;
     pair[0].gain.cancelScheduledValues(t);
@@ -516,6 +516,30 @@ function impactSound(when, big){
   tone(3670, 0.13, "square", w + 0.01, 0.038, 2600);
   tone(5200, 0.08, "square", w + 0.02, 0.022, 3900);
 }
+function bowDrawSfx(when, dur){ /* string + limb creak while drawing */
+  noiseHit(dur, when, 0.10, "bandpass", 420, 1150, 2.4);
+  tone(196, dur, "triangle", when, 0.045, 294);
+}
+function bowReleaseSfx(when, big){ /* string snap/twang + arrow whistle */
+  tone(big ? 147 : 220, 0.16, "triangle", when, big ? 0.22 : 0.14, big ? 73 : 110);
+  noiseHit(0.05, when, 0.16, "highpass", 2400, 5200, 0.8);
+  whoosh(when + 0.01, big ? 0.30 : 0.16, 2400, 6400);
+}
+function arrowStickSfx(when, big){ /* thunk as the arrow sticks */
+  tone(big ? 82 : 118, 0.16, "sine", when, big ? 0.42 : 0.26, 46);
+  noiseHit(0.07, when, 0.18, "bandpass", 1500, 700, 1.4);
+}
+function poofSfx(when){ /* clone smoke burst */
+  noiseHit(0.30, when, 0.26, "lowpass", 1100, 180, 0.7);
+  tone(240, 0.22, "sine", when, 0.16, 90);
+}
+function taikoRollSfx(){ /* ultimate: accelerating taiko hits into impact */
+  var hits = [0.04, 0.15, 0.25, 0.34, 0.42, 0.49, 0.55];
+  hits.forEach(function(w, i){
+    tone(128, 0.24, "sine", w, 0.16 + i * 0.045, 52);
+    noiseHit(0.09, w, 0.10 + i * 0.02, "lowpass", 700, 160, 0.8);
+  });
+}
 function sfx(kind, opts){
   opts = opts || {};
   audioLog.push(opts.moveId ? kind + ":" + opts.moveId : kind);
@@ -531,21 +555,37 @@ function sfx(kind, opts){
     var mid = opts.moveId || "", tier = opts.tier || 1;
     var base = mid.replace(/[0-9]+$/, "");
     if(mid === "ninja1"){ for(var ni1 = 0; ni1 < 6; ni1++) tone(2600 + ni1 * 300, 0.05, "square", ni1 * 0.05, 0.04, 1800); noiseHit(0.34, 0, 0.10, "bandpass", 3200, 5600, 3); }
-    else if(mid === "ninja2"){ noiseHit(0.55, 0, 0.20, "lowpass", 700, 90, 0.8); tone(130, 0.55, "sawtooth", 0, 0.10, 60); whoosh(0.15, 0.14, 300, 900); }
+    else if(mid === "ninja2"){ noiseHit(0.55, 0, 0.20, "lowpass", 700, 90, 0.8); tone(130, 0.55, "sawtooth", 0, 0.10, 60);
+      for(var ni2 = 0; ni2 < 5; ni2++) tone(2600 + ni2 * 320, 0.05, "square", 0.19 + ni2 * 0.04, 0.035, 1800);
+      arrowStickSfx(0.40, false); }
+    else if(mid === "ninja3"){ /* poof + clones' shurikens whistling in */
+      poofSfx(0.10); poofSfx(0.30);
+      for(var ni3 = 0; ni3 < 8; ni3++) tone(2400 + ni3 * 280, 0.05, "square", 0.30 + ni3 * 0.035, 0.032, 1700);
+      whoosh(0.34, 0.16, 900, 4600); }
     else if(mid === "ninja4"){ /* fire breath roar */
       noiseHit(0.85, 0.05, 0.34, "lowpass", 2400, 300, 0.6);
       noiseHit(0.70, 0.12, 0.22, "bandpass", 500, 1800, 0.9);
       tone(85, 0.80, "sawtooth", 0.05, 0.16, 45); }
     else if(mid === "mage1"){ whoosh(0, 0.20, 600, 2400); noiseHit(0.45, 0.10, 0.26, "lowpass", 1800, 220, 0.7); tone(160, 0.40, "sawtooth", 0.10, 0.10, 70); }
-    else if(mid === "mage2"){ for(var mi2 = 0; mi2 < 5; mi2++) tone(3400 + mi2 * 620, 0.14, "triangle", 0.05 + mi2 * 0.045, 0.07, 2400); whoosh(0, 0.14, 1800, 5200); }
+    else if(mid === "mage2"){ for(var mi2 = 0; mi2 < 5; mi2++) tone(3400 + mi2 * 620, 0.14, "triangle", 0.05 + mi2 * 0.045, 0.07, 2400); whoosh(0, 0.14, 1800, 5200);
+      noiseHit(0.22, 0.34, 0.30, "highpass", 3200, 6800, 0.7); /* ice shatter at impact */
+      for(var mi2b = 0; mi2b < 4; mi2b++) tone(4200 + mi2b * 700, 0.10, "triangle", 0.34 + mi2b * 0.03, 0.05, 2600); }
     else if(mid === "mage3"){ noiseHit(0.20, 0.16, 0.30, "highpass", 2600, 7000, 0.8); noiseHit(0.60, 0.18, 0.36, "lowpass", 1500, 90, 0.6); tone(95, 0.55, "sine", 0.18, 0.40, 38); }
     else if(mid === "mage4"){ whoosh(0, 0.26, 2600, 240); tone(720, 0.55, "sawtooth", 0, 0.06, 90); noiseHit(0.80, 0.42, 0.42, "lowpass", 1300, 60, 0.6); tone(58, 0.85, "sine", 0.42, 0.55, 28); }
-    else if(mid === "archer1"){ whoosh(0.08, 0.16, 2400, 6400); tone(3000, 0.10, "square", 0.08, 0.03, 2100); }
-    else if(mid === "archer2"){ for(var ar2 = 0; ar2 < 3; ar2++) whoosh(0.06 + ar2 * 0.09, 0.15, 2400 + ar2 * 300, 6400); }
-    else if(mid === "archer3"){ for(var ar3 = 0; ar3 < 9; ar3++) whoosh(0.10 + ar3 * 0.04, 0.10, 2200 + (ar3 % 3) * 500, 6400); noiseHit(0.40, 0.28, 0.13, "bandpass", 900, 2600, 1.2); }
-    else if(mid === "archer4"){ tone(440, 0.38, "triangle", 0, 0.10, 1320); whoosh(0.38, 0.34, 900, 6800); tone(3600, 0.34, "square", 0.42, 0.05, 1800); noiseHit(0.45, 0.46, 0.24, "lowpass", 1200, 140, 0.7); }
+    else if(mid === "archer1"){ bowDrawSfx(0.03, 0.20); bowReleaseSfx(0.24, false); arrowStickSfx(0.34, false); }
+    else if(mid === "archer2"){ for(var ar2 = 0; ar2 < 3; ar2++){
+        bowDrawSfx(0.02 + ar2 * 0.128, 0.10); bowReleaseSfx(0.144 + ar2 * 0.128, false);
+        arrowStickSfx(0.20 + ar2 * 0.128, false); } }
+    else if(mid === "archer3"){ bowDrawSfx(0.03, 0.22); bowReleaseSfx(0.26, false);
+      for(var ar3 = 0; ar3 < 9; ar3++) whoosh(0.28 + ar3 * 0.03, 0.09, 2200 + (ar3 % 3) * 500, 6400);
+      noiseHit(0.40, 0.40, 0.15, "bandpass", 900, 2600, 1.2);
+      for(var ar3b = 0; ar3b < 5; ar3b++) arrowStickSfx(0.40 + ar3b * 0.035, false); }
+    else if(mid === "archer4"){ bowDrawSfx(0.07, 0.38); tone(440, 0.42, "triangle", 0.10, 0.10, 1320);
+      bowReleaseSfx(0.51, true); arrowStickSfx(0.60, true);
+      noiseHit(0.45, 0.60, 0.24, "lowpass", 1200, 140, 0.7); }
     else if(mid === "boxer1"){ whoosh(0.10, 0.22, 500, 2600); tone(120, 0.22, "sine", 0.24, 0.40, 50); }
-    else if(mid === "boxer2"){ noiseHit(0.42, 0.08, 0.24, "bandpass", 400, 3200, 1.6); whoosh(0.30, 0.20, 700, 3800); }
+    else if(mid === "boxer2"){ noiseHit(0.42, 0.08, 0.24, "bandpass", 400, 3200, 1.6); whoosh(0.30, 0.20, 700, 3800);
+      tone(105, 0.22, "sine", 0.34, 0.42, 44); }
     else if(mid === "boxer3"){ for(var bx3 = 0; bx3 < 7; bx3++){ whoosh(0.16 + bx3 * 0.055, 0.13, 700, 3000); tone(150, 0.10, "sine", 0.20 + bx3 * 0.055, 0.24, 70); } }
     else if(mid === "boxer4"){ tone(220, 0.55, "sawtooth", 0.10, 0.10, 880); noiseHit(0.65, 0.30, 0.30, "bandpass", 300, 2400, 1.4); tone(70, 0.70, "sine", 0.42, 0.50, 30); }
     else if(mid === "samurai3"){ tone(1900, 0.05, "square", 0.26, 0.05, 1500); whoosh(0.34, 0.34, 260, 5600); tone(3400, 0.32, "square", 0.40, 0.055, 1600); }
@@ -556,6 +596,7 @@ function sfx(kind, opts){
       tone(3000, 0.14, "square", 0.24, 0.04, 1900); }
     else if(tier === 2){ whoosh(0, 0.22, 500, 4200); whoosh(0.14, 0.18, 900, 5200); tone(3100, 0.16, "square", 0.16, 0.04, 1800); }
     else { whoosh(0, 0.24, 380, 3800); whoosh(0.03, 0.16, 900, 5200); tone(2900, 0.16, "square", 0.05, 0.040, 1700); }
+    if(tier === 4) taikoRollSfx();
   }
   else if(kind === "impact"){ impactSound(0, !!opts.big); }
   else if(kind === "hurt"){ impactSound(0, true); tone(170, 0.26, "sawtooth", 0, 0.13, 80); }
@@ -576,6 +617,8 @@ function sfx(kind, opts){
     tone(base * 2, 0.22, "triangle", 0.12, 0.07);
   }
   else if(kind === "rage"){ tone(98, 0.55, "sawtooth", 0, 0.20, 65); tone(147, 0.5, "square", 0.05, 0.08, 98); }
+  else if(kind === "correct"){ tone(1319, 0.14, "triangle", 0, 0.12); tone(1976, 0.18, "triangle", 0.05, 0.09); }
+  else if(kind === "wrong"){ tone(196, 0.30, "sawtooth", 0, 0.13, 131); tone(147, 0.34, "square", 0.04, 0.07, 98); }
   else if(kind === "tick"){ tone(1500, 0.045, "square", 0, 0.07); }
   else if(kind === "win"){ [587, 740, 880, 1175, 1479].forEach(function(f, i){ tone(f, 0.24, "triangle", i * 0.11, 0.14); }); }
   else if(kind === "lose"){ [440, 370, 294, 220].forEach(function(f, i){ tone(f, 0.30, "triangle", i * 0.16, 0.13, f * 0.94); }); }
@@ -584,6 +627,7 @@ function sfx(kind, opts){
 /* ---- BGM: synthesized Japanese pentatonic loop (koto-like plucks + taiko) ----
    Menu = slow/relaxed, battle = faster/tenser; tempo and gain crossfade. */
 var bgmState = "menu", bgmTimer = null, bgmStep = 0, bgmNextAt = 0, bgmStepDur = 0.42;
+var bgmPausedByVis = false;
 var BGM_SCALE = [293.66, 311.13, 392.00, 440.00, 466.16, 587.33, 622.25, 783.99]; /* D miyako-bushi */
 var BGM_MENU = [0,-1,4,-1, 3,-1,2,-1, 0,-1,4,5, 4,-1,3,-1, 2,-1,3,-1, 4,-1,0,-1, 1,-1,2,3, 2,-1,-1,-1];
 var BGM_BATTLE = [0,0,4,0, 5,4,3,4, 0,0,4,6, 5,4,3,2, 0,0,4,0, 7,6,5,4, 3,4,5,4, 3,2,1,2];
@@ -611,6 +655,33 @@ function taiko(t, vol){
   o.connect(g); g.connect(bgmGain);
   o.start(t); o.stop(t + 0.4);
 }
+function shakuhachi(freq, t, vol, dur){
+  if(!actx) return;
+  var o = actx.createOscillator(), g = actx.createGain();
+  o.type = "sine"; o.frequency.setValueAtTime(freq * 0.985, t);
+  o.frequency.exponentialRampToValueAtTime(freq, t + 0.18);
+  var lfo = actx.createOscillator(), lg = actx.createGain();
+  lfo.frequency.setValueAtTime(4.6, t); lg.gain.setValueAtTime(freq * 0.006, t);
+  lfo.connect(lg); lg.connect(o.frequency);
+  g.gain.setValueAtTime(0.0001, t);
+  g.gain.exponentialRampToValueAtTime(vol, t + 0.22);
+  g.gain.setValueAtTime(vol, t + Math.max(0.22, dur - 0.3));
+  g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  o.connect(g); g.connect(bgmGain);
+  o.start(t); o.stop(t + dur + 0.1); lfo.start(t); lfo.stop(t + dur + 0.1);
+  /* breath noise under the tone */
+  if(noiseBuf){
+    var src = actx.createBufferSource(); src.buffer = noiseBuf; src.loop = true;
+    var fl = actx.createBiquadFilter(); fl.type = "bandpass"; fl.Q.value = 2.2;
+    fl.frequency.setValueAtTime(freq * 2, t);
+    var ng = actx.createGain();
+    ng.gain.setValueAtTime(0.0001, t);
+    ng.gain.exponentialRampToValueAtTime(vol * 0.35, t + 0.25);
+    ng.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    src.connect(fl); fl.connect(ng); ng.connect(bgmGain);
+    src.start(t); src.stop(t + dur + 0.1);
+  }
+}
 function bgmSchedule(){
   if(!actx) return;
   var targetDur = bgmState === "battle" ? 0.265 : 0.42;
@@ -619,6 +690,8 @@ function bgmSchedule(){
     var pat = bgmState === "battle" ? BGM_BATTLE : BGM_MENU;
     var note = pat[bgmStep % pat.length];
     if(note >= 0 && audioSettings.bgmOn) pluck(BGM_SCALE[note], bgmNextAt, bgmState === "battle" ? 0.30 : 0.34);
+    if(audioSettings.bgmOn && bgmStep % 16 === 4)
+      shakuhachi(BGM_SCALE[bgmState === "battle" ? 4 : 3] / 2, bgmNextAt, 0.16, bgmStepDur * 11);
     if(audioSettings.bgmOn){
       if(bgmStep % 8 === 0) taiko(bgmNextAt, bgmState === "battle" ? 0.55 : 0.38);
       else if(bgmState === "battle" && bgmStep % 8 === 4) taiko(bgmNextAt, 0.34);
@@ -637,10 +710,33 @@ function bgmSchedule(){
   }
 }
 function startBgm(){
-  if(!actx || bgmTimer) return;
+  if(!actx || bgmTimer || bgmPausedByVis) return;
   bgmNextAt = actx.currentTime + 0.06;
   bgmTimer = setInterval(bgmSchedule, 90);
   bgmSchedule();
+}
+function pauseBgmForHidden(){
+  if(bgmPausedByVis) return;
+  bgmPausedByVis = true;
+  if(bgmTimer){ clearInterval(bgmTimer); bgmTimer = null; }
+  applyAudioGains(0.15);
+  audioLog.push("bgm:pause");
+}
+function resumeBgmFromHidden(){
+  if(!bgmPausedByVis) return;
+  bgmPausedByVis = false;
+  applyAudioGains(0.4);
+  startBgm();
+  audioLog.push("bgm:resume");
+}
+if(typeof document !== "undefined" && document.addEventListener){
+  document.addEventListener("visibilitychange", function(){
+    if(document.hidden) pauseBgmForHidden(); else resumeBgmFromHidden();
+  });
+}
+if(typeof window !== "undefined" && window.addEventListener){
+  window.addEventListener("pagehide", pauseBgmForHidden);
+  window.addEventListener("pageshow", resumeBgmFromHidden);
 }
 function setBgmState(state){
   if(bgmState === state) return;
@@ -655,6 +751,9 @@ function updateSoundButton(){
 if(typeof window !== "undefined" && window.addEventListener){
   window.__battleAudio = { settings: audioSettings, log: audioLog,
     get state(){ return bgmState; }, get ctxState(){ return actx ? actx.state : "none"; },
+    get bgmPaused(){ return bgmPausedByVis; },
+    get bgmGainVal(){ return bgmGain ? bgmGain.gain.value : 0; },
+    get sfxGainVal(){ return sfxGain ? sfxGain.gain.value : 0; },
     ensure: ensureAudio, setBgmState: setBgmState, sfx: sfx };
   ["pointerdown", "keydown", "touchstart", "touchend", "click"].forEach(function(ev){
     window.addEventListener(ev, function(){ ensureAudio(); }, { passive: true });
@@ -755,7 +854,7 @@ var EF = mkFighter(-1, "#ff4d4d", "rgba(255,80,80,.9)", false);
    Selection persists in localStorage "sk_battle_char". ---- */
 var CHARACTERS = [
   { id:"swordsman", name:"Kiếm Sĩ",  color:"#f4f6ff", glow:"rgba(190,210,255,.9)",  accent:"#ff2e44", weapon:"katana", head:"scarf",   trail:"#bfe0ff", trailCore:"#dff1ff", trailRgb:"190,230,255", clone:"rgba(210,230,255,.85)" },
-  { id:"ninja",     name:"Ninja",    color:"#6b7392", glow:"rgba(176,107,255,.95)", accent:"#b06bff", weapon:"kunai",  head:"band",    trail:"#d3a6ff", trailCore:"#ecd9ff", trailRgb:"205,160,255", clone:"rgba(190,140,255,.85)" },
+  { id:"ninja",     name:"Ninja",    color:"#6b7392", glow:"rgba(176,107,255,.95)", accent:"#b06bff", weapon:"shuriken",  head:"band",    trail:"#d3a6ff", trailCore:"#ecd9ff", trailRgb:"205,160,255", clone:"rgba(190,140,255,.85)" },
   { id:"samurai",   name:"Samurai",  color:"#9fc2ff", glow:"rgba(110,165,255,.95)", accent:"#2f6fd0", weapon:"katana", head:"topknot", trail:"#a8ccff", trailCore:"#d6e7ff", trailRgb:"150,195,255", clone:"rgba(140,190,255,.85)", armor:true },
   { id:"mage",      name:"Pháp Sư",  color:"#c9a7ff", glow:"rgba(170,110,255,.95)", accent:"#8b3dff", weapon:"staff",  head:"pointy",  trail:"#d8b4fe", trailCore:"#f0e2ff", trailRgb:"205,165,255", clone:"rgba(195,155,255,.85)" },
   { id:"archer",    name:"Cung Thủ",  color:"#8fe3a8", glow:"rgba(90,220,140,.95)",  accent:"#1d9e57", weapon:"bow",    head:"hood",    trail:"#a7f3c0", trailCore:"#dcffe8", trailRgb:"150,240,180", clone:"rgba(140,235,170,.85)" },
@@ -788,7 +887,7 @@ function charCardSvg(ch){
   else if(ch.head === "pointy") acc = '<path d="M24 0 L31.5 11 Q24 8 16.5 11 Z" fill="' + ch.accent + '"/><circle cx="24" cy="1.6" r="1.8" fill="#ffe066"/>';
   else if(ch.head === "hood") acc = '<path d="M15 17 Q13 4 24 3 Q35 4 33 17 Q29 9 24 8.5 Q19 9 15 17 Z" fill="' + ch.accent + '"/>';
   if(ch.weapon === "katana") wpn = '<path d="M33 24 L44 15" stroke="#e8eef7" stroke-width="2.6" stroke-linecap="round"/>';
-  else if(ch.weapon === "kunai") wpn = '<path d="M33 24 L41 18" stroke="#e8eef7" stroke-width="3.2" stroke-linecap="round"/><circle cx="31.5" cy="25.5" r="2.2" fill="none" stroke="' + ch.accent + '" stroke-width="1.8"/>';
+  else if(ch.weapon === "shuriken") wpn = '<path d="M38 15 L40.5 21.5 L47 24 L40.5 26.5 L38 33 L35.5 26.5 L29 24 L35.5 21.5 Z" fill="#d7e3f5" stroke="' + ch.accent + '" stroke-width="1.4"/><circle cx="38" cy="24" r="2" fill="#5a6b85"/>';
   else if(ch.weapon === "staff") wpn = '<path d="M35 34 L39 9" stroke="#a97c50" stroke-width="2.6" stroke-linecap="round"/><circle cx="39.5" cy="7" r="3.6" fill="#c084fc"/>';
   else if(ch.weapon === "bow") wpn = '<path d="M36 13 Q44 24 36 35" fill="none" stroke="#a97c50" stroke-width="2.6" stroke-linecap="round"/><path d="M36 13 L36 35" stroke="#e8eef7" stroke-width="1.3"/>';
   else if(ch.weapon === "fist") wpn = '<circle cx="35" cy="23" r="4.4" fill="' + ch.accent + '"/><circle cx="14" cy="27" r="4" fill="' + ch.accent + '"/>';
@@ -971,7 +1070,8 @@ function chooseEnemyMove(level, n){
     return ["normal", "dive", "shuriken"][((n % 3) + 3) % 3];
   return "normal";
 }
-var IMPACT_P = { normal: 0.40, dive: 0.48, shuriken: 0.42 };
+var IMPACT_P = { normal: 0.40, dive: 0.48, shuriken: 0.42, ninja1: 0.42, ninja2: 0.46,
+                 archer1: 0.42, archer2: 0.58, archer3: 0.46, archer4: 0.52 };
 var MOVE_DUR = { normal: 0.8, dive: 0.85, shuriken: 0.8 };
 function moveDur(info){
   if(info.tier === 4) return 1.15;          /* ultimate: at most 1.5s */
@@ -980,6 +1080,7 @@ function moveDur(info){
   return MOVE_DUR[info.move] || 0.8;
 }
 function impactP(info){
+  if(IMPACT_P[info.move] != null && info.tier >= 1) return IMPACT_P[info.move];
   if(info.move === "samurai3") return 0.48; /* iaido cut lands late */
   if(info.tier === 4) return 0.52;
   if(info.tier === 3) return 0.46;
@@ -1247,6 +1348,33 @@ function projDurToImpact(f, p){
 function handXY(f, s){
   return [f.baseX + f.dir * 38 * s, groundY() - 88 * s];
 }
+/* Archer: visible bow draw. drawK 0..1 = how far the string is pulled;
+   the draw hand travels from the bow grip back to the cheek, the string
+   and limbs deform with it in drawFighter. Arrow only leaves on release. */
+function archerPose(f, p, s, opt){
+  opt = opt || {};
+  var aim = opt.aim != null ? opt.aim : -0.10;
+  var drawK = 0, nocked = true;
+  if(p < opt.drawStart) drawK = 0;
+  else if(p < opt.release) drawK = easeOut(Math.min(1, (p - opt.drawStart) / (opt.release - opt.hold - opt.drawStart)));
+  else { drawK = 0; nocked = false; }
+  var grip = opt.grip || [30, -12];
+  var cheek = [3, -15];
+  var drawHand = [lerp(grip[0] - 3, cheek[0], drawK), lerp(grip[1] + 1, cheek[1], drawK)];
+  var recover = p >= opt.release ? easeOut(Math.min(1, (p - opt.release) / 0.22)) : 0;
+  if(!nocked){ drawHand = [lerp(cheek[0], 12, recover), lerp(cheek[1], -4, recover)]; }
+  var raiseK = easeOut(Math.min(1, p / Math.max(0.05, opt.drawStart + 0.10)));
+  var hand = [lerp(20, grip[0], raiseK), lerp(2, grip[1], raiseK)];
+  if(p >= opt.release) hand = [lerp(grip[0], 22, recover), lerp(grip[1], 0, recover)];
+  var pose = { elbow: [hand[0] - 15, hand[1] + 7], hand: hand, sword: aim,
+               crouch: opt.crouch != null ? opt.crouch : 3 };
+  return { pose: pose, xOff: -(opt.back || 8) * s * raiseK * (1 - recover * 0.6),
+           yOff: -(opt.lift || 0) * s * Math.sin(Math.PI * Math.min(1, p / 0.62)),
+           rot: 0, alpha: 1, flip: 1, lean: opt.lean != null ? opt.lean : 0.08,
+           slashP: -1, strong: f.tier >= 2, ultDark: f.tier === 4 && p < 0.78,
+           bowDraw: drawK, bowNocked: nocked, bowCharge: opt.charge ? drawK : 0,
+           hand2: drawHand, elbow2: [drawHand[0] - 13, drawHand[1] + 9] };
+}
 function fighterPose(f){
   var s = figS();
   if(f.mode === "attack"){
@@ -1279,7 +1407,9 @@ function fighterPose(f){
         case "ninja2": /* Ảnh Phược: crouches, shadow slithers along the ground */
           if(p >= 0.24 && !f.fx.shadow){ f.fx.shadow = true;
             spawnProj("shadow", f.baseX + f.dir * 20 * s, groundY() - 3,
-                      vic.baseX, groundY() - 3, projDurToImpact(f, p), "#7a4de0"); }
+                      vic.baseX, groundY() - 3, projDurToImpact(f, p), "#7a4de0");
+            shurikens.push({ x: hp2[0], y: hp2[1], tx: vic.baseX - 6 * s, ty: groundY() - 4,
+                             t: 0, dur: projDurToImpact(f, p), rot: 0, color: "#c05cff" }); }
           return castPose(f, p, s, { handWind: [16, 6], elbowWind: [8, 14],
             handCast: [18, 10], elbowCast: [9, 16], swordWind: 0.9, swordCast: 1.1,
             crouch: 15, back: 4, lean: 0.34 });
@@ -1350,20 +1480,21 @@ function fighterPose(f){
                       projDurToImpact(f, p), "#ffb03c"); }
           return castPose(f, p, s, { handWind: [2, -42], elbowWind: [-2, -24],
             swordWind: -1.57, handCast: [16, -30], swordCast: -1.1, lift: 20, back: 12 });
-        case "archer1": /* Bắn: one fast arrow */
-          if(p >= 0.26 && !f.fx.proj){ f.fx.proj = true;
+        case "archer1": /* Bắn: draw, hold a beat, release one fast arrow */
+          if(p >= 0.30 && !f.fx.proj){ f.fx.proj = true;
             spawnProj("arrow", hp2[0], hp2[1], chest[0], chest[1],
                       projDurToImpact(f, p), "#ffffff"); }
-          return castPose(f, p, s, { handWind: [18, -14], elbowWind: [8, -8],
-            handCast: [30, -12], elbowCast: [15, -6], swordWind: -0.35, swordCast: -0.12, back: 8 });
-        case "archer2": /* Tam Liên Tiễn: three arrows in a row */
-          var shotAt = [0.24, 0.34, 0.44];
+          return archerPose(f, p, s, { drawStart: 0.04, hold: 0.05, release: 0.30, back: 8 });
+        case "archer2": /* Tam Liên Tiễn: draw-release three times in a row */
+          var shotAt = [0.18, 0.34, 0.50];
           for(var ai2 = 0; ai2 < 3; ai2++)
             if(p >= shotAt[ai2] && !f.fx["a" + ai2]){ f.fx["a" + ai2] = true;
               spawnProj("arrow", hp2[0], hp2[1] + (ai2 - 1) * 9 * s,
-                        chest[0], chest[1] + (ai2 - 1) * 12 * s, 0.16, "#2fe673"); }
-          return castPose(f, p, s, { handWind: [18, -14], elbowWind: [8, -8],
-            handCast: [30, -12], elbowCast: [15, -6], swordWind: -0.35, swordCast: -0.12, back: 8 });
+                        chest[0], chest[1] + (ai2 - 1) * 12 * s, 0.064, "#2fe673"); }
+          var cyc = p < 0.18 ? { ds: 0.02, rel: 0.18 }
+                  : p < 0.34 ? { ds: 0.20, rel: 0.34 }
+                  : { ds: 0.36, rel: 0.50 };
+          return archerPose(f, p, s, { drawStart: cyc.ds, hold: 0.03, release: cyc.rel, back: 8 });
         case "archer3": /* Mưa Tên: leaps back, arrows rain over the enemy */
           if(p >= 0.30 && !f.fx.rain){ f.fx.rain = true;
             for(var ari = 0; ari < 30; ari++)
@@ -1372,17 +1503,14 @@ function fighterPose(f){
                             vx: (Math.random() - 0.5) * 40 * s,
                             vy: (640 + Math.random() * 240) * s,
                             delay: Math.random() * 0.14, stuck: 0, color: "#c05cff" }); }
-          return castPose(f, p, s, { handWind: [16, -20], swordWind: -0.9,
-            handCast: [28, -22], swordCast: -0.55, back: 30, lift: 34 });
-        case "archer4": /* Phá Ma Tiễn: charged giant arrow of light */
-          if(p >= 0.36 && !f.fx.proj){ f.fx.proj = true;
+          return archerPose(f, p, s, { drawStart: 0.04, hold: 0.06, release: 0.30,
+            aim: -0.95, grip: [26, -24], back: 30, lift: 34, lean: -0.10 });
+        case "archer4": /* Phá Ma Tiễn: long draw, light arrow charges, release */
+          if(p >= 0.44 && !f.fx.proj){ f.fx.proj = true;
             spawnProj("bigarrow", hp2[0], hp2[1], chest[0], chest[1],
                       projDurToImpact(f, p), "#ffc21f"); }
-          if(p >= 0.14 && p < 0.36 && Math.random() < 0.5)
-            spawnFlash(f.baseX + f.dir * 44 * s, groundY() - 88 * s, 30, "255,194,31");
-          return castPose(f, p, s, { handWind: [14, -16], elbowWind: [6, -10],
-            handCast: [32, -12], elbowCast: [16, -6], swordWind: -0.3, swordCast: -0.1,
-            back: 16, lean: 0.16 });
+          return archerPose(f, p, s, { drawStart: 0.06, hold: 0.10, release: 0.44,
+            charge: true, back: 16, lean: 0.16, crouch: 5 });
         case "boxer1": /* Trực Quyền: straight dashing punch */
           return dashAttackPose(f, p, s, { wind: 0.14, dashEnd: 0.34, slashEnd: 0.48,
             swordWind: 2.6, swordSlash: 0.05, handSlash: [40, -2], lean: 0.24 });
@@ -1783,17 +1911,27 @@ function drawFighter(f, poseInfo){
   var elbow = [shoulder[0] + pose.elbow[0] * s, shoulder[1] + pose.elbow[1] * s];
   var hand = [shoulder[0] + pose.hand[0] * s, shoulder[1] + pose.hand[1] * s];
   ctx.beginPath(); ctx.moveTo(shoulder[0], shoulder[1]); ctx.lineTo(elbow[0], elbow[1]); ctx.lineTo(hand[0], hand[1]); ctx.stroke();
-  /* off arm for balance */
+  /* off arm: balance / archer draw hand / ninja hand-seal guard */
+  var wpn0 = f.isPlayer ? (f.char || curChar()).weapon : "katana";
   var elbow2 = [shoulder[0] - 11 * s, shoulder[1] + 11 * s];
   var hand2 = [elbow2[0] - 7 * s, elbow2[1] + 13 * s];
+  if(poseInfo.hand2){
+    hand2 = [shoulder[0] + poseInfo.hand2[0] * s, shoulder[1] + poseInfo.hand2[1] * s];
+    elbow2 = [shoulder[0] + poseInfo.elbow2[0] * s, shoulder[1] + poseInfo.elbow2[1] * s];
+  } else if(wpn0 === "shuriken" && f.mode !== "hit" && f.mode !== "fallen"){
+    /* free hand held in a seal/guard in front of the chest */
+    elbow2 = [shoulder[0] - 6 * s, shoulder[1] + 14 * s];
+    hand2 = [shoulder[0] + 13 * s, shoulder[1] + 6 * s];
+  }
   ctx.beginPath(); ctx.moveTo(shoulder[0], shoulder[1]); ctx.lineTo(elbow2[0], elbow2[1]); ctx.lineTo(hand2[0], hand2[1]); ctx.stroke();
   if(!f.ghost) f.chestY = gy + yOff + shoulder[1] + 8 * s;
   /* weapon + slash trail (per character for the player; enemy keeps katana) */
   var wpn = f.isPlayer ? (f.char || curChar()).weapon : "katana";
-  var blade = (wpn === "kunai" ? 27 : wpn === "staff" ? 48 : wpn === "fist" ? 13 : 42) * s, a = pose.sword;
+  var blade = (wpn === "shuriken" ? 16 : wpn === "staff" ? 48 : wpn === "fist" ? 13 : 42) * s, a = pose.sword;
+  if(!f.ghost) f.bowDraw = poseInfo.bowDraw || 0;
   var tip = [hand[0] + Math.cos(a) * blade, hand[1] + Math.sin(a) * blade];
   var pch = f.isPlayer ? (f.char || curChar()) : null;
-  if(poseInfo.slashP >= 0){
+  if(poseInfo.slashP >= 0 && wpn !== "shuriken"){
     var trailCol = f.atkMain || (f.isPlayer ? pch.trail : "#ff3b30");
     var coreCol = f.atkCore || (f.isPlayer ? pch.trailCore : "#ffd9d4");
     /* three stacked crescent slash arcs sweeping with the blade */
@@ -1860,36 +1998,80 @@ function drawFighter(f, poseInfo){
     ctx.fillStyle = "#f3e8ff";
     ctx.beginPath(); ctx.arc(tip[0] - 2 * s, tip[1] - 2 * s, 2.2 * s, 0, 6.29); ctx.fill();
   } else if(wpn === "bow"){
-    var bowR = 27 * s, perp = a + Math.PI / 2;
-    var bTop = [hand[0] + Math.cos(perp) * bowR, hand[1] + Math.sin(perp) * bowR];
-    var bBot = [hand[0] - Math.cos(perp) * bowR, hand[1] - Math.sin(perp) * bowR];
-    var bMid = [hand[0] + Math.cos(a) * 13 * s, hand[1] + Math.sin(a) * 13 * s];
+    var bowR = 29 * s, perp = a + Math.PI / 2, drawK = poseInfo.bowDraw || 0;
+    /* limbs bend back as the string is drawn; belly pushes forward */
+    var tipBack = drawK * 9 * s;
+    var bTop = [hand[0] + Math.cos(perp) * bowR - Math.cos(a) * tipBack,
+                hand[1] + Math.sin(perp) * bowR - Math.sin(a) * tipBack];
+    var bBot = [hand[0] - Math.cos(perp) * bowR - Math.cos(a) * tipBack,
+                hand[1] - Math.sin(perp) * bowR - Math.sin(a) * tipBack];
+    var bMid = [hand[0] + Math.cos(a) * (13 + drawK * 6) * s,
+                hand[1] + Math.sin(a) * (13 + drawK * 6) * s];
     ctx.strokeStyle = "#a97c50"; ctx.shadowColor = "rgba(200,150,90,.8)"; ctx.shadowBlur = 6;
-    ctx.lineWidth = 4.4 * s;
+    ctx.lineWidth = 4.6 * s;
     ctx.beginPath(); ctx.moveTo(bTop[0], bTop[1]);
     ctx.quadraticCurveTo(bMid[0], bMid[1], bBot[0], bBot[1]); ctx.stroke();
-    ctx.strokeStyle = "rgba(240,246,255,.9)"; ctx.lineWidth = 1.6 * s; ctx.shadowBlur = 0;
-    ctx.beginPath(); ctx.moveTo(bTop[0], bTop[1]); ctx.lineTo(hand[0], hand[1]); ctx.lineTo(bBot[0], bBot[1]); ctx.stroke();
-    /* nocked arrow pointing along the aim angle */
-    ctx.strokeStyle = "#e8eef7"; ctx.lineWidth = 2.8 * s;
-    ctx.beginPath(); ctx.moveTo(hand[0], hand[1]);
-    ctx.lineTo(hand[0] + Math.cos(a) * 34 * s, hand[1] + Math.sin(a) * 34 * s); ctx.stroke();
-    ctx.fillStyle = "#8fe3a8";
-    ctx.beginPath();
-    ctx.arc(hand[0] + Math.cos(a) * 36 * s, hand[1] + Math.sin(a) * 36 * s, 3.4 * s, 0, 6.29); ctx.fill();
+    /* string: pulled to the draw hand while drawing, straight after release */
+    var stringPt = drawK > 0.02 ? hand2 : hand;
+    ctx.strokeStyle = "rgba(240,246,255,.95)"; ctx.lineWidth = 1.8 * s; ctx.shadowBlur = 0;
+    ctx.beginPath(); ctx.moveTo(bTop[0], bTop[1]); ctx.lineTo(stringPt[0], stringPt[1]); ctx.lineTo(bBot[0], bBot[1]); ctx.stroke();
+    if(poseInfo.bowNocked !== false && f.mode === "attack"){
+      /* nocked arrow: tail on the string, shaft through the grip */
+      var aTail = stringPt;
+      var aTip = [hand[0] + Math.cos(a) * 36 * s, hand[1] + Math.sin(a) * 36 * s];
+      var charge = poseInfo.bowCharge || 0;
+      ctx.strokeStyle = charge > 0 ? "#ffe9a8" : "#e8eef7";
+      ctx.lineWidth = (2.8 + charge * 3.4) * s;
+      ctx.shadowColor = charge > 0 ? "rgba(255,194,31,1)" : "rgba(200,225,255,.8)";
+      ctx.shadowBlur = charge > 0 ? 18 : 4;
+      ctx.beginPath(); ctx.moveTo(aTail[0], aTail[1]); ctx.lineTo(aTip[0], aTip[1]); ctx.stroke();
+      ctx.fillStyle = charge > 0 ? "#ffc21f" : "#8fe3a8";
+      ctx.beginPath();
+      ctx.arc(aTip[0], aTip[1], (3.4 + charge * 4.6) * s, 0, 6.29); ctx.fill();
+      if(charge > 0.25){ /* light gathering on the arrow while holding */
+        ctx.save(); ctx.globalAlpha = 0.35 + charge * 0.4;
+        ctx.fillStyle = "#fff3c4";
+        ctx.beginPath(); ctx.arc(hand[0] + Math.cos(a) * 18 * s, hand[1] + Math.sin(a) * 18 * s,
+                                 (5 + charge * 9) * s, 0, 6.29); ctx.fill();
+        ctx.restore();
+      }
+    }
+  } else if(wpn === "shuriken"){
+    /* ninja holds a 4-point shuriken, never a sword; put away while
+       sealing for Hỏa Độn and briefly after a throw */
+    var atkP = f.mode === "attack" ? (animT - f.t0) / (f.dur || 0.8) : -1;
+    var sealing = f.mode === "attack" && f.move === "ninja4";
+    var justThrown = f.mode === "attack" &&
+      ((f.move === "ninja1" && atkP >= 0.26 && atkP < 0.72) ||
+       (f.move === "ninja2" && atkP >= 0.24 && atkP < 0.66));
+    if(!sealing && !justThrown){
+      var spin = f.mode === "attack" ? animT * 14 : animT * 1.6 + f.phase;
+      ctx.save();
+      ctx.translate(hand[0] + Math.cos(a) * 7 * s, hand[1] + Math.sin(a) * 7 * s);
+      ctx.rotate(spin);
+      ctx.fillStyle = "#d7e3f5"; ctx.strokeStyle = pch.accent;
+      ctx.shadowColor = "rgba(190,140,255,.95)"; ctx.shadowBlur = 10;
+      ctx.lineWidth = 1.6 * s;
+      ctx.beginPath();
+      for(var spi = 0; spi < 4; spi++){
+        var sa1 = spi * Math.PI / 2, sa2 = sa1 + 0.5;
+        ctx.moveTo(Math.cos(sa1) * 15 * s, Math.sin(sa1) * 15 * s);
+        ctx.lineTo(Math.cos(sa2) * 4.2 * s, Math.sin(sa2) * 4.2 * s);
+        ctx.lineTo(Math.cos(sa1 + Math.PI / 2) * 15 * s, Math.sin(sa1 + Math.PI / 2) * 15 * s);
+      }
+      ctx.fill(); ctx.stroke();
+      ctx.fillStyle = "#5a6b85"; ctx.shadowBlur = 0;
+      ctx.beginPath(); ctx.arc(0, 0, 2.8 * s, 0, 6.29); ctx.fill();
+      ctx.restore();
+    }
   } else {
-    /* katana / kunai blade */
+    /* katana blade */
     ctx.strokeStyle = "#e8eef7"; ctx.shadowColor = "rgba(200,225,255,.95)"; ctx.shadowBlur = 10;
-    ctx.lineWidth = (wpn === "kunai" ? 5.4 : 4.2) * s;
+    ctx.lineWidth = 4.2 * s;
     ctx.beginPath(); ctx.moveTo(hand[0], hand[1]); ctx.lineTo(tip[0], tip[1]); ctx.stroke();
-    ctx.strokeStyle = wpn === "kunai" ? pch.accent : "#8a6d1d"; ctx.lineWidth = 5 * s; ctx.shadowBlur = 0;
+    ctx.strokeStyle = "#8a6d1d"; ctx.lineWidth = 5 * s; ctx.shadowBlur = 0;
     ctx.beginPath(); ctx.moveTo(hand[0], hand[1]);
     ctx.lineTo(hand[0] - Math.cos(a) * 8 * s, hand[1] - Math.sin(a) * 8 * s); ctx.stroke();
-    if(wpn === "kunai"){
-      ctx.strokeStyle = pch.accent; ctx.lineWidth = 2.4 * s;
-      ctx.beginPath();
-      ctx.arc(hand[0] - Math.cos(a) * 12 * s, hand[1] - Math.sin(a) * 12 * s, 4 * s, 0, 6.29); ctx.stroke();
-    }
   }
   ctx.restore();
   ctx.restore();
@@ -2664,7 +2846,7 @@ function answer(i){
     var info = moveInfoFor(state.combo, curCharId);
     sfx("move", { moveId: info.move, tier: info.tier, combo: state.combo, char: curCharId });
     var impactMs = Math.round(impactP(info) * moveDur(info) * 1000);
-    setTimeout(function(){ sfx("impact", { big: info.tier >= 2 }); }, impactMs);
+    setTimeout(function(){ sfx("impact", { big: info.tier >= 2 }); sfx("correct"); }, impactMs);
     if(state.combo >= 3) setTimeout(function(){ sfx("combo", { combo: state.combo }); }, impactMs + 60);
     stageAttack(PF, EF, "-" + DMG_CORRECT, info.main, info.tier >= 2, info);
     if(state.hpE <= 0) setTimeout(function(){ setDeath(EF, PF); }, impactMs + 160);
@@ -2673,7 +2855,7 @@ function answer(i){
     var einfo = enemyMoveInfo(emv);
     sfx(emv === "normal" ? "slash" : emv);
     var eImpactMs = Math.round(impactP(einfo) * moveDur(einfo) * 1000);
-    setTimeout(function(){ sfx("hurt"); }, eImpactMs);
+    setTimeout(function(){ sfx("hurt"); sfx("wrong"); }, eImpactMs);
     if(state.hpP > 0 && state.hpP < 30 && !rageWarned){ rageWarned = true; setTimeout(function(){ sfx("rage"); }, 650); }
     stageAttack(EF, PF, "-" + DMG_WRONG, "#ff3b30", emv !== "normal", einfo);
     if(state.hpP <= 0) setTimeout(function(){ setDeath(PF, EF); }, eImpactMs + 160);
