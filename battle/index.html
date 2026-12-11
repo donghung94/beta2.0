@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Đấu từ vựng — SoraKanji</title>
-<!-- SORA_BATTLE_V10 -->
+<!-- SORA_BATTLE_V11 -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&family=Noto+Sans+JP:wght@500;700&display=swap" rel="stylesheet">
 <style>
@@ -189,6 +189,22 @@
   body.fs #btnExit{ display:inline-flex; align-items:center; justify-content:center;
     width:38px; height:38px; padding:0; font-size:17px; font-weight:800;
     color:#fff; background:var(--verm); border-color:var(--verm); }
+
+  /* V11: mode select + hiragana toggle + sentence questions */
+  #modeScreen{ display:none; margin-top:26px; text-align:center; }
+  #modeScreen.on{ display:block; }
+  #modeScreen h2{ font-size:20px; font-weight:800; margin-bottom:6px; }
+  #modeScreen p.sub{ color:var(--ink2); font-size:14px; margin:0 0 18px; }
+  .modegrid{ display:grid; grid-template-columns:1fr; gap:12px; max-width:420px; margin:0 auto; }
+  .modebtn{ border:2px solid var(--line); background:var(--card); border-radius:18px; padding:18px 14px; cursor:pointer; font:800 20px "Be Vietnam Pro",sans-serif; color:var(--ink); text-align:center; }
+  .modebtn small{ display:block; font:600 12.5px "Be Vietnam Pro",sans-serif; color:var(--ink2); margin-top:5px; }
+  .modebtn:active{ transform:scale(.98); }
+  #btnModeBack{ margin-top:16px; }
+  .hiratog{ appearance:none; border:1.5px solid var(--line); background:#fbfaf6; border-radius:999px; padding:3px 10px; font:700 12px "Be Vietnam Pro",sans-serif; color:var(--ink); cursor:pointer; }
+  .hiratog.off{ opacity:.55; }
+  .qword.sentence{ font-size:21px; line-height:1.7; text-align:left; padding:10px 6px 14px; }
+  .qword ruby rt{ font-size:.42em; color:var(--verm); font-weight:600; }
+  @media (max-width:480px){ .qword.sentence{ font-size:18.5px; } }
 </style>
 </head>
 <body>
@@ -212,9 +228,21 @@
   <section id="levelScreen">
     <p class="selh">Chọn nhân vật <span class="dim">— chỉ số như nhau, khác ngoại hình &amp; vũ khí</span></p>
     <div class="chargrid" id="charGrid"></div>
-    <p class="sub">Chọn trình độ — mỗi trận 20 câu. Đúng: địch −6 máu · Sai/hết giờ: bạn −10 máu.</p>
+    <p class="sub">Chọn trình độ — đánh đến khi một bên hết 100 máu. Sát thương tăng theo combo, tuyệt chiêu ở combo 7/14/21… · Sai/hết giờ: bạn −10 máu.</p>
     <div class="lvgrid" id="lvGrid"></div>
     <p id="loadMsg">Đang tải dữ liệu từ vựng…</p>
+  </section>
+
+  <section id="modeScreen">
+    <h2 id="modeTitle">Chọn chế độ</h2>
+    <p class="sub">Đánh đến khi một bên hết 100 máu</p>
+    <div class="modegrid">
+      <button class="modebtn" type="button" data-mode="vocab">📚 Từ vựng<small>Nghĩa · cách đọc · chọn từ</small></button>
+      <button class="modebtn" type="button" data-mode="grammar">🧩 Ngữ pháp<small>Điền vào chỗ trống</small></button>
+      <button class="modebtn" type="button" data-mode="particles">🎯 Trợ từ<small>Chọn trợ từ đúng duy nhất</small></button>
+    </div>
+    <button class="hbtn" id="btnModeBack" type="button">← Chọn lại cấp</button>
+    <p id="modeMsg"></p>
   </section>
 
   <section id="gameScreen">
@@ -241,7 +269,7 @@
     </div>
 
     <div class="qpanel">
-      <div class="qmeta"><span>Câu <b id="qNow">1</b>/20</span><span>Đúng: <b id="qRight">0</b></span></div>
+      <div class="qmeta"><span>Câu <b id="qNow">1</b></span><button class="hiratog" id="btnHira" type="button">Hiragana: Bật</button><span>Đúng: <b id="qRight">0</b></span></div>
       <div class="timerbar"><i id="timerFill"></i></div>
       <div class="qtype" id="qType">Từ → Nghĩa</div>
       <div class="qword" id="qWord">—</div>
@@ -341,13 +369,17 @@ function distractorUnsafe(entry, cand, type){
 }
 function buildQuestion(pool, rnd, usedIdx){
   rnd = rnd || Math.random;
+  if(usedIdx && pool.length > 1){
+    var usedCount = 0; for(var uk in usedIdx) if(uk !== "__last") usedCount++;
+    if(usedCount >= pool.length){ var lastK = usedIdx.__last; for(var dk in usedIdx) delete usedIdx[dk]; if(lastK != null) usedIdx.__last = lastK; }
+  }
   var type = QTYPES[Math.floor(rnd() * QTYPES.length)];
   var entry = null, idx = -1, tries = 0;
   while(tries < 60){
     idx = Math.floor(rnd() * pool.length);
     var cand = pool[idx];
     tries++;
-    if(usedIdx && usedIdx[idx]) continue;
+    if(usedIdx && (usedIdx[idx] || (pool.length > 1 && idx === usedIdx.__last && Object.keys(usedIdx).length < pool.length))) continue;
     if(!cand || !cand.word || !cand.meaning) continue;
     if(type === "reading"){
       /* Pure-kana words (word == reading) leak the answer — never ask their reading. */
@@ -363,7 +395,7 @@ function buildQuestion(pool, rnd, usedIdx){
     }
   }
   if(!entry) return null;
-  if(usedIdx) usedIdx[idx] = true;
+  if(usedIdx){ usedIdx[idx] = true; usedIdx.__last = idx; }
   var correct = answerOf(entry, type);
   var chosen = [], seenVal = {};
   seenVal[normStr(correct)] = true;
@@ -382,13 +414,66 @@ function buildQuestion(pool, rnd, usedIdx){
   return { entry: entry, type: type, prompt: promptOf(entry, type), correct: correct, options: options, correctIndex: options.indexOf(correct) };
 }
 
+/* Fixed-bank question (grammar / particles): {q, o[4], a, ex}.
+   Same reshuffle-cycle rule: exhaust the pool, then a new cycle that
+   never repeats the previous question immediately. */
+function buildFixedQuestion(pool, rnd, usedIdx){
+  rnd = rnd || Math.random;
+  if(!pool || !pool.length) return null;
+  if(usedIdx && pool.length > 1){
+    var usedCount = 0; for(var uk in usedIdx) if(uk !== "__last") usedCount++;
+    if(usedCount >= pool.length){ var lastK = usedIdx.__last; for(var dk in usedIdx) delete usedIdx[dk]; if(lastK != null) usedIdx.__last = lastK; }
+  }
+  var idx = -1, tries = 0;
+  while(tries < 80){
+    var cand = Math.floor(rnd() * pool.length); tries++;
+    if(usedIdx && usedIdx[cand]) continue;
+    if(usedIdx && pool.length > 1 && cand === usedIdx.__last) continue;
+    idx = cand; break;
+  }
+  if(idx < 0){ for(var k = 0; k < pool.length; k++){ if(!usedIdx || !usedIdx[k]){ idx = k; break; } } }
+  if(idx < 0) idx = 0;
+  if(usedIdx){ usedIdx[idx] = true; usedIdx.__last = idx; }
+  var item = pool[idx];
+  var correct = item.o[item.a];
+  var options = shuffle(item.o.slice(), rnd);
+  return { entry: item, type: "fixed", prompt: item.q, correct: correct,
+           options: options, correctIndex: options.indexOf(correct), explain: item.ex || "" };
+}
+function escHtmlEarly(s){
+  return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){ return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; });
+}
+/* Render 《漢字|かな》 furigana markup as <ruby>; everything else escaped. */
+function renderFuri(text){
+  var parts = String(text == null ? "" : text).split(/(《[^|》]+\|[^》]+》)/g), out = "";
+  for(var i = 0; i < parts.length; i++){
+    var m = parts[i].match(/^《([^|》]+)\|([^》]+)》$/);
+    if(m) out += "<ruby>" + escHtmlEarly(m[1]) + "<rt>" + escHtmlEarly(m[2]) + "</rt></ruby>";
+    else out += escHtmlEarly(parts[i]);
+  }
+  return out;
+}
+function stripFuri(text){
+  return String(text == null ? "" : text).replace(/《([^|》]+)\|[^》]+》/g, "$1");
+}
+
 /* ================= Combat rules (pure, testable) ================= */
-var MATCH_LEN = 20, DMG_CORRECT = 6, DMG_WRONG = 10, Q_SECONDS = 10;
-function newMatch(){ return { hpP: 100, hpE: 100, combo: 0, right: 0, asked: 0, missed: [] }; }
+/* V11: no question limit — fight until one side's 100 HP is gone.
+   Damage scales with combo: 1-2:6, 3-4:8, 5-6:10, 8+:12,
+   milestones 7/14/21/28...: 20 with the ultimate. Wrong/timeout: -10. */
+var DMG_WRONG = 10, Q_SECONDS = 10;
+function dmgForCombo(combo){
+  if(combo >= 7 && combo % 7 === 0) return 20;
+  if(combo <= 2) return 6;
+  if(combo <= 4) return 8;
+  if(combo <= 6) return 10;
+  return 12;
+}
+function newMatch(){ return { hpP: 100, hpE: 100, combo: 0, right: 0, asked: 0, missed: [], lastDmg: 0 }; }
 function applyAnswer(st, q, ok){
   st.asked++;
-  if(ok){ st.hpE -= DMG_CORRECT; st.combo++; st.right++; }
-  else { st.hpP -= DMG_WRONG; st.combo = 0; st.missed.push(q.entry); }
+  if(ok){ st.combo++; st.right++; st.lastDmg = dmgForCombo(st.combo); st.hpE -= st.lastDmg; }
+  else { st.hpP -= DMG_WRONG; st.combo = 0; st.lastDmg = DMG_WRONG; st.missed.push(q.entry); }
   if(st.hpP < 0) st.hpP = 0;
   if(st.hpE < 0) st.hpE = 0;
   return st;
@@ -397,11 +482,6 @@ function matchOutcome(st){
   if(st.hpE <= 0 && st.hpP > 0) return "win";
   if(st.hpP <= 0 && st.hpE > 0) return "lose";
   if(st.hpP <= 0 && st.hpE <= 0) return "draw";
-  if(st.asked >= MATCH_LEN){
-    if(st.hpP > st.hpE) return "win";
-    if(st.hpP < st.hpE) return "lose";
-    return "draw";
-  }
   return null;
 }
 
@@ -969,9 +1049,10 @@ if(window.addEventListener) window.addEventListener("resize", function(){ if(sta
    The player's move is decided ONLY by the combo (correct answers in a
    row, counting the answer just given). No answer-speed condition, no
    killing-blow override, no hidden condition:
-     combo 1 -> tier 1 (white)      combo 2 -> tier 2 (green)
-     combo 3-4 -> tier 3 (purple)   combo 5, 10, 15, 20 -> ULTIMATE (gold)
-     combo 6-9, 11-14, 16-19 -> tier 3 (purple)
+     combo 1-2 -> tier 1 (white)    combo 3-4 -> tier 2 (green)
+     combo 5-6 -> tier 3 (purple)   combo 7, 14, 21... -> ULTIMATE (gold)
+     combo 8+ (non-milestone) -> tier 3 (purple)
+   Damage by combo: 6 / 8 / 10 / 12, ultimate milestones 20.
    Wrong answer / timeout -> enemy counter-attack (red), combo back to 0.
    Each of the 6 characters has its own 4 moves with distinct motion. */
 var TIER_COLORS = {
@@ -1020,17 +1101,19 @@ var MOVE_SETS = {
   ]
 };
 function tierForCombo(combo){
-  if(combo >= 5 && combo % 5 === 0) return 4;
-  if(combo >= 3) return 3;
-  if(combo === 2) return 2;
-  return 1;
+  if(combo >= 7 && combo % 7 === 0) return 4;  /* 7/14/21/28... ultimate */
+  if(combo <= 2) return 1;
+  if(combo <= 4) return 2;
+  return 3;                                     /* 5-6 and 8+ (non-milestone) */
 }
 /* Correct answers still needed to reach the next move milestone
    (1 -> tier1, 2 -> tier2, 3 -> tier3, 5/10/15/20 -> ultimate).
    Returns 0 when already at the top (combo 20). */
 function nextMoveIn(combo){
-  var marks = [1, 2, 3, 5, 10, 15, 20];
-  for(var i = 0; i < marks.length; i++) if(combo < marks[i]) return marks[i] - combo;
+  if(combo <= 0) return 1;
+  var cur = tierForCombo(combo);
+  for(var m = combo + 1; m <= combo + 14; m++)
+    if(tierForCombo(m) !== cur) return m - combo;
   return 0;
 }
 function moveInfoFor(combo, charId){
@@ -2649,8 +2732,11 @@ function stageLoop(ts){
 var LEVELS = ["N5", "N4", "N3", "N2", "N1"];
 var LV_COUNT = { N5: "1.209 từ", N4: "1.346 từ", N3: "881 từ", N2: "2.284 từ", N1: "4.813 từ" };
 var el = {};
-["lvGrid","loadMsg","levelScreen","gameScreen","resultScreen","qNow","qRight","qType","qWord","opts","timerFill","hpP","hpE","hpPv","hpEv","clock","hudTop","hudNameP","hudNameE","comboTag","arena","stage","rTitle","rSub","missedBox","btnAgain","btnChange","btnLevel","btnSound","charGrid","hudAvatarP","btnExit"].forEach(function(id){ el[id] = document.getElementById(id); });
-var curLevel = null, pool = [], state = null, curQ = null, usedIdx = {}, answering = false;
+["lvGrid","loadMsg","levelScreen","gameScreen","resultScreen","qNow","qRight","qType","qWord","opts","timerFill","hpP","hpE","hpPv","hpEv","clock","hudTop","hudNameP","hudNameE","comboTag","arena","stage","rTitle","rSub","missedBox","btnAgain","btnChange","btnLevel","btnSound","charGrid","hudAvatarP","btnExit","modeScreen","modeTitle","modeMsg","btnModeBack","btnHira"].forEach(function(id){ el[id] = document.getElementById(id); });
+var curLevel = null, curMode = "vocab", pool = [], state = null, curQ = null, usedIdx = {}, answering = false;
+var MODE_LABEL = { vocab: "Từ vựng", grammar: "Ngữ pháp", particles: "Trợ từ" };
+var hiraOn = true;
+try{ var savedHira = window.localStorage.getItem("sk_battle_hira"); if(savedHira != null) hiraOn = savedHira === "1"; }catch(_){}
 var ENEMY_NAMES = { N5: "Tiểu Quỷ", N4: "Tengu", N3: "Quỷ Đỏ", N2: "Hắc Tướng", N1: "Ma Vương" };
 var playerName = "Bạn";
 var qTimerId = null, qDeadline = 0, clockId = null, matchStart = 0, rageWarned = false, lastTickSec = -1;
@@ -2661,7 +2747,7 @@ function renderLevels(){
     var b = document.createElement("button");
     b.type = "button"; b.className = "lvbtn";
     b.innerHTML = lv + "<small>" + LV_COUNT[lv] + "</small>";
-    b.addEventListener("click", function(){ sfx("click"); startMatch(lv); });
+    b.addEventListener("click", function(){ sfx("click"); showModeSelect(lv); });
     el.lvGrid.appendChild(b);
   });
 }
@@ -2672,6 +2758,7 @@ function showScreen(name){
   el.levelScreen.style.display = name === "level" ? "" : "none"; /* "" lets CSS decide: block on desktop, flex column on mobile */
   el.gameScreen.classList.toggle("on", name === "game");
   el.resultScreen.classList.toggle("on", name === "result");
+  if(el.modeScreen) el.modeScreen.classList.toggle("on", name === "mode");
 }
 function fmtClock(ms){
   var s = Math.floor(ms / 1000);
@@ -2684,14 +2771,44 @@ function startClock(){
   clockId = setInterval(function(){ el.clock.textContent = fmtClock(Date.now() - matchStart); }, 500);
 }
 function stopClock(){ if(clockId){ clearInterval(clockId); clockId = null; } }
-function startMatch(lv){
-  pool = poolFor(lv);
-  if(!pool.length){
-    showScreen("level");
-    el.loadMsg.textContent = "Chưa tải xong dữ liệu cấp " + lv + ". Kiểm tra mạng rồi thử lại nhé.";
-    return;
-  }
-  beginMatch(lv);
+function showModeSelect(lv){
+  curLevel = lv;
+  el.modeTitle.textContent = "Cấp " + lv + " — chọn chế độ";
+  el.modeMsg.textContent = "";
+  showScreen("mode");
+}
+var modeDataLoading = {};
+function loadModeData(mode){
+  if(mode === "vocab") return Promise.resolve();
+  var globalName = mode === "grammar" ? "BATTLE_GRAMMAR" : "BATTLE_PARTICLES";
+  if(window[globalName]) return Promise.resolve();
+  if(modeDataLoading[mode]) return modeDataLoading[mode];
+  var file = mode === "grammar" ? "grammar.js" : "particles.js";
+  modeDataLoading[mode] = loadScript(file)
+    .catch(function(){ return loadScript("https://raw.githack.com/donghung94/beta2.0/main/battle/" + file); })
+    .then(function(){ if(!window[globalName]) throw new Error("no mode data"); });
+  return modeDataLoading[mode];
+}
+function poolForMode(lv, mode){
+  if(mode === "vocab") return poolFor(lv);
+  var bank = mode === "grammar" ? window.BATTLE_GRAMMAR : window.BATTLE_PARTICLES;
+  var arr = (bank || {})[lv];
+  return Array.isArray(arr) ? arr.slice() : [];
+}
+function startMatch(lv, mode){
+  mode = mode || curMode || "vocab";
+  loadModeData(mode).then(function(){
+    pool = poolForMode(lv, mode);
+    if(!pool.length){
+      showScreen("mode");
+      el.modeMsg.textContent = "Chưa có dữ liệu " + MODE_LABEL[mode] + " cấp " + lv + ". Kiểm tra mạng rồi thử lại nhé.";
+      return;
+    }
+    beginMatch(lv, mode);
+  }).catch(function(){
+    showScreen("mode");
+    el.modeMsg.textContent = "Chưa tải được dữ liệu " + MODE_LABEL[mode] + ". Kiểm tra mạng rồi thử lại nhé.";
+  });
 }
 
 /* ================= V6: mobile full-screen =================
@@ -2748,9 +2865,9 @@ function leaveMatch(){
   exitFullscreen(); renderLevels(); showScreen("level");
 }
 
-function beginMatch(lv){
-  curLevel = lv;
-  pool = poolFor(lv);
+function beginMatch(lv, mode){
+  curLevel = lv; curMode = mode || "vocab";
+  pool = poolForMode(lv, curMode);
   state = newMatch(); rageWarned = false;
   usedIdx = {};
   enterFullscreen();
@@ -2758,7 +2875,7 @@ function beginMatch(lv){
   resetStageFighters();
   startStage();
   setTimeout(function(){ if(stageRAF) resizeStage(); }, 350);
-  updateHudIdentity();
+  updateHudIdentity(); syncHiraBtn();
   el.hudNameE.textContent = (ENEMY_NAMES[lv] || lv) + " · " + lv;
   updateHp(true); updateMeta();
   startClock();
@@ -2782,7 +2899,7 @@ function setHpBars(){
   el.hpE.querySelector(".ghost").style.width = state.hpE + "%";
 }
 function updateMeta(){
-  el.qNow.textContent = Math.min(state.asked + 1, MATCH_LEN);
+  el.qNow.textContent = state.asked + 1;
   el.qRight.textContent = state.right;
   var nx = nextMoveIn(state.combo);
   el.comboTag.textContent = "Combo " + state.combo + (nx > 0
@@ -2790,14 +2907,41 @@ function updateMeta(){
     : " · chiêu tối đa");
   el.comboTag.classList.add("show");
 }
+function syncHiraBtn(){
+  if(!el.btnHira) return;
+  el.btnHira.style.display = curMode === "vocab" ? "" : "none";
+  el.btnHira.textContent = "Hiragana: " + (hiraOn ? "Bật" : "Tắt");
+  el.btnHira.classList.toggle("off", !hiraOn);
+}
+function renderPrompt(){
+  if(!curQ) return;
+  if(curMode !== "vocab"){
+    el.qWord.className = "qword sentence";
+    el.qWord.innerHTML = renderFuri(curQ.prompt);
+    return;
+  }
+  el.qWord.className = "qword";
+  /* Reading questions NEVER show hiragana (it would leak the answer),
+     whatever the toggle says. Meaning questions show furigana when on. */
+  if(curQ.type === "meaning" && hiraOn && curQ.entry && curQ.entry.reading &&
+     normStr(curQ.entry.word) !== normStr(curQ.entry.reading)){
+    el.qWord.innerHTML = "<ruby>" + escHtmlEarly(curQ.entry.word) + "<rt>" +
+      escHtmlEarly(curQ.entry.reading) + "</rt></ruby>";
+  } else {
+    el.qWord.textContent = curQ.prompt;
+  }
+}
 function nextQuestion(){
   var out = matchOutcome(state);
   if(out){ endMatch(out); return; }
-  curQ = buildQuestion(pool, Math.random, usedIdx);
+  curQ = curMode === "vocab" ? buildQuestion(pool, Math.random, usedIdx)
+                             : buildFixedQuestion(pool, Math.random, usedIdx);
+  if(!curQ){ usedIdx = {}; curQ = curMode === "vocab" ? buildQuestion(pool, Math.random, usedIdx) : buildFixedQuestion(pool, Math.random, usedIdx); }
   if(!curQ){ endMatch(matchOutcome(state) || "draw"); return; }
   answering = false;
-  el.qType.textContent = QTYPE_LABEL[curQ.type];
-  el.qWord.textContent = curQ.prompt;
+  el.qType.textContent = curMode === "vocab" ? QTYPE_LABEL[curQ.type]
+    : (curMode === "grammar" ? "Ngữ pháp · điền vào chỗ trống" : "Trợ từ · chọn trợ từ đúng");
+  renderPrompt();
   el.opts.innerHTML = "";
   curQ.options.forEach(function(opt, i){
     var b = document.createElement("button");
@@ -2848,7 +2992,7 @@ function answer(i){
     var impactMs = Math.round(impactP(info) * moveDur(info) * 1000);
     setTimeout(function(){ sfx("impact", { big: info.tier >= 2 }); sfx("correct"); }, impactMs);
     if(state.combo >= 3) setTimeout(function(){ sfx("combo", { combo: state.combo }); }, impactMs + 60);
-    stageAttack(PF, EF, "-" + DMG_CORRECT, info.main, info.tier >= 2, info);
+    stageAttack(PF, EF, "-" + state.lastDmg, info.main, info.tier >= 2, info);
     if(state.hpE <= 0) setTimeout(function(){ setDeath(EF, PF); }, impactMs + 160);
   } else {
     var emv = chooseEnemyMove(curLevel, enemyMoveCount++);
@@ -2889,11 +3033,16 @@ function endMatch(out){
 function fillResult(out, t){
   el.rTitle.textContent = out === "win" ? "🏆 THẮNG!" : out === "lose" ? "💥 THUA" : "🤝 HÒA";
   el.rTitle.style.color = out === "win" ? "#1d9e57" : out === "lose" ? "#C8102E" : "#8a6d1d";
-  el.rSub.innerHTML = "Cấp " + curLevel + " · Đúng " + state.right + "/" + state.asked + " câu · Máu của bạn " + state.hpP + " — địch " + state.hpE + " · Thời gian " + t;
+  el.rSub.innerHTML = "Cấp " + curLevel + " · " + MODE_LABEL[curMode] + " · Đúng " + state.right + "/" + state.asked + " câu · Máu của bạn " + state.hpP + " — địch " + state.hpE + " · Thời gian " + t;
   if(state.missed.length){
-    var h = "<h3>Từ đã sai (" + state.missed.length + ") — ôn lại nhé:</h3>";
+    var h = "<h3>Câu đã sai (" + state.missed.length + ") — ôn lại nhé:</h3>";
     state.missed.forEach(function(e){
-      h += '<div class="mrow"><span class="jp">' + escHtml(e.word) + '</span> <span class="rd">' + escHtml(e.reading || "") + "</span> — " + escHtml(e.meaning || "") + "</div>";
+      if(e && e.q){
+        h += '<div class="mrow"><span class="jp">' + escHtml(stripFuri(e.q)) + '</span><br>Đáp án: <span class="rd">' +
+             escHtml(e.o[e.a]) + "</span>" + (e.ex ? " — " + escHtml(e.ex) : "") + "</div>";
+      } else {
+        h += '<div class="mrow"><span class="jp">' + escHtml(e.word) + '</span> <span class="rd">' + escHtml(e.reading || "") + "</span> — " + escHtml(e.meaning || "") + "</div>";
+      }
     });
     el.missedBox.innerHTML = h;
   } else {
@@ -2908,7 +3057,16 @@ document.addEventListener("keydown", function(ev){
   var n = parseInt(ev.key, 10);
   if(n >= 1 && n <= 4) answer(n - 1);
 });
-el.btnAgain.addEventListener("click", function(){ sfx("click"); startMatch(curLevel); });
+el.btnAgain.addEventListener("click", function(){ sfx("click"); startMatch(curLevel, curMode); });
+if(el.btnModeBack) el.btnModeBack.addEventListener("click", function(){ sfx("click"); renderLevels(); showScreen("level"); });
+if(el.modeScreen) el.modeScreen.querySelectorAll(".modebtn").forEach(function(b){
+  b.addEventListener("click", function(){ sfx("click"); startMatch(curLevel, b.getAttribute("data-mode")); });
+});
+if(el.btnHira) el.btnHira.addEventListener("click", function(){
+  hiraOn = !hiraOn;
+  try{ window.localStorage.setItem("sk_battle_hira", hiraOn ? "1" : "0"); }catch(_){}
+  sfx("click"); syncHiraBtn(); renderPrompt();
+});
 el.btnChange.addEventListener("click", leaveMatch);
 el.btnLevel.addEventListener("click", leaveMatch);
 if(el.btnExit) el.btnExit.addEventListener("click", leaveMatch);
@@ -2975,7 +3133,7 @@ loadData().then(function(){
   el.loadMsg.textContent = "Không tải được dữ liệu từ vựng. Kiểm tra mạng rồi tải lại trang nhé.";
 });
 if(typeof module !== "undefined" && module.exports){
-  module.exports = { meaningsOverlap: meaningsOverlap, buildQuestion: buildQuestion, newMatch: newMatch, applyAnswer: applyAnswer, matchOutcome: matchOutcome, premiumIsActive: premiumIsActive, levelLocked: levelLocked, poolFor: poolFor, audioSettings: audioSettings, sfx: sfx, homeTarget: homeTarget, isMobileDevice: isMobileDevice, QTYPE_LABEL: QTYPE_LABEL, choosePlayerMove: choosePlayerMove, chooseEnemyMove: chooseEnemyMove, moveKanjiFor: moveKanjiFor, moveNameFor: moveNameFor, ultInfoFor: ultInfoFor, tierForCombo: tierForCombo, nextMoveIn: nextMoveIn, moveInfoFor: moveInfoFor, enemyMoveInfo: enemyMoveInfo, moveDur: moveDur, impactP: impactP, MOVE_SETS: MOVE_SETS, TIER_COLORS: TIER_COLORS, CHARACTERS: CHARACTERS, curChar: curChar, applyCharacter: applyCharacter };
+  module.exports = { meaningsOverlap: meaningsOverlap, buildQuestion: buildQuestion, newMatch: newMatch, applyAnswer: applyAnswer, matchOutcome: matchOutcome, premiumIsActive: premiumIsActive, levelLocked: levelLocked, poolFor: poolFor, audioSettings: audioSettings, sfx: sfx, homeTarget: homeTarget, isMobileDevice: isMobileDevice, QTYPE_LABEL: QTYPE_LABEL, choosePlayerMove: choosePlayerMove, chooseEnemyMove: chooseEnemyMove, moveKanjiFor: moveKanjiFor, moveNameFor: moveNameFor, ultInfoFor: ultInfoFor, tierForCombo: tierForCombo, nextMoveIn: nextMoveIn, moveInfoFor: moveInfoFor, enemyMoveInfo: enemyMoveInfo, moveDur: moveDur, impactP: impactP, MOVE_SETS: MOVE_SETS, TIER_COLORS: TIER_COLORS, CHARACTERS: CHARACTERS, curChar: curChar, applyCharacter: applyCharacter, dmgForCombo: dmgForCombo, buildFixedQuestion: buildFixedQuestion, renderFuri: renderFuri, stripFuri: stripFuri };
 }
 </script>
 </body>
