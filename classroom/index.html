@@ -1560,6 +1560,9 @@
       </div>
     </section>
 
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
     <script>
       "use strict";
 
@@ -2068,12 +2071,12 @@
          mọi nhãn điểm trong chat được vẽ lại theo điểm mới nhất — không
          còn điểm cũ trước reset nằm lại trong khung chat. */
       function refreshChatScores() {
-        var chips = chatLog.querySelectorAll(".pts-chip[data-join-order]");
+        var chips = chatLog.querySelectorAll(".pts-chip[data-pid]");
         if (!chips.length || !state.players.length) return;
-        var byOrder = {};
-        state.players.forEach(function (p) { byOrder[p.joinOrder] = p; });
+        var byPid = {};
+        state.players.forEach(function (p) { byPid[p.pid] = p; });
         for (var i = 0; i < chips.length; i++) {
-          var p = byOrder[chips[i].getAttribute("data-join-order")];
+          var p = byPid[chips[i].getAttribute("data-pid")];
           if (!p) continue;
           var txt = "· " + p.points + " điểm";
           if (chips[i].textContent !== txt) chips[i].textContent = txt;
@@ -2113,7 +2116,14 @@
         /* Một danh sách lớp duy nhất (state.players): chỉ người trong danh
            sách mới chat được, không có tên lạ ngoài lớp. */
         if (state.players.length && state.players.indexOf(player) < 0) return;
-        if (!player.isMe && state.phase === "live") {
+        /* Multiplayer: chat đi qua Firestore, hiện lại từ snapshot cho mọi
+           máy (kể cả máy gửi) — không render local để khỏi trùng. Bot chat
+           chỉ host sinh và ghi; người thật ghi tin của mình. */
+        if (typeof MP !== "undefined" && MP.active) { mpWriteChat(player, text); return; }
+        renderMessage(player, text);
+      }
+      function renderMessage(player, text) {
+        if (player.kind === "bot" && state.phase === "live") {
           /* Chỉ các câu cổ vũ an toàn đã duyệt mới được hiện lúc đếm giờ;
              mọi tin khác (kể cả đoạn trò chuyện hẹn giờ từ trước tràn vào,
              mẹo ngữ pháp, nhắc nội dung bài) đều thay bằng câu an toàn. */
@@ -2128,7 +2138,7 @@
           '<span class="avatar" style="background:' + player.color + '">' + esc(initials(player.name)) + "</span>" +
           '<div class="msg-body"><div class="msg-name">' +
           esc(player.name) + (player.isMe ? " (bạn)" : "") +
-          ' <span class="pts-chip" data-join-order="' + player.joinOrder + '">· ' + player.points + " điểm</span></div>" +
+          ' <span class="pts-chip" data-pid="' + esc(player.pid || "") + '">· ' + player.points + " điểm</span></div>" +
           '<span class="msg-text">' + esc(text) + "</span></div>";
         chatLog.appendChild(div); scrollChat();
       }
@@ -2315,14 +2325,15 @@
         var seatsWrap = $("scene-seats");
         seatsWrap.innerHTML = "";
         state.players.forEach(function (p, i) {
-          p.seatIndex = i;
-          var box = isPc ? pcSeatBox(i) : seatBox(i);
+          var seat = (typeof p.joinOrder === "number") ? Math.max(0, Math.min(10, p.joinOrder)) : i;
+          p.seatIndex = seat;
+          var box = isPc ? pcSeatBox(seat) : seatBox(seat);
           var g = p.girl ? "nu" : "nam";
           var hd = HEAD_BOX[g];
           var el = document.createElement("div");
           el.className = "seat";
           // Ghế lẻ trong dãy: bảng tên nhấc lên một nấc để không chồng lên tên ghế bên cạnh
-          var kInRow = isPc ? box.k : i - SEAT_ROW.indexOf(box.ri);
+          var kInRow = isPc ? box.k : seat - SEAT_ROW.indexOf(box.ri);
           if (kInRow % 2 === 1) el.classList.add("tag-up");
           el.style.left = (box.x / (isPc ? 1600 : 941) * 100) + "%";
           el.style.top = (box.y / (isPc ? 1280 : 1672) * 100) + "%";
@@ -2513,6 +2524,7 @@
         if (state.autoNextTimer) { clearTimeout(state.autoNextTimer); state.autoNextTimer = null; }
       }
       function armAutoNext() {
+        if (typeof MP !== "undefined" && MP.active) return; // multiplayer: cả lớp bầu chọn cuối tiết
         clearAutoNext();
         if (!state.nextLessonKey) return;
         state.nextTopicKey = state.nextLessonKey;
@@ -2532,6 +2544,7 @@
           renderNextLessonTabs();
           return;
         }
+        if (typeof MP !== "undefined" && MP.active) return; // multiplayer: không chốt riêng, chờ bầu chọn chung
         state.nextLessonKey = state.nextLessonKey === key ? "" : key;
         renderNextLessonTabs();
         if (state.phase === "end") {
@@ -2546,6 +2559,7 @@
         p.lastPunishWrong = p.wrong;
         addSystem("Bạn " + esc(p.name) + " mang biển “Bị phạt” xuống đứng dưới sân trước chậu hoa — đủ " + PUNISH_QUESTIONS + " câu, không đổi người giữa chừng.", "orange");
         teacherSay(p.name + " xuống đứng dưới sân trước chậu hoa " + PUNISH_QUESTIONS + " câu nhé. Cả lớp tiếp tục, đừng để bị gọi tên!", "punish");
+        if (typeof MP !== "undefined" && MP.active && MP.isHost) { MP.lastPunishedPid = p.pid; mpPublishRoom(); }
         renderBoard();
       }
       function maybeAutoPunish() {
@@ -2569,6 +2583,7 @@
           addSystem("Bạn " + esc(p.name) + " đã đứng đủ " + PUNISH_QUESTIONS + " câu — về chỗ ngồi, cố gắng nhé!", "gold");
           teacherSay(p.name + " về chỗ được rồi. Lần sau cẩn thận hơn nhé!", "punish-done");
         }
+        if (typeof MP !== "undefined" && MP.active && MP.isHost) mpPublishRoom();
         renderBoard();
       }
       function handlePunishCommand(rawName) {
@@ -2642,6 +2657,7 @@
          đúng màn hình trước khi vào game — phòng chờ với nút "Bắt đầu học".
          Tiết đang chạy dừng hẳn: hẹn giờ, bầu chọn, giọng cô đều tắt. */
       function closeGameToIdle() {
+        if (typeof MP !== "undefined" && MP.active) mpLeave();
         exitGameMode();
         clearAutoNext();
         stopVoice();
@@ -2707,6 +2723,12 @@
         state.fastest = [];
         state.players.forEach(function (p) { p.points = 0; p.right = 0; p.wrong = 0; p.picked = -1; p.lastPunishWrong = 0; p.lastPts = 0; p.answeredState = ""; p.lastActive = 0; p.scoredQ = -1; });
         state.correctCount = 0;
+        if (typeof MP !== "undefined" && MP.active && MP.isHost) {
+          MP.lessonId = Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+          MP.bankIds = state.bank.map(function (q) { return QUESTIONS.indexOf(q); });
+          MP.voteState = null;
+          state.players.forEach(function (p) { mpPublishPlayer(p, true); });
+        }
         addSystem("Buổi học " + levelPhrase() + " bắt đầu! Phần " + topicName(state.topicKey) + " — " + state.bank.length + " câu, đúng càng sớm điểm càng cao.", "red");
         sfx("bell");
         teacherSay("Vào bài nào cả lớp! Nhìn lên bảng, giơ tay bằng A/B/C/D — ai nhanh tay nhất được +5 điểm.", "start");
@@ -2717,14 +2739,55 @@
       function nextQuestion() {
         clearRevealAdvance();
         clearBotTimers(); // hẹn giờ trả lời/chat của câu trước không tràn sang câu này
+        if (typeof MP !== "undefined" && MP.active && MP.isHost) mpBalanceRoster(true);
         state.qIndex++;
         state.correctCount = 0;
         state.fastest = [];
-        state.players.forEach(function (p) { p.picked = -1; p.answeredState = ""; p.scoredQ = -1; });
+        state.players.forEach(function (p) { p.picked = -1; p.answeredState = ""; p.scoredQ = -1; p.lastPts = 0; });
         if (state.qIndex >= state.bank.length) { endSession(); return; }
         var q = state.bank[state.qIndex];
         state.phase = "live";
+        renderQuestionUI(true);
+        if (typeof MP !== "undefined" && MP.active && MP.isHost) {
+          MP.phaseEndsAtMs = Date.now() + QUESTION_SECONDS * 1000;
+          MP.phaseSeq++;
+          state.players.forEach(function (p) { mpPublishPlayer(p, false); });
+          mpPublishRoom();
+          mpSubscribeAnswers();
+        }
 
+        addSystem("Câu " + (state.qIndex + 1) + ": " + q.level, "");
+        var shuffled = state.players.filter(function (p) { return p.kind === "bot"; }).slice();
+        shuffled.sort(function () { return Math.random() - 0.5; });
+        shuffled.slice(0, 3).forEach(function (bot, i) {
+          later(function () {
+            if (state.phase === "live") addMessage(bot, pick(CHAT_LINES.hype));
+          }, 350 + i * 550 + Math.random() * 500);
+        });
+        shuffled.forEach(function (bot) {
+          var delay = 1200 + Math.random() * 11000;
+          later(function () { botAnswer(bot); }, delay);
+        });
+        state.timeLeft = QUESTION_SECONDS;
+        updateTimer();
+        clearInterval(state.timerId);
+        if (!(typeof MP !== "undefined" && MP.active)) {
+          state.timerId = setInterval(function () {
+            state.timeLeft -= 0.25;
+            if (state.timeLeft <= 0) { state.timeLeft = 0; updateTimer(); revealAnswer(); return; }
+            updateTimer();
+          }, 250);
+        }
+        renderBoard();
+      }
+
+      /* Vẽ câu hỏi hiện tại lên bảng + thanh đáp án. Dùng chung cho host
+         (nextQuestion) và máy không phải host (render từ snapshot phòng).
+         withVoice=false khi vào muộn quá nửa thời gian: không đọc lại đề. */
+      function renderQuestionUI(withVoice) {
+        var q = state.bank[state.qIndex];
+        if (!q) return;
+        hideVotePanel();
         $("stage-idle").style.display = "none";
         $("stage-end").style.display = "none";
         $("stage-live").style.display = "block";
@@ -2745,7 +2808,7 @@
         var exEl = $("q-explain");
         exEl.style.display = "none"; exEl.textContent = "";
         setFeedback('<span class="explain">' + (pcLayout.matches ? "Bấm hoặc nhấn phím A-D để trả lời — đáp án bạn chọn sẽ nhấp nháy 3 lần để xác nhận rồi biến mất." : "Chạm thanh đáp án để trả lời — chọn xong sẽ nhấp nháy xác nhận.") + '</span>');
-        teacherSay("Câu " + (state.qIndex + 1) + " — " + q.level + ". Nghe cô đọc đề rồi giơ tay nào!", q.voice ? clipName("q", q.voice) : null);
+        if (withVoice) teacherSay("Câu " + (state.qIndex + 1) + " — " + q.level + ". Nghe cô đọc đề rồi giơ tay nào!", q.voice ? clipName("q", q.voice) : null);
 
         var opts = $("options");
         opts.innerHTML = "";
@@ -2758,28 +2821,7 @@
           opts.appendChild(btn);
         });
 
-        addSystem("Câu " + (state.qIndex + 1) + ": " + q.level, "");
-        var shuffled = state.players.filter(function (p) { return !p.isMe; }).slice();
-        shuffled.sort(function () { return Math.random() - 0.5; });
-        shuffled.slice(0, 3).forEach(function (bot, i) {
-          later(function () {
-            if (state.phase === "live") addMessage(bot, pick(CHAT_LINES.hype));
-          }, 350 + i * 550 + Math.random() * 500);
-        });
-        shuffled.forEach(function (bot) {
-          var delay = 1200 + Math.random() * 11000;
-          later(function () { botAnswer(bot); }, delay);
-        });
-
-        state.timeLeft = QUESTION_SECONDS;
-        updateTimer();
-        clearInterval(state.timerId);
-        state.timerId = setInterval(function () {
-          state.timeLeft -= 0.25;
-          if (state.timeLeft <= 0) { state.timeLeft = 0; updateTimer(); revealAnswer(); return; }
-          updateTimer();
-        }, 250);
-        renderBoard();
+        if (typeof MP !== "undefined" && MP.active) mpSyncOptionButtons();
       }
 
       function updateTimer() {
@@ -2797,6 +2839,7 @@
 
       function botAnswer(bot) {
         if (state.phase !== "live" || bot.picked >= 0) return;
+        if (state.players.indexOf(bot) < 0) return; // bot đã nhường ghế cho người thật
         var q = state.bank[state.qIndex];
         var correct = Math.random() < bot.skill;
         var idx;
@@ -2809,6 +2852,18 @@
 
       function submitAnswer(player, idx, via) {
         if (state.phase !== "live" || player.picked >= 0) return;
+        /* Multiplayer: đáp án ghi thành doc (id xác định, chống trả lời
+           trùng); host chấm mọi đáp án theo thứ tự ts rồi publish điểm.
+           Máy không phải host không tự chấm. */
+        if (typeof MP !== "undefined" && MP.active) {
+          if (player.isMe) mpSubmitMyAnswer(idx);
+          else if (MP.isHost && player.kind === "bot") mpWriteAnswer(player, idx);
+          return;
+        }
+        applyAnswer(player, idx);
+      }
+      function applyAnswer(player, idx) {
+        if (player.picked >= 0) return;
         player.picked = idx;
         player.lastActive = Date.now();
         var q = state.bank[state.qIndex];
@@ -2867,9 +2922,16 @@
         }
         renderBoard();
         renderPodium();
-
+        if (typeof MP !== "undefined" && MP.active && MP.isHost) {
+          mpPublishPlayer(player, false);
+          mpPublishRoom();
+        }
         var allDone = state.players.every(function (p) { return p.picked >= 0; });
-        if (allDone) { clearInterval(state.timerId); setTimeout(revealAnswer, 900); }
+        if (allDone && state.phase === "live" && !(typeof MP !== "undefined" && MP.active && !MP.isHost)) {
+          clearInterval(state.timerId);
+          var doneQ = state.qIndex;
+          setTimeout(function () { if (state.qIndex === doneQ) revealAnswer(); }, 900);
+        }
       }
 
       /* Tự động chuyển câu sau khi công bố đáp án: cô đọc xong clip công bố
@@ -2889,6 +2951,7 @@
         }
       }
       function advanceNow() {
+        if (typeof MP !== "undefined" && MP.active && !MP.isHost) return; // host publish câu tiếp theo
         if (state.phase !== "reveal") return;
         clearRevealAdvance();
         tickPunishment();
@@ -2896,6 +2959,9 @@
       }
       function scheduleRevealAdvance(hasVoice) {
         clearRevealAdvance();
+        /* Multiplayer: chuyển câu theo deadline host đã publish
+           (phaseEndsAt) để mọi máy đồng bộ; vòng lặp UI của host kích hoạt. */
+        if (typeof MP !== "undefined" && MP.active) return;
         if (soundOn && hasVoice) {
           voiceEndHandler = function () { scheduleAdvanceIn(1400); };
           voiceEl.addEventListener("ended", voiceEndHandler);
@@ -2909,7 +2975,35 @@
 
       function revealAnswer() {
         if (state.phase !== "live") return;
+        if (typeof MP !== "undefined" && MP.active && !MP.isHost) return;
         state.phase = "reveal";
+        clearInterval(state.timerId);
+        renderRevealUI();
+        var q = state.bank[state.qIndex];
+        sfx("bell");
+        if (state.me && state.me.picked === q.answer) sfxClap();
+        teacherSay("Đáp án đúng là " + "ABCD"[q.answer] + " — " + q.options[q.answer] + ". " + q.explain, q.voice ? clipName("a", q.voice) : null);
+        addSystem("Đáp án câu " + (state.qIndex + 1) + ": " + "ABCD"[q.answer] + " — " + q.options[q.answer], "gold");
+        var reactors = state.players.filter(function (p) { return p.kind === "bot" && p.picked >= 0; }).slice(0, 2);
+        reactors.forEach(function (bot, i) {
+          later(function () {
+            addMessage(bot, bot.picked === q.answer ? pick(CHAT_LINES.right) : pick(CHAT_LINES.wrong));
+          }, 700 + i * 800);
+        });
+        renderBoard();
+        maybeAutoPunish();
+        if (typeof MP !== "undefined" && MP.active && MP.isHost) {
+          /* Deadline công bố cố định để mọi máy chuyển câu cùng lúc:
+             câu có giọng cô 8s, câu không giọng 7s. */
+          MP.phaseEndsAtMs = Date.now() + (q.voice ? 8000 : 7000);
+          MP.phaseSeq++;
+          mpPublishRoom();
+        }
+        scheduleRevealAdvance(!!q.voice);
+      }
+      /* Vẽ màn công bố đáp án (bảng phấn + phản hồi của mình). Host gọi từ
+         revealAnswer; máy khác gọi khi snapshot phòng chuyển sang reveal. */
+      function renderRevealUI() {
         clearInterval(state.timerId);
         $("time-bar").style.display = "none";
         $("answer-tag").style.display = "block";
@@ -2925,37 +3019,53 @@
         var exEl2 = $("q-explain");
         exEl2.textContent = q.explain;
         exEl2.style.display = "block";
-        var meRight = state.me.picked === q.answer;
-        var head = state.me.picked < 0
+        var myPicked = state.me ? state.me.picked : -1;
+        var meRight = myPicked === q.answer;
+        var head = myPicked < 0
           ? "Hết giờ! Bạn chưa trả lời câu này."
           : meRight
             ? 'Bạn trả lời đúng → <span class="pts">+' + (state.me.lastPts || 0) + " điểm</span>."
-            : "Bạn chọn " + "ABCD"[state.me.picked] + " — đáp án đúng là " + "ABCD"[q.answer] + ".";
+            : "Bạn chọn " + "ABCD"[myPicked] + " — đáp án đúng là " + "ABCD"[q.answer] + ".";
         setFeedback(head +
           '<br><span class="explain">' + (state.qIndex + 1 < state.bank.length
             ? "Đáp án đúng và giải thích đang ở trên bảng đen. Cô đọc xong là tự chuyển sang câu tiếp theo…"
             : "Đáp án đúng và giải thích đang ở trên bảng đen. Cô đọc xong là xem kết quả buổi học…") + "</span>");
 
-        sfx("bell");
-        if (state.me.picked === q.answer) sfxClap();
-        teacherSay("Đáp án đúng là " + "ABCD"[q.answer] + " — " + q.options[q.answer] + ". " + q.explain, q.voice ? clipName("a", q.voice) : null);
-        addSystem("Đáp án câu " + (state.qIndex + 1) + ": " + "ABCD"[q.answer] + " — " + q.options[q.answer], "gold");
-        var reactors = state.players.filter(function (p) { return !p.isMe && p.picked >= 0; }).slice(0, 2);
-        reactors.forEach(function (bot, i) {
-          later(function () {
-            addMessage(bot, bot.picked === q.answer ? pick(CHAT_LINES.right) : pick(CHAT_LINES.wrong));
-          }, 700 + i * 800);
-        });
         renderBoard();
-        maybeAutoPunish();
-        scheduleRevealAdvance(!!q.voice);
+        renderPodium();
       }
 
       function endSession() {
+        if (typeof MP !== "undefined" && MP.active && !MP.isHost) return;
         state.phase = "end";
-        roomScreen.classList.add("ended");
         clearInterval(state.timerId);
         clearBotTimers();
+        renderEndUI();
+        sfx("fanfare");
+        setTimeout(sfxClap, 350);
+        var winner = sortedPlayers()[0];
+        teacherSay("Buổi học hôm nay rất tốt! " + winner.name + " là học sinh xuất sắc hôm nay. Cả lớp bầu chọn tiết sau học gì nhé!", "end");
+        addSystem("Buổi học kết thúc! Học sinh xuất sắc hôm nay: " + esc(winner.name) + " (" + winner.points + " điểm). Cảm ơn cả lớp!", "gold");
+        renderBoard();
+        renderNextLessonTabs();
+        if (typeof MP !== "undefined" && MP.active && MP.isHost) {
+          /* Multiplayer: bảng vàng + cả lớp bầu tiết sau, bầu xong host
+             tự bắt đầu tiết mới cho mọi máy cùng lúc (không chờ nút bấm). */
+          MP.phaseSeq++;
+          startVote("next");
+        } else if (pcLayout.matches && state.nextLessonKey) {
+          hideVotePanel();
+          armAutoNext();
+        } else {
+          $("btn-restart").textContent = "Chơi lại từ đầu";
+          startVote("next");
+        }
+      }
+      /* Vẽ bảng vàng cuối buổi. Host gọi từ endSession; máy khác gọi khi
+         snapshot phòng chuyển sang end. */
+      function renderEndUI() {
+        roomScreen.classList.add("ended");
+        clearInterval(state.timerId);
         $("options").className = "sc-answers";
         $("stage-live").style.display = "none";
         $("stage-end").style.display = "block";
@@ -2968,34 +3078,23 @@
           return '<div class="board-result-row"><span class="medal">' + ["🥇", "🥈", "🥉", "4", "5"][i] + '</span><span class="nm">' + esc(p.name) + '</span><span>' + p.points + "đ</span></div>";
         }).join("");
         updateSignSub();
-        var myRank = sorted.indexOf(state.me) + 1;
+        var myRank = state.me ? sorted.indexOf(state.me) + 1 : sorted.length;
         var winner = sorted[0];
         $("end-summary").innerHTML =
           "Học sinh xuất sắc hôm nay: <b>" + esc(winner.name) + "</b> với " + winner.points + " điểm, giữ ghế lớp trưởng của ngày.<br>" +
-          "Bạn xếp hạng <b>" + myRank + "/" + sorted.length + "</b> với <b>" + state.me.points + " điểm</b> — cảnh giới <b>" + realmFor(state.me.points) + "</b> " +
-          "(đúng " + state.me.right + ", sai " + state.me.wrong + ")." +
-          (state.me.points < 25 ? "<br>Được 25 điểm là lên Trúc Cơ — chơi thêm một buổi nữa là tới!" : "");
+          "Bạn xếp hạng <b>" + myRank + "/" + sorted.length + "</b> với <b>" + (state.me ? state.me.points : 0) + " điểm</b> — cảnh giới <b>" + realmFor(state.me ? state.me.points : 0) + "</b> " +
+          "(đúng " + (state.me ? state.me.right : 0) + ", sai " + (state.me ? state.me.wrong : 0) + ")." +
+          (!state.me || state.me.points < 25 ? "<br>Được 25 điểm là lên Trúc Cơ — chơi thêm một buổi nữa là tới!" : "");
         var top5 = $("top5-list");
         top5.innerHTML = "<b>Top 5 của buổi:</b><br>" + sorted.slice(0, 5).map(function (p, i) {
           return (i + 1) + ". " + esc(p.name) + " — <b>" + p.points + " điểm</b>";
         }).join("<br>");
-        sfx("fanfare");
-        setTimeout(sfxClap, 350);
-        teacherSay("Buổi học hôm nay rất tốt! " + winner.name + " là học sinh xuất sắc hôm nay. Cả lớp bầu chọn tiết sau học gì nhé!", "end");
-        addSystem("Buổi học kết thúc! Học sinh xuất sắc hôm nay: " + esc(winner.name) + " (" + winner.points + " điểm). Cảm ơn cả lớp!", "gold");
+        if (typeof MP !== "undefined" && MP.active) {
+          $("btn-restart").textContent = "Cả lớp đang bầu chọn tiết sau…";
+          $("end-vote-note").innerHTML = "Cả lớp cùng bầu chọn tiết sau ở lưới thẻ 2 cột phía trên phần bình luận — mỗi người một phiếu, bầu xong tiết mới tự bắt đầu cho cả lớp.";
+        }
         renderBoard();
         renderNextLessonTabs();
-        if (pcLayout.matches && state.nextLessonKey) {
-          // Đã chốt tiết sau bằng tab phía trên sân khấu: không hiện cụm
-          // bầu chọn nữa, tiết đã chốt tự bắt đầu sau ít giây (cả lớp theo
-          // lựa chọn của người chơi), bấm nút là vào ngay.
-          hideVotePanel();
-          armAutoNext();
-        } else {
-          // Chưa chốt: cụm chọn bài (đúng 5 phần) lại hiện trên màn hình cho tiết sau.
-          $("btn-restart").textContent = "Chơi lại từ đầu";
-          startVote("next");
-        }
       }
 
       /* ================= Vote: chọn bài TRÊN MÀN HÌNH =================
@@ -3020,6 +3119,49 @@
           context: isEntry ? "entry" : "next"
         };
         if (isEntry) state.phase = "vote";
+        if (typeof MP !== "undefined" && MP.active && MP.isHost) {
+          /* Host mở bầu chọn chung: voteId + hạn 30s publish lên doc phòng,
+             mọi người thật ghi phiếu của mình, host đếm và chốt. */
+          mpBalanceRoster(true);
+          state.vote.voteId = Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+          state.vote.endsAtMs = Date.now() + 30000;
+          state.vote.left = 30;
+          state.vote.realVotes = [];
+          state.vote.botExpected = 0;
+          MP.voteState = {
+            voteId: state.vote.voteId,
+            context: state.vote.context,
+            endsAt: firebase.firestore.Timestamp.fromMillis(state.vote.endsAtMs + MP.offset),
+            winner: null
+          };
+          MP.phaseEndsAtMs = state.vote.endsAtMs;
+          if (isEntry) MP.phaseSeq++;
+          buildVoteUI(context);
+          mpPublishRoom();
+          mpSubscribeVotes(state.vote.voteId);
+          return;
+        }
+        if (typeof MP !== "undefined" && MP.active) return; // không phải host: chờ snapshot
+        buildVoteUI(context);
+        state.vote.timerId = setInterval(function () {
+          if (!state.vote || state.vote.done) return;
+          if (state.vote.mine < 0) {
+            state.vote.left--;
+            if (state.vote.left <= 0) state.vote.left = isEntry ? 20 : 30;
+            var t0 = $("vote-time");
+            if (t0) t0.textContent = Math.max(0, state.vote.left);
+            return;
+          }
+          state.vote.left--;
+          var t = $("vote-time");
+          if (t) t.textContent = Math.max(0, state.vote.left);
+          if (state.vote.left <= 0) finishVote();
+        }, 1000);
+      }
+      /* Vẽ lưới thẻ chọn bài 2 cột. Host/single gọi từ startVote; máy khác
+         gọi khi snapshot phòng có vote mới. */
+      function buildVoteUI(context) {
+        var isEntry = context !== "next";
         // Phần chọn bài hiện trên MÀN HÌNH (dock đáy sân khấu), không hiện
         // lên bảng đen: bảng đen giữ nguyên nội dung thường lệ — màn chờ lúc
         // mới vào lớp, bảng vàng lúc cuối tiết.
@@ -3037,33 +3179,20 @@
           btn.addEventListener("click", function () { castVote(i); });
           box.appendChild(btn);
         });
-        $("vote-foot").innerHTML = 'Bạn chạm chọn một thẻ phía trên — các bạn sẽ bầu theo bạn · còn <b id="vote-time">' + state.vote.left + "</b>s";
+        $("vote-foot").innerHTML = (typeof MP !== "undefined" && MP.active)
+          ? 'Cả lớp cùng bầu chọn — mỗi người một phiếu · còn <b id="vote-time">' + state.vote.left + "</b>s"
+          : 'Bạn chạm chọn một thẻ phía trên — các bạn sẽ bầu theo bạn · còn <b id="vote-time">' + state.vote.left + "</b>s";
         renderVote();
-        // Bot KHÔNG bỏ phiếu ở bước này: cụm chọn chờ người chơi chọn trước đã.
-        state.vote.timerId = setInterval(function () {
-          if (!state.vote || state.vote.done) return;
-          // Người chơi chưa chọn thì chưa chốt được: bot vẫn chờ, đồng hồ
-          // quay lại từ đầu để người chơi cứ thong thả chọn trước.
-          if (state.vote.mine < 0) {
-            state.vote.left--;
-            if (state.vote.left <= 0) state.vote.left = isEntry ? 20 : 30;
-            var t0 = $("vote-time");
-            if (t0) t0.textContent = Math.max(0, state.vote.left);
-            return;
-          }
-          state.vote.left--;
-          var t = $("vote-time");
-          if (t) t.textContent = Math.max(0, state.vote.left);
-          if (state.vote.left <= 0) finishVote();
-        }, 1000);
+        // Bot KHÔNG bỏ phiếu ở bước này: chờ có phiếu người thật trước đã.
       }
       /* Sau khi người chơi đã chọn: các bot mới lần lượt bỏ phiếu, đa số
          chọn theo đúng phần người chơi đã chọn để phần đó thắng. */
       function scheduleBotVotes() {
+        if (typeof MP !== "undefined" && MP.active) { mpScheduleBotVotes(); return; }
         if (!state.vote || state.vote.done || state.vote.botsScheduled || state.vote.mine < 0) return;
         state.vote.botsScheduled = true;
         var playerIdx = state.vote.mine;
-        var bots = state.players.filter(function (p) { return !p.isMe; }).slice();
+        var bots = state.players.filter(function (p) { return p.kind === "bot"; }).slice();
         bots.sort(function () { return Math.random() - 0.5; });
         // Đa số bot (7–9 trong 10 bạn) theo người chơi; số còn lại rải sang
         // phần khác nhưng không đủ để lật kết quả.
@@ -3093,11 +3222,13 @@
         return state.vote.counts.reduce(function (a, b) { return a + b; }, 0);
       }
       function checkVoteComplete() {
+        if (typeof MP !== "undefined" && MP.active) { mpCheckVoteComplete(); return; }
         // Cả lớp (kể cả bạn) đã bầu xong thì chốt luôn, không chờ hết giờ
         if (state.vote && !state.vote.done && voteTotal() >= state.players.length) finishVote();
       }
       function castVote(i) {
         if (!state.vote || state.vote.done || state.vote.mine >= 0) return;
+        if (typeof MP !== "undefined" && MP.active) { mpCastVote(i); return; }
         state.vote.mine = i;
         state.vote.counts[i]++;
         sfx("click");
@@ -3117,14 +3248,14 @@
           opts[i].disabled = state.vote.done || state.vote.mine >= 0;
         }
       }
-      function finishVote() {
+      function finishVote(winIdxArg, remote) {
         if (!state.vote || state.vote.done) return;
         state.vote.done = true;
         clearInterval(state.vote.timerId);
         var counts = state.vote.counts;
         // Hoà phiếu thì phần người chơi đã chọn vẫn thắng: người chơi chọn trước, lớp theo người chơi.
-        var winIdx = state.vote.mine >= 0 ? state.vote.mine : 0;
-        counts.forEach(function (c, i) { if (c > counts[winIdx]) winIdx = i; });
+        var winIdx = (typeof winIdxArg === "number") ? winIdxArg : (state.vote.mine >= 0 ? state.vote.mine : 0);
+        if (typeof winIdxArg !== "number") counts.forEach(function (c, i) { if (c > counts[winIdx]) winIdx = i; });
         var winKey = TOPICS[winIdx].key;
         var winName = TOPICS[winIdx].name;
         var isEntry = state.vote.context === "entry";
@@ -3133,14 +3264,23 @@
           opts[i].disabled = true;
           opts[i].classList.toggle("winner", i === winIdx);
         }
+        var mpActive = (typeof MP !== "undefined" && MP.active);
+        if (mpActive && MP.isHost && !remote) {
+          MP.voteState.winner = winKey;
+          mpPublishRoom();
+        }
         if (isEntry) {
           state.currentTopicKey = winKey;
-          $("vote-foot").innerHTML = "Bạn chọn <b>" + esc(winName) + "</b> và cả lớp đã bầu theo bạn (" + counts[winIdx] + " phiếu) — vào tiết “" + esc(winName) + "” ngay đây!";
+          $("vote-foot").innerHTML = mpActive
+            ? "Cả lớp chốt học <b>" + esc(winName) + "</b> (" + counts[winIdx] + " phiếu) — vào tiết ngay đây!"
+            : "Bạn chọn <b>" + esc(winName) + "</b> và cả lớp đã bầu theo bạn (" + counts[winIdx] + " phiếu) — vào tiết “" + esc(winName) + "” ngay đây!";
           teacherSay("Cả lớp đã chọn học “" + winName + "”. Vào bài nào cả lớp!", null);
         } else {
           state.nextTopic = winName;
           state.nextTopicKey = winKey;
-          $("vote-foot").innerHTML = "Tiết sau học <b>" + esc(winName) + "</b> — phần bạn chọn trước, cả lớp bầu theo (" + counts[winIdx] + " phiếu). Bấm “Chơi lại từ đầu” ở dưới để học tiết mới!";
+          $("vote-foot").innerHTML = mpActive
+            ? "Tiết sau học <b>" + esc(winName) + "</b> (" + counts[winIdx] + " phiếu) — cả lớp vào tiết mới ngay đây!"
+            : "Tiết sau học <b>" + esc(winName) + "</b> — phần bạn chọn trước, cả lớp bầu theo (" + counts[winIdx] + " phiếu). Bấm “Chơi lại từ đầu” ở dưới để học tiết mới!";
           teacherSay("Chốt nhé — tiết sau cả lớp học “" + winName + "”. Nhớ ôn bài cũ trước khi vào lớp!", "vote-done");
         }
         renderVote();
@@ -3158,7 +3298,12 @@
           $("vote-panel").classList.add("leaving");
           voteRef.exitTimer = setTimeout(function () {
             if (state.vote !== voteRef) return;
-            if (isEntry) {
+            if (mpActive) {
+              /* Host bắt đầu tiết mới cho cả lớp; máy khác chờ snapshot
+                 live rồi tự vẽ câu đầu tiên. */
+              if (MP.isHost && !remote) startSession(winKey);
+              else hideVotePanel();
+            } else if (isEntry) {
               if (roomScreen.style.display === "flex" && state.phase === "vote") startSession(winKey);
             } else {
               hideVotePanel();
@@ -3184,6 +3329,7 @@
       }
       function scheduleChatter() {
         stopChatter();
+        if (typeof MP !== "undefined" && MP.active && !MP.isHost) return; // bot chat chỉ host sinh
         if (roomScreen.style.display !== "flex") return;
         var prof = chatterProfile();
         var gap = prof.minGap + Math.random() * (prof.maxGap - prof.minGap);
@@ -3196,7 +3342,7 @@
         // Đang trong câu hỏi thì đã có các bot tranh trả lời — đoạn trò chuyện
         // qua lại chỉ chạy lúc chờ vào học, bầu chọn, công bố và cuối buổi.
         if (state.phase !== "live" && Math.random() < prof.chance) {
-          var bots = state.players.filter(function (p) { return !p.isMe && p.seated; });
+          var bots = state.players.filter(function (p) { return p.kind === "bot" && p.seated; });
           if (bots.length >= 2 && Math.random() < prof.threadChance) {
             // Một đoạn hội thoại qua lại: bot A nói, bot B đáp, có khi bot C chen vào
             var thread = pick(CONVO_THREADS);
@@ -3259,6 +3405,7 @@
         $("join-auto-note").textContent = "tự lấy từ tài khoản Google — không cần đặt tên";
         /* Tên về muộn (đọc IndexedDB) mà đã vào lớp rồi thì cập nhật luôn
            bảng tên tại ghế, bảng xếp hạng và dòng "Bạn: …" cho khớp. */
+        if (typeof MP !== "undefined" && MP.active) MP.myName = n;
         if (state.me && state.me.name !== n) {
           state.me.name = n;
           $("topbar-me").textContent = "Bạn: " + n;
@@ -3356,15 +3503,34 @@
         audioCtx();
         setSelectLock(false);
         var name = currentPlayerName();
+        /* Ưu tiên phòng thật nhiều người (Firestore theo cấp N5–N1). Mạng
+           lỗi / Firebase không tải được / bị từ chối quyền thì rơi về chế
+           độ một người với 10 bạn ảo như cũ — game không bao giờ vỡ. */
+        if (typeof MP !== "undefined" && mpShouldTry()) {
+          var joinBtn = e.target.querySelector(".btn-primary");
+          if (joinBtn) { joinBtn.disabled = true; joinBtn.textContent = "Đang vào phòng…"; }
+          mpJoin(name).then(function (ok) {
+            if (joinBtn) { joinBtn.disabled = false; joinBtn.textContent = "Bắt đầu học"; }
+            if (!ok) startSinglePlayer(name);
+          }).catch(function () {
+            if (joinBtn) { joinBtn.disabled = false; joinBtn.textContent = "Bắt đầu học"; }
+            startSinglePlayer(name);
+          });
+          return;
+        }
+        startSinglePlayer(name);
+      });
 
-        state.me = { name: name, color: "#C8102E", isMe: true, girl: false, points: 0, right: 0, wrong: 0, picked: -1, joinOrder: 0, lastPts: 0, lastPunishWrong: 0, seatEl: null, seated: true, seatedAt: Date.now(), answeredState: "", lastActive: 0, poseShown: "" };
+      function startSinglePlayer(name) {
+
+        state.me = { pid: "me", kind: "human", name: name, color: "#C8102E", isMe: true, girl: false, points: 0, right: 0, wrong: 0, picked: -1, joinOrder: 0, lastPts: 0, lastPunishWrong: 0, seatEl: null, seated: true, seatedAt: Date.now(), answeredState: "", lastActive: 0, poseShown: "" };
         state.players = [state.me];
         state.realHumans = 1; // bản thử: bạn là người thật duy nhất trong phòng
         BOTS.forEach(function (b, i) {
           // Lớp lúc nào cũng có sẵn 10 bạn học ảo đang học dở: các bạn ấy đã
           // ngồi sẵn trong lớp và đã có điểm từ trước khi bạn vào phòng.
           var stalePts = 4 + Math.floor(Math.random() * 30);
-          state.players.push({ name: b.name, color: b.color, skill: b.skill, girl: b.girl, isMe: false, points: stalePts, right: Math.ceil(stalePts / 4), wrong: Math.floor(Math.random() * 3), picked: -1, joinOrder: i + 1, lastPts: 0, lastPunishWrong: 0, seatEl: null, seated: true, seatedAt: Date.now() - 60000, answeredState: "", lastActive: 0, poseShown: "" });
+          state.players.push({ pid: "bot" + i, kind: "bot", name: b.name, color: b.color, skill: b.skill, girl: b.girl, isMe: false, points: stalePts, right: Math.ceil(stalePts / 4), wrong: Math.floor(Math.random() * 3), picked: -1, joinOrder: i + 1, lastPts: 0, lastPunishWrong: 0, seatEl: null, seated: true, seatedAt: Date.now() - 60000, answeredState: "", lastActive: 0, poseShown: "" });
         });
         state.qIndex = -1;
         state.phase = "idle";
@@ -3408,7 +3574,7 @@
         teacherSay("Chào " + name + "! Bạn ngồi ở dãy bàn đầu nhé — cả lớp đang học sẵn rồi, có bạn mới vào nên bảng điểm làm mới từ đầu cho công bằng nhé.", "greet");
 
         // Vài bạn học ảo chào bạn mới trong phần bình luận
-        var greeters = state.players.filter(function (p) { return !p.isMe; }).slice(0, 4);
+        var greeters = state.players.filter(function (p) { return p.kind === "bot"; }).slice(0, 4);
         greeters.forEach(function (bot, i) {
           later(function () { addMessage(bot, pick(CHAT_LINES.greet)); }, 600 + i * 700);
         });
@@ -3429,7 +3595,7 @@
            (full màn game trên mobile), không qua phòng chờ bấm thêm lần
            nữa và không focus ô chat làm bật bàn phím che màn hình. */
         beginClassroom();
-      });
+      }
 
       $("btn-sound").addEventListener("click", function () {
         soundOn = !soundOn;
@@ -3438,12 +3604,13 @@
         if (!soundOn) {
           stopVoice();
           // Đang ở đoạn công bố đáp án mà tắt tiếng: bỏ chờ giọng đọc, chuyển sang chờ cố định ngắn
-          if (state.phase === "reveal") scheduleAdvanceIn(4000);
+          if (state.phase === "reveal" && !(typeof MP !== "undefined" && MP.active)) scheduleAdvanceIn(4000);
         }
         else { audioCtx(); sfx("click"); }
       });
 
       $("btn-leave").addEventListener("click", function () {
+        if (typeof MP !== "undefined" && MP.active) mpLeave();
         exitGameMode();
         clearAutoNext();
         stopVoice();
@@ -3472,6 +3639,7 @@
       });
 
       function beginClassroom() {
+        if (typeof MP !== "undefined" && MP.active) return; // đã ở trong phòng thật
         audioCtx();
         // Bấm "Bắt đầu học" là vào thẳng trong lớp ngay (full màn game, khoá
         // cuộn); VÀO LỚP XONG các thanh chọn tiết học mới hiện trên màn hình
@@ -3503,6 +3671,7 @@
          chung đúng đường vào lớp một chạm với nút ở màn vào. */
       $("btn-start").addEventListener("click", beginClassroom);
       $("btn-restart").addEventListener("click", function () {
+        if (typeof MP !== "undefined" && MP.active) return; // tiết mới bắt đầu sau bầu chọn chung
         clearAutoNext();
         $("stage-end").style.display = "none";
         roomScreen.classList.remove("ended");
@@ -3525,6 +3694,1195 @@
         submitAnswer(state.me, idx, "keyboard");
       });
 
+      /* ================= Multiplayer thật (Firestore) =================
+         Một phòng chung cho mỗi cấp N5–N1: classroom_rooms/{level}.
+         Host-authoritative: người thật đầu tiên vào phòng trống là host,
+         chạy nguyên state machine cũ (bot, hẹn giờ, chấm điểm) và publish
+         trạng thái lên doc phòng + doc từng người chơi. Máy khác render từ
+         snapshot, chỉ ghi đáp án/phiếu/chat/presence của mình. Host rời đi
+         thì người thật còn lại nhận host (hostEpoch tăng), tiết học chạy
+         tiếp. Phòng hết người thật thì người vào sau reset và được chọn bài.
+         Firebase lỗi/không tải được -> rơi về một người + 10 bot như cũ. */
+      var MP_FB_CONFIG = {
+    apiKey: "AIzaSyALblbqW_VrZh2r7sPJ8Q6XT2fGbk0dsFg",
+    authDomain: "donghung-3208d.firebaseapp.com",
+    projectId: "donghung-3208d",
+    storageBucket: "donghung-3208d.firebasestorage.app",
+    messagingSenderId: "753379492663",
+    appId: "1:753379492663:web:baff34f2c0bac00e02d0b2"
+  };
+      var MP = {
+        active: false, joining: false, isHost: false, uid: null, level: null,
+        db: null, auth: null, roomRef: null, playersRef: null, chatRef: null,
+        epoch: 0, phaseSeq: 0, phaseEndsAtMs: 0, lessonId: "", bankIds: [],
+        voteState: null, room: null, offset: 0, myName: "", myColor: "#C8102E",
+        claimAt: 0, unsubs: [], answersUnsub: null, votesUnsub: null,
+        answersKey: "", votesKey: "", chatSeen: {}, chatInit: false,
+        processedChat: {}, lastPunishedPid: undefined, myPickedQ: -1, myPickedIdx: -1,
+        myPickedLesson: "", myScoredQ: -1, myScoredLesson: "", joinGen: 0, pendingBackfill: false, rosterSig: "", questionKey: "",
+        revealKey: "", endKey: "", voteUiKey: "", winnerShownFor: null,
+        lastPhaseKey: "", greeted: {}, knownSince: {}, playerDocs: {},
+        answerReceipt: {}, lastAnswerDocs: [], uiTimer: null,
+        heartbeatTimer: null, hostTimer: null, watchTimer: null, pruneTimer: null
+      };
+      window.__MP = MP;
+      window.__state = state;
+      var MP_HUMAN_COLORS = ["#C8102E", "#0E7C86", "#7C4DBD", "#C2571B", "#2E6B30", "#A63D7A", "#3D5AFE", "#8D6E00", "#5D4037", "#0F766E", "#9333EA"];
+
+      function mpShouldTry() {
+        try {
+          if (/[?&]mp=off\b/.test(location.search)) return false;
+        } catch (e) {}
+        return !!(window.firebase && window.firebase.initializeApp && window.firebase.auth && window.firebase.firestore);
+      }
+      function mpNow() { return Date.now() + MP.offset; }
+      function mpServerTs() { return firebase.firestore.FieldValue.serverTimestamp(); }
+      function mpTsMs(v) {
+        if (!v) return 0;
+        if (typeof v.toMillis === "function") return v.toMillis();
+        if (typeof v.seconds === "number") return v.seconds * 1000;
+        return 0;
+      }
+      function mpIsBotPid(pid) { return /^bot\d+$/.test(String(pid || "")); }
+      function mpTimeout(promise, ms, label) {
+        return new Promise(function (resolve, reject) {
+          var done = false;
+          var t = setTimeout(function () { if (!done) { done = true; reject(new Error(label || "timeout")); } }, ms);
+          promise.then(function (v) { if (!done) { done = true; clearTimeout(t); resolve(v); } },
+                       function (e) { if (!done) { done = true; clearTimeout(t); reject(e); } });
+        });
+      }
+      function mpPlayerByPid(pid) {
+        for (var i = 0; i < state.players.length; i++) if (state.players[i].pid === pid) return state.players[i];
+        return null;
+      }
+      function mpHumans() { return state.players.filter(function (p) { return p.kind === "human"; }); }
+      function mpBots() { return state.players.filter(function (p) { return p.kind === "bot"; }); }
+
+      /* ---------- Publish (chỉ host) ---------- */
+      function mpPublishRoom() {
+        if (!MP.active || !MP.isHost || !MP.roomRef) return;
+        var data = {
+          hostUid: MP.uid,
+          hostEpoch: MP.epoch,
+          hostSeen: mpServerTs(),
+          phase: state.phase,
+          phaseSeq: MP.phaseSeq,
+          phaseEndsAt: MP.phaseEndsAtMs ? firebase.firestore.Timestamp.fromMillis(MP.phaseEndsAtMs + MP.offset) : null,
+          topicKey: state.topicKey || "",
+          lessonId: MP.lessonId || "",
+          qIndex: state.qIndex,
+          bankIds: MP.bankIds || [],
+          correctCount: state.correctCount,
+          fastest: state.fastest.map(function (f) { return { pid: f.player.pid, pts: f.pts }; }),
+          punished: state.punished ? { pid: state.punished.player.pid, left: state.punished.left } : null,
+          vote: MP.voteState || null,
+          updatedAt: mpServerTs()
+        };
+        MP.roomRef.set(data, { merge: true }).catch(function (e) { console.warn("[mp] publish room", e); });
+      }
+      function mpPublishPlayer(p, full) {
+        if (!MP.active || !MP.isHost || !p || !p.pid) return;
+        var ref = MP.playersRef.doc(p.pid);
+        var data;
+        if (full || p.kind === "bot") {
+          data = {
+            kind: p.kind, name: p.name, color: p.color, girl: !!p.girl,
+            skill: p.skill || 0, joinOrder: p.joinOrder, points: p.points,
+            right: p.right, wrong: p.wrong, picked: p.picked, lastPts: p.lastPts || 0,
+            answeredState: p.answeredState || "", present: true, lastSeen: mpServerTs()
+          };
+        } else {
+          /* Người thật: host chỉ ghi phần chấm điểm, không đè tên/presence
+             mà chính họ đang heartbeat. */
+          data = {
+            points: p.points, right: p.right, wrong: p.wrong, picked: p.picked,
+            lastPts: p.lastPts || 0, answeredState: p.answeredState || "",
+            joinOrder: p.joinOrder, present: true
+          };
+        }
+        ref.set(data, { merge: true }).catch(function (e) { console.warn("[mp] publish player", e); });
+      }
+
+      /* ---------- Chat qua Firestore ---------- */
+      function mpWriteChat(player, text) {
+        if (!MP.active || !player) return;
+        if (player.kind === "bot") {
+          if (!MP.isHost) return;
+          /* Bot tuyệt đối không nhắc đáp án lúc đếm giờ: lọc ngay trước khi
+             ghi, giống hệt luật render ở bản một người. */
+          if (state.phase === "live") {
+            var liveSafe = CHAT_LINES.hype.concat(SAFE_LIVE_LINES);
+            if (liveSafe.indexOf(text) < 0 || isAnswerHint(text)) text = pick(SAFE_LIVE_LINES);
+          }
+        } else if (!player.isMe) return;
+        MP.chatRef.add({ pid: player.pid, name: player.name, text: String(text).slice(0, 200), ts: mpServerTs() })
+          .catch(function (e) { console.warn("[mp] chat", e); });
+      }
+      function mpSubscribeChat() {
+        var unsub = MP.chatRef.orderBy("ts", "desc").limit(30).onSnapshot(function (snap) {
+          var docs = [];
+          snap.forEach(function (d) { docs.push(d); });
+          docs.reverse();
+          docs.forEach(function (d) {
+            var data = d.data() || {};
+            var tsMs = mpTsMs(data.ts);
+            /* Host xử lý lệnh phạt + bot đáp chat từ tin mới sau lúc nhận
+               host; tin cũ trong lịch sử không xử lý lại (kể cả sau khi
+               đổi host). */
+            if (MP.isHost && tsMs && tsMs > MP.claimAt - 2000 && !MP.processedChat[d.id]) {
+              MP.processedChat[d.id] = true;
+              mpHostProcessChat(data);
+            } else if (tsMs) {
+              MP.processedChat[d.id] = true;
+            }
+            if (MP.chatSeen[d.id]) return;
+            MP.chatSeen[d.id] = true;
+            var p = mpPlayerByPid(data.pid);
+            if (!p) {
+              p = {
+                pid: data.pid, kind: mpIsBotPid(data.pid) ? "bot" : "human",
+                name: data.name || "Học viên mới",
+                color: MP_HUMAN_COLORS[hashName(String(data.pid || "")) % MP_HUMAN_COLORS.length],
+                girl: false, isMe: data.pid === MP.uid, points: 0, joinOrder: 99
+              };
+            }
+            renderMessage(p, data.text || "");
+          });
+          MP.chatInit = true;
+        }, function (e) { console.warn("[mp] chat sub", e); });
+        MP.unsubs.push(unsub);
+      }
+      function mpHostProcessChat(data) {
+        if (mpIsBotPid(data.pid)) return;
+        var text = String(data.text || "");
+        var m = text.match(/^phạt\s+@\s*(.+)$/i);
+        if (m) { handlePunishCommand(m[1]); return; }
+        if (/^[ABCD]$/i.test(text.trim())) return;
+        if (Math.random() < 0.35) {
+          var bots = mpBots();
+          if (bots.length) {
+            var bot = pick(bots);
+            later(function () { if (MP.isHost) addMessage(bot, pick(CHAT_LINES.idle)); }, 1200 + Math.random() * 1500);
+          }
+        }
+      }
+
+      /* ---------- Đáp án ---------- */
+      function mpAnswerDocId(pid) { return MP.lessonId + "_" + state.qIndex + "_" + pid; }
+      function mpWriteAnswer(player, idx) {
+        if (!MP.active || !MP.lessonId) return;
+        MP.roomRef.collection("answers").doc(mpAnswerDocId(player.pid)).set({
+          pid: player.pid, choice: idx, lessonId: MP.lessonId,
+          qIndex: state.qIndex, ts: mpServerTs(), scored: false, pts: 0
+        }).catch(function (e) { console.warn("[mp] answer", e); });
+      }
+      function mpSubmitMyAnswer(idx) {
+        if (!state.me || (MP.myPickedQ === state.qIndex && MP.myPickedLesson === MP.lessonId)) return;
+        MP.myPickedQ = state.qIndex;
+        MP.myPickedLesson = MP.lessonId;
+        MP.myPickedIdx = idx;
+        state.me.picked = idx;
+        state.me.lastActive = Date.now();
+        sfx("click");
+        mpSyncOptionButtons();
+        var optsEl = $("options");
+        var pickedBtn = optsEl.children[idx];
+        if (pickedBtn) { pickedBtn.classList.add("picked"); pickedBtn.classList.add("blink"); pickedBtn.blur(); }
+        var pickedQ = state.qIndex;
+        setTimeout(function () { if (state.qIndex === pickedQ && state.phase === "live") optsEl.className = "sc-answers"; }, 1500);
+        setFeedback('<span class="explain">Đã chốt đáp án — đang chờ chấm điểm…</span>');
+        mpWriteAnswer(state.me, idx);
+      }
+      function mpSyncOptionButtons() {
+        var btns = $("options").children;
+        var myIdx = -1;
+        if (MP.myPickedQ === state.qIndex && MP.myPickedLesson === MP.lessonId) myIdx = MP.myPickedIdx;
+        else if (state.me && state.me.picked >= 0) myIdx = state.me.picked;
+        for (var i = 0; i < btns.length; i++) {
+          btns[i].disabled = myIdx >= 0;
+          btns[i].classList.toggle("picked", i === myIdx);
+        }
+        if (myIdx >= 0 && state.phase === "live") {
+          /* Vào lại giữa câu đã trả lời: ẩn cụm đáp án như lúc vừa chọn xong. */
+          if (!(MP.myPickedQ === state.qIndex && MP.myPickedLesson === MP.lessonId)) $("options").className = "sc-answers";
+        }
+      }
+      function mpSubscribeAnswers() {
+        if (!MP.active || !MP.lessonId || state.qIndex < 0) return;
+        var key = MP.lessonId + "_" + state.qIndex;
+        if (MP.answersKey === key && MP.answersUnsub) return;
+        if (MP.answersUnsub) MP.answersUnsub();
+        MP.answersKey = key;
+        MP.lastAnswerDocs = [];
+        var prefix = key + "_";
+        MP.answersUnsub = MP.roomRef.collection("answers")
+          .where(firebase.firestore.FieldPath.documentId(), ">=", prefix)
+          .where(firebase.firestore.FieldPath.documentId(), "<", prefix + "\uf8ff")
+          .onSnapshot(function (snap) {
+            var docs = [];
+            snap.forEach(function (d) {
+              if (!MP.answerReceipt[d.id]) MP.answerReceipt[d.id] = Date.now();
+              docs.push({ id: d.id, data: d.data() || {} });
+            });
+            MP.lastAnswerDocs = docs;
+            if (MP.isHost) mpProcessAnswers(docs);
+          }, function (e) { console.warn("[mp] answers sub", e); });
+      }
+      function mpProcessAnswers(docs) {
+        if (!MP.isHost) return;
+        var sorted = docs.slice().sort(function (a, b) {
+          var ta = mpTsMs(a.data.ts) || (MP.answerReceipt[a.id] + MP.offset);
+          var tb = mpTsMs(b.data.ts) || (MP.answerReceipt[b.id] + MP.offset);
+          return ta - tb;
+        });
+        sorted.forEach(function (entry) {
+          var d = entry.data;
+          if (d.scored) return;
+          if (d.lessonId !== MP.lessonId || d.qIndex !== state.qIndex) return;
+          var tsMs = mpTsMs(d.ts);
+          /* Đáp án ghi sau hạn (kể cả tràn sang lúc công bố) không tính. */
+          var late = tsMs && MP.phaseEndsAtMs && tsMs > MP.phaseEndsAtMs + MP.offset + 1500;
+          var player = mpPlayerByPid(d.pid);
+          /* Host tự trả lời: picked đã set lạc quan lúc bấm, chưa chấm —
+             mở lại để applyAnswer chấm như mọi đáp án khác. */
+          if (player && player.isMe && player.picked === d.choice && !player.answeredState) player.picked = -1;
+          var pts = 0;
+          if (!late && player && player.picked < 0 && typeof d.choice === "number" && d.choice >= 0 && d.choice <= 3 &&
+              (state.phase === "live" || state.phase === "reveal")) {
+            applyAnswer(player, d.choice);
+            pts = player.lastPts || 0;
+          }
+          MP.roomRef.collection("answers").doc(entry.id)
+            .set({ scored: true, pts: pts }, { merge: true })
+            .catch(function (e) { console.warn("[mp] mark scored", e); });
+        });
+      }
+
+      /* ---------- Bầu chọn ---------- */
+      function mpCastVote(i) {
+        if (!state.vote || state.vote.done || state.vote.mine >= 0 || !state.vote.voteId) return;
+        state.vote.mine = i;
+        sfx("click");
+        renderVote();
+        $("vote-foot").innerHTML = 'Bạn đã chọn <b>' + esc(TOPICS[i].name) + '</b> — chờ cả lớp bầu xong · còn <b id="vote-time">' +
+          Math.max(0, Math.ceil((state.vote.endsAtMs - Date.now()) / 1000)) + "</b>s";
+        MP.roomRef.collection("votes").doc(state.vote.voteId + "_" + MP.uid).set({
+          pid: MP.uid, choice: TOPICS[i].key, ts: mpServerTs()
+        }).catch(function (e) { console.warn("[mp] vote", e); });
+      }
+      function mpSubscribeVotes(voteId) {
+        if (!voteId || MP.votesKey === voteId) return;
+        if (MP.votesUnsub) MP.votesUnsub();
+        MP.votesKey = voteId;
+        var prefix = voteId + "_";
+        MP.votesUnsub = MP.roomRef.collection("votes")
+          .where(firebase.firestore.FieldPath.documentId(), ">=", prefix)
+          .where(firebase.firestore.FieldPath.documentId(), "<", prefix + "\uf8ff")
+          .onSnapshot(function (snap) {
+            var counts = TOPICS.map(function () { return 0; });
+            var realVotes = [], botCast = 0;
+            snap.forEach(function (d) {
+              var data = d.data() || {};
+              var idx = -1;
+              for (var i = 0; i < TOPICS.length; i++) if (TOPICS[i].key === data.choice) idx = i;
+              if (idx < 0) return;
+              counts[idx]++;
+              if (mpIsBotPid(data.pid)) botCast++;
+              else realVotes.push({ pid: data.pid, idx: idx, ts: mpTsMs(data.ts) || Date.now() + MP.offset });
+              if (data.pid === MP.uid && state.vote && state.vote.voteId === voteId) state.vote.mine = idx;
+            });
+            if (state.vote && state.vote.voteId === voteId && !state.vote.done) {
+              state.vote.counts = counts;
+              state.vote.realVotes = realVotes;
+              state.vote.botCast = botCast;
+              renderVote();
+              if (MP.isHost && realVotes.length && !state.vote.botsScheduled) mpScheduleBotVotes();
+              if (MP.isHost) mpCheckVoteComplete();
+            }
+          }, function (e) { console.warn("[mp] votes sub", e); });
+      }
+      function mpVoteLeaderIdx() {
+        /* Dẫn đầu trong phiếu người thật; hoà thì phiếu thật sớm nhất thắng. */
+        var real = (state.vote && state.vote.realVotes) || [];
+        if (!real.length) return state.vote ? state.vote.mine : -1;
+        var counts = TOPICS.map(function () { return 0; });
+        real.forEach(function (v) { counts[v.idx]++; });
+        var max = Math.max.apply(null, counts);
+        var earliest = real.slice().sort(function (a, b) { return a.ts - b.ts; })[0];
+        if (counts[earliest.idx] === max) return earliest.idx;
+        for (var i = 0; i < counts.length; i++) if (counts[i] === max) return i;
+        return earliest.idx;
+      }
+      function mpScheduleBotVotes() {
+        if (!MP.isHost || !state.vote || state.vote.done || state.vote.botsScheduled) return;
+        if (!state.vote.realVotes || !state.vote.realVotes.length) return;
+        state.vote.botsScheduled = true;
+        var leader = mpVoteLeaderIdx();
+        var bots = mpBots().slice().sort(function () { return Math.random() - 0.5; });
+        state.vote.botExpected = bots.length;
+        /* Đa số bot theo lựa chọn đang dẫn đầu của người thật, số còn lại
+           rải ra nhưng không đủ lật kết quả. */
+        var followCount = Math.min(bots.length, 7 + Math.floor(Math.random() * 3));
+        var voteId = state.vote.voteId;
+        bots.forEach(function (bot, i) {
+          later(function () {
+            if (!MP.isHost || !state.vote || state.vote.voteId !== voteId || state.vote.done) return;
+            var idx;
+            if (i < followCount) idx = mpVoteLeaderIdx();
+            else {
+              do { idx = Math.floor(Math.random() * TOPICS.length); } while (idx === leader);
+            }
+            MP.roomRef.collection("votes").doc(voteId + "_" + bot.pid).set({
+              pid: bot.pid, choice: TOPICS[idx].key, ts: mpServerTs()
+            }).catch(function (e) { console.warn("[mp] bot vote", e); });
+          }, 600 + i * 550 + Math.random() * 400);
+        });
+      }
+      function mpCheckVoteComplete() {
+        if (!MP.isHost || !state.vote || state.vote.done || !state.vote.voteId) return;
+        var real = state.vote.realVotes || [];
+        if (!real.length) return;
+        var humans = mpHumans();
+        var votedPids = {};
+        real.forEach(function (v) { votedPids[v.pid] = true; });
+        var allHumansVoted = humans.every(function (p) { return votedPids[p.pid]; });
+        var botsDone = !state.vote.botsScheduled || (state.vote.botCast || 0) >= (state.vote.botExpected || 0);
+        if (allHumansVoted && botsDone) mpFinishVote();
+      }
+      function mpFinishVote() {
+        if (!MP.isHost || !state.vote || state.vote.done) return;
+        var counts = state.vote.counts;
+        var max = Math.max.apply(null, counts);
+        var real = (state.vote.realVotes || []).slice().sort(function (a, b) { return a.ts - b.ts; });
+        var winIdx = -1;
+        /* Hoà phiếu: lựa chọn của phiếu người thật sớm nhất trong nhóm hoà thắng. */
+        for (var i = 0; i < real.length; i++) {
+          if (counts[real[i].idx] === max) { winIdx = real[i].idx; break; }
+        }
+        if (winIdx < 0) { for (var j = 0; j < counts.length; j++) if (counts[j] === max) { winIdx = j; break; } }
+        finishVote(winIdx, false);
+      }
+      function mpVoteTick() {
+        if (!MP.isHost || !state.vote || state.vote.done || !state.vote.voteId) return;
+        if (Date.now() < state.vote.endsAtMs) return;
+        if (state.vote.realVotes && state.vote.realVotes.length) {
+          mpFinishVote();
+        } else {
+          /* Chưa ai thật bầu: gia hạn 30s, không tự chốt thay cả lớp. */
+          state.vote.endsAtMs = Date.now() + 30000;
+          MP.phaseEndsAtMs = state.vote.endsAtMs;
+          if (MP.voteState) MP.voteState.endsAt = firebase.firestore.Timestamp.fromMillis(state.vote.endsAtMs + MP.offset);
+          mpPublishRoom();
+        }
+      }
+
+      /* ---------- Roster / ghế / bot bù ---------- */
+      function mpMakeBot(botIdx, slot) {
+        var b = BOTS[botIdx];
+        return {
+          pid: "bot" + botIdx, kind: "bot", name: b.name, color: b.color, skill: b.skill,
+          girl: b.girl, isMe: false, points: 0, right: 0, wrong: 0, picked: -1,
+          joinOrder: slot, lastPts: 0, lastPunishWrong: 0, seatEl: null, seated: true,
+          seatedAt: Date.now() - 60000, answeredState: "", lastActive: 0, poseShown: "", scoredQ: -1
+        };
+      }
+      function mpSortRoster() {
+        state.players.sort(function (a, b) { return a.joinOrder - b.joinOrder; });
+      }
+      function mpRosterChanged() {
+        mpSortRoster();
+        state.me = mpPlayerByPid(MP.uid) || state.me;
+        var humans = mpHumans().length;
+        if (humans !== state.realHumans) {
+          state.realHumans = humans;
+          if (MP.isHost) scheduleChatter();
+        }
+        state.realHumans = humans || 1;
+        if (state.punished && !mpPlayerByPid(state.punished.player.pid)) state.punished = null;
+        var sig = state.players.map(function (p) {
+          return p.pid + ":" + p.joinOrder + ":" + p.name + ":" + (p.girl ? 1 : 0) + ":" + p.color;
+        }).join("|");
+        if (sig !== MP.rosterSig) {
+          MP.rosterSig = sig;
+          buildScene();
+        }
+        renderBoard();
+        renderPodium();
+      }
+      function mpBalanceRoster(atBoundary) {
+        if (!MP.isHost) return;
+        var changed = false;
+        /* Trùng ghế: người thật giữ ghế, bot nhường; hai người thật trùng
+           ghế (vào cùng lúc) thì người vào sau được host xếp ghế khác. */
+        var bySlot = {};
+        state.players.forEach(function (p) {
+          if (!bySlot[p.joinOrder]) bySlot[p.joinOrder] = [];
+          bySlot[p.joinOrder].push(p);
+        });
+        Object.keys(bySlot).forEach(function (slot) {
+          var group = bySlot[slot];
+          if (group.length < 2) return;
+          group.sort(function (a, b) {
+            if (a.kind !== b.kind) return a.kind === "human" ? -1 : 1;
+            return (MP.knownSince[a.pid] || 0) - (MP.knownSince[b.pid] || 0);
+          });
+          for (var i = 1; i < group.length; i++) {
+            var p = group[i];
+            if (p.kind === "bot") {
+              state.players.splice(state.players.indexOf(p), 1);
+              MP.playersRef.doc(p.pid).set({ present: false }, { merge: true }).catch(function () {});
+              changed = true;
+            } else {
+              var free = mpFreeSlot();
+              if (free >= 0) {
+                p.joinOrder = free;
+                mpPublishPlayer(p, false);
+                changed = true;
+              } else {
+                var bot = mpBots()[0];
+                if (bot) {
+                  p.joinOrder = bot.joinOrder;
+                  state.players.splice(state.players.indexOf(bot), 1);
+                  MP.playersRef.doc(bot.pid).set({ present: false }, { merge: true }).catch(function () {});
+                  mpPublishPlayer(p, false);
+                  changed = true;
+                }
+              }
+            }
+          }
+        });
+        /* Thừa người: bot rút dần cho đủ tổng 11. */
+        while (state.players.length > 11 && mpBots().length) {
+          var bots = mpBots().sort(function (a, b) { return b.joinOrder - a.joinOrder; });
+          var evict = bots[0];
+          state.players.splice(state.players.indexOf(evict), 1);
+          MP.playersRef.doc(evict.pid).set({ present: false }, { merge: true }).catch(function () {});
+          changed = true;
+        }
+        /* Thiếu người: bot bù vào. Đang giữa câu hỏi thì chờ tới ranh giới
+           câu/tiết cho khỏi nhảy ghế giữa chừng. */
+        if (state.players.length < 11) {
+          if (!atBoundary && (state.phase === "live" || state.phase === "reveal")) {
+            MP.pendingBackfill = true;
+          } else {
+            while (state.players.length < 11) {
+              var usedIdx = {};
+              mpBots().forEach(function (b) { usedIdx[b.pid] = true; });
+              var botIdx = -1;
+              for (var bi = 0; bi < BOTS.length; bi++) if (!usedIdx["bot" + bi]) { botIdx = bi; break; }
+              if (botIdx < 0) break;
+              var slot2 = mpFreeSlot();
+              if (slot2 < 0) break;
+              var nb = mpMakeBot(botIdx, slot2);
+              state.players.push(nb);
+              mpPublishPlayer(nb, true);
+              changed = true;
+              if (state.vote && !state.vote.done && state.vote.botsScheduled) {
+                (function (bot) {
+                  later(function () {
+                    if (!MP.isHost || !state.vote || state.vote.done) return;
+                    state.vote.botExpected = (state.vote.botExpected || 0) + 1;
+                    MP.roomRef.collection("votes").doc(state.vote.voteId + "_" + bot.pid).set({
+                      pid: bot.pid, choice: TOPICS[mpVoteLeaderIdx()].key, ts: mpServerTs()
+                    }).catch(function () {});
+                  }, 900);
+                })(nb);
+              }
+            }
+            MP.pendingBackfill = false;
+          }
+        }
+        if (changed) mpRosterChanged();
+      }
+      function mpFreeSlot() {
+        var used = {};
+        state.players.forEach(function (p) { used[p.joinOrder] = true; });
+        for (var i = 0; i <= 10; i++) if (!used[i]) return i;
+        return -1;
+      }
+      function mpMergePlayers(docs) {
+        MP.playerDocs = {};
+        docs.forEach(function (d) { MP.playerDocs[d.id] = d.data; });
+        var present = docs.filter(function (d) {
+          if (!d.data || !d.data.present) return false;
+          /* Người thật mất heartbeat quá 75s coi như đã rời (host sẽ prune
+             doc), tránh ghế ma khi host cũ chết trước lúc dọn. */
+          if (d.data.kind === "human" && d.id !== MP.uid) {
+            var seen = mpTsMs(d.data.lastSeen);
+            if (seen && mpNow() - seen > 75000) return false;
+          }
+          return true;
+        });
+        if (MP.isHost) {
+          var seen = {};
+          present.forEach(function (d) {
+            seen[d.id] = true;
+            if (d.id === MP.uid) return;
+            var local = mpPlayerByPid(d.id);
+            if (!local) {
+              if (d.data.kind === "bot") return; // bot do host quản, doc lạ bỏ qua
+              var np = {
+                pid: d.id, kind: "human", name: d.data.name || "Học viên mới",
+                color: d.data.color || "#0E7C86", girl: !!d.data.girl, skill: 0,
+                isMe: false, points: d.data.points || 0, right: d.data.right || 0,
+                wrong: d.data.wrong || 0, picked: (typeof d.data.picked === "number" ? d.data.picked : -1),
+                joinOrder: (typeof d.data.joinOrder === "number" ? d.data.joinOrder : 10),
+                lastPts: d.data.lastPts || 0, lastPunishWrong: 0, seatEl: null,
+                seated: true, seatedAt: Date.now(), answeredState: d.data.answeredState || "",
+                lastActive: Date.now(), poseShown: "", scoredQ: -1
+              };
+              /* Người vào giữa câu: nếu đã trả lời câu này ở phiên trước
+                 (doc còn picked) thì giữ, chưa thì được trả lời luôn. */
+              if (state.phase !== "live" && state.phase !== "reveal") { np.picked = -1; np.answeredState = ""; }
+              state.players.push(np);
+              MP.knownSince[d.id] = Date.now();
+              mpGreetHuman(np);
+            } else if (local.kind === "human") {
+              local.name = d.data.name || local.name;
+              local.color = d.data.color || local.color;
+              local.girl = !!d.data.girl;
+              if (typeof d.data.joinOrder === "number" && d.data.joinOrder !== local.joinOrder &&
+                  !mpPlayerByPid(d.id).seatLocked) {
+                /* Chỉ nhận đổi ghế từ doc khi host chưa xếp lại tại chỗ;
+                   host là nguồn sự thật cho ghế sau khi đã cân bằng. */
+              }
+            }
+          });
+          /* Người thật đã rời/hết hạn: gỡ khỏi lớp. */
+          state.players = state.players.filter(function (p) {
+            if (p.kind === "human" && p.pid !== MP.uid && !seen[p.pid]) return false;
+            return true;
+          });
+          mpBalanceRoster(state.phase === "vote" || state.phase === "end" || state.phase === "idle");
+          mpRosterChanged();
+          return;
+        }
+        /* Không phải host: roster lấy nguyên từ doc người chơi. */
+        var next = [];
+        present.forEach(function (d) {
+          var data = d.data;
+          var local = mpPlayerByPid(d.id);
+          var p = local || {
+            pid: d.id, seatEl: null, seated: true, seatedAt: Date.now(),
+            poseShown: "", lastPunishWrong: 0, scoredQ: -1, lastActive: 0
+          };
+          var prevState = p.answeredState || "";
+          var prevQ = MP.questionKey;
+          p.kind = data.kind === "bot" ? "bot" : "human";
+          p.name = data.name || "Học viên mới";
+          p.color = data.color || "#0E7C86";
+          p.girl = !!data.girl;
+          p.skill = data.skill || 0;
+          p.isMe = d.id === MP.uid;
+          p.points = data.points || 0;
+          p.right = data.right || 0;
+          p.wrong = data.wrong || 0;
+          p.picked = (typeof data.picked === "number" ? data.picked : -1);
+          p.joinOrder = (typeof data.joinOrder === "number" ? data.joinOrder : 10);
+          p.lastPts = data.lastPts || 0;
+          p.answeredState = data.answeredState || "";
+          p.seated = true;
+          if (!MP.knownSince[d.id]) MP.knownSince[d.id] = Date.now();
+          if (local && prevState !== p.answeredState && p.answeredState &&
+              (state.phase === "live" || state.phase === "reveal")) {
+            seatPop(p, p.answeredState === "right" ? "+" + p.lastPts : "Sai rồi", p.answeredState !== "right");
+            if (p.isMe) mpMyScoredFeedback(p);
+          }
+          next.push(p);
+        });
+        state.players = next;
+        if (MP.room) {
+          state.fastest = (MP.room.fastest || []).map(function (f) {
+            var fp = mpPlayerByPid(f.pid);
+            return fp ? { player: fp, pts: f.pts } : null;
+          }).filter(Boolean);
+          if (MP.room.punished) {
+            var pp2 = mpPlayerByPid(MP.room.punished.pid);
+            if (pp2) state.punished = { player: pp2, left: MP.room.punished.left };
+          }
+        }
+        mpRosterChanged();
+        if (state.phase === "live") mpSyncOptionButtons();
+      }
+      function mpMyScoredFeedback(p) {
+        if (MP.myScoredQ === state.qIndex && MP.myScoredLesson === MP.lessonId) return;
+        MP.myScoredQ = state.qIndex;
+        MP.myScoredLesson = MP.lessonId;
+        var right = p.answeredState === "right";
+        sfx(right ? "correct" : "wrong");
+        playVoice(right ? "cheer" : "encourage");
+        setFeedback(right
+          ? 'Đúng rồi! <span class="pts">+' + p.lastPts + ' điểm</span>. Chờ hết giờ để xem giải thích nhé.'
+          : 'Chưa đúng. Đáp án đúng sẽ được công bố khi hết giờ, xem giải thích để nhớ nhé.');
+      }
+      function mpGreetHuman(p) {
+        if (!MP.isHost || MP.greeted[p.pid]) return;
+        MP.greeted[p.pid] = true;
+        var bots = mpBots().slice(0, state.realHumans >= 2 ? 2 : 4);
+        bots.forEach(function (bot, i) {
+          later(function () { if (MP.isHost) addMessage(bot, pick(CHAT_LINES.greet)); }, 600 + i * 700);
+        });
+      }
+
+      /* ---------- Render từ snapshot phòng (không phải host) ---------- */
+      function mpApplyRoom(room) {
+        if (!room) return;
+        MP.room = room;
+        var hostSeenMs = mpTsMs(room.hostSeen);
+        if (MP.isHost) {
+          if (room.hostUid !== MP.uid && (room.hostEpoch || 0) > MP.epoch) {
+            /* Host khác đã nhận quyền với epoch cao hơn: tự hạ xuống. */
+            MP.isHost = false;
+            clearBotTimers();
+            stopChatter();
+            if (state.vote) clearInterval(state.vote.timerId);
+            clearRevealAdvance();
+            console.warn("[mp] demoted, new host epoch", room.hostEpoch);
+          } else {
+            return; // host tự render local, không áp snapshot của chính mình
+          }
+        }
+        MP.epoch = room.hostEpoch || MP.epoch;
+        MP.phaseSeq = room.phaseSeq || 0;
+        MP.lessonId = room.lessonId || MP.lessonId;
+        MP.bankIds = room.bankIds || [];
+        if (MP.bankIds.length) {
+          state.bank = MP.bankIds.map(function (id) { return QUESTIONS[id]; }).filter(Boolean);
+        }
+        state.topicKey = room.topicKey || state.topicKey;
+        state.currentTopicKey = state.topicKey;
+        state.qIndex = (typeof room.qIndex === "number" ? room.qIndex : -1);
+        state.correctCount = room.correctCount || 0;
+        MP.phaseEndsAtMs = mpTsMs(room.phaseEndsAt) - MP.offset;
+        state.fastest = (room.fastest || []).map(function (f) {
+          var p = mpPlayerByPid(f.pid);
+          return p ? { player: p, pts: f.pts } : null;
+        }).filter(Boolean);
+        var punishedPid = room.punished ? room.punished.pid : null;
+        if (punishedPid) {
+          var pp = mpPlayerByPid(punishedPid);
+          if (pp) state.punished = { player: pp, left: room.punished.left };
+          if (MP.lastPunishedPid !== undefined && MP.lastPunishedPid !== punishedPid) playVoice("punish");
+        } else {
+          if (MP.lastPunishedPid) playVoice("punish-done");
+          state.punished = null;
+        }
+        MP.lastPunishedPid = punishedPid;
+
+        var phase = room.phase || "idle";
+        var vote = room.vote || null;
+        var phaseKey = MP.phaseSeq + "|" + phase + "|" + MP.lessonId + "|" + state.qIndex + "|" +
+          (vote ? vote.voteId + "|" + (vote.winner || "") : "");
+        var isTransition = phaseKey !== MP.lastPhaseKey;
+        var remainingMs = MP.phaseEndsAtMs - Date.now();
+        state.phase = phase;
+
+        if (phase === "vote" || (phase === "end" && vote)) {
+          if (phase === "end") {
+            var endKey = MP.lessonId + "|" + state.qIndex;
+            if (MP.endKey !== endKey) {
+              MP.endKey = endKey;
+              renderEndUI();
+              if (isTransition && MP.lastPhaseKey) { sfx("fanfare"); setTimeout(sfxClap, 350); playVoice("end"); }
+            }
+          } else {
+            showBoard("idle");
+            setTeacher("08-vay-chao");
+            $("stage-idle").style.display = "none";
+            $("stage-end").style.display = "none";
+            $("stage-live").style.display = "block";
+            setFeedback('<span class="explain">Đã vào lớp ' + levelPhrase() + '! Cả lớp cùng bầu chọn tiết học ở lưới thẻ 2 cột — bầu xong là vào tiết ngay.</span>');
+            $("topbar-progress").textContent = "Đang chọn bài";
+          }
+          if (vote && MP.voteUiKey !== vote.voteId) {
+            MP.voteUiKey = vote.voteId;
+            MP.winnerShownFor = null;
+            state.vote = {
+              counts: TOPICS.map(function () { return 0; }), mine: -1,
+              left: Math.max(0, Math.ceil((mpTsMs(vote.endsAt) - MP.offset - Date.now()) / 1000)),
+              done: false, timerId: null, botsScheduled: false,
+              context: vote.context || (phase === "vote" ? "entry" : "next"),
+              voteId: vote.voteId, endsAtMs: mpTsMs(vote.endsAt) - MP.offset,
+              realVotes: [], botExpected: 0, botCast: 0
+            };
+            buildVoteUI(state.vote.context);
+            mpSubscribeVotes(vote.voteId);
+          } else if (vote && state.vote) {
+            state.vote.endsAtMs = mpTsMs(vote.endsAt) - MP.offset;
+          }
+          if (vote && vote.winner && MP.winnerShownFor !== vote.voteId) {
+            MP.winnerShownFor = vote.voteId;
+            var winIdx = 0;
+            TOPICS.forEach(function (t, i) { if (t.key === vote.winner) winIdx = i; });
+            finishVote(winIdx, true);
+          }
+        } else if (phase === "live") {
+          hideVotePanel();
+          roomScreen.classList.remove("ended");
+          var qKey = MP.lessonId + "|" + state.qIndex;
+          if (MP.questionKey !== qKey) {
+            MP.questionKey = qKey;
+            MP.revealKey = "";
+            if (!(MP.myPickedQ === state.qIndex && MP.myPickedLesson === MP.lessonId)) { MP.myPickedIdx = -1; }
+            /* Vào muộn: còn hơn nửa giờ mới đọc đề, không thì lặng lẽ vào. */
+            renderQuestionUI(remainingMs > QUESTION_SECONDS * 500);
+            if (state.me && state.me.picked >= 0 && state.me.answeredState) {
+              MP.myScoredQ = state.qIndex;
+              MP.myScoredLesson = MP.lessonId;
+              setFeedback(state.me.answeredState === "right"
+                ? 'Đúng rồi! <span class="pts">+' + state.me.lastPts + ' điểm</span>. Chờ hết giờ để xem giải thích nhé.'
+                : 'Chưa đúng. Đáp án đúng sẽ được công bố khi hết giờ, xem giải thích để nhớ nhé.');
+            }
+          }
+          mpSubscribeAnswers();
+        } else if (phase === "reveal") {
+          var rKey = MP.lessonId + "|" + state.qIndex;
+          if (MP.revealKey !== rKey) {
+            MP.revealKey = rKey;
+            if (MP.questionKey !== rKey) { MP.questionKey = rKey; renderQuestionUI(false); }
+            renderRevealUI();
+            var q = state.bank[state.qIndex];
+            if (remainingMs > 3500) {
+              sfx("bell");
+              if (state.me && q && state.me.picked === q.answer) sfxClap();
+              if (q && q.voice) playVoice(clipName("a", q.voice));
+            }
+          }
+          mpSubscribeAnswers();
+        } else if (phase === "end") {
+          var eKey = MP.lessonId + "|" + state.qIndex;
+          if (MP.endKey !== eKey) {
+            MP.endKey = eKey;
+            renderEndUI();
+            if (isTransition && MP.lastPhaseKey) { sfx("fanfare"); setTimeout(sfxClap, 350); playVoice("end"); }
+          }
+        } else { /* idle: host đang dựng phòng */
+          showBoard("idle");
+          setFeedback('<span class="explain">Đang vào lớp ' + levelPhrase() + '…</span>');
+        }
+        MP.lastPhaseKey = phaseKey;
+        renderBoard();
+        renderPodium();
+        renderNextLessonTabs();
+        updateSignSub();
+      }
+
+      /* ---------- Nhận host / đổi host ---------- */
+      function mpBecomeHost(migrated) {
+        MP.isHost = true;
+        MP.claimAt = mpNow();
+        if (MP.hostTimer) clearInterval(MP.hostTimer);
+        MP.hostTimer = setInterval(function () {
+          if (MP.active && MP.isHost) {
+            MP.roomRef.set({ hostSeen: mpServerTs(), updatedAt: mpServerTs() }, { merge: true }).catch(function () {});
+          }
+        }, 5000);
+        if (MP.pruneTimer) clearInterval(MP.pruneTimer);
+        MP.pruneTimer = setInterval(mpPruneStaleHumans, 10000);
+        scheduleChatter();
+        if (!migrated) return;
+        /* Nhận host giữa chừng: dựng lại hẹn giờ từ deadline đã publish,
+           bot chưa trả lời/chưa bầu thì hẹn tiếp, đáp án chưa chấm thì chấm. */
+        var room = MP.room || {};
+        MP.phaseEndsAtMs = mpTsMs(room.phaseEndsAt) - MP.offset;
+        if (state.phase === "live") {
+          mpSubscribeAnswers();
+          mpProcessAnswers(MP.lastAnswerDocs);
+          var remain = Math.max(1000, MP.phaseEndsAtMs - Date.now());
+          mpBots().forEach(function (bot) {
+            if (bot.picked < 0) {
+              later(function () { botAnswer(bot); }, 600 + Math.random() * Math.min(6000, remain * 0.6));
+            }
+          });
+          if (MP.phaseEndsAtMs && Date.now() >= MP.phaseEndsAtMs) revealAnswer();
+        } else if (state.phase === "reveal") {
+          if (MP.phaseEndsAtMs && Date.now() >= MP.phaseEndsAtMs) advanceNow();
+        } else if (state.vote && room.vote) {
+          state.vote.endsAtMs = mpTsMs(room.vote.endsAt) - MP.offset;
+          MP.voteState = room.vote;
+          mpSubscribeVotes(room.vote.voteId);
+          if (room.vote.winner) {
+            var winKey = room.vote.winner;
+            setTimeout(function () { if (MP.isHost) startSession(winKey); }, 1200);
+          } else if (state.vote.realVotes && state.vote.realVotes.length && !state.vote.botsScheduled) {
+            mpScheduleBotVotes();
+          }
+        } else if (state.phase === "end") {
+          startVote("next");
+        } else if (state.phase === "idle" || state.phase === "vote") {
+          if (!room.vote) startVote("entry");
+        }
+        mpBalanceRoster(state.phase === "vote" || state.phase === "end");
+      }
+      function mpPruneStaleHumans() {
+        if (!MP.isHost) return;
+        var now = mpNow();
+        Object.keys(MP.playerDocs).forEach(function (pid) {
+          var d = MP.playerDocs[pid];
+          if (!d || d.kind !== "human" || !d.present || pid === MP.uid) return;
+          var seen = mpTsMs(d.lastSeen);
+          if (seen && now - seen > 60000) {
+            MP.playersRef.doc(pid).set({ present: false }, { merge: true }).catch(function () {});
+            delete MP.greeted[pid];
+          }
+        });
+      }
+      function mpPresentOtherHumans() {
+        var now = mpNow();
+        return Object.keys(MP.playerDocs).filter(function (pid) {
+          var d = MP.playerDocs[pid];
+          return d && d.kind === "human" && d.present && pid !== MP.uid &&
+            (!mpTsMs(d.lastSeen) || now - mpTsMs(d.lastSeen) < 60000);
+        });
+      }
+      /* Thử nhận host bằng transaction. Trả về "reset" (phòng trống, dựng
+         lại từ đầu), "migrated" (tiếp quản tiết đang chạy), "host" (đã là
+         host) hoặc null (host khác đang sống). */
+      function mpTryClaim() {
+        return MP.db.runTransaction(function (tx) {
+          return tx.get(MP.roomRef).then(function (snap) {
+            var room = snap.exists ? snap.data() : null;
+            var now = mpNow();
+            if (room && room.hostUid === MP.uid) {
+              tx.set(MP.roomRef, { hostSeen: mpServerTs(), updatedAt: mpServerTs() }, { merge: true });
+              return { mode: "host", room: room };
+            }
+            var hostSeenMs = room ? mpTsMs(room.hostSeen) : 0;
+            var stale = !room || (hostSeenMs && now - hostSeenMs > 21000) || !hostSeenMs;
+            if (room && !stale) return { mode: null, room: room };
+            var others = mpPresentOtherHumans();
+            var epoch = (room && room.hostEpoch ? room.hostEpoch : 0) + 1;
+            if (!others.length) {
+              tx.set(MP.roomRef, {
+                hostUid: MP.uid, hostEpoch: epoch, hostSeen: mpServerTs(),
+                phase: "idle", phaseSeq: 0, phaseEndsAt: null, topicKey: "",
+                lessonId: "", qIndex: -1, bankIds: [], correctCount: 0,
+                fastest: [], punished: null, vote: null, updatedAt: mpServerTs()
+              });
+              return { mode: "reset", room: room, epoch: epoch };
+            }
+            /* Còn người thật khác: chỉ người có ghế thấp nhất nhận host,
+               trừ khi host đã mất quá lâu (45s) thì ai cũng nhận được. */
+            var mySlot = state.me ? state.me.joinOrder : 99;
+            var lowerExists = others.some(function (pid) {
+              var d = MP.playerDocs[pid];
+              return d && typeof d.joinOrder === "number" && d.joinOrder < mySlot;
+            });
+            if (lowerExists && now - hostSeenMs < 45000) return { mode: null, room: room };
+            tx.set(MP.roomRef, {
+              hostUid: MP.uid, hostEpoch: epoch, hostSeen: mpServerTs(), updatedAt: mpServerTs()
+            }, { merge: true });
+            return { mode: "migrated", room: room, epoch: epoch };
+          });
+        });
+      }
+
+      /* ---------- Vào / rời phòng ---------- */
+      function mpEnterRoomUI(name) {
+        joinScreen.style.display = "none";
+        roomScreen.classList.remove("ended");
+        roomScreen.style.display = "flex";
+        enterGameMode();
+        chatLog.innerHTML = "";
+        MP.chatSeen = {};
+        MP.processedChat = {};
+        $("topbar-me").textContent = "Bạn: " + name;
+        $("topbar-code").textContent = "SORA-" + state.level;
+        $("stage-idle").style.display = "none";
+        $("stage-end").style.display = "none";
+        $("stage-live").style.display = "block";
+        showBoard("idle");
+        setTeacher("08-vay-chao");
+        setFeedback('<span class="explain">Đang vào lớp ' + levelPhrase() + '…</span>');
+        ["01-dung", "02-giang-bai", "03-chi-trai", "04-chi-phai", "05-vui", "06-buon", "07-suy-nghi", "08-vay-chao"].forEach(function (f) { new Image().src = "assets/co-giao/" + f + ".webp"; });
+        ["sau-01-dung", "sau-02-giong-tay", "sau-03-suy-nghi", "sau-05-vui-mung", "sau-06-buon", "sau-07-ngac-nhien", "sau-08-vay-chao"].forEach(function (f) {
+          new Image().src = "assets/nam/" + f + ".webp";
+          new Image().src = "assets/nu/" + f + ".webp";
+        });
+      }
+      function mpStartLoops() {
+        if (MP.heartbeatTimer) clearInterval(MP.heartbeatTimer);
+        MP.heartbeatTimer = setInterval(function () {
+          if (!MP.active || !MP.uid) return;
+          MP.playersRef.doc(MP.uid).set({
+            kind: "human", name: MP.myName, color: MP.myColor, girl: false,
+            present: true, lastSeen: mpServerTs()
+          }, { merge: true }).catch(function () {});
+        }, 10000);
+        if (MP.watchTimer) clearInterval(MP.watchTimer);
+        MP.watchTimer = setInterval(function () {
+          if (!MP.active || MP.isHost || !MP.room) return;
+          var hostSeenMs = mpTsMs(MP.room.hostSeen);
+          if (hostSeenMs && mpNow() - hostSeenMs > 21000) {
+            mpTryClaim().then(function (res) {
+              if (res && (res.mode === "migrated" || res.mode === "reset")) {
+                MP.epoch = res.epoch || MP.epoch + 1;
+                if (res.mode === "reset") mpSetupFreshRoom();
+                else mpBecomeHost(true);
+              }
+            }).catch(function (e) { console.warn("[mp] claim", e); });
+          }
+        }, 3000);
+        if (MP.uiTimer) clearInterval(MP.uiTimer);
+        MP.uiTimer = setInterval(function () {
+          if (!MP.active) return;
+          if (state.phase === "live" && MP.phaseEndsAtMs) {
+            state.timeLeft = Math.max(0, (MP.phaseEndsAtMs - Date.now()) / 1000);
+            updateTimer();
+            if (MP.isHost && Date.now() >= MP.phaseEndsAtMs) revealAnswer();
+          }
+          if (state.phase === "reveal" && MP.isHost && MP.phaseEndsAtMs && Date.now() >= MP.phaseEndsAtMs) {
+            advanceNow();
+          }
+          if (state.vote && !state.vote.done && state.vote.endsAtMs) {
+            var t = $("vote-time");
+            if (t) t.textContent = Math.max(0, Math.ceil((state.vote.endsAtMs - Date.now()) / 1000));
+            if (MP.isHost) mpVoteTick();
+          }
+        }, 250);
+      }
+      function mpSetupFreshRoom() {
+        /* Phòng trống: dọn doc cũ, mình là người đầu tiên, 10 bot bù đủ 11,
+           điểm về 0 và lưới chọn bài hiện ra. */
+        MP.phaseSeq = 0;
+        MP.lessonId = "";
+        MP.bankIds = [];
+        MP.voteState = null;
+        MP.questionKey = ""; MP.revealKey = ""; MP.endKey = ""; MP.voteUiKey = "";
+        MP.lastPhaseKey = ""; MP.winnerShownFor = null; MP.greeted = {};
+        state.qIndex = -1;
+        state.phase = "idle";
+        state.punished = null;
+        state.fastest = [];
+        state.correctCount = 0;
+        state.nextLessonKey = "";
+        var me = state.me;
+        me.points = 0; me.right = 0; me.wrong = 0; me.picked = -1; me.lastPts = 0;
+        me.answeredState = ""; me.joinOrder = 0; me.seated = true; me.seatedAt = Date.now();
+        Object.keys(MP.playerDocs).forEach(function (pid) {
+          if (pid !== MP.uid && MP.playerDocs[pid] && MP.playerDocs[pid].present) {
+            MP.playersRef.doc(pid).set({ present: false }, { merge: true }).catch(function () {});
+          }
+        });
+        state.players = [me];
+        for (var i = 0; i < 10; i++) state.players.push(mpMakeBot(i, i + 1));
+        mpRosterChanged();
+        mpBecomeHost(false);
+        state.players.forEach(function (p) { mpPublishPlayer(p, true); });
+        renderNextLessonTabs();
+        teacherSay("Chào " + me.name + "! Cả lớp chọn bài cho tiết này nhé.", "greet");
+        mpGreetHuman(me);
+        startVote("entry");
+      }
+      function mpJoin(name) {
+        if (MP.joining) return Promise.resolve(false);
+        MP.joining = true;
+        var gen = ++MP.joinGen;
+        MP.level = state.level;
+        MP.myName = name;
+        var cleanup = function () {
+          MP.joinGen++;
+          MP.joining = false;
+          MP.active = false;
+          try {
+            if (MP.playersRef && MP.uid) MP.playersRef.doc(MP.uid).set({ present: false }, { merge: true }).catch(function () {});
+          } catch (e) {}
+          MP.unsubs.forEach(function (u) { try { u(); } catch (e) {} });
+          MP.unsubs = [];
+          if (MP.answersUnsub) { MP.answersUnsub(); MP.answersUnsub = null; }
+          if (MP.votesUnsub) { MP.votesUnsub(); MP.votesUnsub = null; }
+        };
+        var work = Promise.resolve().then(function () {
+          if (!firebase.apps || !firebase.apps.length) firebase.initializeApp(MP_FB_CONFIG);
+          MP.auth = firebase.auth();
+          MP.db = firebase.firestore();
+          return new Promise(function (resolve) {
+            var unsub = MP.auth.onAuthStateChanged(function (user) {
+              unsub();
+              resolve(user);
+            });
+          });
+        }).then(function (user) {
+          if (user) return user;
+          /* Khách chưa đăng nhập Google: vào bằng tài khoản ẩn danh. */
+          return MP.auth.signInAnonymously().then(function (cred) { return cred.user; });
+        }).then(function (user) {
+          if (gen !== MP.joinGen) throw new Error("join superseded");
+          MP.uid = user.uid;
+          var googleName = cleanPlayerName(user.displayName);
+          if (googleName) { MP.myName = googleName; applyAutoPlayerName(googleName); }
+          MP.roomRef = MP.db.collection("classroom_rooms").doc(MP.level);
+          MP.playersRef = MP.roomRef.collection("players");
+          MP.chatRef = MP.roomRef.collection("chat");
+          return Promise.all([MP.roomRef.get(), MP.playersRef.get()]);
+        }).then(function (snaps) {
+          var roomSnap = snaps[0], playersSnap = snaps[1];
+          MP.room = roomSnap.exists ? roomSnap.data() : null;
+          MP.playerDocs = {};
+          playersSnap.forEach(function (d) { MP.playerDocs[d.id] = d.data(); });
+          var now = Date.now();
+          var present = Object.keys(MP.playerDocs).filter(function (pid) {
+            var d = MP.playerDocs[pid];
+            return d && d.present && (!mpTsMs(d.lastSeen) || now - mpTsMs(d.lastSeen) < 60000);
+          });
+          var myDoc = MP.playerDocs[MP.uid];
+          var reconnect = !!(myDoc && myDoc.present && mpTsMs(myDoc.lastSeen) && now - mpTsMs(myDoc.lastSeen) < 60000);
+          var usedSlots = {}, usedColors = {};
+          present.forEach(function (pid) {
+            var d = MP.playerDocs[pid];
+            if (typeof d.joinOrder === "number") usedSlots[d.joinOrder] = pid;
+            if (d.color) usedColors[d.color] = true;
+          });
+          var slot = -1;
+          if (reconnect && typeof myDoc.joinOrder === "number") slot = myDoc.joinOrder;
+          else {
+            for (var i = 0; i <= 10; i++) if (!usedSlots[i]) { slot = i; break; }
+            if (slot < 0) {
+              /* Lớp đầy 11: lấy ghế của một bot, host sẽ cho bot đó rút. */
+              var botSlots = present.filter(function (pid) { return MP.playerDocs[pid].kind === "bot"; })
+                .map(function (pid) { return MP.playerDocs[pid].joinOrder; })
+                .sort(function (a, b) { return b - a; });
+              slot = botSlots.length ? botSlots[0] : 10;
+            }
+          }
+          MP.myColor = (myDoc && myDoc.color) || MP_HUMAN_COLORS.filter(function (c) { return !usedColors[c]; })[0] || "#C8102E";
+          state.me = {
+            pid: MP.uid, kind: "human", name: MP.myName, color: MP.myColor, isMe: true,
+            girl: false, skill: 0,
+            points: reconnect ? (myDoc.points || 0) : 0,
+            right: reconnect ? (myDoc.right || 0) : 0,
+            wrong: reconnect ? (myDoc.wrong || 0) : 0,
+            picked: reconnect && typeof myDoc.picked === "number" ? myDoc.picked : -1,
+            joinOrder: slot, lastPts: reconnect ? (myDoc.lastPts || 0) : 0,
+            lastPunishWrong: 0, seatEl: null, seated: true, seatedAt: Date.now(),
+            answeredState: reconnect ? (myDoc.answeredState || "") : "",
+            lastActive: Date.now(), poseShown: "", scoredQ: -1
+          };
+          state.players = [state.me];
+          MP.knownSince[MP.uid] = Date.now();
+          return MP.playersRef.doc(MP.uid).set({
+            kind: "human", name: MP.myName, color: MP.myColor, girl: false, skill: 0,
+            joinOrder: slot, points: state.me.points, right: state.me.right, wrong: state.me.wrong,
+            picked: state.me.picked, lastPts: state.me.lastPts,
+            answeredState: state.me.answeredState, present: true, lastSeen: mpServerTs()
+          }, { merge: true });
+        }).then(function () {
+          /* Ước lượng lệch giờ máy so với server từ lastSeen vừa ghi. */
+          return MP.playersRef.doc(MP.uid).get().then(function (snap) {
+            var seen = snap.exists ? mpTsMs(snap.data().lastSeen) : 0;
+            if (seen) MP.offset = seen - Date.now();
+          }).catch(function () {});
+        }).then(function () {
+          if (gen !== MP.joinGen) throw new Error("join superseded");
+          MP.active = true;
+          mpEnterRoomUI(MP.myName);
+          mpStartLoops();
+          var firstPlayers = new Promise(function (resolve) {
+            var unsub = MP.playersRef.onSnapshot(function (snap) {
+              var docs = [];
+              snap.forEach(function (d) { docs.push({ id: d.id, data: d.data() }); });
+              mpMergePlayers(docs);
+              resolve();
+            }, function (e) { console.warn("[mp] players sub", e); resolve(); });
+            MP.unsubs.push(unsub);
+          });
+          var firstRoom = new Promise(function (resolve) {
+            var unsub = MP.roomRef.onSnapshot(function (snap) {
+              var room = snap.exists ? snap.data() : null;
+              if (room) mpApplyRoom(room);
+              else MP.room = null;
+              resolve();
+            }, function (e) { console.warn("[mp] room sub", e); resolve(); });
+            MP.unsubs.push(unsub);
+          });
+          mpSubscribeChat();
+          return Promise.all([firstPlayers, firstRoom]);
+        }).then(function () {
+          if (gen !== MP.joinGen) throw new Error("join superseded");
+          return mpTryClaim().catch(function () {
+            return new Promise(function (r) { setTimeout(r, 1200); }).then(mpTryClaim);
+          }).catch(function (e) {
+            /* Nhận host bị từ chối (race / host vừa sống lại): vào như
+               người chơi thường, watchdog sẽ thử lại khi host stale. */
+            console.warn("[mp] claim failed, joining as player:", e && e.message ? e.message : e);
+            return { mode: null };
+          });
+        }).then(function (res) {
+          if (gen !== MP.joinGen) throw new Error("join superseded");
+          MP.joining = false;
+          if (res && res.mode === "reset") {
+            MP.epoch = res.epoch || 1;
+            mpSetupFreshRoom();
+          } else if (res && res.mode === "migrated") {
+            MP.epoch = res.epoch || MP.epoch + 1;
+            if (res.room) mpApplyRoom(res.room);
+            mpBecomeHost(true);
+          } else if (res && res.mode === "host") {
+            MP.epoch = res.room && res.room.hostEpoch ? res.room.hostEpoch : MP.epoch;
+            if (res.room) {
+              /* Vào lại bằng đúng uid host cũ: tiếp quản tiết đang chạy,
+                 hoặc dựng lại nếu phòng đang trống/idle. */
+              var others = mpPresentOtherHumans();
+              if (!others.length && (res.room.phase === "idle" || !res.room.phase)) {
+                mpSetupFreshRoom();
+              } else {
+                mpApplyRoom(res.room);
+                mpBecomeHost(true);
+              }
+            } else {
+              mpSetupFreshRoom();
+            }
+          } else {
+            /* Host khác đang sống: ngồi vào ghế, đồng bộ theo snapshot.
+               Không chọn bài lại, điểm của mình bắt đầu từ 0 (trừ khi
+               vừa rớt mạng quay lại), điểm mọi người giữ nguyên. */
+            if (MP.room) mpApplyRoom(MP.room);
+            scheduleChatter(); // tự tắt vì không phải host
+          }
+          return true;
+        });
+        return mpTimeout(work, 18000, "mp join timeout").catch(function (e) {
+          console.warn("[mp] join failed, fallback single-player:", e && e.message ? e.message : e);
+          cleanup();
+          return false;
+        });
+      }
+      function mpLeave() {
+        if (!MP.active) return;
+        var wasHost = MP.isHost;
+        MP.active = false;
+        MP.isHost = false;
+        [MP.heartbeatTimer, MP.hostTimer, MP.watchTimer, MP.uiTimer, MP.pruneTimer].forEach(function (t) {
+          if (t) clearInterval(t);
+        });
+        MP.unsubs.forEach(function (u) { try { u(); } catch (e) {} });
+        MP.unsubs = [];
+        if (MP.answersUnsub) { MP.answersUnsub(); MP.answersUnsub = null; }
+        if (MP.votesUnsub) { MP.votesUnsub(); MP.votesUnsub = null; }
+        MP.answersKey = ""; MP.votesKey = ""; MP.rosterSig = "";
+        MP.questionKey = ""; MP.revealKey = ""; MP.endKey = ""; MP.voteUiKey = "";
+        MP.lastPhaseKey = ""; MP.winnerShownFor = null;
+        MP.myPickedQ = -1; MP.myPickedIdx = -1; MP.myPickedLesson = "";
+        MP.myScoredQ = -1; MP.myScoredLesson = "";
+        try {
+          if (MP.playersRef && MP.uid) {
+            MP.playersRef.doc(MP.uid).set({ present: false, lastSeen: mpServerTs() }, { merge: true }).catch(function () {});
+          }
+          if (wasHost && MP.roomRef) {
+            /* Host rời hẳn: lùi hostSeen về quá khứ để người còn lại nhận
+               host ngay, không phải chờ hết hạn stale. */
+            MP.roomRef.set({
+              hostSeen: firebase.firestore.Timestamp.fromMillis(mpNow() - 30000),
+              updatedAt: mpServerTs()
+            }, { merge: true }).catch(function () {});
+          }
+        } catch (e) {}
+      }
+      window.addEventListener("beforeunload", function () {
+        if (typeof MP !== "undefined" && MP.active) mpLeave();
+      });
+
       /* ================= Chat submit ================= */
       $("chat-form").addEventListener("submit", function (e) {
         e.preventDefault();
@@ -3532,6 +4890,20 @@
         if (!text) return;
         chatInput.value = "";
 
+        if (typeof MP !== "undefined" && MP.active) {
+          var letterMp = text.toUpperCase();
+          if (/^[ABCD]$/.test(letterMp)) {
+            if (state.phase === "live" && state.me && state.me.picked < 0) {
+              submitAnswer(state.me, "ABCD".indexOf(letterMp), "chat");
+            }
+            return;
+          }
+          /* Kể cả lệnh "phạt @tên": ghi lên chat chung, host đọc và xử lý
+             để mọi máy cùng thấy người bị phạt. */
+          addMessage(state.me, text);
+          if (state.me) state.me.lastActive = Date.now();
+          return;
+        }
         var punishMatch = text.match(/^phạt\s+@\s*(.+)$/i);
         if (punishMatch) {
           addMessage(state.me, text);
@@ -3551,7 +4923,7 @@
         addMessage(state.me, text);
         state.me.lastActive = Date.now(); // vừa tương tác: nhân vật tại chỗ ngồi giơ tay
         if (Math.random() < 0.35) {
-          var bots = state.players.filter(function (p) { return !p.isMe; });
+          var bots = state.players.filter(function (p) { return p.kind === "bot"; });
           later(function () { addMessage(pick(bots), pick(CHAT_LINES.idle)); }, 1200 + Math.random() * 1500);
         }
       });
