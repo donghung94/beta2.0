@@ -94,38 +94,6 @@
         overflow: hidden;
         display: grid; grid-template-columns: 1.05fr 1fr;
       }
-      @media (max-width: 720px) { .join-card { grid-template-columns: 1fr; } }
-      /* Điện thoại: màn vào gọn đúng một màn hình, không cuộn — nút
-         "Bắt đầu học" to, thấy ngay, chạm một cái là vào thẳng game. */
-      @media (max-width: 720px) {
-        #join-screen { min-height: 100dvh; padding: .75rem; }
-        .join-card {
-          height: calc(100dvh - 1.5rem);
-          display: flex; flex-direction: column;
-        }
-        .join-photo { flex: 0 0 26dvh; min-height: 0; }
-        .join-form-side {
-          flex: 1; min-height: 0; overflow: hidden; padding: .9rem 1.1rem 1rem;
-          display: flex; flex-direction: column;
-        }
-        .join-seal { display: none; }
-        .join-form-side h1 { font-size: 1.28rem; margin-bottom: .3rem; }
-        .join-form-side p.lede { display: none; }
-        .level-select { margin-bottom: .8rem; }
-        .level-chip { min-height: 3.4rem; font-size: 1.08rem; padding: .85rem 0; }
-        .rule-list { gap: .26rem; margin-bottom: .75rem; }
-        .rule-list li { font-size: .78rem; line-height: 1.38; }
-        #join-form { margin-top: auto; }
-        .auto-name { margin-bottom: .75rem; padding: .5rem .75rem; font-size: .82rem; }
-        .btn-primary { min-height: 3.5rem; font-size: 1.1rem; padding: .95rem 1rem; margin-top: 0; }
-        .join-note { display: none; }
-      }
-      @media (max-width: 720px) and (max-height: 700px) {
-        .join-photo { flex-basis: 17dvh; }
-        .join-seal { display: none; }
-        .join-form-side p.lede { -webkit-line-clamp: 3; }
-        .rule-list li:nth-child(n+3) { display: none; }
-      }
       .join-photo { position: relative; min-height: 240px; }
       .join-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: left top; display: block; }
       .join-photo .photo-tag {
@@ -200,6 +168,98 @@
       .btn-primary:hover { background: var(--vermillion-dark); }
       .join-note { margin-top: 1rem; font-size: .79rem; color: var(--ink-soft); line-height: 1.55; }
       .join-note b { color: var(--ink); }
+
+      /* Điện thoại: màn chọn cấp gọn đúng MỘT màn hình nhìn thấy được,
+         không cuộn. Khối này phải nằm SAU các quy tắc gốc phía trên, nếu
+         không các quy tắc gốc (ảnh min-height 240px, con dấu, đệm nút…)
+         ghi đè mất phần thu gọn và đẩy nút "Bắt đầu học" tràn khỏi đáy.
+         Chiều cao tính theo svh (phần màn hình còn thấy khi thanh công cụ
+         Safari hiện) và trừ thêm vùng an toàn / thanh tab của app chủ;
+         nút bắt đầu được GHIM cố định phía trên các thanh đó nên không
+         bao giờ bị lấp, dù nội dung phía trên cao bao nhiêu. */
+      @media (max-width: 720px) {
+        #join-screen {
+          height: 100vh; height: 100svh; height: 100lvh;
+          min-height: 0;
+          align-items: stretch;
+          padding: max(.75rem, env(safe-area-inset-top, 0px)) .75rem calc(max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)) + .75rem);
+          padding-bottom: calc(100lvh - 100svh + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)) + .75rem);
+        }
+        .join-card {
+          height: 100%; min-height: 0;
+          display: flex; flex-direction: column;
+        }
+        .join-photo { flex: 1 1 20svh; min-height: 96px; max-height: 34svh; }
+        .join-photo .photo-tag {
+          font-size: .68rem; padding: .25rem .6rem;
+          white-space: nowrap; max-width: calc(100% - 1.6rem);
+          overflow: hidden; text-overflow: ellipsis;
+        }
+        .join-form-side {
+          flex: 1 1 auto; min-height: 0; overflow: hidden;
+          display: flex; flex-direction: column;
+          /* Chừa sẵn khoảng cho thanh nút ghim cố định ở đáy thẻ */
+          padding: .85rem 1.1rem 5rem;
+        }
+        .join-form-side h1 { font-size: 1.28rem; margin-bottom: .3rem; }
+        .join-form-side p.lede { display: none; }
+        .rule-list { gap: .3rem; margin-bottom: .7rem; }
+        .rule-list li { font-size: .78rem; line-height: 1.35; }
+        #join-form { margin-top: auto; }
+        .auto-name { margin-bottom: .65rem; padding: .45rem .7rem; font-size: .8rem; }
+        .level-select { margin-bottom: 0; }
+        .level-label { margin-bottom: .35rem; }
+        .level-chip { min-height: 3.1rem; font-size: 1.05rem; padding: .65rem 0; }
+        .btn-primary {
+          position: fixed; z-index: 60;
+          left: calc(.75rem + 1.1rem); right: calc(.75rem + 1.1rem); width: auto;
+          bottom: calc(max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)) + 1.65rem);
+          bottom: calc(100lvh - 100svh + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)) + 1.65rem);
+          min-height: 3.4rem; font-size: 1.08rem; padding: .85rem 1rem; margin: 0;
+          box-shadow: 0 6px 18px rgba(200, 16, 46, .35);
+        }
+        .join-note { display: none; }
+      }
+      /* Màn ngắn (iPhone SE / Safari còn thanh công cụ): bỏ con dấu,
+         ảnh thấp lại, chữ và ô cấp gọn hơn để mọi thứ vẫn vừa một màn */
+      @media (max-width: 720px) and (max-height: 740px) {
+        .join-photo { flex-basis: 16svh; min-height: 84px; max-height: 27svh; }
+        .join-seal { display: none; }
+        .join-form-side { padding-top: .7rem; }
+        .join-form-side h1 { font-size: 1.18rem; }
+        .rule-list { margin-bottom: .55rem; }
+        .auto-name { margin-bottom: .55rem; padding: .4rem .65rem; font-size: .76rem; }
+        .level-chip { min-height: 2.9rem; padding: .55rem 0; }
+      }
+      /* Rất ngắn / nằm ngang: ưu tiên tuyệt đối cho chọn cấp + nút bắt đầu */
+      @media (max-width: 1023.98px) and (max-height: 540px) {
+        #join-screen {
+          height: 100vh; height: 100svh; height: 100lvh;
+          min-height: 0; align-items: stretch;
+          padding: max(.6rem, env(safe-area-inset-top, 0px)) .75rem calc(max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)) + .6rem);
+          padding-bottom: calc(100lvh - 100svh + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)) + .6rem);
+        }
+        .join-card { height: 100%; min-height: 0; display: flex; flex-direction: column; }
+        .join-photo, .join-seal, .join-form-side p.lede, .rule-list, .join-note { display: none; }
+        .join-form-side {
+          flex: 1 1 auto; min-height: 0; overflow: hidden;
+          display: flex; flex-direction: column; justify-content: center;
+          padding: .7rem 1.1rem 4.8rem;
+        }
+        .join-form-side h1 { font-size: 1.18rem; margin-bottom: .45rem; }
+        #join-form { margin-top: 0; }
+        .auto-name { margin-bottom: .55rem; padding: .4rem .65rem; font-size: .76rem; }
+        .level-select { margin-bottom: 0; }
+        .level-chip { min-height: 2.9rem; padding: .55rem 0; }
+        .btn-primary {
+          position: fixed; z-index: 60;
+          left: calc(.75rem + 1.1rem); right: calc(.75rem + 1.1rem); width: auto;
+          bottom: calc(max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)) + 1.5rem);
+          bottom: calc(100lvh - 100svh + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)) + 1.5rem);
+          min-height: 3.3rem; font-size: 1.05rem; padding: .8rem 1rem; margin: 0;
+          box-shadow: 0 6px 18px rgba(200, 16, 46, .35);
+        }
+      }
 
       /* ---------- Room layout ---------- */
       #room-screen { display: none; flex-direction: column; height: 100svh; }
@@ -807,7 +867,10 @@
            hình thật, đè lên nền lớp học làm mờ — game kín 100% chiều cao. */
         #room-screen.playing:not(.ended) .live-dock {
           position: fixed; left: 0; right: 0; bottom: 0; z-index: 85;
-          padding: 6cqw 2.4cqw max(.6rem, env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+          /* Ô chat luôn nằm trọn phía trên thanh công cụ Safari (phần
+             lvh−svh), vùng an toàn và thanh tab của app chủ */
+          padding: 6cqw 2.4cqw calc(max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)) + .85rem);
+          padding-bottom: calc(100lvh - 100svh + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)) + .85rem);
           background: linear-gradient(180deg, transparent, rgba(20, 14, 6, .38) 30%, rgba(20, 14, 6, .68));
         }
         #room-screen.playing:not(.ended) .sc-answers,
@@ -851,7 +914,8 @@
         #room-screen:not(.playing) .live-dock { display: none; }
         #room-screen:not(.playing) .stage-body {
           position: absolute; left: 0; right: 0; bottom: 0; z-index: 5;
-          padding: 2.4rem 1rem max(1rem, env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+          padding: 2.4rem 1rem calc(max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)) + 1rem);
+          padding-bottom: calc(100lvh - 100svh + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)) + 1rem);
           background: linear-gradient(180deg, transparent, rgba(20, 14, 6, .78) 34%);
           color: #FFF7E6;
         }
@@ -864,8 +928,8 @@
         #room-screen.playing #btn-close-game {
           display: flex; align-items: center; justify-content: center;
           position: fixed; z-index: 90;
-          top: max(.6rem, env(safe-area-inset-top, 0px));
-          left: max(.6rem, env(safe-area-inset-left, 0px));
+          top: calc(env(safe-area-inset-top, 0px) + .6rem);
+          left: calc(env(safe-area-inset-left, 0px) + .6rem);
           width: 2.75rem; height: 2.75rem; min-height: 2.75rem;
           border-radius: 50%;
           background: rgba(20, 18, 12, .72); color: #FFF7E6;
