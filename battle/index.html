@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Đấu từ vựng — SoraKanji</title>
-<!-- SORA_BATTLE_V11 -->
+<!-- SORA_BATTLE_V12 -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&family=Noto+Sans+JP:wght@500;700&display=swap" rel="stylesheet">
 <style>
@@ -205,10 +205,180 @@
   .qword.sentence{ font-size:21px; line-height:1.7; text-align:left; padding:10px 6px 14px; }
   .qword ruby rt{ font-size:.42em; color:var(--verm); font-weight:600; }
   @media (max-width:480px){ .qword.sentence{ font-size:18.5px; } }
+
+  /* ===== V12: whole UI inside the game scene (dark, seamless) =====
+     HUD overlays the arena top; select screens sit on the night scene
+     (moon / torii / bamboo); question panel is black like the arena.
+     Selecting a character/level/mode flashes the button with a select
+     sound, then the group fades/slides away into the next screen. */
+  :root{ --paper:#04060e; --card:#0d1326; --line:#2a3357; --ink:#eef1ff; --ink2:#aab3d6; --verm:#ff3355; }
+  body{ background:#03050c; color:var(--ink); }
+  #app{ position:relative; isolation:isolate; overflow:hidden; background:#04060e;
+    border-left:1px solid #1c2447; border-right:1px solid #1c2447; }
+  #app:fullscreen, #app:-webkit-full-screen{ background:#04060e; border:none; }
+  .sceneBg{ position:absolute; inset:0; z-index:0; pointer-events:none; }
+  .sceneBg svg{ width:100%; height:100%; display:block; }
+  .sceneBg::after{ content:""; position:absolute; inset:0;
+    background:linear-gradient(180deg, rgba(4,6,14,.30), rgba(4,6,14,.08) 34%, rgba(4,6,14,.55) 82%, rgba(3,5,11,.92)); }
+  header, #levelScreen, #modeScreen, #gameScreen, #resultScreen{ position:relative; z-index:2; }
+  header .hbtn{ background:rgba(10,16,38,.72); border-color:rgba(120,140,220,.45); color:#eef1ff;
+    backdrop-filter:blur(4px); -webkit-backdrop-filter:blur(4px); padding:7px 10px; }
+  h1{ color:#fff; text-shadow:0 2px 10px rgba(0,0,0,.85), 0 0 18px rgba(80,110,255,.35); }
+  h1 .v{ color:#ff3355; }
+  /* select screens on the scene */
+  #levelScreen{ display:flex; flex-direction:column; justify-content:center; flex:1 1 auto; min-height:0; }
+  .selstep{ width:100%; text-align:center; }
+  .selstep[hidden]{ display:none !important; }
+  .selh{ color:#fff; font-size:17px; text-shadow:0 2px 8px rgba(0,0,0,.9); }
+  .selh .dim{ color:#c3cbf0; }
+  #levelScreen p.sub, #modeScreen p.sub{ color:#d5dbf7; text-shadow:0 1px 6px rgba(0,0,0,.9); }
+  #loadMsg, #modeMsg{ color:#c3cbf0; text-shadow:0 1px 6px rgba(0,0,0,.9); margin-top:14px; font-size:14px; }
+  .charbtn{ background:rgba(8,13,34,.80); border-color:rgba(120,140,220,.42);
+    backdrop-filter:blur(3px); -webkit-backdrop-filter:blur(3px); transition:opacity .25s ease, filter .25s ease, transform .15s ease; }
+  .charbtn.sel{ border-color:#ff3355; box-shadow:0 0 0 2px rgba(255,51,85,.45), 0 8px 22px rgba(0,0,0,.5); }
+  .lvbtn, .modebtn{ background:rgba(10,16,38,.82); border-color:rgba(120,140,220,.45); color:#fff;
+    backdrop-filter:blur(3px); -webkit-backdrop-filter:blur(3px);
+    box-shadow:0 8px 24px rgba(0,0,0,.42);
+    transition:opacity .25s ease, filter .25s ease, transform .15s ease, border-color .15s ease; }
+  .lvbtn small, .modebtn small{ color:#aeb8dd; }
+  .lvbtn:hover, .modebtn:hover, .charbtn:hover{ border-color:#ffc21f; }
+  #modeScreen.on{ display:flex; flex-direction:column; justify-content:center; flex:1 1 auto; min-height:0; margin-top:0; }
+  #modeScreen h2{ color:#fff; text-shadow:0 2px 10px rgba(0,0,0,.9); }
+  #btnModeBack, #btnCharBack{ align-self:center; background:rgba(10,16,38,.72); border-color:rgba(120,140,220,.45); color:#eef1ff; margin-top:16px; }
+  /* selection flash + screen transitions */
+  @keyframes pickFlash{
+    0%{ transform:scale(1); filter:brightness(1); }
+    22%{ transform:scale(1.07); filter:brightness(2.1); }
+    45%{ transform:scale(1.02); filter:brightness(1.25); }
+    68%{ transform:scale(1.06); filter:brightness(1.9); }
+    100%{ transform:scale(1.03); filter:brightness(1.45); } }
+  .pick-flash{ animation:pickFlash .42s ease both; border-color:#ffc21f !important; z-index:3; position:relative;
+    box-shadow:0 0 0 3px rgba(255,194,31,.75), 0 0 26px rgba(255,194,31,.75), 0 10px 26px rgba(0,0,0,.55) !important; }
+  .pick-dim{ opacity:.32 !important; filter:saturate(.45) brightness(.75); }
+  @keyframes screenOut{ from{ opacity:1; transform:translateY(0) scale(1); }
+    to{ opacity:0; transform:translateY(16px) scale(.982); } }
+  .screen-out{ animation:screenOut .20s ease both; pointer-events:none; }
+  @keyframes screenIn{ from{ opacity:0; transform:translateY(18px) scale(.988); }
+    to{ opacity:1; transform:translateY(0) scale(1); } }
+  .screen-in{ animation:screenIn .30s ease both; }
+  .leaving{ opacity:0; pointer-events:none; }
+  @media (prefers-reduced-motion: reduce){
+    .pick-flash, .screen-out, .screen-in{ animation-duration:.01s; } }
+  /* HUD inside the arena, over moon/bamboo/torii */
+  .arena{ border-color:#2a3357; margin-top:6px; box-shadow:0 10px 30px rgba(0,0,0,.45); }
+  .hud{ position:absolute; top:0; left:0; right:0; z-index:7; margin:0; pointer-events:none;
+    padding:9px 11px 18px; color:#fff;
+    background:linear-gradient(180deg, rgba(3,5,14,.78), rgba(3,5,14,.38) 68%, rgba(3,5,14,0));
+    text-shadow:0 1px 3px #000, 0 0 9px rgba(0,0,0,.85); }
+  .hudname{ font-size:13.5px; }
+  .hudname .hv{ color:#fff; }
+  .avatar{ background:rgba(5,8,20,.78); border-color:#55639c; box-shadow:0 0 0 2px rgba(0,0,0,.35), 0 4px 14px rgba(0,0,0,.5); }
+  .hp{ background:rgba(255,255,255,.16); border-color:rgba(255,255,255,.42); height:14px;
+    box-shadow:inset 0 1px 3px rgba(0,0,0,.65), 0 1px 5px rgba(0,0,0,.5); }
+  .clock{ color:#fff; }
+  .clock small{ color:#cdd6ff; }
+  .comboTag{ top:76px; color:#ffe9a8; background:rgba(5,8,20,.84); border-color:rgba(255,194,31,.80);
+    text-shadow:0 1px 3px #000; box-shadow:0 4px 16px rgba(0,0,0,.5); }
+  /* black question panel, same world as the arena */
+  .qpanel{ background:linear-gradient(180deg, #070a18, #03050c); border-color:#232a44; color:#f2f4ff;
+    box-shadow:0 10px 30px rgba(0,0,0,.45); }
+  .qmeta{ color:#aeb8dd; }
+  .qmeta b{ color:#fff; }
+  .timerbar{ background:rgba(255,255,255,.14); }
+  .qtype{ color:#ff5c73; }
+  .qword{ color:#fff; text-shadow:0 2px 10px rgba(0,0,0,.65); }
+  .qword ruby rt{ color:#ffd166; }
+  .opt{ background:rgba(17,24,52,.94); border-color:#34406e; color:#f5f7ff;
+    transition:opacity .2s ease, filter .2s ease, transform .12s ease; }
+  .opt .k{ background:#2a3357; color:#dbe2ff; }
+  .opt.correct{ border-color:#2fe673; background:rgba(18,92,50,.96); color:#eafff1;
+    box-shadow:0 0 18px rgba(47,230,115,.45); }
+  .opt.wrong{ border-color:#ff3b30; background:rgba(112,18,28,.96); color:#ffecec;
+    box-shadow:0 0 18px rgba(255,59,48,.45); }
+  .opt:disabled{ opacity:.96; }
+  .opt:disabled:not(.correct):not(.wrong){ opacity:.52; }
+  @keyframes optFlash{ 0%{ filter:brightness(1); transform:scale(1); }
+    30%{ filter:brightness(1.9); transform:scale(1.035); }
+    60%{ filter:brightness(1.25); transform:scale(1.01); }
+    100%{ filter:brightness(1.45); transform:scale(1.02); } }
+  .opt.pick-flash-opt{ animation:optFlash .45s ease both; }
+  .hiratog{ background:rgba(17,24,52,.94); border-color:#34406e; color:#eef1ff; }
+  /* result + sound panel in the same dark world */
+  #resultScreen{ color:#eef1ff; }
+  #resultScreen .rsub{ color:#c3cbf0; text-shadow:0 1px 6px rgba(0,0,0,.9); }
+  .rbtns .chg{ background:rgba(10,16,38,.85); color:#eef1ff; border-color:rgba(120,140,220,.45); }
+  .missed .mrow{ background:rgba(10,16,38,.86); border-color:#2a3357; color:#e8ecff; }
+  .missed .mrow .rd{ color:#ff8fa0; }
+  #soundPanel{ background:#0d1326; border-color:#2a3357; color:#eef1ff; box-shadow:0 16px 38px rgba(0,0,0,.6); }
+  #soundPanel .x{ color:#aab3d6; }
+  .sndtog button{ background:#111834; border-color:#34406e; color:#eef1ff; }
+  .selh .dim{ display:block; margin-top:3px; font-size:13px; }
+  @media (max-width:640px){
+    #app{ border:none; }
+    .hud{ gap:6px; }
+    .avatar{ width:32px; height:32px; }
+    .avatar svg{ width:27px; height:27px; }
+    .hudname{ font-size:12.5px; }
+    .clock{ min-width:42px; font-size:14px; }
+    .comboTag{ top:70px; }
+    .hud{ padding:8px 9px 16px; }
+    #levelScreen{ margin-top:0; }
+    .chargrid{ gap:9px; }
+    .lvgrid{ gap:9px; }
+  }
 </style>
 </head>
 <body>
 <div id="app">
+  <div class="sceneBg" aria-hidden="true"><svg viewBox="0 0 800 1200" preserveAspectRatio="xMidYMid slice">
+    <defs>
+      <linearGradient id="skyG" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#0a1130"/><stop offset=".55" stop-color="#070b1d"/><stop offset="1" stop-color="#03050c"/>
+      </linearGradient>
+      <radialGradient id="moonG" cx=".5" cy=".5" r=".5">
+        <stop offset="0" stop-color="#fff8e2"/><stop offset=".72" stop-color="#f6ecd2"/><stop offset="1" stop-color="#e8d9b4"/>
+      </radialGradient>
+    </defs>
+    <rect width="800" height="1200" fill="url(#skyG)"/>
+    <g fill="#dfe7ff">
+      <circle cx="90" cy="120" r="2.2" opacity=".8"/><circle cx="210" cy="70" r="1.6" opacity=".6"/>
+      <circle cx="330" cy="150" r="1.8" opacity=".7"/><circle cx="470" cy="90" r="1.5" opacity=".55"/>
+      <circle cx="560" cy="330" r="1.7" opacity=".6"/><circle cx="150" cy="300" r="1.5" opacity=".5"/>
+      <circle cx="700" cy="90" r="2" opacity=".75"/><circle cx="260" cy="230" r="1.4" opacity=".5"/>
+      <circle cx="420" cy="260" r="1.6" opacity=".6"/><circle cx="640" cy="430" r="1.4" opacity=".45"/>
+      <circle cx="110" cy="470" r="1.6" opacity=".5"/><circle cx="520" cy="170" r="1.3" opacity=".5"/>
+    </g>
+    <circle cx="612" cy="208" r="118" fill="#f6ecd2" opacity=".13"/>
+    <circle cx="612" cy="208" r="80" fill="url(#moonG)"/>
+    <circle cx="585" cy="185" r="13" fill="#e3d2ab" opacity=".55"/>
+    <circle cx="638" cy="238" r="9" fill="#e3d2ab" opacity=".45"/>
+    <g fill="#04060f" opacity=".92">
+      <path d="M196 292 Q400 244 604 292 L586 330 Q400 288 214 330 Z"/>
+      <rect x="248" y="386" width="304" height="25" rx="4"/>
+      <rect x="322" y="318" width="30" height="760"/>
+      <rect x="448" y="318" width="30" height="760"/>
+      <rect x="386" y="330" width="28" height="60"/>
+    </g>
+    <g>
+      <g fill="#0e3a2c">
+        <rect x="14" y="60" width="20" height="1140" rx="10"/><rect x="52" y="150" width="16" height="1050" rx="8"/>
+        <rect x="88" y="40" width="22" height="1160" rx="11"/><rect x="128" y="210" width="14" height="990" rx="7"/>
+        <rect x="692" y="90" width="20" height="1110" rx="10"/><rect x="730" y="30" width="22" height="1170" rx="11"/>
+        <rect x="660" y="240" width="14" height="960" rx="7"/><rect x="766" y="180" width="16" height="1020" rx="8"/>
+      </g>
+      <g stroke="#082418" stroke-width="4">
+        <path d="M14 260 H34 M14 470 H34 M14 680 H34 M14 890 H34 M88 240 H110 M88 460 H110 M88 680 H110 M88 900 H110"/>
+        <path d="M730 230 H752 M730 450 H752 M730 670 H752 M730 890 H752 M692 300 H712 M692 520 H712 M692 740 H712"/>
+      </g>
+      <g fill="#14532d" opacity=".92">
+        <path d="M34 150 Q110 105 168 128 Q105 168 34 150Z"/><path d="M110 300 Q185 262 238 282 Q178 322 110 300Z"/>
+        <path d="M30 430 Q100 392 152 410 Q96 448 30 430Z"/><path d="M112 560 Q182 524 232 542 Q176 580 112 560Z"/>
+        <path d="M766 170 Q692 126 636 148 Q696 188 766 170Z"/><path d="M692 330 Q620 294 568 312 Q626 350 692 330Z"/>
+        <path d="M770 470 Q702 434 652 450 Q706 486 770 470Z"/><path d="M690 600 Q622 566 574 582 Q630 618 690 600Z"/>
+      </g>
+    </g>
+    <rect y="1060" width="800" height="140" fill="#02040a" opacity=".85"/>
+  </svg></div>
   <header>
     <a class="hbtn home" id="btnHome" href="/" aria-label="Về trang chủ">← Trang chủ</a>
     <h1>Đấu <span class="v">từ vựng</span></h1>
@@ -226,11 +396,18 @@
   </header>
 
   <section id="levelScreen">
-    <p class="selh">Chọn nhân vật <span class="dim">— chỉ số như nhau, khác ngoại hình &amp; vũ khí</span></p>
-    <div class="chargrid" id="charGrid"></div>
-    <p class="sub">Chọn trình độ — đánh đến khi một bên hết 100 máu. Sát thương tăng theo combo, tuyệt chiêu ở combo 7/14/21… · Sai/hết giờ: bạn −10 máu.</p>
-    <div class="lvgrid" id="lvGrid"></div>
-    <p id="loadMsg">Đang tải dữ liệu từ vựng…</p>
+    <div class="selstep" id="charStep">
+      <p class="selh">Chọn nhân vật <span class="dim">— chỉ số như nhau, khác ngoại hình &amp; vũ khí</span></p>
+      <div class="chargrid" id="charGrid"></div>
+      <p class="sub">Chạm vào nhân vật để vào chọn trình độ</p>
+    </div>
+    <div class="selstep" id="levelStep" hidden>
+      <p class="selh">Chọn trình độ</p>
+      <p class="sub">Đánh đến khi một bên hết 100 máu. Sát thương tăng theo combo, tuyệt chiêu ở combo 7/14/21… · Sai/hết giờ: bạn −10 máu.</p>
+      <div class="lvgrid" id="lvGrid"></div>
+      <p id="loadMsg">Đang tải dữ liệu từ vựng…</p>
+      <button class="hbtn" id="btnCharBack" type="button">← Chọn lại nhân vật</button>
+    </div>
   </section>
 
   <section id="modeScreen">
@@ -246,6 +423,8 @@
   </section>
 
   <section id="gameScreen">
+    <div class="arena" id="arena">
+      <canvas id="stage"></canvas>
     <div class="hud" id="hudTop">
       <div class="hudside left">
         <div class="avatar" id="hudAvatarP" aria-hidden="true"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="19" r="10.5" fill="none" stroke="#f4f6ff" stroke-width="3.4"/><path d="M13 31 Q24 38 35 31 L33 40 Q24 45 15 40 Z" fill="#ff2e44"/><path d="M15 35 Q6 38 3 44" fill="none" stroke="#ff2e44" stroke-width="4" stroke-linecap="round"/></svg></div>
@@ -263,8 +442,6 @@
         <div class="avatar" aria-hidden="true"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M16 13 Q10 6 9 2 M32 13 Q38 6 39 2" fill="none" stroke="#ff4d4d" stroke-width="3.6" stroke-linecap="round"/><circle cx="24" cy="23" r="11" fill="none" stroke="#ff4d4d" stroke-width="3.4"/><circle cx="20" cy="22" r="1.8" fill="#ffb3b3"/><circle cx="28" cy="22" r="1.8" fill="#ffb3b3"/><path d="M19 30 L22 26 L25 30 L28 26 L30 30" fill="none" stroke="#ffb3b3" stroke-width="2.2" stroke-linejoin="round"/></svg></div>
       </div>
     </div>
-    <div class="arena" id="arena">
-      <canvas id="stage"></canvas>
       <div class="comboTag" id="comboTag">Combo 0 · còn 1 câu nữa tới chiêu sau</div>
     </div>
 
@@ -626,7 +803,11 @@ function sfx(kind, opts){
   if(!audioSettings.sfxOn) return;
   if(!ensureAudio()) return;
   var combo = opts.combo || 0;
-  if(kind === "click"){ tone(1250, 0.05, "triangle", 0, 0.10, 900); }
+  if(kind === "select"){ /* bright two-note chime + sparkle for menu picks */
+    tone(1047, 0.14, "triangle", 0, 0.16); tone(1568, 0.20, "triangle", 0.07, 0.15);
+    tone(2093, 0.22, "sine", 0.14, 0.10); noiseHit(0.16, 0.02, 0.05, "highpass", 4200, 7600, 0.8);
+  }
+  else if(kind === "click"){ tone(1250, 0.05, "triangle", 0, 0.10, 900); }
   else if(kind === "slash"){ /* thick double whoosh + steel shing */
     whoosh(0, 0.24, 380, 3800); whoosh(0.03, 0.16, 900, 5200);
     tone(2900, 0.16, "square", 0.05, 0.040, 1700);
@@ -985,13 +1166,13 @@ function updateHudIdentity(){
      Guests (no displayName) see the character name. */
   if(hn) hn.textContent = (playerName && playerName !== "Bạn") ? playerName + " · " + ch.name : ch.name;
 }
-function applyCharacter(id, save){
+function applyCharacter(id, save, skipRender){
   curCharId = id;
   var ch = curChar();
   PF.color = ch.color; PF.glow = ch.glow; PF.char = ch;
   if(save){ try{ window.localStorage.setItem(CHAR_KEY, id); }catch(_){} }
   updateHudIdentity();
-  renderChars();
+  if(!skipRender) renderChars();
 }
 function renderChars(){
   var grid = document.getElementById("charGrid");
@@ -1003,7 +1184,12 @@ function renderChars(){
     b.className = "charbtn" + (ch.id === curCharId ? " sel" : "");
     b.setAttribute("aria-label", "Chọn nhân vật " + ch.name);
     b.innerHTML = charCardSvg(ch) + '<span class="cn">' + ch.name + '</span>';
-    b.addEventListener("click", function(){ applyCharacter(ch.id, true); sfx("click"); });
+    b.addEventListener("click", function(){
+      if(selectBusy) return;
+      applyCharacter(ch.id, true, true);
+      grid.querySelectorAll(".charbtn").forEach(function(x){ x.classList.toggle("sel", x === b); });
+      flashPick(b, el.charStep, function(){ showSelectStep("level"); });
+    });
     grid.appendChild(b);
   });
 }
@@ -2732,7 +2918,7 @@ function stageLoop(ts){
 var LEVELS = ["N5", "N4", "N3", "N2", "N1"];
 var LV_COUNT = { N5: "1.209 từ", N4: "1.346 từ", N3: "881 từ", N2: "2.284 từ", N1: "4.813 từ" };
 var el = {};
-["lvGrid","loadMsg","levelScreen","gameScreen","resultScreen","qNow","qRight","qType","qWord","opts","timerFill","hpP","hpE","hpPv","hpEv","clock","hudTop","hudNameP","hudNameE","comboTag","arena","stage","rTitle","rSub","missedBox","btnAgain","btnChange","btnLevel","btnSound","charGrid","hudAvatarP","btnExit","modeScreen","modeTitle","modeMsg","btnModeBack","btnHira"].forEach(function(id){ el[id] = document.getElementById(id); });
+["lvGrid","loadMsg","levelScreen","gameScreen","resultScreen","qNow","qRight","qType","qWord","opts","timerFill","hpP","hpE","hpPv","hpEv","clock","hudTop","hudNameP","hudNameE","comboTag","arena","stage","rTitle","rSub","missedBox","btnAgain","btnChange","btnLevel","btnSound","charGrid","hudAvatarP","btnExit","modeScreen","modeTitle","modeMsg","btnModeBack","btnHira","charStep","levelStep","btnCharBack"].forEach(function(id){ el[id] = document.getElementById(id); });
 var curLevel = null, curMode = "vocab", pool = [], state = null, curQ = null, usedIdx = {}, answering = false;
 var MODE_LABEL = { vocab: "Từ vựng", grammar: "Ngữ pháp", particles: "Trợ từ" };
 var hiraOn = true;
@@ -2747,18 +2933,63 @@ function renderLevels(){
     var b = document.createElement("button");
     b.type = "button"; b.className = "lvbtn";
     b.innerHTML = lv + "<small>" + LV_COUNT[lv] + "</small>";
-    b.addEventListener("click", function(){ sfx("click"); showModeSelect(lv); });
+    b.addEventListener("click", function(){
+      if(selectBusy) return;
+      flashPick(b, el.levelStep, function(){ showModeSelect(lv); });
+    });
     el.lvGrid.appendChild(b);
   });
 }
-function showScreen(name){
+/* V12 select flow: character -> level -> mode, each pick flashes with a
+   select chime, the group fades/slides away, next screen slides in.
+   Total transition ~590ms so entering a match never feels delayed. */
+var selectBusy = false, selectStep = "char";
+function flashPick(btn, screenEl, done){
+  if(selectBusy) return false;
+  selectBusy = true;
+  sfx("select");
+  if(btn) btn.classList.add("pick-flash");
+  if(screenEl) screenEl.querySelectorAll("button").forEach(function(x){
+    if(x !== btn) x.classList.add("pick-dim");
+  });
+  setTimeout(function(){ if(screenEl) screenEl.classList.add("screen-out"); }, 400);
+  setTimeout(function(){
+    if(btn) btn.classList.remove("pick-flash");
+    if(screenEl){
+      screenEl.classList.remove("screen-out");
+      screenEl.querySelectorAll(".pick-dim").forEach(function(x){ x.classList.remove("pick-dim"); });
+    }
+    selectBusy = false;
+    if(done) done();
+  }, 590);
+  return true;
+}
+function showSelectStep(step){
+  selectStep = step;
+  if(el.charStep) el.charStep.hidden = step !== "char";
+  if(el.levelStep) el.levelStep.hidden = step !== "level";
+  var cur = step === "char" ? el.charStep : el.levelStep;
+  if(cur){ cur.classList.remove("screen-in"); void cur.offsetWidth; cur.classList.add("screen-in"); }
+}
+function showScreen(name, step){
   setBgmState(name === "game" ? "battle" : "menu");
   if(document.body && document.body.classList)
     document.body.classList.toggle("in-game", name === "game");
-  el.levelScreen.style.display = name === "level" ? "" : "none"; /* "" lets CSS decide: block on desktop, flex column on mobile */
+  el.levelScreen.style.display = name === "level" ? "" : "none"; /* "" lets CSS decide: flex column */
   el.gameScreen.classList.toggle("on", name === "game");
   el.resultScreen.classList.toggle("on", name === "result");
   if(el.modeScreen) el.modeScreen.classList.toggle("on", name === "mode");
+  if(name === "level") showSelectStep(step || selectStep || "char");
+  if(name === "mode" && el.modeScreen){
+    el.modeScreen.classList.remove("leaving", "screen-out", "screen-in");
+    void el.modeScreen.offsetWidth;
+    el.modeScreen.classList.add("screen-in");
+  }
+  if(name === "result"){
+    el.resultScreen.classList.remove("screen-out", "screen-in");
+    void el.resultScreen.offsetWidth;
+    el.resultScreen.classList.add("screen-in");
+  }
 }
 function fmtClock(ms){
   var s = Math.floor(ms / 1000);
@@ -2860,9 +3091,10 @@ if(document.addEventListener){
 }
 if(window.addEventListener && window.visualViewport && window.visualViewport.addEventListener)
   window.visualViewport.addEventListener("resize", function(){ if(stageRAF) resizeStage(); });
-function leaveMatch(){
+function leaveMatch(step){
   sfx("click"); stopQTimer(); stopClock(); stopStage();
-  exitFullscreen(); renderLevels(); showScreen("level");
+  exitFullscreen(); renderLevels(); renderChars();
+  showScreen("level", step === "level" ? "level" : "char");
 }
 
 function beginMatch(lv, mode){
@@ -2946,8 +3178,7 @@ function nextQuestion(){
   curQ.options.forEach(function(opt, i){
     var b = document.createElement("button");
     b.type = "button"; b.className = "opt";
-    b.innerHTML = '<span class="k">' + (i + 1) + "</span>";
-    b.appendChild(document.createTextNode(opt));
+    b.innerHTML = '<span class="k">' + (i + 1) + "</span>" + renderFuri(opt);
     b.addEventListener("click", function(){ answer(i); });
     el.opts.appendChild(b);
   });
@@ -2982,6 +3213,7 @@ function answer(i){
     b.disabled = true;
     if(bi === curQ.correctIndex) b.classList.add("correct");
     else if(bi === i) b.classList.add("wrong");
+    if(bi === i) b.classList.add("pick-flash-opt");
   });
   applyAnswer(state, curQ, ok);
   var koNow = state.hpE <= 0 || state.hpP <= 0;
@@ -3057,19 +3289,31 @@ document.addEventListener("keydown", function(ev){
   var n = parseInt(ev.key, 10);
   if(n >= 1 && n <= 4) answer(n - 1);
 });
-el.btnAgain.addEventListener("click", function(){ sfx("click"); startMatch(curLevel, curMode); });
-if(el.btnModeBack) el.btnModeBack.addEventListener("click", function(){ sfx("click"); renderLevels(); showScreen("level"); });
+el.btnAgain.addEventListener("click", function(){
+  if(selectBusy) return;
+  flashPick(el.btnAgain, el.resultScreen, function(){ startMatch(curLevel, curMode); });
+});
+if(el.btnModeBack) el.btnModeBack.addEventListener("click", function(){ sfx("click"); renderLevels(); showScreen("level", "level"); });
+if(el.btnCharBack) el.btnCharBack.addEventListener("click", function(){ sfx("click"); renderChars(); showSelectStep("char"); });
 if(el.modeScreen) el.modeScreen.querySelectorAll(".modebtn").forEach(function(b){
-  b.addEventListener("click", function(){ sfx("click"); startMatch(curLevel, b.getAttribute("data-mode")); });
+  b.addEventListener("click", function(){
+    if(selectBusy || el.modeScreen.classList.contains("leaving")) return;
+    var mode = b.getAttribute("data-mode");
+    loadModeData(mode).catch(function(){}); /* load in parallel with the flash */
+    flashPick(b, el.modeScreen, function(){
+      el.modeScreen.classList.add("leaving"); /* stay faded while data loads */
+      startMatch(curLevel, mode);
+    });
+  });
 });
 if(el.btnHira) el.btnHira.addEventListener("click", function(){
   hiraOn = !hiraOn;
   try{ window.localStorage.setItem("sk_battle_hira", hiraOn ? "1" : "0"); }catch(_){}
   sfx("click"); syncHiraBtn(); renderPrompt();
 });
-el.btnChange.addEventListener("click", leaveMatch);
-el.btnLevel.addEventListener("click", leaveMatch);
-if(el.btnExit) el.btnExit.addEventListener("click", leaveMatch);
+el.btnChange.addEventListener("click", function(){ leaveMatch("level"); });
+el.btnLevel.addEventListener("click", function(){ leaveMatch("level"); });
+if(el.btnExit) el.btnExit.addEventListener("click", function(){ leaveMatch("char"); });
 /* ---- Sound settings panel ---- */
 (function initSoundPanel(){
   var panel = document.getElementById("soundPanel");
