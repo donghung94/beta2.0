@@ -598,8 +598,30 @@
       .seat {
         position: absolute;
         opacity: 0; transform: translateY(2.5cqw);
-        transition: opacity .45s ease, transform .45s ease;
+        /* Đổi chỗ theo thành tích: trượt mượt tới ghế mới sau công bố đáp án */
+        transition: opacity .45s ease, transform .45s ease,
+          left .85s cubic-bezier(.45, 0, .25, 1), top .85s cubic-bezier(.45, 0, .25, 1),
+          width .85s cubic-bezier(.45, 0, .25, 1), height .85s cubic-bezier(.45, 0, .25, 1);
         pointer-events: none;
+      }
+      .seat.no-anim { transition: none; }
+      /* Đứng ngoài cửa khi lớp hết chỗ (như bản live TikTok): đứng ở ô cửa
+         phải, thấy trọn người quay mặt vào lớp, bảng tên viền đứt phân biệt */
+      .seat.door .seat-clip img.body { height: 100%; object-fit: contain; object-position: bottom; }
+      .seat.door .seat-hair { display: none; }
+      .seat.door .nametag { border: .22cqw dashed #B45309; background: rgba(255, 251, 235, .97);
+        left: auto; right: 0; transform: none; max-width: 13.5cqw; }
+      .door-count {
+        position: absolute; right: .55rem; top: 4.55rem; z-index: 40;
+        background: rgba(180, 83, 9, .88); color: #FFF7E6;
+        font-size: 1.6cqw; font-weight: 800; border-radius: 999px; padding: .45cqw 1.3cqw;
+        display: none; align-items: center; gap: .6cqw; pointer-events: none;
+      }
+      .door-count.show { display: flex; }
+      .tag-door {
+        font-size: .72em; font-weight: 800; color: #92400E;
+        background: #FEF3C7; border: 1px dashed #B45309; border-radius: 999px;
+        padding: .05em .55em; margin-left: .45em; white-space: nowrap;
       }
       .seat.seated { opacity: 1; transform: translateY(0); }
       .seat.away { opacity: 0 !important; transform: translateY(1cqw); }
@@ -1484,6 +1506,7 @@
               <div id="scene-desks"></div>
               <div id="scene-seats"></div>
               <span class="scene-viewers"><span class="live-dot"></span><span id="viewer-count">11</span> bạn trong lớp</span>
+              <span class="door-count" id="door-count"></span>
               <div class="live-dock" id="live-dock">
                 <div class="sc-vote" id="vote-panel" role="group" aria-label="Chọn tiết học: lưới thẻ 2 cột gồm Từ vựng, Hán tự, Ngữ pháp, Luyện nghe, Luyện JLPT và Xáo trộn, nổi trên màn hình phía trên phần bình luận">
                   <div class="sc-vote-head">
@@ -1864,6 +1887,7 @@
         level: "N5",        // cấp đã chọn ở trang hướng dẫn (N5–N1), mang theo suốt phiên học
         autoNextTimer: null,
         realHumans: 1,  // số người thật đang online trong phòng (bản thử: 1 — chính bạn)
+        seatOrder: [],  // thứ tự ghế theo thành tích (pid, giỏi nhất trước = bàn đầu)
         chatterTimer: null
       };
       function bankLen() { return state.bank && state.bank.length ? state.bank.length : QUESTIONS.length; }
@@ -2022,7 +2046,9 @@
       }
       function president() {
         if (state.qIndex < 0 || !state.players.length) return null;
-        var top = sortedPlayers()[0];
+        /* Lớp trưởng = bạn ngồi giữa bàn đầu (đúng nhiều nhất), vương
+           miện luôn ở ghế đầu lớp. */
+        var top = seatRankPlayers()[0];
         return top && top.points > 0 ? top : null;
       }
       function isPunished(p) { return !!(state.punished && state.punished.player === p); }
@@ -2286,11 +2312,21 @@
         { centers: [405, 800, 1195], top: 1026, w: 144, h: 120, deskY: 1116, deskX1: 245, deskX2: 1355, tagFont: 1.3 },
         { centers: [520, 1080], top: 1142, w: 158, h: 132, deskY: 1240, deskX1: 300, deskX2: 1300, tagFont: 1.4 }
       ];
+      /* Lớp đông hơn 11: PC thêm chỗ thành 4 dãy x 4 = 16 ghế (ghế nhỏ lại
+         một chút, bàn vẽ lại theo dãy mới). <=11 giữ nguyên 3/3/3/2 đã duyệt. */
+      var PC_ROWS_DENSE = [
+        { centers: [430, 680, 920, 1170], top: 806, w: 104, h: 88, deskY: 872, deskX1: 330, deskX2: 1270, tagFont: 1.05 },
+        { centers: [415, 675, 925, 1185], top: 904, w: 112, h: 94, deskY: 976, deskX1: 300, deskX2: 1300, tagFont: 1.1 },
+        { centers: [400, 670, 930, 1200], top: 1004, w: 120, h: 100, deskY: 1082, deskX1: 270, deskX2: 1330, tagFont: 1.16 },
+        { centers: [385, 665, 935, 1215], top: 1106, w: 128, h: 106, deskY: 1188, deskX1: 240, deskX2: 1360, tagFont: 1.22 }
+      ];
+      function pcRows() { return state.players.length > 11 ? PC_ROWS_DENSE : PC_ROWS; }
       function pcSeatBox(i) {
+        var rows = pcRows();
         var start = 0;
-        for (var ri = 0; ri < PC_ROWS.length; ri++) {
-          var row = PC_ROWS[ri];
-          if (i < start + row.centers.length || ri === PC_ROWS.length - 1) {
+        for (var ri = 0; ri < rows.length; ri++) {
+          var row = rows[ri];
+          if (i < start + row.centers.length || ri === rows.length - 1) {
             var k = Math.min(i - start, row.centers.length - 1);
             var cx = row.centers[k];
             return { ri: ri, k: k, cx: cx, x: cx - row.w / 2, y: row.top, w: row.w, show: row.h, tagFont: row.tagFont };
@@ -2301,7 +2337,7 @@
       function pcDeskSVG() {
         var line = 'stroke="#6b3f17" stroke-width="3" stroke-linejoin="round"';
         var out = '<svg class="scene-desks-svg" viewBox="0 0 1600 1280" preserveAspectRatio="none" style="z-index:9" aria-hidden="true">';
-        PC_ROWS.forEach(function (r) {
+        pcRows().forEach(function (r) {
           var x1 = r.deskX1, x2 = r.deskX2, y = r.deskY;
           out += '<rect x="' + (x1 + 14) + '" y="' + (y + 24) + '" width="16" height="46" fill="#8b5426" ' + line + '/>';
           out += '<rect x="' + (x2 - 30) + '" y="' + (y + 24) + '" width="16" height="46" fill="#8b5426" ' + line + '/>';
@@ -2311,6 +2347,151 @@
         });
         out += "</svg>";
         return out;
+      }
+
+      /* ===== Chỗ ngồi theo thành tích (luật mới 2026-12-11) =====
+         Ai trả lời đúng nhiều nhất ngồi BÀN ĐẦU, giỏi giảm dần về dãy sau.
+         Xếp hạng ghế: số câu đúng -> điểm -> vào lớp sớm hơn.
+         - Lớp nền 11 ghế (1 người thật + 10 bot). Người thật vào thêm thì
+           đá một bot ra, tổng ghế ngồi giữ nguyên, tới khi 10 người thật
+           còn 1 bot, 11 người thật hết bot.
+         - Người thật thứ 12 trở đi: THÊM CHỖ ngồi tới tối đa 16 ghế
+           (mobile dùng thêm dãy bàn 2-3 trong ảnh nền; PC chuyển 4x4).
+         - Quá 16: đứng NGOÀI CỬA như bản live TikTok (hiện tối đa 6 người
+           ở ô cửa phải, còn lại gộp nhãn "+N ngoài cửa"), vẫn trả lời /
+           chat / bầu chọn bình thường, có ghế trống hoặc thành tích đủ
+           cao ở lần đổi chỗ kế tiếp là được vào ngồi.
+         Đổi chỗ diễn ra sau khi công bố đáp án (trượt mượt), không xáo
+         trộn giữa lúc đang trả lời. Host publish seatOrder trong doc
+         phòng để mọi máy thấy cùng một sơ đồ ghế. */
+      var SEAT_BASE = 11;      // ghế nền: người thật + bot bù
+      var SEAT_CAP = 16;       // tối đa ghế ngồi trong lớp
+      var DOOR_VISIBLE = 6;    // tối đa người đứng cửa vẽ trên sân khấu
+      /* Vị trí vật lý theo thứ hạng ghế (0 = giỏi nhất, giữa bàn đầu):
+         mobile: dãy 1 (7 ghế giữa->hai bên), dãy 2 (7), dãy 3 (2 giữa);
+         PC <=11: 3/3/3/2 giữa->hai bên từng dãy; PC >11: 4x4. */
+      var MOBILE_SEAT_POS = [3, 2, 4, 1, 5, 0, 6, 10, 9, 11, 8, 12, 7, 13, 17, 18];
+      var PC_SEAT_POS = [1, 0, 2, 4, 3, 5, 7, 6, 8, 9, 10];
+      var PC_SEAT_POS_DENSE = [1, 2, 0, 3, 5, 6, 4, 7, 9, 10, 8, 11, 13, 14, 12, 15];
+      function seatRankPlayers() {
+        return state.players.slice().sort(function (a, b) {
+          if ((b.right || 0) !== (a.right || 0)) return (b.right || 0) - (a.right || 0);
+          if (b.points !== a.points) return b.points - a.points;
+          if (a.joinOrder !== b.joinOrder) return a.joinOrder - b.joinOrder;
+          return String(a.pid) < String(b.pid) ? -1 : 1;
+        });
+      }
+      function computeSeatOrder() {
+        return seatRankPlayers().map(function (p) { return p.pid; });
+      }
+      /* Áp thứ tự ghế (của host hoặc tự tính) + vẽ lại vị trí mọi người. */
+      function applySeatOrder(order, animate) {
+        var seen = {}, clean = [];
+        (order || []).forEach(function (pid) {
+          if (!seen[pid] && state.players.some(function (p) { return p.pid === pid; })) {
+            seen[pid] = true; clean.push(pid);
+          }
+        });
+        /* Người chưa có trong thứ tự (vừa vào giữa câu): xếp cuối hàng,
+           lần đổi chỗ sau công bố sẽ xếp lại theo thành tích. */
+        seatRankPlayers().forEach(function (p) {
+          if (!seen[p.pid]) { seen[p.pid] = true; clean.push(p.pid); }
+        });
+        state.seatOrder = clean;
+        layoutSeats(animate);
+      }
+      /* Tính lại ghế theo thành tích rồi áp dụng (host/single-player). */
+      function reseatByPerformance(animate, publish) {
+        applySeatOrder(computeSeatOrder(), animate !== false);
+        if (publish !== false && typeof MP !== "undefined" && MP.active && MP.isHost) mpPublishRoom();
+      }
+      function seatPosBox(rank) {
+        var isPc = pcLayout.matches;
+        if (rank < SEAT_CAP) {
+          if (isPc) {
+            var pos = state.players.length > 11 ? PC_SEAT_POS_DENSE : PC_SEAT_POS;
+            var box = pcSeatBox(pos[Math.min(rank, pos.length - 1)]);
+            return { door: false, ri: box.ri, k: box.k, tagFont: box.tagFont,
+                     left: box.x / 1600 * 100, top: box.y / 1280 * 100,
+                     width: box.w / 1600 * 100, height: box.show / 1280 * 100 };
+          }
+          var phys = MOBILE_SEAT_POS[Math.min(rank, MOBILE_SEAT_POS.length - 1)];
+          var mb = seatBox(phys);
+          return { door: false, ri: mb.ri, k: phys - SEAT_ROW.indexOf(mb.ri),
+                   tagFont: 19 * mb.scale * 100 / 1080,
+                   left: mb.x / 941 * 100, top: mb.y / 1672 * 100,
+                   width: mb.w / 941 * 100, height: mb.show / 1672 * 100 };
+        }
+        /* Ngoài cửa: ô cửa phải của sân khấu, xếp 2 cột so le từ trên xuống */
+        var d = rank - SEAT_CAP;
+        if (isPc) {
+          return { door: true, doorIdx: d, ri: 9, k: d, tagFont: 1.05,
+                   left: 88.2 - (d % 2) * 4.8, top: 33 + Math.floor(d / 2) * 14.5,
+                   width: 6.8, height: 16.5 };
+        }
+        return { door: true, doorIdx: d, ri: 9, k: d, tagFont: 1.38,
+                 left: 80.4 - (d % 2) * 5.8, top: 20.5 + Math.floor(d / 2) * 8.6,
+                 width: 12.2, height: 10.8 };
+      }
+      function layoutSeats(animate) {
+        var order = state.seatOrder && state.seatOrder.length
+          ? state.seatOrder : computeSeatOrder();
+        var rankOf = {};
+        order.forEach(function (pid, i) { rankOf[pid] = i; });
+        var doorTotal = 0;
+        state.players.forEach(function (p) {
+          var rank = rankOf[p.pid];
+          if (rank == null) rank = state.players.length - 1;
+          p.seatRank = rank;
+          p.atDoor = rank >= SEAT_CAP;
+          if (p.atDoor) doorTotal++;
+          if (!p.seatEl) return;
+          var el = p.seatEl;
+          var box = seatPosBox(rank);
+          if (animate === false) el.classList.add("no-anim");
+          el.classList.toggle("door", !!box.door);
+          el.classList.toggle("tag-up", !box.door && !pcLayout.matches && box.k % 2 === 1);
+          el.style.display = (box.door && box.doorIdx >= DOOR_VISIBLE) ? "none" : "";
+          el.style.left = box.left + "%";
+          el.style.top = box.top + "%";
+          el.style.width = box.width + "%";
+          el.style.height = box.height + "%";
+          el.style.zIndex = box.door ? 18 : 12 + box.ri;
+          var tag = el.querySelector(".nametag");
+          if (tag) tag.style.fontSize = box.tagFont + "cqw";
+          if (animate === false) {
+            void el.offsetWidth;
+            el.classList.remove("no-anim");
+          }
+          /* Đổi mặt trước/sau khi qua lại giữa ghế và cửa */
+          var wantDoor = !!box.door;
+          if (p.doorShown !== wantDoor) { p.doorShown = wantDoor; p.poseShown = ""; }
+        });
+        var dc = $("door-count");
+        if (dc) {
+          if (doorTotal > 0) {
+            dc.textContent = "🚪 " + doorTotal + " bạn ngoài cửa" +
+              (doorTotal > DOOR_VISIBLE ? " (+" + (doorTotal - DOOR_VISIBLE) + " chưa hiện)" : "");
+            dc.classList.add("show");
+          } else {
+            dc.textContent = "";
+            dc.classList.remove("show");
+          }
+        }
+        updateSeats();
+      }
+      /* Mốc đổi chỗ sau công bố đáp án: chờ hiện đúng/sai + điểm bay xong
+         (~1,6s) rồi cả lớp trượt tới ghế mới trước câu tiếp theo. */
+      var reseatTimer = null;
+      function scheduleReseat() {
+        if (reseatTimer) clearTimeout(reseatTimer);
+        reseatTimer = setTimeout(function () {
+          reseatTimer = null;
+          if (state.phase === "reveal" || state.phase === "end" || state.phase === "vote") {
+            reseatByPerformance(true);
+            renderLeaderboard();
+          }
+        }, 1600);
       }
 
       function buildScene() {
@@ -2324,23 +2505,11 @@
         }
         var seatsWrap = $("scene-seats");
         seatsWrap.innerHTML = "";
-        state.players.forEach(function (p, i) {
-          var seat = (typeof p.joinOrder === "number") ? Math.max(0, Math.min(10, p.joinOrder)) : i;
-          p.seatIndex = seat;
-          var box = isPc ? pcSeatBox(seat) : seatBox(seat);
+        state.players.forEach(function (p) {
           var g = p.girl ? "nu" : "nam";
           var hd = HEAD_BOX[g];
           var el = document.createElement("div");
           el.className = "seat";
-          // Ghế lẻ trong dãy: bảng tên nhấc lên một nấc để không chồng lên tên ghế bên cạnh
-          var kInRow = isPc ? box.k : seat - SEAT_ROW.indexOf(box.ri);
-          if (kInRow % 2 === 1) el.classList.add("tag-up");
-          el.style.left = (box.x / (isPc ? 1600 : 941) * 100) + "%";
-          el.style.top = (box.y / (isPc ? 1280 : 1672) * 100) + "%";
-          el.style.width = (box.w / (isPc ? 1600 : 941) * 100) + "%";
-          el.style.height = (box.show / (isPc ? 1280 : 1672) * 100) + "%";
-          // z-index 12+ cao hơn cô giáo (11): bảng tên dãy đầu nằm ngay dưới chân cô không còn bị áo dài che
-          el.style.zIndex = 12 + box.ri;
           el.innerHTML =
             '<span class="float-pts"></span>' +
             '<div class="seat-clip">' +
@@ -2348,12 +2517,15 @@
               '<div class="seat-hair" style="left:' + (hd.x * 100) + '%;top:0;width:' + (hd.w * 100) + '%;height:' + (hd.h * 200) + '%">' + hairSVG(p) + "</div>" +
             "</div>" +
             '<span class="seat-badge"></span>' +
-            '<div class="nametag" style="font-size:' + (isPc ? box.tagFont : 19 * box.scale * 100 / 1080) + 'cqw"></div>';
+            '<div class="nametag"></div>';
           seatsWrap.appendChild(el);
           p.seatEl = el;
           p.poseShown = "";
+          p.doorShown = undefined;
         });
-        updateSeats();
+        /* Vị trí do thứ tự ghế theo thành tích quyết định (layoutSeats),
+           không còn theo thứ tự vào lớp nữa. */
+        applySeatOrder(state.seatOrder, false);
       }
 
       function poseFor(p, now) {
@@ -2377,9 +2549,12 @@
           el.classList.toggle("away", isPunished(p)); // đang đứng phạt: ghế trống
           var g = p.girl ? "nu" : "nam";
           var pose = poseFor(p, now);
-          if (pose !== p.poseShown) {
-            p.poseShown = pose;
-            el.querySelector("img.body").src = "assets/" + g + "/sau-" + POSE_FILE[pose] + ".webp";
+          var poseKey = (p.atDoor ? "door-" : "seat-") + pose;
+          if (poseKey !== p.poseShown) {
+            p.poseShown = poseKey;
+            /* Ngồi ghế: nhìn từ sau lưng; đứng ngoài cửa: quay mặt vào lớp */
+            el.querySelector("img.body").src = "assets/" + g + "/" +
+              (p.atDoor ? POSE_FILE[pose] : "sau-" + POSE_FILE[pose]) + ".webp";
           }
           var badge = el.querySelector(".seat-badge");
           if (p.answeredState === "right") { badge.className = "seat-badge right"; badge.textContent = "✓"; }
@@ -2390,6 +2565,7 @@
           if (rank < 5 && p.points > 0) html += '<span class="rank">' + (rank + 1) + "</span>";
           if (pres === p) html += '<span class="crown-tag" aria-hidden="true">👑</span>';
           html += '<span class="nm">' + esc(p.name) + (p.isMe ? " (bạn)" : "") + "</span>";
+          if (p.atDoor) html += '<span class="tag-door">🚪 cửa</span>';
           if (p.points > 0) html += "<b>" + p.points + "</b>";
           el.querySelector(".nametag").innerHTML = html;
         });
@@ -2478,6 +2654,7 @@
             '<span class="lb-name">' + (pres === p ? CROWN_SVG_SM : "") +
               esc(p.name) + (p.isMe ? " (bạn)" : "") +
               (isPunished(p) ? ' <span class="tag-punish">Bị phạt</span>' : "") +
+              (p.atDoor ? ' <span class="tag-door">🚪 Cửa</span>' : "") +
             "</span>" +
             '<span class="lb-pts">' + p.points + " <small>điểm</small></span></li>";
         }).join("");
@@ -2723,6 +2900,7 @@
         state.fastest = [];
         state.players.forEach(function (p) { p.points = 0; p.right = 0; p.wrong = 0; p.picked = -1; p.lastPunishWrong = 0; p.lastPts = 0; p.answeredState = ""; p.lastActive = 0; p.scoredQ = -1; });
         state.correctCount = 0;
+        reseatByPerformance(false, false); // tiết mới điểm về 0: ghế theo thứ tự vào lớp (publish kèm câu 1)
         if (typeof MP !== "undefined" && MP.active && MP.isHost) {
           MP.lessonId = Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
           MP.bankIds = state.bank.map(function (q) { return QUESTIONS.indexOf(q); });
@@ -2992,6 +3170,7 @@
         });
         renderBoard();
         maybeAutoPunish();
+        scheduleReseat(); // công bố xong: ai đúng nhiều lên ngồi bàn đầu
         if (typeof MP !== "undefined" && MP.active && MP.isHost) {
           /* Deadline công bố cố định để mọi máy chuyển câu cùng lúc:
              câu có giọng cô 8s, câu không giọng 7s. */
@@ -3038,6 +3217,7 @@
       function endSession() {
         if (typeof MP !== "undefined" && MP.active && !MP.isHost) return;
         state.phase = "end";
+        reseatByPerformance(true, false); // publish kèm trạng thái bầu tiết sau
         clearInterval(state.timerId);
         clearBotTimers();
         renderEndUI();
@@ -3566,6 +3746,9 @@
           new Image().src = "assets/nam/" + f + ".webp";
           new Image().src = "assets/nu/" + f + ".webp";
         });
+        state.seatOrder = state.players.slice()
+          .sort(function (a, b) { return a.joinOrder - b.joinOrder; })
+          .map(function (p) { return p.pid; });
         buildScene();
         showBoard("idle");
         setTeacher("08-vay-chao");
@@ -3727,6 +3910,12 @@
       };
       window.__MP = MP;
       window.__state = state;
+      window.__seat = {
+        SEAT_BASE: SEAT_BASE, SEAT_CAP: SEAT_CAP, DOOR_VISIBLE: DOOR_VISIBLE,
+        computeSeatOrder: computeSeatOrder, seatRankPlayers: seatRankPlayers,
+        applySeatOrder: applySeatOrder, reseatByPerformance: reseatByPerformance,
+        seatPosBox: seatPosBox
+      };
       var MP_HUMAN_COLORS = ["#C8102E", "#0E7C86", "#7C4DBD", "#C2571B", "#2E6B30", "#A63D7A", "#3D5AFE", "#8D6E00", "#5D4037", "#0F766E", "#9333EA"];
 
       function mpShouldTry() {
@@ -3776,6 +3965,7 @@
           correctCount: state.correctCount,
           fastest: state.fastest.map(function (f) { return { pid: f.player.pid, pts: f.pts }; }),
           punished: state.punished ? { pid: state.punished.player.pid, left: state.punished.left } : null,
+          seatOrder: state.seatOrder || [],
           vote: MP.voteState || null,
           updatedAt: mpServerTs()
         };
@@ -3790,6 +3980,7 @@
             kind: p.kind, name: p.name, color: p.color, girl: !!p.girl,
             skill: p.skill || 0, joinOrder: p.joinOrder, points: p.points,
             right: p.right, wrong: p.wrong, picked: p.picked, lastPts: p.lastPts || 0,
+            seatRank: (typeof p.seatRank === "number" ? p.seatRank : 99), atDoor: !!p.atDoor,
             answeredState: p.answeredState || "", present: true, lastSeen: mpServerTs()
           };
         } else {
@@ -3798,6 +3989,7 @@
           data = {
             points: p.points, right: p.right, wrong: p.wrong, picked: p.picked,
             lastPts: p.lastPts || 0, answeredState: p.answeredState || "",
+            seatRank: (typeof p.seatRank === "number" ? p.seatRank : 99), atDoor: !!p.atDoor,
             joinOrder: p.joinOrder, present: true
           };
         }
@@ -4105,7 +4297,24 @@
         }).join("|");
         if (sig !== MP.rosterSig) {
           MP.rosterSig = sig;
-          buildScene();
+          /* Roster đổi (người vào/ra, bot bị đá/bù): host chốt lại ghế.
+             Giữa câu hỏi không xáo ghế người đang ngồi — người mới xếp
+             cuối hàng (hết ghế thì đứng cửa), bot bị đá rời hàng; sau
+             công bố đáp án mới xếp lại theo thành tích. Ngoài câu hỏi
+             thì xếp theo thành tích ngay (có ghế trống là người ngoài
+             cửa được vào ngồi). Máy không phải host theo seatOrder của
+             host, nhưng vẫn tự dọn thứ tự cũ cho khớp roster. */
+          buildScene(); // dựng ghế ở vị trí cũ trước để trượt mượt sang chỗ mới
+          if (MP.isHost) {
+            if (state.phase === "live") {
+              applySeatOrder(state.seatOrder, true);
+              mpPublishRoom();
+            } else {
+              reseatByPerformance(true);
+            }
+          } else {
+            applySeatOrder(state.seatOrder, true);
+          }
         }
         renderBoard();
         renderPodium();
@@ -4134,47 +4343,46 @@
               MP.playersRef.doc(p.pid).set({ present: false }, { merge: true }).catch(function () {});
               changed = true;
             } else {
-              var free = mpFreeSlot();
-              if (free >= 0) {
-                p.joinOrder = free;
-                mpPublishPlayer(p, false);
-                changed = true;
-              } else {
-                var bot = mpBots()[0];
-                if (bot) {
-                  p.joinOrder = bot.joinOrder;
-                  state.players.splice(state.players.indexOf(bot), 1);
-                  MP.playersRef.doc(bot.pid).set({ present: false }, { merge: true }).catch(function () {});
-                  mpPublishPlayer(p, false);
-                  changed = true;
-                }
-              }
+              /* joinOrder chỉ còn là thứ tự vào lớp (phá hoà xếp ghế),
+                 không còn là số ghế: người trùng được số kế tiếp. Bot
+                 thừa sẽ bị đá ở bước cân bằng ngay dưới. */
+              p.joinOrder = mpNextJoinOrder();
+              mpPublishPlayer(p, false);
+              changed = true;
             }
           }
         });
-        /* Thừa người: bot rút dần cho đủ tổng 11. */
-        while (state.players.length > 11 && mpBots().length) {
-          var bots = mpBots().sort(function (a, b) { return b.joinOrder - a.joinOrder; });
+        /* Luật đá bot: mỗi người thật vào thêm thì một bot ra ngoài.
+           Bot đích = max(0, 11 - người thật): 10 người thật còn 1 bot,
+           11 người thật hết bot; từ người thứ 12 thêm chỗ ngồi (tới 16),
+           quá nữa đứng ngoài cửa. Bot bị đá là bot yếu nhất (ít câu đúng
+           nhất) để lớp giữ lại các bạn học giỏi. */
+        var botTarget = Math.max(0, SEAT_BASE - mpHumans().length);
+        while (mpBots().length > botTarget) {
+          var bots = mpBots().sort(function (a, b) {
+            if ((a.right || 0) !== (b.right || 0)) return (a.right || 0) - (b.right || 0);
+            if (a.points !== b.points) return a.points - b.points;
+            return b.joinOrder - a.joinOrder;
+          });
           var evict = bots[0];
           state.players.splice(state.players.indexOf(evict), 1);
           MP.playersRef.doc(evict.pid).set({ present: false }, { merge: true }).catch(function () {});
           changed = true;
         }
-        /* Thiếu người: bot bù vào. Đang giữa câu hỏi thì chờ tới ranh giới
-           câu/tiết cho khỏi nhảy ghế giữa chừng. */
-        if (state.players.length < 11) {
+        /* Thiếu bot so với đích (người thật rời lớp): bot bù vào. Đang
+           giữa câu hỏi thì chờ tới ranh giới câu/tiết cho khỏi nhảy ghế
+           giữa chừng. */
+        if (mpBots().length < botTarget) {
           if (!atBoundary && (state.phase === "live" || state.phase === "reveal")) {
             MP.pendingBackfill = true;
           } else {
-            while (state.players.length < 11) {
+            while (mpBots().length < botTarget) {
               var usedIdx = {};
               mpBots().forEach(function (b) { usedIdx[b.pid] = true; });
               var botIdx = -1;
               for (var bi = 0; bi < BOTS.length; bi++) if (!usedIdx["bot" + bi]) { botIdx = bi; break; }
               if (botIdx < 0) break;
-              var slot2 = mpFreeSlot();
-              if (slot2 < 0) break;
-              var nb = mpMakeBot(botIdx, slot2);
+              var nb = mpMakeBot(botIdx, mpNextJoinOrder());
               state.players.push(nb);
               mpPublishPlayer(nb, true);
               changed = true;
@@ -4195,11 +4403,12 @@
         }
         if (changed) mpRosterChanged();
       }
-      function mpFreeSlot() {
-        var used = {};
-        state.players.forEach(function (p) { used[p.joinOrder] = true; });
-        for (var i = 0; i <= 10; i++) if (!used[i]) return i;
-        return -1;
+      function mpNextJoinOrder() {
+        var max = -1;
+        state.players.forEach(function (p) {
+          if (typeof p.joinOrder === "number" && p.joinOrder > max) max = p.joinOrder;
+        });
+        return max + 1;
       }
       function mpMergePlayers(docs) {
         MP.playerDocs = {};
@@ -4462,6 +4671,11 @@
           setFeedback('<span class="explain">Đang vào lớp ' + levelPhrase() + '…</span>');
         }
         MP.lastPhaseKey = phaseKey;
+        /* Sơ đồ ghế do host chốt (bàn đầu theo thành tích / ngoài cửa):
+           áp dụng có trượt mượt khi thứ tự thay đổi. */
+        if (room.seatOrder && room.seatOrder.join("|") !== (state.seatOrder || []).join("|")) {
+          applySeatOrder(room.seatOrder, true);
+        }
         renderBoard();
         renderPodium();
         renderNextLessonTabs();
@@ -4734,17 +4948,18 @@
             if (typeof d.joinOrder === "number") usedSlots[d.joinOrder] = pid;
             if (d.color) usedColors[d.color] = true;
           });
+          /* joinOrder = thứ tự vào lớp (phá hoà khi xếp ghế theo thành
+             tích), không giới hạn 11 nữa: lớp đông thì thêm chỗ tới 16
+             ghế, quá nữa đứng ngoài cửa; host đá bot khi người thật vào. */
           var slot = -1;
           if (reconnect && typeof myDoc.joinOrder === "number") slot = myDoc.joinOrder;
           else {
-            for (var i = 0; i <= 10; i++) if (!usedSlots[i]) { slot = i; break; }
-            if (slot < 0) {
-              /* Lớp đầy 11: lấy ghế của một bot, host sẽ cho bot đó rút. */
-              var botSlots = present.filter(function (pid) { return MP.playerDocs[pid].kind === "bot"; })
-                .map(function (pid) { return MP.playerDocs[pid].joinOrder; })
-                .sort(function (a, b) { return b - a; });
-              slot = botSlots.length ? botSlots[0] : 10;
-            }
+            var maxSlot = -1;
+            present.forEach(function (pid) {
+              var jo = MP.playerDocs[pid].joinOrder;
+              if (typeof jo === "number" && jo > maxSlot) maxSlot = jo;
+            });
+            slot = maxSlot + 1;
           }
           MP.myColor = (myDoc && myDoc.color) || MP_HUMAN_COLORS.filter(function (c) { return !usedColors[c]; })[0] || "#C8102E";
           state.me = {
