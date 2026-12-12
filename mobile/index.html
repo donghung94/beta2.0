@@ -1868,7 +1868,7 @@
      ngữ pháp trước từ vựng, thẻ từ riêng + sao lưu vào ôn tập (sk_saved_words),
      link bài tiếp góc phải trên. V3: thanh phát giống mẫu — thẻ trắng 2 hàng
      (hàng 1: giờ + thanh tua; hàng 2: Câu trước / Phát vuông xanh / Câu sau /
-     Lặp câu / 1x | Furigana / Bản dịch), audio MP3 thật assets/dokkai/audio/
+     Lặp câu / 1x | Furigana / Bản dịch), audio MP3 thật https://pub-0607caf5edbd46e886725b0de2195f0f.r2.dev/sora/mobile/assets/dokkai/audio/
      + timings từng câu; MP3 lỗi thì về giọng máy TTS, ẩn thanh tua. */
   .dk-card{
     width:100%; text-align:left; font-family:inherit; color:var(--ink); cursor:pointer;
@@ -3897,12 +3897,12 @@
           <div class="installvids">
             <div class="installvid">
               <h4>Video: cài trên iPhone</h4>
-              <video controls playsinline preload="metadata" poster="assets/poster-install-iphone.jpg" src="assets/iphone-cai-sorakanji.mp4" aria-label="Video hướng dẫn cài SoraKanji trên iPhone"></video>
+              <video controls playsinline preload="metadata" poster="https://pub-0607caf5edbd46e886725b0de2195f0f.r2.dev/sora/mobile/assets/poster-install-iphone.jpg" src="https://pub-0607caf5edbd46e886725b0de2195f0f.r2.dev/sora/mobile/assets/iphone-cai-sorakanji.mp4" aria-label="Video hướng dẫn cài SoraKanji trên iPhone"></video>
               <p><b>iPhone (Safari):</b> bấm nút <b>Chia sẻ</b> → <b>“Thêm vào Màn hình chính”</b> → <b>Thêm</b>. Bấm phát video để xem từng bước.</p>
             </div>
             <div class="installvid">
               <h4>Video: cài trên Android</h4>
-              <video controls playsinline preload="metadata" poster="assets/poster-install-android.jpg" src="assets/android-cai-sorakanji.mp4" aria-label="Video hướng dẫn cài SoraKanji trên Android"></video>
+              <video controls playsinline preload="metadata" poster="https://pub-0607caf5edbd46e886725b0de2195f0f.r2.dev/sora/mobile/assets/poster-install-android.jpg" src="https://pub-0607caf5edbd46e886725b0de2195f0f.r2.dev/sora/mobile/assets/android-cai-sorakanji.mp4" aria-label="Video hướng dẫn cài SoraKanji trên Android"></video>
               <p><b>Android (Chrome):</b> mở menu <b>⋮</b> → <b>“Cài ứng dụng”</b> hoặc <b>“Thêm vào Màn hình chính”</b> → <b>Cài đặt</b>. Bấm phát video để xem từng bước.</p>
             </div>
           </div>
@@ -9008,7 +9008,7 @@ function skRefreshPwPlanPrices(){
 
   /* ---------- Đề chuẩn N3 — cấu trúc chính thức bộ 2018: 1 đề CỐ ĐỊNH 102 câu ----------
      Viết 74 (assets/exam-n3-official.js, JLNEW_N3_OFFICIAL_WRITTEN) + Nghe 28
-     (assets/listening-exam-n3.js, LISTEN_EXAM_N3; audio ở assets/listen-exam-n3/).
+     (assets/listening-exam-n3.js, LISTEN_EXAM_N3; audio ở https://pub-0607caf5edbd46e886725b0de2195f0f.r2.dev/sora/mobile/assets/listen-exam-n3/).
      Không sinh theo seed, không dùng chung ngân hàng pool với Test 1–9; dữ liệu nguồn
      giữ nguyên — cả phần viết lẫn phần nghe chỉ xáo thứ tự HIỂN THỊ của phương án
      (theo seed cố định 20180311) và ánh xạ lại chỉ số đáp án, nội dung đáp án đúng
@@ -9119,7 +9119,7 @@ function skRefreshPwPlanPrices(){
       gotL[it.t] = (gotL[it.t] || 0) + 1;
       var q = base("listen", 3, "問題" + it.t, kind, "listen" + it.t, "");
       q.inst = LINST[kind] || "";
-      q.qText = it.q; q.au = it.au; q.auBase = "assets/listen-exam-n3/";
+      q.qText = it.q; q.au = it.au; q.auBase = "https://pub-0607caf5edbd46e886725b0de2195f0f.r2.dev/sora/mobile/assets/listen-exam-n3/";
       q.exp = it.exp || null; q.dlg = it.dlg || null;
       if(!seenT[it.t]){ seenT[it.t] = 1; q.introAu = "mondai-" + it.t + ".mp3"; }
       if(it.t === 4){
@@ -9488,7 +9488,7 @@ function skRefreshPwPlanPrices(){
     if(q.imgOpts){
       var h = '<div class="ex-imggrid">';
       q.imgOpts.forEach(function(f, j){
-        h += '<button class="ex-imgopt' + (a === j ? " sel" : "") + '" data-i="' + j + '"><img src="assets/listen-' + EXS.lv.toLowerCase() + '/img/' + f + '" alt="Đáp án hình ' + (j + 1) + '"><span class="n">' + (j + 1) + '</span></button>';
+        h += '<button class="ex-imgopt' + (a === j ? " sel" : "") + '" data-i="' + j + '"><img src="https://pub-0607caf5edbd46e886725b0de2195f0f.r2.dev/sora/mobile/assets/listen-' + EXS.lv.toLowerCase() + '/img/' + f + '" alt="Đáp án hình ' + (j + 1) + '"><span class="n">' + (j + 1) + '</span></button>';
       });
       return h + '</div>';
     }
@@ -9534,7 +9534,7 @@ function skRefreshPwPlanPrices(){
     var askFirst = (q.kind === "課題理解" || q.kind === "ポイント理解");
     var listenFirst = (q.kind === "概要理解" || q.kind === "統合理解");
     var picKind = (q.kind === "発話表現");
-    var picHtml = (picKind && q.pic) ? '<img class="ex-pic" src="assets/listen-' + EXS.lv.toLowerCase() + '/img/' + q.pic + '" alt="Tranh tình huống của câu nghe">' : "";
+    var picHtml = (picKind && q.pic) ? '<img class="ex-pic" src="https://pub-0607caf5edbd46e886725b0de2195f0f.r2.dev/sora/mobile/assets/listen-' + EXS.lv.toLowerCase() + '/img/' + q.pic + '" alt="Tranh tình huống của câu nghe">' : "";
     function errBox(){
       var errDetail = st.audioErrFile ? '<br><span style="font-weight:600;font-size:13px;color:var(--ink-2);">File: ' + esc(st.audioErrFile) + (st.audioErrCode ? ' · Mã lỗi: ' + st.audioErrCode : '') + '</span>' : "";
       return '<div class="ex-audio-err" role="alert"><p>Không phát được audio. Kiểm tra loa/chế độ im lặng rồi bấm Tải lại file — app tải lại file nghe bằng trình phát mới, không dùng bản đã lưu trong máy.' + errDetail + '</p>' +
@@ -9682,7 +9682,7 @@ function skRefreshPwPlanPrices(){
       st.loading = true; st.introPlaying = false;
       if(EXS.cur === cur) renderQ();
       var auI = exFreshAudio();
-      auI.src = (q.auBase || ("assets/listen-" + EXS.lv.toLowerCase() + "/")) + q.introAu;
+      auI.src = (q.auBase || ("https://pub-0607caf5edbd46e886725b0de2195f0f.r2.dev/sora/mobile/assets/listen-" + EXS.lv.toLowerCase() + "/")) + q.introAu;
       var settledI = false;
       function introAlive(){ return !settledI && EXS && EXS.cur === cur && EXS.listen[cur] === st && st.attempt === tokenI; }
       function introNext(){
@@ -9712,7 +9712,7 @@ function skRefreshPwPlanPrices(){
     /* Lượt thường và retry lần đầu giữ URL sạch; chỉ khi nút Tải lại đã đặt
        forceFresh (retry sau nhiều lần lỗi) mới thêm ?skv= để vòng qua mọi
        bản cache cũ trong máy/mạng, tải lại file từ đầu. */
-    var auUrl = (q.auBase || ("assets/listen-" + EXS.lv.toLowerCase() + "/")) + q.au;
+    var auUrl = (q.auBase || ("https://pub-0607caf5edbd46e886725b0de2195f0f.r2.dev/sora/mobile/assets/listen-" + EXS.lv.toLowerCase() + "/")) + q.au;
     if(st.forceFresh){
       st.forceFresh = false;
       auUrl += (auUrl.indexOf("?") >= 0 ? "&" : "?") + "skv=" + Date.now();
@@ -12556,7 +12556,7 @@ function skMatchRank(keys, qn, qk, qr){
      Dữ liệu từng cấp nạp lười từ assets/listening-n{5,4,3,2,1}.js (window.LISTEN_N5..N1):
      toàn bộ bộ nghe live, giữ đúng thứ tự file JSON nguồn — N5 24 hội thoại (chỉ 24 mục có
      MP3 trong listen-build/N5), N4 28, N3 28, N2 32, N1 37; tổng 149. Audio phát local từ
-     assets/listen-n{}/, ảnh đáp án dạng 1 (chỉ N5/N4 có) từ assets/listen-n{}/img/.
+     https://pub-0607caf5edbd46e886725b0de2195f0f.r2.dev/sora/mobile/assets/listen-n{}/, ảnh đáp án dạng 1 (chỉ N5/N4 có) từ https://pub-0607caf5edbd46e886725b0de2195f0f.r2.dev/sora/mobile/assets/listen-n{}/img/.
      Giải thích N2/N1 gốc tiếng Nhật đã dịch sang tiếng Việt trong file dữ liệu.
      Riêng N1, lượt thoại dài được tách thành từng câu theo dấu 。 ngay trong file dữ liệu.
      Nhóm 8 câu Minna chỉ ở trang N5. Đọc hiểu có mục riêng ngay dưới khối này. */
@@ -12579,7 +12579,7 @@ function skMatchRank(keys, qn, qk, qr){
   var lsQuizIdx = 0, lsShIdx = 0;
 
   function lsCurData(){ return lsData[lsLevel] || null; }
-  function lsDir(){ return "assets/listen-" + lsLevel.toLowerCase() + "/"; }
+  function lsDir(){ return "https://pub-0607caf5edbd46e886725b0de2195f0f.r2.dev/sora/mobile/assets/listen-" + lsLevel.toLowerCase() + "/"; }
 
   function ensureListenData(lv, cb){
     if(lsData[lv]){ if(cb) cb(lsData[lv]); return; }
@@ -15539,7 +15539,7 @@ function skMatchRank(keys, qn, qk, qr){
      ngoài 2 tab video nên hiện ở cả 2 tab). Data: assets/dokkai-data.js
      (window.DOKKAI_PASSAGES, 10 bài tạo sẵn — 2 bài/cấp N5–N1), nạp lười lần đầu
      mở thư viện, theo đúng mẫu tkLoadData/ensureReadData (state machine + hàng đợi).
-     Audio: file MP3 thật assets/dokkai/audio/<id>.mp3 (Cloud TTS ja-JP-Neural2-B)
+     Audio: file MP3 thật https://pub-0607caf5edbd46e886725b0de2195f0f.r2.dev/sora/mobile/assets/dokkai/audio/<id>.mp3 (Cloud TTS ja-JP-Neural2-B)
      + timings từng câu (field audio/timings trong data); thẻ <audio> thật cho
      thanh tua + giờ 0:00/0:00; karaoke tô câu đang đọc theo timings; hết bài
      thì dkFinished=true, bấm Phát lại quay về câu 0. MP3 tải lỗi (hoặc bài
@@ -15548,7 +15548,7 @@ function skMatchRank(keys, qn, qk, qr){
      boundary events (Chrome có, Safari/iOS thường không); chế độ MP3 chỉ có
      timings cấp câu nên chỉ tô theo câu (xem dkWordAt — điểm mở rộng).
      Paywall: N5–N4 mở free; N3–N1 khóa Premium (premiumGateLevel).
-     V2 theo mẫu Nhai Kanji: ảnh minh họa assets/dokkai/<id>.jpg (đầu bài +
+     V2 theo mẫu Nhai Kanji: ảnh minh họa https://pub-0607caf5edbd46e886725b0de2195f0f.r2.dev/sora/mobile/assets/dokkai/<id>.jpg (đầu bài +
      thumbnail thẻ, lỗi tải thì ẩn ảnh), thứ tự ngữ pháp trước từ vựng, thẻ từ
      riêng + sao lưu vào sk_saved_words (hệ thống Ôn tập sẵn có), link bài
      tiếp góc phải trên. V3: thanh phát giống hệt mẫu — thẻ trắng 2 hàng
@@ -15556,8 +15556,8 @@ function skMatchRank(keys, qn, qk, qr){
      thanh tua + giờ đã cho biết vị trí). Chưa có: đánh dấu "ĐÃ ĐỌC", nút
      "Tạo bài đọc khác" (cần Gemini billing — không thêm nút chết). */
   var DK_DATA_FILE = "assets/dokkai-data.js";
-  var DK_IMG_DIR = "assets/dokkai/";
-  var DK_AUDIO_DIR = "assets/dokkai/audio/";
+  var DK_IMG_DIR = "https://pub-0607caf5edbd46e886725b0de2195f0f.r2.dev/sora/mobile/assets/dokkai/";
+  var DK_AUDIO_DIR = "https://pub-0607caf5edbd46e886725b0de2195f0f.r2.dev/sora/mobile/assets/dokkai/audio/";
   var DK_LEVELS = ["N5", "N4", "N3", "N2", "N1"];
   var DK_RATES = [0.75, 1, 1.25, 1.5];
   var dkDataState = "idle";   /* idle | loading | ready | error */
@@ -16544,7 +16544,7 @@ function skMatchRank(keys, qn, qk, qr){
   ];
   /* Hình minh họa từ vựng chuyên ngành: thứ tự từ trong từng ngành khớp
      100% manifest spec-* (đã đối chiếu bằng script) — từ thứ i của ngành
-     dùng file assets/vocab-illus/<dir>/<dir>-<số thứ tự>.jpg. Riêng 4
+     dùng file https://pub-0607caf5edbd46e886725b0de2195f0f.r2.dev/sora/mobile/assets/vocab-illus/<dir>/<dir>-<số thứ tự>.jpg. Riêng 4
      ngành nhỏ Nông nghiệp / Vệ sinh tòa nhà / Ô tô / Ăn uống dùng chung
      thư mục spec-khac với độ lệch bắt đầu 0 / 25 / 50 / 75. */
   var SPEC_IMG = {
@@ -16567,7 +16567,7 @@ function skMatchRank(keys, qn, qk, qr){
     var m = SPEC_IMG[key];
     if(!m) return null;
     var n = m.off + i + 1;
-    return "assets/vocab-illus/" + m.dir + "/" + m.dir + "-" + (n < 10 ? "0" : "") + n + ".jpg";
+    return "https://pub-0607caf5edbd46e886725b0de2195f0f.r2.dev/sora/mobile/assets/vocab-illus/" + m.dir + "/" + m.dir + "-" + (n < 10 ? "0" : "") + n + ".jpg";
   }
   var specState = 0; /* 0 chưa nạp · 1 đang nạp · 2 xong · 3 không có file dữ liệu */
   var specQueue = [];
@@ -16704,12 +16704,12 @@ function skMatchRank(keys, qn, qk, qr){
       g[1].forEach(function(t){
         /* Hình minh họa theo đúng thứ tự từ (đã đối chiếu manifest
            n5-num: 75/75 khớp) — từ thứ k dùng file
-           assets/vocab-illus/n5-num/n5-num-<k>.jpg.
+           https://pub-0607caf5edbd46e886725b0de2195f0f.r2.dev/sora/mobile/assets/vocab-illus/n5-num/n5-num-<k>.jpg.
            Phần tử thứ 4 của mỗi từ (t[3]) là 5 câu ví dụ [[jp, vi] × 5]
            của bài Số và đếm — khớp theo từ + cách đọc, đúng thứ tự. */
         var k = words.length + 1;
         words.push({word:t[0], reading:t[1], hanViet:"", meaning:t[2], group:g[0], ex:t[3] || null,
-          img:"assets/vocab-illus/n5-num/n5-num-" + (k < 10 ? "0" : "") + k + ".jpg"});
+          img:"https://pub-0607caf5edbd46e886725b0de2195f0f.r2.dev/sora/mobile/assets/vocab-illus/n5-num/n5-num-" + (k < 10 ? "0" : "") + k + ".jpg"});
       });
     });
     return {name:"Số và đếm ngày tháng", topic:"Bài mở đầu cho người mới học · số đếm, thứ trong tuần, ngày tháng", words:words};
@@ -16733,13 +16733,13 @@ function skMatchRank(keys, qn, qk, qr){
            và N2 Bài 13–24 đều có hình. Ánh xạ theo đúng thứ tự từ trong
            bài (đã đối chiếu manifest từng bài: khớp 100%) — từ thứ i của
            Bài n ở cấp <lv> dùng file
-           assets/vocab-illus/<lv>-l<n>/<lv>-l<n>-<i+1>.jpg
+           https://pub-0607caf5edbd46e886725b0de2195f0f.r2.dev/sora/mobile/assets/vocab-illus/<lv>-l<n>/<lv>-l<n>-<i+1>.jpg
            (kể cả 2 từ từng phải vẽ cảnh thay thế: たばこを吸う — N4 Bài
            36 từ thứ 51, và 火薬 — N3 Bài 11 từ thứ 64). */
         if(lv === "N5" || lv === "N4" || lv === "N3" || lv === "N2"){
           var pfx = lv.toLowerCase() + "-l" + n;
           ws.forEach(function(w, i){
-            w.img = "assets/vocab-illus/" + pfx + "/" + pfx + "-" + (i + 1 < 10 ? "0" : "") + (i + 1) + ".jpg";
+            w.img = "https://pub-0607caf5edbd46e886725b0de2195f0f.r2.dev/sora/mobile/assets/vocab-illus/" + pfx + "/" + pfx + "-" + (i + 1 < 10 ? "0" : "") + (i + 1) + ".jpg";
           });
         }
         out.push({name:"Bài " + n, topic:"Minna no Nihongo " + WV_MINNA_BOOK[lv], words:ws});
