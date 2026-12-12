@@ -1,0 +1,45 @@
+name: Deploy GitHub Pages (slim)
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Stage site without R2-hosted media
+        run: |
+          mkdir -p _site
+          rsync -a \
+            --exclude '.git' --exclude '.github' --exclude '_site' \
+            --exclude 'mobile/assets/vocab-illus' \
+            --exclude 'mobile/assets/listen-n1' --exclude 'mobile/assets/listen-n2' \
+            --exclude 'mobile/assets/listen-n3' --exclude 'mobile/assets/listen-n4' \
+            --exclude 'mobile/assets/listen-n5' \
+            --exclude 'mobile/assets/dokkai' --exclude 'mobile/assets/tokutei' \
+            --exclude 'mobile/assets/listen-exam-n3' \
+            --exclude 'mobile/assets/kanji-mnemonic' \
+            --exclude 'mobile/assets/iphone-cai-sorakanji.mp4' \
+            --exclude 'mobile/assets/android-cai-sorakanji.mp4' \
+            --exclude 'mobile/assets/poster-install-android.jpg' \
+            --exclude 'mobile/assets/poster-install-iphone.jpg' \
+            --exclude 'audio' --exclude 'img' \
+            ./ _site/
+          du -sh _site; find _site -type f | wc -l
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4
