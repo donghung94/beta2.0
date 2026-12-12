@@ -2,7 +2,7 @@
    Bản này là bản sao đã chỉnh đường dẫn của assets/sw.js trong bản xem thử:
    đường dẫn tương đối ở đây tính từ mobile/, để service worker kiểm soát
    toàn bộ app (scope mobile/) và học offline áp cho trang chính. */
-var CACHE = "sorakanji-pwa-v1";
+var CACHE = "sorakanji-pwa-v2";
 var CORE = [
   "./index.html",
   "./assets/manifest.webmanifest",
