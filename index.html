@@ -4885,7 +4885,7 @@ function vocabImg(lv, lesson, i){ /* i: 0-based trong bài */
      đã trả 200, mobile hiện được. */
   if(lv === "N1") return null;
   var pfx = LV_LOWER[lv] + "-l" + lesson;
-  return "mobile/assets/vocab-illus/" + pfx + "/" + pfx + "-" + (i + 1 < 10 ? "0" : "") + (i + 1) + ".jpg";
+  return "https://pub-0607caf5edbd46e886725b0de2195f0f.r2.dev/sora/mobile/assets/vocab-illus/" + pfx + "/" + pfx + "-" + (i + 1 < 10 ? "0" : "") + (i + 1) + ".jpg";
 }
 function introWords(){
   var out = [], k = 0;
@@ -4893,7 +4893,7 @@ function introWords(){
     g[1].forEach(function(t){
       k++;
       out.push({word: t[0], reading: t[1], meaning: t[2], hanViet: "", group: g[0], ex: t[3] || null,
-        img: "mobile/assets/vocab-illus/n5-num/n5-num-" + (k < 10 ? "0" : "") + k + ".jpg"});
+        img: "https://pub-0607caf5edbd46e886725b0de2195f0f.r2.dev/sora/mobile/assets/vocab-illus/n5-num/n5-num-" + (k < 10 ? "0" : "") + k + ".jpg"});
     });
   });
   return out;
@@ -6976,11 +6976,11 @@ function buildListening(lv, testNo){
   return items.map(function(it){
     var q = newQ("listen", official ? (OFFK[it.t - 1] || "Nghe hiểu") : (comp[it.t - 1] || ["Nghe hiểu"])[0], "listen" + it.t);
     q.sec = "listen"; /* M-07 */
-    q.audio = (official ? "mobile/assets/listen-exam-n3/" : "mobile/assets/listen-" + LV_LOWER[lv] + "/") + it.au;
+    q.audio = (official ? "https://pub-0607caf5edbd46e886725b0de2195f0f.r2.dev/sora/mobile/assets/listen-exam-n3/" : "https://pub-0607caf5edbd46e886725b0de2195f0f.r2.dev/sora/mobile/assets/listen-" + LV_LOWER[lv] + "/") + it.au;
     q.prompt = it.q || "";
     if(it.imgs && it.imgs.length){
       q.type = "imgmc";
-      q.optImgs = it.imgs.map(function(im){ return "mobile/assets/listen-" + LV_LOWER[lv] + "/img/" + im; });
+      q.optImgs = it.imgs.map(function(im){ return "https://pub-0607caf5edbd46e886725b0de2195f0f.r2.dev/sora/mobile/assets/listen-" + LV_LOWER[lv] + "/img/" + im; });
       q.ans = it.ans;
       q.correctText = "Hình " + (it.ans + 1);
     } else {
@@ -10630,13 +10630,13 @@ function renderListenItem(lv, idx){
       "<h1>Hội thoại " + (idx + 1) + ' — <span class="jp" style="font-size:20px">' + esc(listenKindName(lv, it.t)) + "</span></h1>" +
       "<p>Nghe hội thoại rồi trả lời câu hỏi bên dưới. Đáp án và lời thoại đầy đủ hiện sau khi bạn kiểm tra.</p></div>" +
       '<div class="card" style="max-width:760px;margin:16px 0 36px">' +
-      '<audio class="ex-audio" controls preload="metadata" src="mobile/assets/listen-' + LV_LOWER[lv] + "/" + esc(it.au) + '"></audio>' +
+      '<audio class="ex-audio" controls preload="metadata" src="https://pub-0607caf5edbd46e886725b0de2195f0f.r2.dev/sora/mobile/assets/listen-' + LV_LOWER[lv] + "/" + esc(it.au) + '"></audio>' +
       '<p class="qtext jp" style="margin-top:12px">' + esc(it.q || "") + "</p>" +
       '<div class="opts' + (it.imgs ? " img2" : "") + '" id="lnOpts">';
     if(it.imgs){
       it.imgs.forEach(function(im, oi){
         h += '<button type="button" class="opt" data-loi="' + oi + '"><span class="no">' + (oi + 1) +
-          '</span><img src="mobile/assets/listen-' + LV_LOWER[lv] + "/img/" + esc(im) + '" alt="Phương án ' + (oi + 1) + '" loading="lazy"></button>';
+          '</span><img src="https://pub-0607caf5edbd46e886725b0de2195f0f.r2.dev/sora/mobile/assets/listen-' + LV_LOWER[lv] + "/img/" + esc(im) + '" alt="Phương án ' + (oi + 1) + '" loading="lazy"></button>';
       });
     } else {
       (it.opts || []).forEach(function(o, oi){
@@ -10811,7 +10811,7 @@ function renderDokkaiHome(lvFilter){
     list.forEach(function(p){
       var lk = skLevelLocked(p.level);
       var thumb = p.img ? '<span class="dk-thumb dk-lv-' + esc(p.level) + '">' +
-        '<img src="mobile/assets/dokkai/' + esc(p.img) + '" alt="" loading="lazy" onerror="this.style.display=\'none\'">' +
+        '<img src="https://pub-0607caf5edbd46e886725b0de2195f0f.r2.dev/sora/mobile/assets/dokkai/' + esc(p.img) + '" alt="" loading="lazy" onerror="this.style.display=\'none\'">' +
         '<span class="dk-badge dk-lv-' + esc(p.level) + '">' + esc(p.level) + (lk ? " · 🔒 Premium" : "") + "</span></span>"
         : '<span class="dk-top dk-lv-' + esc(p.level) + '">' + esc(p.level) + (lk ? " · 🔒 Premium" : "") + "</span>";
       h += '<a class="lesson-card dk-card" href="#/dokkai/' + esc(p.id) + '">' + thumb +
@@ -10847,10 +10847,10 @@ function dkFmtTime(s){
   return m + ":" + (ss < 10 ? "0" : "") + ss;
 }
 function dkAudioUrl(p){
-  /* Cùng mẫu đường dẫn mobile/assets/ như ảnh hero (mobile/assets/dokkai/<img>);
+  /* Cùng mẫu đường dẫn mobile/assets/ như ảnh hero (https://pub-0607caf5edbd46e886725b0de2195f0f.r2.dev/sora/mobile/assets/dokkai/<img>);
      bản live rewrite mobile/assets/ -> mobile/assets/. */
   if(!p || !p.audio) return "";
-  return "mobile/assets/dokkai/audio/" + p.audio;
+  return "https://pub-0607caf5edbd46e886725b0de2195f0f.r2.dev/sora/mobile/assets/dokkai/audio/" + p.audio;
 }
 function dkUseMp3(){
   return !!(dkCur && dkCur.audio && !dkTtsFallback && typeof Audio !== "undefined");
@@ -11292,7 +11292,7 @@ function renderDokkaiItem(id){
     for(var j = 0; j < all.length; j++){ if(all[j].id === p.id) ai = j; }
     var nextAll = ai < all.length - 1 ? all[ai + 1] : null;
     var nextLk = nextAll ? skLevelLocked(nextAll.level) : false;
-    var hero = p.img ? '<div class="dk-hero dk-lv-' + esc(p.level) + '"><img src="mobile/assets/dokkai/' + esc(p.img) + '" alt="Minh họa bài ' + esc(p.title) + '" onerror="this.parentNode.style.display=\'none\'"></div>' : "";
+    var hero = p.img ? '<div class="dk-hero dk-lv-' + esc(p.level) + '"><img src="https://pub-0607caf5edbd46e886725b0de2195f0f.r2.dev/sora/mobile/assets/dokkai/' + esc(p.img) + '" alt="Minh họa bài ' + esc(p.title) + '" onerror="this.parentNode.style.display=\'none\'"></div>' : "";
     var h = '<div class="page-head"><div class="crumb"><a href="#/">Trang chủ</a> / <a href="#/nghe">Luyện nghe</a> / ' +
       '<a href="#/dokkai">Đọc hiểu AI</a> / ' + esc(p.level) + "</div>" +
       '<div class="dk-headrow"><div>' +
@@ -13551,10 +13551,10 @@ function renderSettingsPage(){
     "Sau khi cài, mở SoraKanji từ icon ngoài màn hình chính để học toàn màn hình, không còn thanh trình duyệt.</p>" +
     '<div class="installvids">' +
     '<div class="installvid"><h4>Video: cài trên iPhone</h4>' +
-    '<video controls playsinline preload="metadata" poster="mobile/assets/poster-install-iphone.jpg" src="mobile/assets/iphone-cai-sorakanji.mp4" aria-label="Video hướng dẫn cài SoraKanji trên iPhone"></video>' +
+    '<video controls playsinline preload="metadata" poster="https://pub-0607caf5edbd46e886725b0de2195f0f.r2.dev/sora/mobile/assets/poster-install-iphone.jpg" src="https://pub-0607caf5edbd46e886725b0de2195f0f.r2.dev/sora/mobile/assets/iphone-cai-sorakanji.mp4" aria-label="Video hướng dẫn cài SoraKanji trên iPhone"></video>' +
     '<p><b>iPhone (Safari):</b> bấm nút <b>Chia sẻ</b> → <b>“Thêm vào Màn hình chính”</b> → <b>Thêm</b>. Bấm phát video để xem từng bước.</p></div>' +
     '<div class="installvid"><h4>Video: cài trên Android</h4>' +
-    '<video controls playsinline preload="metadata" poster="mobile/assets/poster-install-android.jpg" src="mobile/assets/android-cai-sorakanji.mp4" aria-label="Video hướng dẫn cài SoraKanji trên Android"></video>' +
+    '<video controls playsinline preload="metadata" poster="https://pub-0607caf5edbd46e886725b0de2195f0f.r2.dev/sora/mobile/assets/poster-install-android.jpg" src="https://pub-0607caf5edbd46e886725b0de2195f0f.r2.dev/sora/mobile/assets/android-cai-sorakanji.mp4" aria-label="Video hướng dẫn cài SoraKanji trên Android"></video>' +
     '<p><b>Android (Chrome):</b> mở menu <b>⋮</b> → <b>“Cài ứng dụng”</b> hoặc <b>“Thêm vào Màn hình chính”</b> → <b>Cài đặt</b>. Bấm phát video để xem từng bước.</p></div>' +
     "</div></div>" +
     accSec +
