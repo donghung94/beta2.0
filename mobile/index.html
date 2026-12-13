@@ -3472,9 +3472,6 @@
           <button class="appicon" data-app="rank">
             <span class="a-ic"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#ic-rank"></use></svg></span><span>Xếp hạng</span>
           </button>
-          <button class="appicon" data-app="shop">
-            <span class="a-ic"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#ic-shop"></use></svg></span><span>Cửa hàng</span>
-          </button>
           <button class="appicon" data-app="path">
             <span class="a-ic"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#ic-path"></use></svg></span><span>Lộ trình học</span>
           </button>
@@ -3501,74 +3498,6 @@
             <div class="jlptcd-todayhead"><b>Hôm nay học gì</b><span id="jlptProgTxt"></span></div>
             <div class="jlptcd-bar"><i id="jlptProgBar" style="transform:scaleX(0)"></i></div>
             <div id="jlptTodayList"></div>
-          </div>
-        </div>
-
-        <div class="missions">
-          <div class="mission-head">
-            <div>
-              <h2>Nhiệm vụ hôm nay</h2>
-              <p>Hệ thống cấp độ — làm xong nhiệm vụ là tăng EXP và thăng cấp.</p>
-            </div>
-            <span class="tuviwrap"><span class="tuvi" id="wTuvi">1.240 EXP</span><span class="sk-boostpill" id="boostPill" hidden></span></span>
-          </div>
-          <div class="mission-meta">
-            <span class="mdate" id="missionDate">Hôm nay</span>
-            <span class="mreset" id="missionReset">Làm mới lúc 00:00</span>
-            <span class="mcount" id="missionCount">Đã xong 0/5</span>
-            <span class="mstreak"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5.67s.74 2.65.74 4.8c0 2.06-1.35 3.73-3.41 3.73-2.07 0-3.63-1.67-3.63-3.73l.03-.36C5.21 7.51 4 10.62 4 14c0 4.42 3.58 8 8 8s8-3.58 8-8C20 8.61 17.41 3.8 13.5.67zM11.71 19c-1.78 0-3.22-1.4-3.22-3.14 0-1.62 1.05-2.76 2.81-3.12 1.77-.36 3.6-1.21 4.62-2.58.39 1.29.59 2.65.59 4.04 0 2.65-2.15 4.8-4.8 4.8z"/></svg><span id="missionStreak">Streak 0 ngày</span></span>
-          </div>
-          <div class="missions-scroll" id="missionsScroll" tabindex="0" aria-label="Danh sách nhiệm vụ và lộ trình — cuộn để xem thêm">
-          <div class="remindbar" id="remindBar" hidden>
-            <span id="remindTxt">Đã qua 21:00 — bạn còn nhiệm vụ chưa xong hôm nay.</span>
-            <button id="remindClose" aria-label="Tắt nhắc hôm nay">×</button>
-          </div>
-          <div class="realmprog">
-            <div class="rp-top"><b id="homeRankName">Binh nhì · Bậc 2</b> <span id="homeRankNext">Mốc tiếp theo: Binh nhất · 2.000 EXP</span></div>
-            <div class="bar"><i id="homeRankBar" style="width:62%"></i></div>
-            <p><span id="homeRankNoteLead">Còn <b>760 EXP</b> nữa là thăng cấp lên <b>Binh nhất</b>.</span> Hoàn thành đủ <b id="rpCount">5</b> nhiệm vụ hôm nay được <b id="rpSum">+195</b> EXP.</p>
-          </div>
-          <div class="mission-list">
-            <button class="mission" id="missionKanji">
-              <span class="m-ic u-red"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M12 7v10M7.5 9.5h9"/></svg></span>
-              <span class="m-main"><b>Luyện tập Kanji — Bài 12 Gia đình</b><span>Học 12 kanji · Đã xong 8/12</span><span class="m-bar"><i style="transform:scaleX(0.67)"></i></span></span>
-              <span class="m-reward"><b>+40</b><span>EXP</span></span>
-              <span class="m-state doing">Đang làm</span>
-            </button>
-            <button class="mission" id="missionQuiz">
-              <span class="m-ic u-amber"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 2 4.6 13.4h6.2L9.6 22l8.6-11.6h-6.4Z"/></svg></span>
-              <span class="m-main"><b>Huấn luyện — Quiz nhanh</b><span>Trả lời đúng 10 câu · Đã đúng 0/10</span><span class="m-bar"><i style="transform:scaleX(0)"></i></span></span>
-              <span class="m-reward"><b>+30</b><span>EXP</span></span>
-              <span class="m-state doing">Đang làm</span>
-            </button>
-            <button class="mission" id="missionReview">
-              <span class="m-ic u-green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7M3 4v5h5"/><path d="M12 8v4l3 2"/></svg></span>
-              <span class="m-main"><b>Ôn thẻ đến hạn</b><span>Ôn 23 thẻ sắp quên hôm nay</span><span class="m-bar"><i style="transform:scaleX(0)"></i></span></span>
-              <span class="m-reward"><b>+35</b><span>EXP</span></span>
-              <span class="m-state">Chưa làm</span>
-            </button>
-            <button class="mission" id="missionExam">
-              <span class="m-ic u-sky"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg></span>
-              <span class="m-main"><b>Diễn tập — Thi thử</b><span>Làm 1 đề Test JLPT đầy đủ</span><span class="m-bar"><i style="transform:scaleX(0)"></i></span></span>
-              <span class="m-reward"><b>+60</b><span>EXP</span></span>
-              <span class="m-state">Chưa làm</span>
-            </button>
-            <button class="mission" id="missionRot">
-              <span class="m-ic u-amber" id="rotIcon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.6-6.4M21 3v6h-6"/></svg></span>
-              <span class="m-main"><b id="rotTitle">Nhiệm vụ luân phiên hôm nay</b><span id="rotSub">Đổi mới mỗi ngày — nghe · đọc · từ vựng · ngữ pháp · shadowing</span><span class="m-bar"><i style="transform:scaleX(0)"></i></span></span>
-              <span class="m-reward"><b id="rotReward">+30</b><span>EXP</span></span>
-              <span class="m-state">Chưa làm</span>
-            </button>
-          </div>
-          <div class="pathbox">
-            <div class="pb-head">
-              <div><b>Chính tuyến — Lộ trình của bạn</b><span id="pathStageLine">Đã khai N5 · Đang ở chặng Binh nhì — khóa N4, xây nền chắc chắn</span></div>
-              <button class="pathbtn" id="pathOpenBtn">Khai trình độ</button>
-            </div>
-            <div class="pathsteps" id="pathSteps"></div>
-            <div class="pathmap" id="pathMapHome"></div>
-            <p class="pb-note" id="pathNote">Lộ trình <b>30 ngày</b> theo cấp đang học: mỗi tuần Kanji · Từ vựng · Ngữ pháp · Nghe · Đọc hiểu · Ôn tập · Thi thử; ngày 29 <b>Tổng ôn</b>, ngày 30 <b>Thi thử tổng kết</b>. Học xong ngày nào, đánh dấu đã xong để mở ngày tiếp theo.</p>
-          </div>
           </div>
         </div>
 
@@ -3646,7 +3575,7 @@
           <p style="font-size:13px;color:var(--ink-2);text-align:center;margin:12px 0 0;" id="flashCount">Thẻ 1 / 12 · Đã thuộc 0 thẻ trong lượt ôn này</p>
           <div id="flashDone" hidden style="text-align:center; margin-top:16px; background:var(--good-soft); border-radius:var(--radius); padding:18px;">
             <b style="font-size:16px; color:var(--good);" id="flashDoneTitle">Đã ôn xong bài này</b>
-            <p style="font-size:13px; color:var(--ink-2); margin:6px 0 12px; line-height:1.5;" id="flashDoneNote">Nhiệm vụ “Ôn thẻ đến hạn” ở Home đã được đánh dấu hoàn thành và cộng EXP.</p>
+            <p style="font-size:13px; color:var(--ink-2); margin:6px 0 12px; line-height:1.5;" id="flashDoneNote">Đã ôn xong bộ thẻ — EXP đã được cộng.</p>
             <button class="ghostbtn" id="flashRestart" style="min-height:48px;">Ôn lại bài này</button>
           </div>
         </div>
@@ -3698,12 +3627,12 @@
           <div class="lesson-head"><h3>Ví của bạn</h3><span>XU · ĐIỂM ĐÓNG GÓP</span></div>
           <div class="walletrow">
             <span class="w-ic" style="background:var(--teal-soft);"><svg viewBox="0 0 48 48" style="width:27px;height:27px;" aria-hidden="true"><use href="#ic-linh"></use></svg></span>
-            <span class="w-main"><b>Xu</b><span>Credit của bạn — dùng mua vật phẩm, thêm lượt đấu và khung avatar. Kiếm từ nhiệm vụ, streak và thắng Đấu trường.</span></span>
+            <span class="w-main"><b>Xu</b><span>Credit của bạn — dùng mua thêm lượt Đấu trường. Kiếm từ học tập, streak và thắng Đấu trường.</span></span>
             <span class="w-num" id="meLinh">320</span>
           </div>
           <div class="walletrow">
             <span class="w-ic" style="background:var(--amber-soft);"><svg viewBox="0 0 48 48" style="width:27px;height:27px;" aria-hidden="true"><use href="#ic-cong"></use></svg></span>
-            <span class="w-main"><b>Điểm đóng góp</b><span>Không mua được bằng tiền — chỉ kiếm bằng đóng góp thật. Dùng để lên chức trong cộng đồng và đổi đồ hiếm.</span></span>
+            <span class="w-main"><b>Điểm đóng góp</b><span>Không mua được bằng tiền — chỉ kiếm bằng đóng góp thật. Dùng để lên chức trong cộng đồng.</span></span>
             <span class="w-num" id="meCong">145</span>
           </div>
           <div class="walletrow">
@@ -3711,7 +3640,6 @@
             <span class="w-main"><b>Chức vụ cộng đồng</b><span id="meOffice">Thành viên mới · còn 155 điểm nữa lên Thành viên tích cực</span></span>
           </div>
           <div style="display:flex; gap:10px; margin-top:12px;">
-            <button class="ghostbtn" id="meShopBtn" style="flex:1; justify-content:center; min-height:52px;">Cửa hàng</button>
             <button class="cta" id="meDuelBtn" style="flex:1; margin-top:0; min-height:52px;">Đấu trường</button>
           </div>
         </div>
@@ -3727,11 +3655,6 @@
           <button class="mrow" id="meDuelRow">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m4 4 11 11M20 4 9 15M14.5 13.5 20 19M4 20l5.5-5.5M14 4h6v6M4 14v6h6"/></svg>
             Đấu trường — đấu lệch giờ
-            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m9 6 6 6-6 6"/></svg>
-          </button>
-          <button class="mrow" id="meShopRow">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12l3 5-9 13L3 8Z"/><path d="M3 8h18M9.5 8 12 21 14.5 8M9.5 8 12 3l2.5 5"/></svg>
-            Cửa hàng — Xu &amp; điểm đóng góp
             <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m9 6 6 6-6 6"/></svg>
           </button>
           <button class="mrow" id="mePathRow">
@@ -3830,7 +3753,7 @@
         </div>
 
         <h2 class="secttl">Chức vụ cộng đồng</h2>
-        <p style="font-size:13px;color:var(--ink-2);line-height:1.55;margin:0 2px 10px;">Lên chức bằng <b style="color:var(--ink);">điểm đóng góp</b> — kiếm từ thắng Đấu trường, quyên Xu cho cộng đồng và giúp bạn học trong phòng chat. Điểm này không mua được bằng tiền.</p>
+        <p style="font-size:13px;color:var(--ink-2);line-height:1.55;margin:0 2px 10px;">Lên chức bằng <b style="color:var(--ink);">điểm đóng góp</b> — kiếm từ thắng Đấu trường, giúp bạn học trong phòng chat. Điểm này không mua được bằng tiền.</p>
         <div class="realmprog" style="margin:0 0 10px;">
           <div class="rp-top">Tiến độ lên Thành viên tích cực <span id="officePts">145 / 300 điểm</span></div>
           <div class="bar"><i id="officeBar" style="transform:scaleX(0.48)"></i></div>
@@ -3912,11 +3835,6 @@
           <button class="mrow" data-toggle data-key="sound">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4zM15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12"/></svg>
             Âm thanh &amp; giọng đọc
-            <span class="switch on"></span>
-          </button>
-          <button class="mrow" data-toggle data-key="remind">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9ZM10 21a2 2 0 0 0 4 0"/></svg>
-            Nhắc nhiệm vụ hằng ngày · 21:00
             <span class="switch on"></span>
           </button>
           <button class="mrow" data-toggle data-key="dark">
@@ -4351,7 +4269,7 @@ Bấm một chủ đề gợi ý bên dưới, hoặc tự gõ câu hỏi của 
     <div class="sheet" id="avatarSheet" aria-hidden="true">
       <div class="grab"></div>
       <h3>Ảnh đại diện</h3>
-      <p class="snote">Ảnh hiện ở tab Cá nhân, bảng Xếp hạng và Phòng chat — khung avatar mua ở Cửa hàng vẫn bọc quanh ảnh như thường. Khi đăng nhập bằng Google, app lấy thẳng ảnh của chính tài khoản đó (qua Firebase) làm avatar — đăng nhập xong là ảnh tự hiện ở đây; bạn cũng có thể tự tải ảnh lên.</p>
+      <p class="snote">Ảnh hiện ở tab Cá nhân, bảng Xếp hạng và Phòng chat — khung avatar đã có vẫn bọc quanh ảnh như thường. Khi đăng nhập bằng Google, app lấy thẳng ảnh của chính tài khoản đó (qua Firebase) làm avatar — đăng nhập xong là ảnh tự hiện ở đây; bạn cũng có thể tự tải ảnh lên.</p>
       <div class="avprev">
         <div class="avatar jp bigav" id="avPreview">空</div>
         <p>Đang dùng: <b id="avCurSrc">avatar mặc định (chữ 空)</b><br><span id="avAcctLine">Chưa đăng nhập</span></p>
@@ -5145,98 +5063,6 @@ Bấm một chủ đề gợi ý bên dưới, hoặc tự gõ câu hỏi của 
       </div>
     </div>
 
-    <!-- ============ TÀNG BẢO CÁC OVERLAY ============ -->
-    <div class="overlay front" id="shopOverlay" aria-hidden="true">
-      <div class="detailhead">
-        <button class="iconbtn" id="closeShop" aria-label="Quay lại — đóng Cửa hàng">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m14.5 5.5L8 12l6.5 6.5"/></svg>
-        </button>
-        <div><h2>Cửa hàng</h2><span>Nơi tiêu Xu và đổi điểm đóng góp</span></div>
-      </div>
-      <div class="detailbody">
-        <div class="balstrip" style="grid-template-columns:1fr 1fr;">
-          <div class="stat"><b id="sLinh">320</b><span><svg class="curic" viewBox="0 0 48 48" aria-hidden="true"><use href="#ic-linh"></use></svg>XU</span></div>
-          <div class="stat"><b id="sCong">145</b><span><svg class="curic" viewBox="0 0 48 48" aria-hidden="true"><use href="#ic-cong"></use></svg>ĐIỂM ĐÓNG GÓP</span></div>
-        </div>
-        <p id="shopMsg" style="font-size:13px; color:var(--amber); font-weight:700; min-height:20px; margin:10px 2px 0; line-height:1.5;"></p>
-        <p id="shopBoostLine" class="sk-boostline" hidden></p>
-        <h2 class="secttl">Vật phẩm &amp; tiện ích · Xu</h2>
-        <div class="card shopcard">
-          <div class="walletrow">
-            <span class="w-ic jp" style="background:var(--amber-soft); color:var(--amber);">丹</span>
-            <span class="w-main"><b>Vật phẩm Tăng Tốc</b><span>Dùng để nhân đôi EXP trong 1 giờ — mua xong vào Túi đồ bấm Dùng để kích hoạt.</span></span>
-            <button class="buybtn" data-buy data-kind="linh" data-price="50" data-name="Vật phẩm Tăng Tốc"><svg class="curic" viewBox="0 0 48 48" aria-hidden="true"><use href="#ic-linh"></use></svg>50 Xu</button>
-          </div>
-          <div class="walletrow">
-            <span class="w-ic jp" style="background:var(--red-soft); color:var(--red);">闘</span>
-            <span class="w-main"><b>Lượt đấu thêm</b><span>+1 lượt Đấu trường trong hôm nay (mặc định 3 lượt miễn phí).</span></span>
-            <button class="buybtn" data-buy data-kind="linh" data-price="30" data-name="Lượt đấu thêm" data-effect="duelLeft"><svg class="curic" viewBox="0 0 48 48" aria-hidden="true"><use href="#ic-linh"></use></svg>30 Xu</button>
-          </div>
-          <div class="walletrow">
-            <span class="w-ic jp" style="background:var(--sky-soft); color:var(--sky);">鈴</span>
-            <span class="w-main"><b>Hiệu ứng tên Chuông Gió</b><span>Tên của bạn trong phòng chat kèm hiệu ứng chuông gió nhẹ.</span></span>
-            <button class="buybtn" data-buy data-kind="linh" data-price="80" data-name="Hiệu ứng tên Chuông Gió"><svg class="curic" viewBox="0 0 48 48" aria-hidden="true"><use href="#ic-linh"></use></svg>80 Xu</button>
-          </div>
-        </div>
-        <h2 class="secttl">Khung avatar · Xu &amp; điểm đóng góp</h2>
-        <div class="card shopcard">
-          <div class="walletrow">
-            <span class="frameprev jp fr-leaf">空</span>
-            <span class="w-main"><b>Khung Lá Tre</b><span>Viền tre xanh mát — khung nhập môn cho học viên mới.</span></span>
-            <button class="buybtn" data-buy data-kind="linh" data-price="60" data-name="Khung Lá Tre" data-frame="fr-leaf"><svg class="curic" viewBox="0 0 48 48" aria-hidden="true"><use href="#ic-linh"></use></svg>60 Xu</button>
-          </div>
-          <div class="walletrow">
-            <span class="frameprev jp fr-wave">空</span>
-            <span class="w-main"><b>Khung Sóng Thủy</b><span>Viền sóng nước xanh dương, sáng và sạch.</span></span>
-            <button class="buybtn" data-buy data-kind="linh" data-price="90" data-name="Khung Sóng Thủy" data-frame="fr-wave"><svg class="curic" viewBox="0 0 48 48" aria-hidden="true"><use href="#ic-linh"></use></svg>90 Xu</button>
-          </div>
-          <div class="walletrow">
-            <span class="frameprev jp fr-fire">空</span>
-            <span class="w-main"><b>Khung Hỏa Lực</b><span>Vòng lửa đỏ rực quanh avatar — hiện cả trong phòng chat và bảng xếp hạng.</span></span>
-            <button class="buybtn" data-buy data-kind="linh" data-price="120" data-name="Khung Hỏa Lực" data-frame="fr-fire"><svg class="curic" viewBox="0 0 48 48" aria-hidden="true"><use href="#ic-linh"></use></svg>120 Xu</button>
-          </div>
-          <div class="walletrow">
-            <span class="frameprev jp fr-sakura">空</span>
-            <span class="w-main"><b>Khung Anh Đào</b><span>Viền hồng hoa anh đào — khung được săn nhiều nhất mỗi mùa hoa nở.</span></span>
-            <button class="buybtn" data-buy data-kind="linh" data-price="150" data-name="Khung Anh Đào" data-frame="fr-sakura"><svg class="curic" viewBox="0 0 48 48" aria-hidden="true"><use href="#ic-linh"></use></svg>150 Xu</button>
-          </div>
-          <div class="walletrow">
-            <span class="frameprev jp fr-gold">空</span>
-            <span class="w-main"><b>Khung Sao Vàng</b><span>Viền vàng đồng hai lớp của học viên lâu năm trong cộng đồng.</span></span>
-            <button class="buybtn" data-buy data-kind="linh" data-price="250" data-name="Khung Sao Vàng" data-frame="fr-gold"><svg class="curic" viewBox="0 0 48 48" aria-hidden="true"><use href="#ic-linh"></use></svg>250 Xu</button>
-          </div>
-          <div class="walletrow">
-            <span class="frameprev jp fr-jade">空</span>
-            <span class="w-main"><b>Khung Cấp Tướng</b><span>Khung cấp Tướng chỉ đổi bằng điểm đóng góp — Xu không mua được.</span></span>
-            <button class="buybtn" data-buy data-kind="cong" data-price="500" data-name="Khung Cấp Tướng" data-frame="fr-jade"><svg class="curic" viewBox="0 0 48 48" aria-hidden="true"><use href="#ic-cong"></use></svg>500 điểm</button>
-          </div>
-        </div>
-        <h2 class="secttl">Đồ hiếm · Chỉ đổi bằng điểm đóng góp</h2>
-        <div class="card shopcard">
-          <div class="walletrow">
-            <span class="w-ic jp" style="background:var(--teal-soft); color:var(--teal);">剣</span>
-            <span class="w-main"><b>Danh hiệu 「Chiến Tâm」</b><span>Danh hiệu hiếm hiện cạnh tên ở mọi nơi. Xu không mua được.</span></span>
-            <button class="buybtn" data-buy data-kind="cong" data-price="200" data-name="Danh hiệu Chiến Tâm"><svg class="curic" viewBox="0 0 48 48" aria-hidden="true"><use href="#ic-cong"></use></svg>200 điểm</button>
-          </div>
-          <!-- Món "Tài liệu · Bộ đề cộng đồng" (350 điểm) TẠM GỠ 2026-11-18 (Lỗi 6):
-               không có nội dung bộ đề cộng đồng nào trong app — món này chỉ trừ
-               điểm mà không mở được gì. Đưa lại shop khi đã có nội dung thật;
-               KHÔNG tự bịa đề thi. -->
-        </div>
-        <h2 class="secttl">Túi đồ của bạn</h2>
-        <div class="card shopcard" id="shopBagCard">
-          <div id="bagBoostLine" class="sk-boostline" hidden></div>
-          <div id="shopBag"></div>
-        </div>
-        <h2 class="secttl">Quyên góp cộng đồng</h2>
-        <div class="card" style="margin-top:0;">
-          <p style="margin:0; font-size:13.5px; color:var(--ink-2); line-height:1.55;">Quyên Xu cho cộng đồng để nhận điểm đóng góp: <b style="color:var(--ink);">100 Xu = 10 điểm đóng góp</b>. Điểm đóng góp dùng để lên chức trong cộng đồng và đổi đồ hiếm ở trên.</p>
-          <button class="cta" id="exchangeBtn" style="margin-top:12px;"><svg class="curic" viewBox="0 0 48 48" style="width:19px;height:19px;" aria-hidden="true"><use href="#ic-linh"></use></svg>Quyên 100 Xu</button>
-        </div>
-        <p style="font-size:12.5px;color:var(--ink-3);line-height:1.55;margin:14px 2px 0;">Nguyên tắc của SoraKanji: Xu mua tiện ích và đồ khoe. Gói miễn phí gồm toàn bộ N5–N4 và 1 video Shadowing đầu tiên mỗi mục; nội dung N3–N1 thuộc gói Premium (trừ tra cứu lẻ từng chữ kanji).</p>
-      </div>
-    </div>
-
     <!-- ============ PATH OVERLAY: KHAI TRÌNH ĐỘ + LỘ TRÌNH CÁ NHÂN ============ -->
     <div class="overlay front" id="pathOverlay" aria-hidden="true">
       <div class="detailhead">
@@ -5776,8 +5602,8 @@ Bấm một chủ đề gợi ý bên dưới, hoặc tự gõ câu hỏi của 
         <div class="drows">
           <div class="drow"><b>Học</b><span class="v">2.138 kanji N5–N1 kèm chiết tự dễ nhớ, 214 bộ thủ, bảng kana đầy đủ (seion, dakuon, yōon) và flashcard ôn theo hạn quên.</span></div>
           <div class="drow"><b>Luyện thi</b><span class="v">Phòng thi JLPT đúng format đề thật: đủ số câu, thời gian và thang điểm 180 cho cả 5 cấp N5–N1.</span></div>
-          <div class="drow"><b>Cấp độ & Đấu trường</b><span class="v">Nhiệm vụ mỗi ngày, 10 cấp độ từ Tân binh đến Tướng, Đấu trường đấu lệch giờ và Cửa hàng tiêu Xu / đổi đồ hiếm bằng điểm đóng góp.</span></div>
-          <div class="drow"><b>Nguyên tắc</b><span class="v">Gói miễn phí gồm toàn bộ N5–N4 ở mọi mục và 1 video Shadowing đầu tiên mỗi mục; nội dung N3–N1 thuộc gói Premium (trừ tra cứu lẻ từng chữ kanji). Xu chỉ mua tiện ích và đồ trang trí.</span></div>
+          <div class="drow"><b>Cấp độ & Đấu trường</b><span class="v">10 cấp độ từ Tân binh đến Tướng và Đấu trường đấu lệch giờ.</span></div>
+          <div class="drow"><b>Nguyên tắc</b><span class="v">Gói miễn phí gồm toàn bộ N5–N4 ở mọi mục và 1 video Shadowing đầu tiên mỗi mục; nội dung N3–N1 thuộc gói Premium (trừ tra cứu lẻ từng chữ kanji). Xu dùng mua thêm lượt Đấu trường.</span></div>
         </div>
         <p style="font-size:12.5px;color:var(--ink-3);line-height:1.55;margin:12px 2px 0;">Đây là bản xem thử giao diện điện thoại — nội dung đầy đủ nằm ở bản web chính SoraKanji.</p>
       </div>
@@ -5949,7 +5775,7 @@ Bấm một chủ đề gợi ý bên dưới, hoặc tự gõ câu hỏi của 
     </div>
 
   </div>
-  <p class="hint">Bản xem thử giao diện điện thoại của SoraKanji — logo chibi thu nhỏ ở đầu Home, “Nhiệm vụ hôm nay” kiểu hiện đại, lưới Mục học, thanh tab: Xếp hạng · Phòng chat · Home (giữa) · Cá nhân · Cài đặt. Mới thêm: Đấu trường (đấu lệch giờ 10 câu, thắng cộng điểm đóng góp), ví Xu trong tab Cá nhân và Cửa hàng để tiêu Xu / đổi đồ hiếm bằng điểm đóng góp. Lộ trình học cá nhân: khai trình độ JLPT sau đăng ký (nút “Khai trình độ” trong Nhiệm vụ hôm nay, hoặc tab Cá nhân) — app soạn chính tuyến riêng bắt đầu từ cấp độ tương ứng, kèm lộ trình 30 ngày theo cấp đang học (nhịp tuần Kanji · Từ vựng · Ngữ pháp · Nghe · Đọc hiểu · Ôn tập · Thi thử × 4 tuần + tổng ôn + thi thử tổng kết, mở khóa từng ngày theo thứ tự, tiến độ lưu riêng từng cấp). Icon Dịch ảnh đã bỏ, chờ thêm icon khác sau. Toàn bộ icon ở lưới Mục học và hàng tiện ích đã đổi sang phong cách chibi hiện đại (học viên chibi cầm kiếm/bút lông, hồ lô, cúp vàng, tia sét…), giữ tông đỏ · kem · vàng đồng. Mới thêm: icon Xu (tinh thạch ngọc lục) và Điểm đóng góp (huy chương vàng) ở ví, nút giá và số dư; mục Khung avatar trong Cửa hàng với 6 khung kèm giá (60–250 Xu, khung Ngọc Bội 500 điểm đóng góp) — mua xong khung đeo luôn lên avatar; quân hàm cấp độ kiểu quân đội nằm cạnh tên cấp ở mọi nơi (1–3 vạch chevron → sao → huy hiệu cấp Tướng). Lưới Mục học nay 11 ô (4 cột): Từ vựng · Ngữ pháp · Kanji · Luyện thi · Luyện nghe · Đọc hiểu · Tokutei / Xếp hạng · Cửa hàng · Lộ trình học · Đấu trường. Ô Tokutei (icon học viên chibi đội mũ bảo hộ vàng có chữ 特) mở trang Kỹ năng đặc định (特定技能): danh sách dọc 1 cột 14 ngành lấy chung danh sách với mục Từ vựng → Chuyên ngành (Xây dựng · Thực phẩm · Kaigo · Nông nghiệp · Ngư nghiệp · Vệ sinh tòa nhà · Ô tô · Hàng không · Lưu trú · Ăn uống · Đóng tàu · Chế tạo · Lâm nghiệp · Chế biến gỗ), Xây dựng ở hàng đầu và mỗi hàng ghi “(đang biên soạn)” sau tên ngành — bấm vào 1 hàng là thẻ ngành đổi theo, mỗi thẻ hiện huy hiệu “Đang biên soạn” vì nội dung ôn thi Tokutei chưa có, không bịa bài học; cuối thẻ gợi ý học trước từ vựng của ngành ở mục Từ vựng → Chuyên ngành. Ô Luyện nghe nay mở trang chọn cấp: cả 5 cấp N5–N1 đều có nội dung thật — tổng 149 hội thoại Part 3 có file nghe MP3 giọng đã duyệt (N5 24, N4 28, N3 28, N2 32, N1 37; nghe, chọn đáp án dạng hình hoặc chữ, chấm đúng/sai, xem giải thích — giải thích N2/N1 đã dịch sang tiếng Việt) và mục Shadowing theo cấp luyện từng câu theo đúng các hội thoại đó (nghe cả hội thoại bằng giọng đã duyệt, luyện câu bằng giọng máy kèm furigana và dịch Việt, ghi âm tối đa 30 giây nghe lại so sánh; riêng N1 lượt thoại dài tách thành từng câu), kèm nhóm 8 câu Minna cũ ở trang N5. Ô Đọc hiểu nay mở mục luyện đọc thật: chọn cấp → dạng bài → danh sách bài → trang đọc. Đã có đủ 200 bài đọc tự viết mới (400 câu hỏi) trên 20 ô cấp × dạng — N5/N4 có 3 dạng (Ngắn · Vừa · Tìm thông tin), N3 thêm dạng Dài, N2/N1 đủ 5 dạng (thêm Hiểu ý chính); mỗi dạng 10 bài, mỗi bài 2 câu hỏi trắc nghiệm kèm giải thích tiếng Việt vì sao đúng / vì sao các đáp án khác sai và phần từ vựng cuối bài, đúng chuẩn từng cấp (furigana cho N5/N4/N3); trả lời hết câu hỏi thì bài được đánh dấu “ĐÃ ĐỌC”. Mới thêm: trang Quản lý học viên dành riêng cho Admin (ô “Quản trị” trong lưới Mục học và mục Quản lý học viên ở tab Cá nhân chỉ hiện khi tài khoản đang đăng nhập là Admin) — quyền Admin nối theo tài khoản Firebase Auth thật: đầu tab Cá nhân có mục Tài khoản để đăng nhập bằng Google, đăng nhập bằng nongaphao@gmail.com là ô Quản trị hiện và trang quản lý mở khóa ngay, email khác vẫn ẩn như cũ. Trang quản lý hiện tổng số người dùng app và số tài khoản bị khóa; từng học viên có nút Tặng 50 Xu và Khóa / Mở khóa, kèm ô tìm kiếm theo tên. Mọi trang con (phòng thi, chi tiết kanji, Đấu trường, Cửa hàng, lộ trình, quản trị…) đều có nút quay lại ở góc trái trên cùng, và thanh tab dưới luôn hiện ở mọi trang — bấm tab bất kỳ là đóng trang con để về tab đó. Khung Nhiệm vụ hôm nay: cuộn hết bên trong khung thì lực cuộn chuyền tiếp ra trang ngoài, kéo xuống tới lưới Mục học, không bị kẹt trong khung. Mới thêm PWA: manifest + icon bé gái chibi (192/512 + maskable + Apple touch), banner “Cài SoraKanji lên màn hình chính” cuối Home, mục “App trên điện thoại (PWA)” ở tab Cài đặt hiện trạng thái hiển thị / kết nối / service worker và hướng dẫn cài cho Android Chrome + iPhone Safari, kèm lối tắt Thi JLPT / Ôn tập / Xếp hạng khi mở từ icon đã cài. File service worker nằm ở assets/sw.js kèm theo bộ PWA — trong bản xem thử này nó chỉ đăng ký được cho thư mục assets/ (trình duyệt giới hạn phạm vi theo vị trí file), khi phát hành thật đặt bản sao của nó cạnh index.html là học offline áp cho toàn app. Mới thêm: tài nguyên chữ đầy đủ 2.138 kanji N5–N1 — hàng gợi ý ở màn Vẽ kanji thu gọn thành một thanh nhỏ phía trên khung vẽ (kiểu Mazii), bấm vào một chữ gợi ý (hoặc nút kính lúp) là mở trang chi tiết của chữ đó: Hán Việt, phát âm On/Kun dạng chip có nghe, số nét + cấp JLPT, bộ và phân tích thành phần, nghĩa kèm ví dụ, mẹo ghi nhớ, danh sách từ vựng, bình luận của học viên (đăng thêm được ngay trong phiên), và hai mục Âm Kun / Âm On nhóm từ vựng theo từng cách đọc ở phía dưới. Mới thêm: đổi ảnh đại diện ở tab Cá nhân (bấm thẳng vào avatar có huy hiệu máy ảnh, hoặc mục “Ảnh đại diện” trong danh sách) — đăng nhập bằng Google thì app tự lấy ảnh hồ sơ của tài khoản đó làm avatar; ai cũng tự tải ảnh từ máy lên được (app tự cắt vuông, thu nhỏ 256px, lưu trên máy này), hoặc quay về avatar chữ 空 mặc định; ảnh hiện đồng bộ ở tab Cá nhân, hàng “Bạn” ở Xếp hạng và tin nhắn của bạn trong Phòng chat, khung avatar mua ở Cửa hàng vẫn bọc quanh ảnh như cũ. Đăng nhập bằng Google là app tự lấy ảnh hồ sơ của chính tài khoản đó (photoURL của Firebase) làm avatar; ai cũng tự tải ảnh từ máy lên được.</p>
+  <p class="hint">Bản xem thử giao diện điện thoại của SoraKanji — logo chibi thu nhỏ ở đầu Home, lưới Mục học, thanh tab: Xếp hạng · Phòng chat · Home (giữa) · Cá nhân · Cài đặt. Mới thêm: Đấu trường (đấu lệch giờ 10 câu, thắng cộng điểm đóng góp), ví Xu trong tab Cá nhân. Lộ trình học cá nhân: khai trình độ JLPT sau đăng ký (ô Lộ trình học, hoặc tab Cá nhân) — app soạn chính tuyến riêng bắt đầu từ cấp độ tương ứng, kèm lộ trình 30 ngày theo cấp đang học (nhịp tuần Kanji · Từ vựng · Ngữ pháp · Nghe · Đọc hiểu · Ôn tập · Thi thử × 4 tuần + tổng ôn + thi thử tổng kết, mở khóa từng ngày theo thứ tự, tiến độ lưu riêng từng cấp). Icon Dịch ảnh đã bỏ, chờ thêm icon khác sau. Toàn bộ icon ở lưới Mục học và hàng tiện ích đã đổi sang phong cách chibi hiện đại (học viên chibi cầm kiếm/bút lông, hồ lô, cúp vàng, tia sét…), giữ tông đỏ · kem · vàng đồng. Mới thêm: icon Xu (tinh thạch ngọc lục) và Điểm đóng góp (huy chương vàng) ở ví, nút giá và số dư; quân hàm cấp độ kiểu quân đội nằm cạnh tên cấp ở mọi nơi (1–3 vạch chevron → sao → huy hiệu cấp Tướng). Lưới Mục học (4 cột): Từ vựng · Ngữ pháp · Kanji · Luyện thi · Luyện nghe · Đọc hiểu · Tokutei · Xếp hạng · Lộ trình học. Ô Tokutei (icon học viên chibi đội mũ bảo hộ vàng có chữ 特) mở trang Kỹ năng đặc định (特定技能): danh sách dọc 1 cột 14 ngành lấy chung danh sách với mục Từ vựng → Chuyên ngành (Xây dựng · Thực phẩm · Kaigo · Nông nghiệp · Ngư nghiệp · Vệ sinh tòa nhà · Ô tô · Hàng không · Lưu trú · Ăn uống · Đóng tàu · Chế tạo · Lâm nghiệp · Chế biến gỗ), Xây dựng ở hàng đầu và mỗi hàng ghi “(đang biên soạn)” sau tên ngành — bấm vào 1 hàng là thẻ ngành đổi theo, mỗi thẻ hiện huy hiệu “Đang biên soạn” vì nội dung ôn thi Tokutei chưa có, không bịa bài học; cuối thẻ gợi ý học trước từ vựng của ngành ở mục Từ vựng → Chuyên ngành. Ô Luyện nghe nay mở trang chọn cấp: cả 5 cấp N5–N1 đều có nội dung thật — tổng 149 hội thoại Part 3 có file nghe MP3 giọng đã duyệt (N5 24, N4 28, N3 28, N2 32, N1 37; nghe, chọn đáp án dạng hình hoặc chữ, chấm đúng/sai, xem giải thích — giải thích N2/N1 đã dịch sang tiếng Việt) và mục Shadowing theo cấp luyện từng câu theo đúng các hội thoại đó (nghe cả hội thoại bằng giọng đã duyệt, luyện câu bằng giọng máy kèm furigana và dịch Việt, ghi âm tối đa 30 giây nghe lại so sánh; riêng N1 lượt thoại dài tách thành từng câu), kèm nhóm 8 câu Minna cũ ở trang N5. Ô Đọc hiểu nay mở mục luyện đọc thật: chọn cấp → dạng bài → danh sách bài → trang đọc. Đã có đủ 200 bài đọc tự viết mới (400 câu hỏi) trên 20 ô cấp × dạng — N5/N4 có 3 dạng (Ngắn · Vừa · Tìm thông tin), N3 thêm dạng Dài, N2/N1 đủ 5 dạng (thêm Hiểu ý chính); mỗi dạng 10 bài, mỗi bài 2 câu hỏi trắc nghiệm kèm giải thích tiếng Việt vì sao đúng / vì sao các đáp án khác sai và phần từ vựng cuối bài, đúng chuẩn từng cấp (furigana cho N5/N4/N3); trả lời hết câu hỏi thì bài được đánh dấu “ĐÃ ĐỌC”. Mới thêm: trang Quản lý học viên dành riêng cho Admin (ô “Quản trị” trong lưới Mục học và mục Quản lý học viên ở tab Cá nhân chỉ hiện khi tài khoản đang đăng nhập là Admin) — quyền Admin nối theo tài khoản Firebase Auth thật: đầu tab Cá nhân có mục Tài khoản để đăng nhập bằng Google, đăng nhập bằng nongaphao@gmail.com là ô Quản trị hiện và trang quản lý mở khóa ngay, email khác vẫn ẩn như cũ. Trang quản lý hiện tổng số người dùng app và số tài khoản bị khóa; từng học viên có nút Tặng 50 Xu và Khóa / Mở khóa, kèm ô tìm kiếm theo tên. Mọi trang con (phòng thi, chi tiết kanji, Đấu trường, lộ trình, quản trị…) đều có nút quay lại ở góc trái trên cùng, và thanh tab dưới luôn hiện ở mọi trang — bấm tab bất kỳ là đóng trang con để về tab đó. Mới thêm PWA: manifest + icon bé gái chibi (192/512 + maskable + Apple touch), banner “Cài SoraKanji lên màn hình chính” cuối Home, mục “App trên điện thoại (PWA)” ở tab Cài đặt hiện trạng thái hiển thị / kết nối / service worker và hướng dẫn cài cho Android Chrome + iPhone Safari, kèm lối tắt Thi JLPT / Ôn tập / Xếp hạng khi mở từ icon đã cài. File service worker nằm ở assets/sw.js kèm theo bộ PWA — trong bản xem thử này nó chỉ đăng ký được cho thư mục assets/ (trình duyệt giới hạn phạm vi theo vị trí file), khi phát hành thật đặt bản sao của nó cạnh index.html là học offline áp cho toàn app. Mới thêm: tài nguyên chữ đầy đủ 2.138 kanji N5–N1 — hàng gợi ý ở màn Vẽ kanji thu gọn thành một thanh nhỏ phía trên khung vẽ (kiểu Mazii), bấm vào một chữ gợi ý (hoặc nút kính lúp) là mở trang chi tiết của chữ đó: Hán Việt, phát âm On/Kun dạng chip có nghe, số nét + cấp JLPT, bộ và phân tích thành phần, nghĩa kèm ví dụ, mẹo ghi nhớ, danh sách từ vựng, bình luận của học viên (đăng thêm được ngay trong phiên), và hai mục Âm Kun / Âm On nhóm từ vựng theo từng cách đọc ở phía dưới. Mới thêm: đổi ảnh đại diện ở tab Cá nhân (bấm thẳng vào avatar có huy hiệu máy ảnh, hoặc mục “Ảnh đại diện” trong danh sách) — đăng nhập bằng Google thì app tự lấy ảnh hồ sơ của tài khoản đó làm avatar; ai cũng tự tải ảnh từ máy lên được (app tự cắt vuông, thu nhỏ 256px, lưu trên máy này), hoặc quay về avatar chữ 空 mặc định; ảnh hiện đồng bộ ở tab Cá nhân, hàng “Bạn” ở Xếp hạng và tin nhắn của bạn trong Phòng chat, khung avatar đã có vẫn bọc quanh ảnh như cũ. Đăng nhập bằng Google là app tự lấy ảnh hồ sơ của chính tài khoản đó (photoURL của Firebase) làm avatar; ai cũng tự tải ảnh từ máy lên được.</p>
 </div>
 
   <!-- handwriting.js (MIT) — lớp gọi Google Input Tools, file nguyên bản ở assets/ -->
@@ -10236,8 +10062,8 @@ function skRefreshPwPlanPrices(){
       if(key === "dark") setMsg(settings.dark ? "Đã bật giao diện tối — áp dụng ngay cho toàn app và được lưu lại." : "Đã tắt giao diện tối — app dùng giao diện sáng.");
       if(key === "remind"){
         setMsg(settings.remind
-          ? "Đã bật nhắc nhiệm vụ lúc 21:00 — nếu mở app sau 21:00 mà chưa xong nhiệm vụ hôm nay, app hiện lời nhắc ngay trong khung “Nhiệm vụ hôm nay” ở Home."
-          : "Đã tắt nhắc nhiệm vụ 21:00 — app sẽ không hiện lời nhắc buổi tối nữa.");
+          ? "Đã bật nhắc học lúc 21:00."
+          : "Đã tắt nhắc học 21:00.");
         if(typeof checkRemind === "function") checkRemind();
       }
       if(key === "sora"){
@@ -10953,7 +10779,7 @@ function skRefreshPwPlanPrices(){
         "Đã ôn xong Bài " + flashLessonNo + " · " + flashLevel;
       document.getElementById("flashDoneNote").textContent =
         "Bạn thuộc " + flashKnown + " / " + DECK.length + " chữ trong bài này. " +
-        "Nhiệm vụ “Ôn thẻ đến hạn” ở Home đã được đánh dấu hoàn thành và cộng EXP.";
+        "Đã ôn xong bộ thẻ — EXP đã được cộng.";
       if(!flashDeckDone){ flashDeckDone = true; completeMission("review"); }
       return;
     }
@@ -20098,7 +19924,6 @@ function cjAccepts(q, formIdx, val){
       else if(a === "kana") showOv(document.getElementById("kanaOverlay"));
       else if(a === "luyen") openWriting();
       else if(a === "duel") openDuel();
-      else if(a === "shop") openShop();
       else if(a === "rank") goTab("rank");
       else if(a === "path") openPath();
       else if(a === "me") goTab("me");
@@ -20106,18 +19931,6 @@ function cjAccepts(q, formIdx, val){
       else if(a === "adminchat") openAdminChat();
       else if(a === "admin") openAdmin();
     });
-  });
-  document.getElementById("missionKanji").addEventListener("click", openKanjiLesson);
-  document.getElementById("missionQuiz").addEventListener("click", function(){ goTab("jlpt"); });
-  document.getElementById("missionReview").addEventListener("click", function(){ goTab("review"); });
-  document.getElementById("missionExam").addEventListener("click", function(){ goTab("jlpt"); });
-  document.getElementById("missionRot").addEventListener("click", function(){
-    var k = missionsState.rotKind;
-    if(k === "listen") showOv(document.getElementById("listenOverlay"));
-    else if(k === "read") rdOpenPage();
-    else if(k === "vocab") openWords();
-    else if(k === "grammar") openGrammar();
-    else if(k === "shadow"){ shRender(); showOv(shadowOverlay); }
   });
 
   /* ---------- Hàng trong tab Cá nhân ---------- */
@@ -20489,8 +20302,9 @@ function cjAccepts(q, formIdx, val){
      ngay khoa. Duoc goi cuoi renderPathHome() nen moi diem doi state
      (doi cap, danh dau xong ngay, dong bo) deu re-render Home cung luc. */
   function renderPathMapHome(){
+    var el = document.getElementById("pathMapHome"); if(!el) return;
     var lv = planCourseLv();
-    renderRoadInto(document.getElementById("pathMapHome"), lv, planDoneGet(lv), planDays(lv), null);
+    renderRoadInto(el, lv, planDoneGet(lv), planDays(lv), null);
   }
   function renderPathMap(){
     /* Overlay chạy theo cấp ĐANG CHỌN ở bảng khai (pathLv) — bấm cấp nào
@@ -20528,18 +20342,18 @@ function cjAccepts(q, formIdx, val){
   }
   function renderPathHome(){
     var r = REALMS[appliedLv];
-    document.getElementById("pathStageLine").textContent =
+    var _psl=document.getElementById("pathStageLine"); if(_psl) _psl.textContent =
       "Đã khai " + LV_NAMES[appliedLv] + " · Đang ở chặng " + r.n + " — " + r.courseLbl;
     var plv = planCourseLv();
     var pdone = planDoneGet(plv);
-    document.getElementById("pathSteps").innerHTML =
+    var _pst=document.getElementById("pathSteps"); if(_pst) _pst.innerHTML =
       '<button type="button" class="plan-home" id="pathPlanHome">' +
       '<b>Lộ trình · ' + plv + ' — Ngày ' + Math.min(pdone + 1, 30) + ' / 30</b>' +
       '<span class="ph-bar"><span class="ph-fill" style="display:block; transform:scaleX(' + (Math.round(pdone / 30 * 100) / 100) + ')"></span></span>' +
       '<svg class="ph-chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m9 6 6 6-6 6"/></svg>' +
       '</button>';
-    document.getElementById("pathPlanHome").addEventListener("click", openPath);
-    document.getElementById("pathNote").innerHTML = pdone >= 30
+    var _pph=document.getElementById("pathPlanHome"); if(_pph) _pph.addEventListener("click", openPath);
+    var _pn=document.getElementById("pathNote"); if(_pn) _pn.innerHTML = pdone >= 30
       ? "Bạn đã đi hết 30 ngày của khóa <b>" + plv + "</b> — tiếp tục ôn luyện mỗi ngày để giữ phong độ trước kỳ thi."
       : "Lộ trình 30 ngày của khóa <b>" + plv + "</b>: mỗi tuần Kanji · Từ vựng · Ngữ pháp · Nghe · Đọc hiểu · Ôn tập · Thi thử. Hôm nay là <b>Ngày " + (pdone + 1) + "</b> — bấm vào để xem nhiệm vụ.";
     /* Chip cấp bậc theo EXP (không theo cấp đã khai) — renderRank() vẽ. */
@@ -20569,7 +20383,6 @@ function cjAccepts(q, formIdx, val){
   document.querySelectorAll(".lvpick").forEach(function(b){
     b.addEventListener("click", function(){ pathLv = parseInt(b.dataset.plv, 10); renderRoadmap(); });
   });
-  document.getElementById("pathOpenBtn").addEventListener("click", openPath);
   document.getElementById("mePathRow").addEventListener("click", openPath);
   document.getElementById("closePath").addEventListener("click", function(){ hideOv(pathOverlay); });
   document.getElementById("pathApply").addEventListener("click", function(){
@@ -20792,7 +20605,7 @@ function cjAccepts(q, formIdx, val){
     }
     bar.hidden = !show;
   }
-  document.getElementById("remindClose").addEventListener("click", function(){
+  var _rc=document.getElementById("remindClose"); if(_rc) _rc.addEventListener("click", function(){
     try{ window.localStorage.setItem("sk_remind_hide", dayKeyOf(new Date())); }catch(_){}
     checkRemind();
   });
@@ -20866,8 +20679,7 @@ function cjAccepts(q, formIdx, val){
          là món đã mua. Hiệu lực hiển thị áp ở renderShopEffects() cuối mục
          Cửa hàng (sau khi FRAME_CLASSES đã gán). */
       if(d.shop && typeof d.shop === "object"){
-        var validShopKeys = {};
-        document.querySelectorAll("[data-buy]").forEach(function(b){ validShopKeys[shopKeyOf(b)] = true; });
+        var validShopKeys = {"Vật phẩm Tăng Tốc":1,"Hiệu ứng tên Chuông Gió":1,"Danh hiệu Chiến Tâm":1,"fr-leaf":1,"fr-wave":1,"fr-fire":1,"fr-sakura":1,"fr-gold":1,"fr-jade":1};
         if(Array.isArray(d.shop.owned)) d.shop.owned.forEach(function(k){
           if(typeof k === "string" && validShopKeys[k]) shopOwned[k] = true;
         });
@@ -21116,9 +20928,7 @@ function cjAccepts(q, formIdx, val){
   });
 
   /* ---------- Cửa hàng ---------- */
-  var shopOverlay = document.getElementById("shopOverlay");
-  function openShop(){ showOv(shopOverlay); renderShopEffects(); renderWallet(); }
-  function shopMsg(t){ setTxt("shopMsg", t); }
+  function shopMsg(t){}
   var FRAME_CLASSES = ["fr-fire","fr-leaf","fr-wave","fr-sakura","fr-gold","fr-jade"];
   /* Khóa món dùng làm khóa lưu trữ (Lỗi 1): khung lấy data-frame, còn lại lấy data-name. */
   function shopKeyOf(btn){ return btn.dataset.frame || btn.dataset.name; }
@@ -21274,76 +21084,12 @@ function cjAccepts(q, formIdx, val){
     });
     bag.innerHTML = rows || '<p class="snote" style="margin:8px 2px;">Chưa có vật phẩm nào — mua ở trên để sưu tầm vào túi đồ.</p>';
   }
-  document.getElementById("shopBag").addEventListener("click", function(e){
-    var u = e.target.closest ? e.target.closest("[data-use-boost]") : null;
-    if(u){ useExpBoost(); return; } /* M-14 */
-    var b = e.target.closest ? e.target.closest("[data-equip]") : null;
-    if(!b) return;
-    var f = b.dataset.equip;
-    if(!shopOwned[f]) return;
-    shopFrame = f;
-    shopFrameAt = Date.now();
-    applyFrame(f);
-    shopMsg("Đã đeo «" + (b.dataset.equipName || f) + "» lên avatar.");
-    renderShopEffects();
-    renderWallet();
-  });
-  document.querySelectorAll("[data-buy]").forEach(function(btn){
-    btn.addEventListener("click", function(){
-      var kind = btn.dataset.kind, price = parseInt(btn.dataset.price, 10);
-      var bal = kind === "linh" ? state.linh : state.cong;
-      /* Chống mua trùng: nút đã sở hữu vốn bị vô hiệu hóa, nhưng chặn thêm ở
-         đây để không bao giờ trừ tiền 2 lần cho 1 món. */
-      if(btn.dataset.effect !== "duelLeft" && shopOwned[shopKeyOf(btn)]){
-        shopMsg("Bạn đã sở hữu «" + btn.dataset.name + "» rồi — xem trong Túi đồ của bạn ở dưới.");
-        return;
-      }
-      if(bal < price){
-        shopMsg("Chưa đủ " + (kind === "linh" ? "Xu" : "điểm đóng góp") + " — còn thiếu " + fmtN(price - bal) + (kind === "linh" ? " Xu" : " điểm") + " nữa mới mua được «" + btn.dataset.name + "».");
-        return;
-      }
-      if(kind === "linh") state.linh -= price; else state.cong -= price;
-      if(btn.dataset.effect === "duelLeft"){
-        state.duelLeft++;
-        shopMsg("Đã thêm 1 lượt Đấu trường hôm nay. Xu còn " + fmtN(state.linh) + ".");
-      } else {
-        shopOwned[shopKeyOf(btn)] = true;
-        /* M-14a: tăng bộ đếm mua (đơn điệu) để đồng bộ đa thiết bị gộp đúng. */
-        shopBought[shopKeyOf(btn)] = (shopBought[shopKeyOf(btn)] || 0) + 1;
-        if(btn.dataset.frame){
-          shopFrame = btn.dataset.frame;
-          shopFrameAt = Date.now();
-          applyFrame(btn.dataset.frame);
-          shopMsg("Đã đeo «" + btn.dataset.name + "» lên avatar — xem ở tab Cá nhân và Xếp hạng.");
-        } else if(btn.dataset.name === SHOP_WIND){
-          shopMsg("Đã kích hoạt hiệu ứng tên Chuông Gió — tên bạn trong phòng chat đã có chuông gió.");
-        } else if(btn.dataset.name === SHOP_TITLE){
-          shopMsg("Đã nhận danh hiệu 「Chiến Tâm」 — danh hiệu hiện cạnh tên bạn ở mọi nơi.");
-        } else if(btn.dataset.name === SHOP_BOOST){
-          shopMsg("Đã nhận «Vật phẩm Tăng Tốc» — vào Túi đồ ở dưới bấm Dùng để nhân đôi EXP trong 1 giờ.");
-        } else {
-          shopMsg("Đã nhận «" + btn.dataset.name + "» vào túi đồ của bạn.");
-        }
-        renderShopEffects();
-      }
-      renderWallet();
-    });
-  });
   /* Khôi phục hiệu lực shop sau khi loadProgress đã đọc sk_progress (Lỗi 1). */
   renderShopEffects();
-  document.getElementById("exchangeBtn").addEventListener("click", function(){
-    if(state.linh < 100){ shopMsg("Chưa đủ Xu để quyên — còn thiếu " + fmtN(100 - state.linh) + " Xu."); return; }
-    state.linh -= 100; state.cong += 10;
-    shopMsg("Đã quyên 100 Xu cho cộng đồng · +10 điểm đóng góp (tổng " + fmtN(state.cong) + " điểm).");
-    renderWallet();
-  });
-  document.getElementById("closeShop").addEventListener("click", function(){ hideOv(shopOverlay); });
 
-  /* ---------- Lối vào Đấu trường & Cửa hàng ---------- */
+  /* ---------- Lối vào Đấu trường ---------- */
   document.getElementById("meDuelRow").addEventListener("click", openDuel);
-  document.getElementById("meShopRow").addEventListener("click", openShop);
   document.getElementById("meDuelBtn").addEventListener("click", openDuel);
-  document.getElementById("meShopBtn").addEventListener("click", openShop);
   document.getElementById("rankDuelCard").addEventListener("click", openDuel);
   /* Tab tiêu chí xếp hạng: "Tổng XP" / "Đấu trí thắng" — đổi thứ tự bảng.
      (Nút "Xem thêm" cũ đã bỏ: top 10 hiện đủ luôn.) */
@@ -26593,7 +26339,7 @@ function cjAccepts(q, formIdx, val){
     closeAssistant();
     setTimeout(function(){
       if(action === "home") clickTab("home");
-      else if(action === "path") clickId("pathOpenBtn");
+      else if(action === "path") clickApp("path");
       else if(action === "vocab") clickApp("vocab");
       else if(action === "grammar") clickApp("grammar");
       else if(action === "kanji") clickApp("kanji");
@@ -26601,7 +26347,6 @@ function cjAccepts(q, formIdx, val){
       else if(action === "listen") clickApp("listen");
       else if(action === "read") clickApp("read");
       else if(action === "duel") clickApp("duel");
-      else if(action === "shop") clickApp("shop");
       else if(action === "rank") clickTab("rank");
       else if(action === "chat") clickId("meChatRow");
       else if(action === "me") clickTab("me");
@@ -26626,7 +26371,7 @@ function cjAccepts(q, formIdx, val){
   var TOPICS = [
     { id:"exam", label:"Luyện thi JLPT ở đâu, làm đề thế nào?",
       keywords:["luyen thi","thi jlpt","lam de","de thi","phong thi","test 1","nop bai","phieu dap an","de chuan","thi thu","180 diem","cham diem"],
-      answer:"Vào phòng thi theo 2 đường: Home → lưới Mục học → ô “Luyện JLPT”, hoặc Home → Nhiệm vụ hôm nay → “Thi thử”.\n\nCách làm đề:\n• Chọn cấp N5–N1 ở hàng nút trên cùng, rồi bấm 1 đề Test trong danh sách (riêng N3 có thêm “Đề chuẩn · N3” 102 câu theo đúng cấu trúc chính thức).\n• Trong phòng thi có đồng hồ đếm ngược chung cho cả đề, bấm đáp án để chọn, dùng nút “Phiếu đáp án” để nhảy nhanh tới câu bất kỳ.\n• Bấm “Nộp bài” để xem điểm trên thang 180, điểm từng phần và “Xem lại đáp án” kèm giải thích.\n\nLưu ý: cả 5 cấp N5/N4/N3/N2/N1 đều đã mở đủ Test 1–9 (phần viết của N3/N2/N1 là 9 bộ đề cố định mỗi cấp, mỗi đề một bộ riêng không trùng câu). Chỗ trống trong câu hỏi hiển thị dạng (........).",
+      answer:"Vào phòng thi theo 2 đường: Home → lưới Mục học → ô “Luyện JLPT”.\n\nCách làm đề:\n• Chọn cấp N5–N1 ở hàng nút trên cùng, rồi bấm 1 đề Test trong danh sách (riêng N3 có thêm “Đề chuẩn · N3” 102 câu theo đúng cấu trúc chính thức).\n• Trong phòng thi có đồng hồ đếm ngược chung cho cả đề, bấm đáp án để chọn, dùng nút “Phiếu đáp án” để nhảy nhanh tới câu bất kỳ.\n• Bấm “Nộp bài” để xem điểm trên thang 180, điểm từng phần và “Xem lại đáp án” kèm giải thích.\n\nLưu ý: cả 5 cấp N5/N4/N3/N2/N1 đều đã mở đủ Test 1–9 (phần viết của N3/N2/N1 là 9 bộ đề cố định mỗi cấp, mỗi đề một bộ riêng không trùng câu). Chỗ trống trong câu hỏi hiển thị dạng (........).",
       actions:[{label:"Mở Luyện thi", action:"exam"}] },
     { id:"listen", label:"Luyện nghe ở đâu?",
       keywords:["luyen nghe","nghe hieu","part 3","file nghe","mp3","nghe o dau"],
@@ -26666,28 +26411,28 @@ function cjAccepts(q, formIdx, val){
       actions:[{label:"Mở Shadowing", action:"shadow"},{label:"Mở Luyện nghe", action:"listen"}] },
     { id:"flash", label:"Flashcard ôn ở đâu?",
       keywords:["flashcard","on tap","the ghi nho","da thuoc","chua thuoc","on the"],
-      answer:"Ôn flashcard có 3 đường:\n\n• Ôn kanji theo bài: hàng tiện ích đầu Home → “Flashcard” (hoặc nhiệm vụ “Ôn thẻ đến hạn”) → chọn cấp N5–N1 → chọn bài (12 chữ/bài) → bấm vào thẻ để lật xem cách đọc + nghĩa, rồi bấm “Đã thuộc” hoặc “Chưa thuộc”. Ôn xong bài là hoàn thành nhiệm vụ ôn thẻ của ngày.\n• Ôn từ vựng theo bài: mở Từ vựng → cấp → bài → trang danh sách từ → nút “Flashcard” đỏ ở góc phải trên.\n• Ôn bảng chữ cái: mở Bảng chữ cái (hàng tiện ích đầu Home) → nút “Flashcard” đỏ ở góc phải trên, cạnh 2 tab Hiragana/Katakana.\n\nKhu “Sắp đến hạn” ở trang Ôn tập liệt kê các chữ sắp quên để bạn ôn lại trước.\n\nShadowing (luyện nói đuổi): hàng tiện ích đầu Home → “Shadowing” mở mục Shadowing đầy đủ — chọn cấp N5–N1 rồi shadowing theo từng hội thoại Part 3 (nghe mẫu → nghe chậm → ghi âm nhắc lại tối đa 30 giây → nghe lại so sánh); 8 câu Minna vẫn còn ở cuối trang N5. Vào Luyện nghe → chọn cấp cũng tới được mục này và xem video phụ đề chạy.",
+      answer:"Ôn flashcard có 3 đường:\n\n• Ôn kanji theo bài: hàng tiện ích đầu Home → “Flashcard” → chọn cấp N5–N1 → chọn bài (12 chữ/bài) → bấm vào thẻ để lật xem cách đọc + nghĩa, rồi bấm “Đã thuộc” hoặc “Chưa thuộc”.\n• Ôn từ vựng theo bài: mở Từ vựng → cấp → bài → trang danh sách từ → nút “Flashcard” đỏ ở góc phải trên.\n• Ôn bảng chữ cái: mở Bảng chữ cái (hàng tiện ích đầu Home) → nút “Flashcard” đỏ ở góc phải trên, cạnh 2 tab Hiragana/Katakana.\n\nKhu “Sắp đến hạn” ở trang Ôn tập liệt kê các chữ sắp quên để bạn ôn lại trước.\n\nShadowing (luyện nói đuổi): hàng tiện ích đầu Home → “Shadowing” mở mục Shadowing đầy đủ — chọn cấp N5–N1 rồi shadowing theo từng hội thoại Part 3 (nghe mẫu → nghe chậm → ghi âm nhắc lại tối đa 30 giây → nghe lại so sánh); 8 câu Minna vẫn còn ở cuối trang N5. Vào Luyện nghe → chọn cấp cũng tới được mục này và xem video phụ đề chạy.",
       actions:[{label:"Mở Flashcard", action:"flash"},{label:"Mở Shadowing", action:"shadow"}] },
-    { id:"path", label:"Lộ trình, nhiệm vụ, EXP là gì?",
-      keywords:["lo trinh","khai trinh do","nhiem vu","exp","cap do","streak","thang cap","chinh tuyen"],
-      answer:"Lộ trình cá nhân nằm ở Home, khung “Nhiệm vụ hôm nay”:\n\n• Bấm “Khai trình độ” (hoặc tab Cá nhân → “Lộ trình học cá nhân”), chọn trình độ bạn đã đạt (Chưa biết / N5 / N4 / N3 / N2 / N1) — app xếp bạn vào chặng cấp độ tương ứng (vd: đã khai N5 → chặng Binh nhì, học khóa N4) và soạn lộ trình 30 ngày theo cấp đang học (vd: đã khai N5 → 30 ngày của khóa N4): mỗi tuần theo nhịp Kanji · Từ vựng · Ngữ pháp · Nghe · Đọc hiểu · Ôn tập · Thi thử, lặp lại 4 tuần; ngày 29 là Tổng ôn, ngày 30 là Thi thử tổng kết. Học xong ngày nào thì đánh dấu đã xong để mở khóa ngày tiếp theo — đi hết ngày 30 là hoàn thành khóa của chặng, sẵn sàng lên cấp tiếp theo.\n• Nhiệm vụ hôm nay có 5 việc, làm mới lúc 00:00 mỗi ngày, làm xong cộng EXP: Kanji +40 · Quiz nhanh +30 · Ôn thẻ đến hạn +35 · Thi thử +60 · 1 nhiệm vụ luân phiên theo ngày (nghe / đọc hiểu / từ vựng / ngữ pháp / shadowing) +30 — tổng tối đa +195/ngày. Tiến độ tính từ hoạt động học thật trong ngày; khung nhiệm vụ hiện ngày, giờ làm mới, số việc đã xong và streak ngày liên tiếp. EXP tích đủ mốc thì lên cấp độ (Tân binh → … → Tướng), xem thang đầy đủ ở tab Xếp hạng.",
+    { id:"path", label:"Lộ trình, EXP là gì?",
+      keywords:["lo trinh","khai trinh do","exp","cap do","streak","thang cap","chinh tuyen"],
+      answer:"Lộ trình cá nhân mở từ Home → Mục học → ô “Lộ trình học” (hoặc tab Cá nhân → “Lộ trình học cá nhân”): chọn trình độ bạn đã đạt (Chưa biết / N5 / N4 / N3 / N2 / N1) — app xếp bạn vào chặng cấp độ tương ứng và soạn lộ trình 30 ngày theo cấp đang học: mỗi tuần theo nhịp Kanji · Từ vựng · Ngữ pháp · Nghe · Đọc hiểu · Ôn tập · Thi thử; ngày 29 là Tổng ôn, ngày 30 là Thi thử tổng kết. Học xong ngày nào thì đánh dấu đã xong để mở khóa ngày tiếp theo. EXP tích đủ mốc thì lên cấp độ (Tân binh → … → Tướng), xem thang đầy đủ ở tab Xếp hạng.",
       actions:[{label:"Khai trình độ", action:"path"},{label:"Xem Xếp hạng", action:"rank"}] },
     { id:"duel", label:"Đấu trường đấu thế nào?",
       keywords:["dau truong","dau phap","dau lech gio","thi dau","doi thu"],
       answer:"Home → lưới Mục học → ô “Đấu trường” (hoặc tab Cá nhân → “Đấu trường”).\n\nĐấu lệch giờ: bạn trả lời 10 câu, mỗi câu tối đa 15 giây — đúng được điểm, trả lời càng nhanh điểm tốc độ càng cao; đối thủ là “bóng” của một bạn học cùng cấp độ đã đấu trước. Thắng trận được cộng EXP, điểm đóng góp và Xu; thua vẫn được một ít EXP và đóng góp. Mỗi ngày có 3 lượt đấu.",
       actions:[{label:"Mở Đấu trường", action:"duel"}] },
-    { id:"shop", label:"Xu, điểm đóng góp, Cửa hàng là gì?",
-      keywords:["xu","diem dong gop","cua hang","mua do","khung avatar","chuc vu"],
-      answer:"Xem số dư ở tab Cá nhân → thẻ “Ví của bạn”:\n\n• Xu: tiền trong app — kiếm từ nhiệm vụ, streak và thắng Đấu trường; tiêu ở Cửa hàng để mua vật phẩm, thêm lượt đấu, khung avatar…\n• Điểm đóng góp: không mua được bằng tiền, chỉ kiếm bằng đóng góp thật (thắng đấu, giúp bạn học trong phòng chat…) — tích đủ điểm thì lên chức vụ cộng đồng (Thành viên mới → Thành viên tích cực → Cộng tác viên → Cố vấn → Đại sứ SoraKanji) và đổi được đồ hiếm.\n\nCửa hàng mở từ Home → Mục học → ô “Cửa hàng”, hoặc nút “Cửa hàng” ngay trong ví ở tab Cá nhân.",
-      actions:[{label:"Mở Cửa hàng", action:"shop"},{label:"Mở ví của tôi", action:"me"}] },
+    { id:"shop", label:"Xu, điểm đóng góp là gì?",
+      keywords:["xu","diem dong gop","chuc vu"],
+      answer:"Xem số dư ở tab Cá nhân → thẻ “Ví của bạn”:\n\n• Xu: tiền trong app — kiếm từ học tập, streak và thắng Đấu trường; dùng mua thêm lượt Đấu trường.\n• Điểm đóng góp: không mua được bằng tiền, chỉ kiếm bằng đóng góp thật (thắng đấu, giúp bạn học trong phòng chat…) — tích đủ điểm thì lên chức vụ cộng đồng (Thành viên mới → Thành viên tích cực → Cộng tác viên → Cố vấn → Đại sứ SoraKanji).",
+      actions:[{label:"Mở ví của tôi", action:"me"}] },
     { id:"rank", label:"Xếp hạng xem ở đâu?",
       keywords:["xep hang","bang xep hang","top tuan","hang cua toi"],
       answer:"Bấm tab “Xếp hạng” ở thanh dưới cùng (icon cúp).\n\nTrang này có: bảng bạn học dẫn đầu tuần (mặc định hiện top 3 + vị trí của bạn, bấm “Xem thêm” để mở hạng 4–10), cấp độ hiện tại và EXP còn thiếu để thăng cấp, thang 10 cấp độ từ Tân binh lên Tướng, và thang chức vụ cộng đồng tính bằng điểm đóng góp.",
       actions:[{label:"Mở Xếp hạng", action:"rank"}] },
     { id:"fun", label:"Đấu trường, xếp hạng, Xu ở đâu?",
       keywords:["dau truong xep hang linh thach"],
-      answer:"Ba mục này đều có lối vào ở Home và thanh tab dưới:\n\n• Đấu trường: Mục học → “Đấu trường” — đấu lệch giờ 10 câu (15 giây/câu) với bạn học cùng cấp độ, thắng được EXP + đóng góp + Xu, 3 lượt/ngày.\n• Xếp hạng: tab “Xếp hạng” ở thanh dưới — bảng top tuần, thang cấp độ Tân binh → Tướng và thang chức vụ cộng đồng.\n• Xu & điểm đóng góp: số dư ở tab Cá nhân → “Ví của bạn”; tiêu Xu / đổi đồ hiếm ở Mục học → “Cửa hàng”.\n\nHỏi riêng từng mục (vd: “Xu là gì”) mình sẽ giải thích kỹ hơn.",
-      actions:[{label:"Mở Đấu trường", action:"duel"},{label:"Mở Xếp hạng", action:"rank"},{label:"Mở Cửa hàng", action:"shop"}] },
+      answer:"Ba mục này đều có lối vào ở Home và thanh tab dưới:\n\n• Đấu trường: Mục học → “Đấu trường” — đấu lệch giờ 10 câu (15 giây/câu) với bạn học cùng cấp độ, thắng được EXP + đóng góp + Xu, 3 lượt/ngày.\n• Xếp hạng: tab “Xếp hạng” ở thanh dưới — bảng top tuần, thang cấp độ Tân binh → Tướng và thang chức vụ cộng đồng.\n• Xu & điểm đóng góp: số dư ở tab Cá nhân → “Ví của bạn”.\n\nHỏi riêng từng mục (vd: “Xu là gì”) mình sẽ giải thích kỹ hơn.",
+      actions:[{label:"Mở Đấu trường", action:"duel"},{label:"Mở Xếp hạng", action:"rank"}] },
     { id:"chat", label:"Phòng chat dùng thế nào?",
       keywords:["phong chat","chat voi","hoi dap","nhan tin","cong dong"],
       answer:"Bấm tab “Phòng chat” ở thanh dưới cùng (hoặc tab “Cá nhân” → “Phòng chat học viên”) — nơi các bạn học hỏi đáp kanji, ngữ pháp và kinh nghiệm thi JLPT.\n\nGõ tin ở ô dưới cùng rồi bấm nút gửi: mỗi tin tối đa 500 ký tự và giãn cách 3 giây giữa 2 lần gửi (chống spam).\n\nLưu ý: ở bản xem thử này, tin nhắn bạn gửi chỉ hiện trong phiên đang mở, chưa gửi lên máy chủ — đóng app là tin biến mất.",
@@ -26706,7 +26451,7 @@ function cjAccepts(q, formIdx, val){
       actions:[{label:"Mở Cài đặt", action:"settings"}] },
     { id:"start", label:"Mới học thì bắt đầu từ đâu?",
       keywords:["bat dau","moi hoc","nguoi moi","hoc tu dau","lo trinh hoc","xin chao","chao ban","hello"],
-      answer:"Chào bạn học! Nếu mới bắt đầu, đi theo đúng 3 bước này:\n\n1. Khai trình độ: ở Home, khung “Nhiệm vụ hôm nay” → bấm “Khai trình độ” → chọn “Chưa biết” (hoặc cấp bạn đã đạt). App sẽ soạn lộ trình 30 ngày theo cấp đang học cho chặng của bạn: mỗi tuần theo nhịp Kanji → Từ vựng → Ngữ pháp → Nghe → Đọc hiểu → Ôn tập → Thi thử, ngày 29 là Tổng ôn, ngày 30 là Thi thử tổng kết — học xong ngày nào thì đánh dấu đã xong để mở khóa ngày tiếp theo.\n2. Làm Nhiệm vụ hôm nay: 5 việc nhỏ mỗi ngày (học kanji, quiz nhanh, ôn thẻ, thi thử và 1 việc luân phiên theo ngày) — làm xong là cộng EXP và giữ streak.\n3. Bấm nút đỏ “Tiếp tục luyện tập” ở Home để học tiếp đúng bài đang dở.\n\nChưa biết chữ nào? Bắt đầu bằng “Bảng kana” ở hàng tiện ích đầu Home — thuộc Hiragana/Katakana trước rồi hãy vào Kanji.",
+      answer:"Chào bạn học! Nếu mới bắt đầu, đi theo đúng 3 bước này:\n\n1. Khai trình độ: Home → Mục học → ô “Lộ trình học” → chọn “Chưa biết” (hoặc cấp bạn đã đạt). App sẽ soạn lộ trình 30 ngày theo cấp đang học cho chặng của bạn: mỗi tuần theo nhịp Kanji → Từ vựng → Ngữ pháp → Nghe → Đọc hiểu → Ôn tập → Thi thử, ngày 29 là Tổng ôn, ngày 30 là Thi thử tổng kết — học xong ngày nào thì đánh dấu đã xong để mở khóa ngày tiếp theo.\n2. Bấm nút đỏ “Tiếp tục luyện tập” ở Home để học tiếp đúng bài đang dở.\n\nChưa biết chữ nào? Bắt đầu bằng “Bảng kana” ở hàng tiện ích đầu Home — thuộc Hiragana/Katakana trước rồi hãy vào Kanji.",
       actions:[{label:"Khai trình độ ngay", action:"path"},{label:"Mở Bảng kana", action:"kana"},{label:"Về Home", action:"home"}] },
     { id:"premium", label:"Gói miễn phí có gì? Premium là gì?",
       keywords:["goi mien phi","mien phi","premium","goi tra phi","nang cap","mua goi","gia goi","xem thu","goi nam","goi tron doi","goi 3 thang","goi 6 thang","179","299"],
