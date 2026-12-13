@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Đấu từ vựng — SoraKanji</title>
-<!-- SORA_BATTLE_V24 -->
+<!-- SORA_BATTLE_V25 -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&family=Noto+Sans+JP:wght@500;700&display=swap" rel="stylesheet">
 <style>
@@ -1648,19 +1648,19 @@ function layoutLabels(pX, pY, pW, eX, eY, eW, arenaW, boxH){
     if(pc < pW / 2 + 3){ ec += (pW / 2 + 3) - pc; pc = pW / 2 + 3; }
     if(ec > arenaW - eW / 2 - 3){ pc -= ec - (arenaW - eW / 2 - 3); ec = arenaW - eW / 2 - 3; }
     pc = clampX(pc, pW); ec = clampX(ec, eW);
-    if(Math.abs(ec - pc) < need){ ey = Math.max(py, ey) + h + 6; }
+    if(Math.abs(ec - pc) < need){ ey = Math.min(py, ey) - h - 4; } /* V25: stagger up, stay above head */
   }
   return { p: { cx: pc, top: py, w: pW, h: h }, e: { cx: ec, top: ey, w: eW, h: h } };
 }
 function drawFighterLabels(){
   if(!stageCtx || !PF.label || !EF.label) return;
   var ctx = stageCtx;
-  var ls = SW >= 1024 ? 1.4 : 1; /* V23: bigger nameplates on PC */
-  var nameFont = "800 " + Math.round(13 * ls) + "px 'Be Vietnam Pro',sans-serif";
+  var ls = SW >= 1024 ? 0.98 : 0.75; /* V25: ~30% smaller nameplate type */
+  var nameFont = "800 " + (13 * ls).toFixed(1) + "px 'Be Vietnam Pro',sans-serif";
   var realmFont = "700 " + (11.5 * ls).toFixed(1) + "px 'Be Vietnam Pro',sans-serif";
   function measureWith(font){ return function(t){ ctx.font = font; return ctx.measureText(t).width; }; }
   var boxH = Math.round(36 * ls);
-  var minTop = SW >= 1024 ? 122 : 104; /* below the HP bars */
+  var minTop = SW >= 1024 ? 150 : 68; /* V25: idle label top reserved by figS */
   function clampCx(x, w){ return Math.max(w / 2 + 3, Math.min(SW - w / 2 - 3, x)); }
   function prep(f){
     var maxTextW = Math.min(142 * ls, SW * 0.42);
@@ -1668,24 +1668,16 @@ function drawFighterLabels(){
     var realm = truncateToWidth(f.label.realmLabel, maxTextW, measureWith(realmFont));
     var w = Math.max(ctx.measureText(name).width, 0);
     ctx.font = realmFont; w = Math.max(w, ctx.measureText(realm).width);
-    w = Math.ceil(Math.min(maxTextW, w) + 20);
-    /* V24: labelY is the TOP of the head incl. horns/hat (drawFighter).
-       The box sits fully above it; if the fighter jumps/launches so high
-       that the box would hit the HP bars, it slides sideways off the head
-       instead of being clamped down onto the face. */
+    w = Math.ceil(Math.min(maxTextW, w) + 16 * ls); /* V25: tighter box */
+    /* V25: labelY is the TOP of the head incl. horns/hat (drawFighter).
+       The box is ALWAYS centred above the head and follows it (figS
+       reserves idle room so it fits under the HP bars; during a jump it
+       rides up with the head instead of sliding behind the back). */
     var headTop = (typeof f.labelY === "number") ? f.labelY : groundY() - 140 * figS();
     var headX = (typeof f.labelX === "number" && f.labelX) ? f.labelX : f.curX;
     var headR = f.headR || 17 * figS();
-    var top = Math.max(minTop, headTop - 8 - boxH);
+    var top = headTop - 6 - boxH;
     var x = headX;
-    if(top + boxH > headTop - 2){
-      var off = w / 2 + headR + 10;
-      var outX = clampCx(headX - f.dir * off, w);   /* behind the fighter */
-      var inX = clampCx(headX + f.dir * off, w);    /* in front */
-      function clears(cx){ return cx + w / 2 <= headX - headR || cx - w / 2 >= headX + headR; }
-      x = clears(outX) ? outX : (clears(inX) ? inX
-          : (Math.abs(outX - headX) >= Math.abs(inX - headX) ? outX : inX));
-    }
     return { f: f, name: name, realm: realm, w: w, x: clampCx(x, w), top: top,
              headX: headX, headTop: headTop, headR: headR };
   }
@@ -1712,26 +1704,24 @@ function drawFighterLabels(){
                  top < o.b && top + boxH > o.t;
         }
         if(!overlaps(box.cx, box.top)) return;
-        var sideOff = box.w / 2 + d.headR + 10;
+        /* V25: slight nudges only — label stays centred-ish above the
+           head; if no nearby spot clears the overlay, keep it centred
+           rather than parking it behind the fighter's back. */
         var cands = [
-          { cx: clampCx(o.l - box.w / 2 - 6, box.w), top: box.top },
-          { cx: clampCx(o.r + box.w / 2 + 6, box.w), top: box.top },
-          { cx: box.cx, top: o.b + 6 },
-          /* just under the combo tag, slid sideways off the head so the
-             label still follows its fighter when dashing through centre */
-          { cx: clampCx(d.headX - d.f.dir * sideOff, box.w), top: o.b + 6 },
-          { cx: clampCx(d.headX + d.f.dir * sideOff, box.w), top: o.b + 6 },
-          { cx: clampCx(d.headX - d.f.dir * sideOff, box.w), top: box.top },
-          { cx: clampCx(d.headX + d.f.dir * sideOff, box.w), top: box.top }
+          { cx: clampCx(o.l - box.w / 2 - 4, box.w), top: box.top },
+          { cx: clampCx(o.r + box.w / 2 + 4, box.w), top: box.top },
+          { cx: box.cx, top: o.b + 4 },
+          { cx: clampCx(d.headX, box.w), top: o.b + 4 },
+          { cx: box.cx, top: o.t - boxH - 4 } /* hop above combo tag, still centred */
         ];
         var best = null, bestCost = 1e9;
         cands.forEach(function(c){
           if(overlaps(c.cx, c.top)) return;
           if(Math.abs(c.cx - other.cx) < (box.w + other.w) / 2 + 4 &&
              Math.abs(c.top - other.top) < boxH) return;
-          var coversHead = c.top + boxH > d.headTop - 2 &&
-            c.cx - box.w / 2 < d.headX + d.headR && c.cx + box.w / 2 > d.headX - d.headR;
-          var cost = Math.abs(c.cx - box.cx) + Math.abs(c.top - box.top) + (coversHead ? 10000 : 0);
+          if(c.top + boxH > d.headTop - 2) return; /* must stay above head */
+          if(Math.abs(c.cx - d.headX) > 70) return; /* no parking behind back */
+          var cost = Math.abs(c.cx - d.headX) * 3 + Math.abs(c.top - box.top);
           if(cost < bestCost){ bestCost = cost; best = c; }
         });
         if(best){ box.cx = best.cx; box.top = best.top; }
@@ -1743,7 +1733,7 @@ function drawFighterLabels(){
     box.h = boxH;
     ctx.save();
     ctx.beginPath();
-    var x0 = box.cx - box.w / 2, y0 = box.top, r = 9;
+    var x0 = box.cx - box.w / 2, y0 = box.top, r = 7;
     ctx.moveTo(x0 + r, y0);
     ctx.arcTo(x0 + box.w, y0, x0 + box.w, y0 + box.h, r);
     ctx.arcTo(x0 + box.w, y0 + box.h, x0, y0 + box.h, r);
@@ -1916,12 +1906,14 @@ function renderChars(){
 function groundY(){ return SH - 30; }
 function figS(){
   var s = Math.max(0.62, Math.min(2.35, Math.min(SH / 205, SW / 520)));
-  /* V24: on PC reserve room above the head for the nameplate + HP bars.
-     Short PC windows (1366x768, windowed 1915x874) made the fighter so
-     tall the label was clamped down onto the face. Cap the scale so the
-     top of the head (140 units up) stays below label bottom + gap.
-     Tall arenas (1920x1080) and phones are unchanged. */
-  if(SW >= 1024) s = Math.min(s, Math.max(1.05, (SH - 214) / 140));
+  /* V25: reserve room above the head for the (smaller) nameplate so it
+     sits centred over the head under the HP bars on every screen.
+     Head top = groundY - 140*s must stay >= minTop + boxH + gap.
+     Short PC windows shrink the fighter a little instead of pushing
+     the label sideways behind the back (V24 floor broke this). */
+  var pc = SW >= 1024;
+  var reserve = (pc ? 150 : 68) + Math.round(36 * (pc ? 0.98 : 0.75)) + 10; /* PC: label below combo tag */
+  s = Math.min(s, Math.max(0.5, (SH - 30 - reserve) / 140));
   return s;
 }
 function resizeStage(){
@@ -3654,8 +3646,8 @@ function stageLoop(ts){
     }
   }
   drawFighter(EF, ei);
-  drawFighterLabels();
   drawFx(now);
+  drawFighterLabels(); /* V25: nameplates on the top layer */
   ctx.restore();
 }
 
