@@ -1772,9 +1772,9 @@
       var NGHE_BASE = "https://pub-0607caf5edbd46e886725b0de2195f0f.r2.dev/classroom-nghe/";
       /* Giọng cô Aria đọc đề + công bố đáp án cho ngân hàng thật, lưu R2
          theo cấp: classroom-voice/{level}/{q|a}{chỉ số câu}.mp3.
-         Hiện đã thu N5; cấp chưa thu thì voice=null, game chạy như cũ. */
+         Đã thu đủ N5–N1 (2026-12-13); cấp chưa thu thì voice=null, game chạy như cũ. */
       var VOICE_BASE = "https://pub-0607caf5edbd46e886725b0de2195f0f.r2.dev/classroom-voice/";
-      var VOICE_LEVELS = { N5: true };
+      var VOICE_LEVELS = { N5: true, N4: true, N3: true, N2: true, N1: true };
       var INTRO_URL = VOICE_BASE + "intro.mp3";
       var bankCache = {};   // level -> {counts, questions}
       var bankCounts = null; // counts của cấp đang học (null = bộ thử)
