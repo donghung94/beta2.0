@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Đấu từ vựng — SoraKanji</title>
-<!-- SORA_BATTLE_V23 -->
+<!-- SORA_BATTLE_V24 -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&family=Noto+Sans+JP:wght@500;700&display=swap" rel="stylesheet">
 <style>
@@ -383,6 +383,11 @@
   .pvpClaim:disabled{ opacity:.45; cursor:default; }
   .pvpClaim:active{ transform:scale(.97); }
   .pvpEmpty{ text-align:center; color:#c3cbf0; font-size:14px; line-height:1.6; padding:26px 10px; }
+  .pvpEmpty button{ display:block; margin:14px auto 0; appearance:none; border:2px solid rgba(255,194,31,.75);
+    border-radius:13px; padding:13px 22px; cursor:pointer; color:#fff;
+    background:linear-gradient(180deg, rgba(120,10,32,.92), rgba(64,6,20,.94));
+    font:800 15px "Be Vietnam Pro",sans-serif; }
+  .pvpRow.mine{ border-color:rgba(255,194,31,.65); background:rgba(46,32,6,.55); }
   .pvpActions{ display:flex; gap:10px; margin-top:10px; }
   .pvpActions button{ flex:1 1 0; min-width:0; appearance:none; border-radius:13px; padding:13px 8px;
     font:800 15px "Be Vietnam Pro",sans-serif; cursor:pointer; }
@@ -1629,17 +1634,21 @@ function truncateToWidth(text, maxW, measure){
 /* Pure label layout: centres follow fighters, clamped inside the arena;
    when fighters close in, labels separate horizontally and stagger
    vertically so the two never overlap on a 390px screen. */
-function layoutLabels(pX, pY, pW, eX, eY, eW, arenaW){
-  var h = 36;
+function layoutLabels(pX, pY, pW, eX, eY, eW, arenaW, boxH){
+  var h = boxH || 36;
   function clampX(x, w){ return Math.max(w / 2 + 3, Math.min(arenaW - w / 2 - 3, x)); }
   var pc = clampX(pX, pW), ec = clampX(eX, eW);
   var py = pY, ey = eY;
   var need = (pW + eW) / 2 + 8;
-  if(Math.abs(ec - pc) < need){
+  if(Math.abs(ec - pc) < need && Math.abs(ey - py) < h){
+    /* Separate horizontally, shifting the pair as a group so neither
+       label is pushed up into the HP bars / combo tag (V24). */
     var mid = (pc + ec) / 2;
-    pc = clampX(mid - need / 2, pW);
-    ec = clampX(mid + need / 2, eW);
-    if(Math.abs(ec - pc) < need){ ey = Math.min(py, ey) - (h + 6); }
+    pc = mid - need / 2; ec = mid + need / 2;
+    if(pc < pW / 2 + 3){ ec += (pW / 2 + 3) - pc; pc = pW / 2 + 3; }
+    if(ec > arenaW - eW / 2 - 3){ pc -= ec - (arenaW - eW / 2 - 3); ec = arenaW - eW / 2 - 3; }
+    pc = clampX(pc, pW); ec = clampX(ec, eW);
+    if(Math.abs(ec - pc) < need){ ey = Math.max(py, ey) + h + 6; }
   }
   return { p: { cx: pc, top: py, w: pW, h: h }, e: { cx: ec, top: ey, w: eW, h: h } };
 }
@@ -1650,6 +1659,9 @@ function drawFighterLabels(){
   var nameFont = "800 " + Math.round(13 * ls) + "px 'Be Vietnam Pro',sans-serif";
   var realmFont = "700 " + (11.5 * ls).toFixed(1) + "px 'Be Vietnam Pro',sans-serif";
   function measureWith(font){ return function(t){ ctx.font = font; return ctx.measureText(t).width; }; }
+  var boxH = Math.round(36 * ls);
+  var minTop = SW >= 1024 ? 122 : 104; /* below the HP bars */
+  function clampCx(x, w){ return Math.max(w / 2 + 3, Math.min(SW - w / 2 - 3, x)); }
   function prep(f){
     var maxTextW = Math.min(142 * ls, SW * 0.42);
     var name = truncateToWidth(f.label.name, maxTextW, measureWith(nameFont));
@@ -1657,16 +1669,78 @@ function drawFighterLabels(){
     var w = Math.max(ctx.measureText(name).width, 0);
     ctx.font = realmFont; w = Math.max(w, ctx.measureText(realm).width);
     w = Math.ceil(Math.min(maxTextW, w) + 20);
-    var headY = (typeof f.labelY === "number" && f.labelY > 0) ? f.labelY : groundY() - 128 * figS();
-    return { f: f, name: name, realm: realm, w: w,
-             x: (typeof f.labelX === "number" && f.labelX) ? f.labelX : f.curX,
-             top: Math.max(SW >= 1024 ? 122 : 104, headY - 48 * ls) };
+    /* V24: labelY is the TOP of the head incl. horns/hat (drawFighter).
+       The box sits fully above it; if the fighter jumps/launches so high
+       that the box would hit the HP bars, it slides sideways off the head
+       instead of being clamped down onto the face. */
+    var headTop = (typeof f.labelY === "number") ? f.labelY : groundY() - 140 * figS();
+    var headX = (typeof f.labelX === "number" && f.labelX) ? f.labelX : f.curX;
+    var headR = f.headR || 17 * figS();
+    var top = Math.max(minTop, headTop - 8 - boxH);
+    var x = headX;
+    if(top + boxH > headTop - 2){
+      var off = w / 2 + headR + 10;
+      var outX = clampCx(headX - f.dir * off, w);   /* behind the fighter */
+      var inX = clampCx(headX + f.dir * off, w);    /* in front */
+      function clears(cx){ return cx + w / 2 <= headX - headR || cx - w / 2 >= headX + headR; }
+      x = clears(outX) ? outX : (clears(inX) ? inX
+          : (Math.abs(outX - headX) >= Math.abs(inX - headX) ? outX : inX));
+    }
+    return { f: f, name: name, realm: realm, w: w, x: clampCx(x, w), top: top,
+             headX: headX, headTop: headTop, headR: headR };
   }
   var a = prep(PF), b = prep(EF);
-  var lay = layoutLabels(a.x, a.top, a.w, b.x, b.top, b.w, SW);
+  var lay = layoutLabels(a.x, a.top, a.w, b.x, b.top, b.w, SW, boxH);
+  /* V24: keep labels off the combo tag / level badge (DOM overlays). */
+  (function avoidOverlays(){
+    var arena = document.getElementById("arena");
+    if(!arena) return;
+    var ar = arena.getBoundingClientRect();
+    var obs = [];
+    ["comboTag", "matchBadge"].forEach(function(id){
+      var n = document.getElementById(id);
+      if(!n || (id === "comboTag" && !n.classList.contains("show"))) return;
+      var r = n.getBoundingClientRect();
+      if(r.width > 0) obs.push({ l: r.left - ar.left, r: r.right - ar.left,
+                                 t: r.top - ar.top, b: r.bottom - ar.top });
+    });
+    [[a, lay.p, lay.e], [b, lay.e, lay.p]].forEach(function(tri){
+      var d = tri[0], box = tri[1], other = tri[2];
+      obs.forEach(function(o){
+        function overlaps(cx, top){
+          return cx - box.w / 2 < o.r && cx + box.w / 2 > o.l &&
+                 top < o.b && top + boxH > o.t;
+        }
+        if(!overlaps(box.cx, box.top)) return;
+        var sideOff = box.w / 2 + d.headR + 10;
+        var cands = [
+          { cx: clampCx(o.l - box.w / 2 - 6, box.w), top: box.top },
+          { cx: clampCx(o.r + box.w / 2 + 6, box.w), top: box.top },
+          { cx: box.cx, top: o.b + 6 },
+          /* just under the combo tag, slid sideways off the head so the
+             label still follows its fighter when dashing through centre */
+          { cx: clampCx(d.headX - d.f.dir * sideOff, box.w), top: o.b + 6 },
+          { cx: clampCx(d.headX + d.f.dir * sideOff, box.w), top: o.b + 6 },
+          { cx: clampCx(d.headX - d.f.dir * sideOff, box.w), top: box.top },
+          { cx: clampCx(d.headX + d.f.dir * sideOff, box.w), top: box.top }
+        ];
+        var best = null, bestCost = 1e9;
+        cands.forEach(function(c){
+          if(overlaps(c.cx, c.top)) return;
+          if(Math.abs(c.cx - other.cx) < (box.w + other.w) / 2 + 4 &&
+             Math.abs(c.top - other.top) < boxH) return;
+          var coversHead = c.top + boxH > d.headTop - 2 &&
+            c.cx - box.w / 2 < d.headX + d.headR && c.cx + box.w / 2 > d.headX - d.headR;
+          var cost = Math.abs(c.cx - box.cx) + Math.abs(c.top - box.top) + (coversHead ? 10000 : 0);
+          if(cost < bestCost){ bestCost = cost; best = c; }
+        });
+        if(best){ box.cx = best.cx; box.top = best.top; }
+      });
+    });
+  })();
   [ [a, lay.p], [b, lay.e] ].forEach(function(pair){
     var d = pair[0], box = pair[1];
-    box.h = Math.round(36 * ls);
+    box.h = boxH;
     ctx.save();
     ctx.beginPath();
     var x0 = box.cx - box.w / 2, y0 = box.top, r = 9;
@@ -1840,7 +1914,16 @@ function renderChars(){
   });
 }
 function groundY(){ return SH - 30; }
-function figS(){ return Math.max(0.62, Math.min(2.35, Math.min(SH / 205, SW / 520))); } /* V23: cap raised for PC arena; phone scale unchanged */
+function figS(){
+  var s = Math.max(0.62, Math.min(2.35, Math.min(SH / 205, SW / 520)));
+  /* V24: on PC reserve room above the head for the nameplate + HP bars.
+     Short PC windows (1366x768, windowed 1915x874) made the fighter so
+     tall the label was clamped down onto the face. Cap the scale so the
+     top of the head (140 units up) stays below label bottom + gap.
+     Tall arenas (1920x1080) and phones are unchanged. */
+  if(SW >= 1024) s = Math.min(s, Math.max(1.05, (SH - 214) / 140));
+  return s;
+}
 function resizeStage(){
   if(!stageCv) return;
   var r = stageCv.parentElement.getBoundingClientRect();
@@ -2852,7 +2935,9 @@ function drawFighter(f, poseInfo){
   }
   ctx.beginPath(); ctx.moveTo(shoulder[0], shoulder[1]); ctx.lineTo(elbow2[0], elbow2[1]); ctx.lineTo(hand2[0], hand2[1]); ctx.stroke();
   if(!f.ghost) f.chestY = gy + yOff + shoulder[1] + 8 * s;
-  if(!f.ghost){ f.labelX = x + f.dir * head[0]; f.labelY = gy + yOff + head[1] - 14 * s; }
+  if(!f.ghost){ f.labelX = x + f.dir * head[0];
+    f.labelY = gy + yOff + head[1] - 30 * s; /* V24: top of head incl. horns/hat */
+    f.headR = 17 * s; f.headCenterY = gy + yOff + head[1]; }
   /* weapon + slash trail (per character for the player; enemy keeps katana) */
   var wpn = f.isPlayer ? (f.char || curChar()).weapon : "katana";
   var blade = (wpn === "shuriken" ? 16 : wpn === "staff" ? 48 : wpn === "fist" ? 13 : 42) * s, a = pose.sword;
@@ -4374,21 +4459,63 @@ function loadPvpList(quiet){
         if(res.config) battleProfile.config = res.config;
         updateNicknameButton(); refreshPvpBoardSub();
       }
-      renderPvpList(Array.isArray(res.items) ? res.items : []);
+      renderPvpList(Array.isArray(res.items) ? res.items : [],
+                    Array.isArray(res.myActive) ? res.myActive : []);
       if(!quiet && el.pvpStatus) el.pvpStatus.textContent = ""; /* quiet refresh keeps claim messages */
     })
     .catch(function(e){
       if(el.pvpStatus) el.pvpStatus.textContent = "Chưa tải được bảng kèo: " + pvpErrMsg(e);
     });
 }
-function renderPvpList(items){
+function renderPvpList(items, myActive){
   var list = el.pvpList;
   if(!list) return;
   list.innerHTML = "";
+  /* V24: kèo của chính mình đang làm dở / đang nhận dở — trước đây bảng
+     trống trơn không giải thích, người mở kèo tưởng kèo bị mất. Kèo chỉ
+     lên bảng công khai sau khi người mở làm xong 20 câu. */
+  (myActive || []).forEach(function(mine){
+    if(mine.status === "open") return; /* đã hiện trong danh sách, ghi Kèo của bạn */
+    var row = document.createElement("div"); row.className = "pvpRow mine";
+    var who = document.createElement("div"); who.className = "who";
+    var nm = document.createElement("div"); nm.className = "nm";
+    nm.textContent = mine.status === "draft"
+      ? "⏳ Kèo của bạn đang làm dở — chưa lên bảng"
+      : "⚔️ Kèo bạn đang nhận dở";
+    var meta = document.createElement("div"); meta.className = "meta";
+    meta.textContent = (mine.level || "") + " · " + (MODE_LABEL[mine.mode] || mine.mode || "") +
+      (mine.status === "draft"
+        ? " · làm nốt 20 câu thì kèo mới hiện cho người khác nhận"
+        : " · quay lại chơi tiếp kẻo quá 15 phút bị chốt trận");
+    who.appendChild(nm); who.appendChild(meta);
+    var btn = document.createElement("button");
+    btn.type = "button"; btn.className = "pvpClaim"; btn.textContent = "Chơi tiếp";
+    btn.addEventListener("click", function(){
+      sfx("click");
+      if(mine.status === "draft"){
+        beginPvpMatch({ id: mine.id, role: "opener", level: mine.level, mode: mine.mode,
+                        oppName: "Người nhận kèo", oppRealm: "Chờ người nhận…" });
+      } else {
+        beginPvpMatch({ id: mine.id, role: "receiver", level: mine.level, mode: mine.mode,
+                        oppName: cleanDisplayName(mine.openerName) || "Đối thủ",
+                        oppRealm: mine.openerRealm });
+      }
+    });
+    row.appendChild(who); row.appendChild(btn);
+    list.appendChild(row);
+  });
   if(!items.length){
     var empty = document.createElement("div");
     empty.className = "pvpEmpty";
-    empty.textContent = "Chưa có kèo nào đang chờ. Bấm “Mở kèo mới” để thách đấu trước nhé!";
+    var msg = document.createElement("div");
+    msg.textContent = "Chưa có kèo nào đang chờ nhận. Mở kèo đầu tiên để người khác thách đấu bạn nhé!";
+    empty.appendChild(msg);
+    var openBtn = document.createElement("button");
+    openBtn.type = "button"; openBtn.textContent = "＋ Mở kèo đầu tiên";
+    openBtn.addEventListener("click", function(){
+      if(el.btnPvpCreate) el.btnPvpCreate.click();
+    });
+    empty.appendChild(openBtn);
     list.appendChild(empty);
     return;
   }
@@ -4414,9 +4541,15 @@ function renderPvpList(items){
     meta.appendChild(left);
     who.appendChild(nm); who.appendChild(meta);
     var btn = document.createElement("button");
-    btn.type = "button"; btn.className = "pvpClaim"; btn.textContent = "Nhận kèo";
-    if(dl && dl <= Date.now()) btn.disabled = true;
-    btn.addEventListener("click", function(){ claimPvp(item, btn); });
+    btn.type = "button"; btn.className = "pvpClaim";
+    if(item.isMine){
+      row.className = "pvpRow mine";
+      btn.textContent = "Kèo của bạn"; btn.disabled = true;
+    } else {
+      btn.textContent = "Nhận kèo";
+      if(dl && dl <= Date.now()) btn.disabled = true;
+      btn.addEventListener("click", function(){ claimPvp(item, btn); });
+    }
     row.appendChild(who); row.appendChild(btn);
     list.appendChild(row);
   });
