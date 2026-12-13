@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Đấu từ vựng — SoraKanji</title>
-<!-- SORA_BATTLE_V22 -->
+<!-- SORA_BATTLE_V23 -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&family=Noto+Sans+JP:wght@500;700&display=swap" rel="stylesheet">
 <style>
@@ -472,6 +472,97 @@
     background:rgba(10,16,38,.9); color:#eef1ff; font:800 14.5px "Be Vietnam Pro",sans-serif; }
   #btnNickname.show{ display:block; }
   #btnNickname small{ display:block; font:600 12px "Be Vietnam Pro",sans-serif; color:#aeb8dd; margin-top:3px; }
+
+  /* ===== V23: PC / wide landscape layout =====
+     Wide screens get a real landscape stage: full-width arena on top,
+     question left + 2x2 answers right below, select/board/leaderboard
+     screens spread across the width. Phone portrait (<=640px) and the
+     narrow column between are untouched. */
+  @media (min-width:1024px){
+    body{ background:radial-gradient(1200px 700px at 50% -10%, #101a42 0%, #03050c 62%); }
+    #app{ max-width:min(1680px,100vw); height:100dvh; min-height:0;
+      padding:14px 30px 18px; border-left:1px solid #1c2447; border-right:1px solid #1c2447; }
+    header{ flex:0 0 auto; }
+    h1{ font-size:25px; }
+    header .hbtn{ padding:9px 14px; font-size:14.5px; }
+    /* select screens spread wide */
+    .selh{ font-size:21px; margin-bottom:14px; }
+    .selh .dim{ font-size:14.5px; }
+    #levelScreen p.sub, #modeScreen p.sub{ font-size:15px; }
+    .chargrid{ grid-template-columns:repeat(6,1fr); gap:14px; max-width:1120px; margin-bottom:20px; }
+    .charbtn{ padding:16px 6px 14px; border-radius:20px; }
+    .charbtn svg{ width:86px; height:100px; }
+    .charbtn .cn{ font-size:16px; margin-top:8px; }
+    .pvpEntry, .lbEntry, #btnNickname{ max-width:760px; }
+    .pvpEntry{ font-size:21px; padding:17px 16px; }
+    .lbEntry{ font-size:17.5px; padding:15px 16px; }
+    .lvgrid{ grid-template-columns:repeat(5,1fr); gap:16px; max-width:980px; }
+    .lvbtn{ padding:34px 6px 24px; font-size:38px; border-radius:22px; }
+    .lvbtn small{ font-size:13.5px; margin-top:8px; }
+    #modeScreen h2{ font-size:26px; }
+    .modegrid{ grid-template-columns:1fr 1fr; gap:16px; max-width:920px; }
+    .modebtn{ padding:30px 18px; font-size:24px; border-radius:22px; }
+    .modebtn small{ font-size:14px; margin-top:7px; }
+    /* challenge board + leaderboard wide */
+    #pvpScreen, #lbScreen{ max-width:1080px; }
+    #pvpScreen h2, #lbScreen h2{ font-size:27px; }
+    #pvpScreen .sub, #lbScreen .sub{ font-size:14.5px; }
+    .pvpList{ display:grid; grid-template-columns:1fr 1fr; gap:12px; align-content:start; }
+    .pvpRow{ margin-bottom:0; padding:14px 16px; }
+    .pvpRow .nm{ font-size:16.5px; }
+    .pvpRow .meta{ font-size:13.5px; }
+    .pvpClaim{ padding:13px 18px; font-size:15px; }
+    .pvpEmpty{ grid-column:1 / -1; }
+    #lbScreen{ max-width:900px; }
+    .lbRow{ padding:12px 16px; }
+    .lbRow .nm{ font-size:16px; }
+    .lbTuVi{ font-size:17px; }
+    .nickCard{ max-width:460px; padding:28px 24px; }
+    /* match: cinematic arena on top, question panel landscape below */
+    #gameScreen{ min-height:0; }
+    .arena{ flex:1 1 auto; min-height:0; max-height:none; margin-top:10px; border-radius:24px; }
+    .hud{ padding:14px 18px 24px; gap:14px; }
+    .avatar{ width:56px; height:56px; }
+    .avatar svg{ width:47px; height:47px; }
+    .hudname{ font-size:16.5px; margin-bottom:5px; }
+    .hudname .hv{ font-size:15px; }
+    .hp{ height:19px; }
+    .clock{ font-size:21px; min-width:74px; }
+    .clock small{ font-size:10.5px; }
+    .comboTag{ top:104px; font-size:15.5px; padding:6px 16px; }
+    .matchBadge{ top:104px; left:16px; font-size:13.5px; padding:6px 13px; }
+    .qpanel{ flex:0 0 auto; margin-top:14px; padding:16px 20px 18px; border-radius:24px;
+      display:grid; grid-template-columns:minmax(300px,5fr) 7fr;
+      grid-template-rows:auto auto auto 1fr; column-gap:26px; }
+    .qmeta{ grid-column:1 / -1; font-size:15px; }
+    .timerbar{ grid-column:1 / -1; height:11px; margin:10px 0 2px; }
+    .qtype{ grid-column:1 / -1; font-size:13px; margin-top:8px; }
+    .qword{ grid-column:1; grid-row:4; align-self:center; font-size:46px; padding:10px 6px; }
+    .qword.sentence{ font-size:27px; line-height:1.8; }
+    .opts{ grid-column:2; grid-row:4; align-self:center; gap:14px; }
+    .opt{ font-size:19.5px; min-height:74px; padding:16px 14px; border-radius:17px; }
+    .opt:hover:not(:disabled){ border-color:#ffc21f; filter:brightness(1.18); }
+    .opt .k{ font-size:12.5px; padding:2px 8px; }
+    #btnPvpRetry{ grid-column:1 / -1; }
+    /* result wide */
+    #resultScreen{ flex:1 1 auto; min-height:0; overflow-y:auto; overscroll-behavior:contain; }
+    #resultScreen h2{ font-size:36px; }
+    .missed{ max-width:1040px; display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+    .missed h3{ grid-column:1 / -1; font-size:17px; }
+    .missed .mrow{ margin-bottom:0; font-size:15px; padding:12px 15px; }
+  }
+  @media (min-width:1024px) and (max-height:820px){
+    /* short PC windows (1366x768): trim chrome so arena keeps height */
+    #app{ padding:10px 22px 12px; }
+    h1{ font-size:21px; }
+    .qpanel{ margin-top:10px; padding:12px 16px 14px; }
+    .qword{ font-size:38px; }
+    .qword.sentence{ font-size:23px; }
+    .opt{ min-height:62px; font-size:18px; padding:12px 12px; }
+    .charbtn svg{ width:66px; height:77px; }
+    .lvbtn{ padding:24px 6px 17px; font-size:31px; }
+    .modebtn{ padding:22px 16px; font-size:21px; }
+  }
 </style>
 </head>
 <body>
@@ -1555,11 +1646,12 @@ function layoutLabels(pX, pY, pW, eX, eY, eW, arenaW){
 function drawFighterLabels(){
   if(!stageCtx || !PF.label || !EF.label) return;
   var ctx = stageCtx;
-  var nameFont = "800 13px 'Be Vietnam Pro',sans-serif";
-  var realmFont = "700 11.5px 'Be Vietnam Pro',sans-serif";
+  var ls = SW >= 1024 ? 1.4 : 1; /* V23: bigger nameplates on PC */
+  var nameFont = "800 " + Math.round(13 * ls) + "px 'Be Vietnam Pro',sans-serif";
+  var realmFont = "700 " + (11.5 * ls).toFixed(1) + "px 'Be Vietnam Pro',sans-serif";
   function measureWith(font){ return function(t){ ctx.font = font; return ctx.measureText(t).width; }; }
   function prep(f){
-    var maxTextW = Math.min(142, SW * 0.42);
+    var maxTextW = Math.min(142 * ls, SW * 0.42);
     var name = truncateToWidth(f.label.name, maxTextW, measureWith(nameFont));
     var realm = truncateToWidth(f.label.realmLabel, maxTextW, measureWith(realmFont));
     var w = Math.max(ctx.measureText(name).width, 0);
@@ -1568,12 +1660,13 @@ function drawFighterLabels(){
     var headY = (typeof f.labelY === "number" && f.labelY > 0) ? f.labelY : groundY() - 128 * figS();
     return { f: f, name: name, realm: realm, w: w,
              x: (typeof f.labelX === "number" && f.labelX) ? f.labelX : f.curX,
-             top: Math.max(104, headY - 48) };
+             top: Math.max(SW >= 1024 ? 122 : 104, headY - 48 * ls) };
   }
   var a = prep(PF), b = prep(EF);
   var lay = layoutLabels(a.x, a.top, a.w, b.x, b.top, b.w, SW);
   [ [a, lay.p], [b, lay.e] ].forEach(function(pair){
     var d = pair[0], box = pair[1];
+    box.h = Math.round(36 * ls);
     ctx.save();
     ctx.beginPath();
     var x0 = box.cx - box.w / 2, y0 = box.top, r = 9;
@@ -1589,9 +1682,9 @@ function drawFighterLabels(){
     ctx.textAlign = "center"; ctx.textBaseline = "middle";
     ctx.shadowColor = "rgba(0,0,0,.9)"; ctx.shadowBlur = 4;
     ctx.font = nameFont; ctx.fillStyle = "#ffffff";
-    ctx.fillText(d.name, box.cx, y0 + 11);
+    ctx.fillText(d.name, box.cx, y0 + 11 * ls);
     ctx.font = realmFont; ctx.fillStyle = d.f.label.realmColor;
-    ctx.fillText(d.realm, box.cx, y0 + 26);
+    ctx.fillText(d.realm, box.cx, y0 + 26 * ls);
     ctx.restore();
     d.f.labelBox = box; d.f.labelShownName = d.name;
   });
@@ -1747,7 +1840,7 @@ function renderChars(){
   });
 }
 function groundY(){ return SH - 30; }
-function figS(){ return Math.max(0.62, Math.min(1.15, Math.min(SH / 175, SW / 520))); }
+function figS(){ return Math.max(0.62, Math.min(2.35, Math.min(SH / 205, SW / 520))); } /* V23: cap raised for PC arena; phone scale unchanged */
 function resizeStage(){
   if(!stageCv) return;
   var r = stageCv.parentElement.getBoundingClientRect();
@@ -3827,7 +3920,7 @@ function renderOptions(){
     } else {
       label = renderFuri(opt, hiraOn);
     }
-    b.innerHTML = '<span class="k">' + (i + 1) + "</span>" + label;
+    b.innerHTML = '<span class="k">' + (i + 1) + " · " + "ABCD"[i] + "</span>" + label;
     b.addEventListener("click", function(){ if(pvp) pvpAnswer(i); else answer(i); });
     if(answering){
       b.disabled = true;
@@ -3979,7 +4072,15 @@ function escHtml(s){
 }
 document.addEventListener("keydown", function(ev){
   if(!el.gameScreen.classList.contains("on") || answering) return;
+  var t = ev.target;
+  if(t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.tagName === "SELECT" || t.isContentEditable)) return;
+  var nick = document.getElementById("nickOverlay");
+  if(nick && nick.classList.contains("show")) return;
   var n = parseInt(ev.key, 10);
+  if(!(n >= 1 && n <= 4)){
+    var k = String(ev.key || "").toLowerCase();
+    n = { a: 1, b: 2, c: 3, d: 4 }[k] || 0; /* V23: A-D alongside 1-4 for PC */
+  }
   if(n >= 1 && n <= 4){ if(pvp) pvpAnswer(n - 1); else answer(n - 1); }
 });
 el.btnAgain.addEventListener("click", function(){
