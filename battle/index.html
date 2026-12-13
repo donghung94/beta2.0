@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Đấu từ vựng — SoraKanji</title>
-<!-- SORA_BATTLE_V19 -->
+<!-- SORA_BATTLE_V20 -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&family=Noto+Sans+JP:wght@500;700&display=swap" rel="stylesheet">
 <style>
@@ -928,6 +928,19 @@ var bgmDuck = 1; /* <1 while an ultimate plays (BGM ducking) */
 var audioLog = []; /* harness-visible event log of requested SFX/BGM states */
 function ensureAudio(){
   try{
+    /* iOS: WebAudio defaults to the "ambient" audio session, which the
+       hardware silent switch mutes completely (game looks fine, no sound
+       at all). Asking for the "playback" session (Safari 17+) makes game
+       audio behave like video playback and ignore the silent switch. */
+    try{
+      if(navigator.audioSession && navigator.audioSession.type !== "playback")
+        navigator.audioSession.type = "playback";
+    }catch(_){}
+    /* Self-heal a stuck visibility pause: pagehide can fire without a
+       matching pageshow (auth popups, app webview switches), leaving
+       bgmPausedByVis=true and BGM gain pinned at 0 forever. A real user
+       gesture while the page is visible means we are back. */
+    if(bgmPausedByVis && !document.hidden) resumeBgmFromHidden();
     if(!actx){
       var AC = window.AudioContext || window.webkitAudioContext;
       if(!AC) return false;
@@ -1291,6 +1304,11 @@ function resumeBgmFromHidden(){
   applyAudioGains(0.4);
   startBgm();
   audioLog.push("bgm:resume");
+  /* iOS may also have parked the whole context ("interrupted") while
+     hidden; bring it back too, not just the BGM timer. */
+  if(actx && actx.state !== "running"){
+    try{ var rp2 = actx.resume(); if(rp2 && rp2.catch) rp2.catch(function(){}); }catch(_){}
+  }
 }
 if(typeof document !== "undefined" && document.addEventListener){
   document.addEventListener("visibilitychange", function(){
