@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Đấu từ vựng — SoraKanji</title>
-<!-- SORA_BATTLE_V20 -->
+<!-- SORA_BATTLE_V21 -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&family=Noto+Sans+JP:wght@500;700&display=swap" rel="stylesheet">
 <style>
@@ -542,7 +542,8 @@
     <h2 id="modeTitle">Chọn chế độ</h2>
     <p class="sub">Đánh đến khi một bên hết 100 máu</p>
     <div class="modegrid">
-      <button class="modebtn" type="button" data-mode="vocab">📚 Từ vựng<small>Nghĩa · cách đọc · chọn từ</small></button>
+      <button class="modebtn" type="button" data-mode="vocab">📚 Từ vựng<small>Từ → nghĩa · nghĩa → từ</small></button>
+      <button class="modebtn" type="button" data-mode="kanji">🈳 Cách đọc Hán tự<small>Từ Hán → cách đọc · cách đọc → từ</small></button>
       <button class="modebtn" type="button" data-mode="grammar">🧩 Ngữ pháp<small>Điền vào chỗ trống</small></button>
       <button class="modebtn" type="button" data-mode="particles">🎯 Trợ từ<small>Chọn trợ từ đúng duy nhất</small></button>
     </div>
@@ -563,7 +564,7 @@
         <option value="N3">N3</option><option value="N2">N2</option><option value="N1">N1</option>
       </select>
       <select id="pvpFilterMode" aria-label="Lọc theo chế độ">
-        <option value="">Mọi chế độ</option><option value="vocab">Từ vựng</option>
+        <option value="">Mọi chế độ</option><option value="vocab">Từ vựng</option><option value="kanji">Cách đọc Hán tự</option>
         <option value="grammar">Ngữ pháp</option><option value="particles">Trợ từ</option>
       </select>
       <button class="hbtn" id="btnPvpRefresh" type="button">↻ Làm mới</button>
@@ -690,8 +691,10 @@ function meaningsOverlap(a, b){
 }
 
 /* ================= Question generation ================= */
-var QTYPES = ["meaning", "reading", "word"];
-var QTYPE_LABEL = { meaning: "Từ → Nghĩa", reading: "Từ → Cách đọc", word: "Nghĩa → Từ" };
+/* V21: Từ vựng = meaning/word only; Cách đọc Hán tự = reading/kword. */
+var QTYPES = ["meaning", "word"];
+var KANJI_QTYPES = ["reading", "kword"];
+var QTYPE_LABEL = { meaning: "Từ → Nghĩa", reading: "Từ → Cách đọc", word: "Nghĩa → Từ", kword: "Cách đọc → Từ" };
 function shuffle(arr, rnd){
   var a = arr.slice();
   for(var i = a.length - 1; i > 0; i--){ var j = Math.floor(rnd() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; }
@@ -704,6 +707,7 @@ function answerOf(entry, type){
 }
 function promptOf(entry, type){
   if(type === "word") return entry.meaning;
+  if(type === "kword") return entry.reading;
   return entry.word;
 }
 /* A distractor is unsafe if it could also be a correct answer. */
@@ -716,19 +720,23 @@ function distractorUnsafe(entry, cand, type){
     if(meaningsOverlap(cand.meaning, entry.meaning)) return true;
   } else if(type === "reading"){
     if(normStr(cand.reading) === normStr(entry.reading)) return true;
+  } else if(type === "kword"){ /* another word with same reading could also be correct */
+    if(normStr(cand.word) === normStr(entry.word)) return true;
+    if(normStr(cand.reading) === normStr(entry.reading)) return true;
   } else { /* word: same writing, or a synonym whose meaning overlaps the prompt meaning */
     if(normStr(cand.word) === normStr(entry.word)) return true;
     if(meaningsOverlap(cand.meaning, entry.meaning)) return true;
   }
   return false;
 }
-function buildQuestion(pool, rnd, usedIdx){
+function buildQuestion(pool, rnd, usedIdx, mode){
   rnd = rnd || Math.random;
   if(usedIdx && pool.length > 1){
     var usedCount = 0; for(var uk in usedIdx) if(uk !== "__last") usedCount++;
     if(usedCount >= pool.length){ var lastK = usedIdx.__last; for(var dk in usedIdx) delete usedIdx[dk]; if(lastK != null) usedIdx.__last = lastK; }
   }
-  var type = QTYPES[Math.floor(rnd() * QTYPES.length)];
+  var types = mode === "kanji" ? KANJI_QTYPES : QTYPES;
+  var type = types[Math.floor(rnd() * types.length)];
   var entry = null, idx = -1, tries = 0;
   while(tries < 60){
     idx = Math.floor(rnd() * pool.length);
@@ -736,7 +744,7 @@ function buildQuestion(pool, rnd, usedIdx){
     tries++;
     if(usedIdx && (usedIdx[idx] || (pool.length > 1 && idx === usedIdx.__last && Object.keys(usedIdx).length < pool.length))) continue;
     if(!cand || !cand.word || !cand.meaning) continue;
-    if(type === "reading"){
+    if(type === "reading" || type === "kword"){
       /* Pure-kana words (word == reading) leak the answer — never ask their reading. */
       if(normStr(cand.word) === normStr(cand.reading)) continue;
       if(!cand.reading) continue;
@@ -746,7 +754,7 @@ function buildQuestion(pool, rnd, usedIdx){
   if(!entry){
     for(var k = 0; k < pool.length; k++){
       var c2 = pool[k];
-      if(c2 && c2.word && c2.meaning && (type !== "reading" || normStr(c2.word) !== normStr(c2.reading))){ entry = fixEntry(c2); idx = k; break; }
+      if(c2 && c2.word && c2.meaning && ((type !== "reading" && type !== "kword") || normStr(c2.word) !== normStr(c2.reading))){ entry = fixEntry(c2); idx = k; break; }
     }
   }
   if(!entry) return null;
@@ -3453,7 +3461,7 @@ var curLevel = null, curMode = "vocab", pool = [], state = null, curQ = null, us
    realmBeforeLabel, result, submitError, submitStarted, extending, outcome}.
    machineGen invalidates in-flight machine async work on leave/restart. */
 var machine = null, machineGen = 0;
-var MODE_LABEL = { vocab: "Từ vựng", grammar: "Ngữ pháp", particles: "Trợ từ" };
+var MODE_LABEL = { vocab: "Từ vựng", kanji: "Cách đọc Hán tự", grammar: "Ngữ pháp", particles: "Trợ từ" };
 var hiraOn = true;
 try{ var savedHira = window.localStorage.getItem("sk_battle_hira"); if(savedHira != null) hiraOn = savedHira === "1"; }catch(_){}
 var ENEMY_NAMES = { N5: "Yêu Thú", N4: "Yêu Thú", N3: "Yêu Thú", N2: "Yêu Thú", N1: "Yêu Thú" }; /* V16: machine enemy is Yêu Thú at the player realm; JLPT level goes to the corner badge */
@@ -3562,7 +3570,7 @@ function showModeSelect(lv){
 }
 var modeDataLoading = {};
 function loadModeData(mode){
-  if(mode === "vocab") return Promise.resolve();
+  if(mode === "vocab" || mode === "kanji") return Promise.resolve();
   var globalName = mode === "grammar" ? "BATTLE_GRAMMAR" : "BATTLE_PARTICLES";
   if(window[globalName]) return Promise.resolve();
   if(modeDataLoading[mode]) return modeDataLoading[mode];
@@ -3573,7 +3581,7 @@ function loadModeData(mode){
   return modeDataLoading[mode];
 }
 function poolForMode(lv, mode){
-  if(mode === "vocab") return poolFor(lv);
+  if(mode === "vocab" || mode === "kanji") return poolFor(lv);
   var bank = mode === "grammar" ? window.BATTLE_GRAMMAR : window.BATTLE_PARTICLES;
   var arr = (bank || {})[lv];
   return Array.isArray(arr) ? arr.slice() : [];
@@ -3756,7 +3764,7 @@ function syncHiraBtn(){
 }
 function renderPrompt(revealed){
   if(!curQ) return;
-  if(curMode !== "vocab"){
+  if(curMode !== "vocab" && curMode !== "kanji"){
     el.qWord.className = "qword sentence";
     el.qWord.innerHTML = renderFuri(curQ.prompt, hiraOn);
     return;
@@ -3767,6 +3775,7 @@ function renderPrompt(revealed){
      hides the asked word's furigana BEFORE answering (it would leak the
      answer); after answering it is revealed for learning. */
   var hideForReading = curQ.type === "reading" && !revealed;
+  if(curQ.type === "kword" && !revealed){ el.qWord.textContent = curQ.prompt; return; }
   if(hiraOn && !hideForReading && curQ.type !== "word" &&
      curQ.entry && curQ.entry.reading){
     el.qWord.innerHTML = wordRubyHtml(curQ.entry.word, curQ.entry.reading);
@@ -3806,13 +3815,13 @@ function nextQuestion(){
     if(!machine.queue.length){ extendMachineQueue(0); return; }
     curQ = machine.queue.shift();
   } else {
-    curQ = curMode === "vocab" ? buildQuestion(pool, Math.random, usedIdx)
+    curQ = (curMode === "vocab" || curMode === "kanji") ? buildQuestion(pool, Math.random, usedIdx, curMode)
                                : buildFixedQuestion(pool, Math.random, usedIdx);
-    if(!curQ){ usedIdx = {}; curQ = curMode === "vocab" ? buildQuestion(pool, Math.random, usedIdx) : buildFixedQuestion(pool, Math.random, usedIdx); }
+    if(!curQ){ usedIdx = {}; curQ = (curMode === "vocab" || curMode === "kanji") ? buildQuestion(pool, Math.random, usedIdx, curMode) : buildFixedQuestion(pool, Math.random, usedIdx); }
     if(!curQ){ endMatch(matchOutcome(state) || "draw"); return; }
   }
   answering = false; lastPick = -1;
-  el.qType.textContent = curMode === "vocab" ? QTYPE_LABEL[curQ.type]
+  el.qType.textContent = (curMode === "vocab" || curMode === "kanji") ? QTYPE_LABEL[curQ.type]
     : (curMode === "grammar" ? "Ngữ pháp · điền vào chỗ trống" : "Trợ từ · chọn trợ từ đúng");
   renderPrompt(false);
   renderOptions();
@@ -4633,7 +4642,7 @@ function serverQuestionToCurQ(q, mode){
                options: q.options.slice(), correctIndex: ci,
                optionReadings: Array.isArray(q.optionReadings) ? q.optionReadings.slice() : null,
                explain: q.explain || "" };
-  if(mode === "vocab"){
+  if(mode === "vocab" || mode === "kanji"){
     base.type = q.type || "meaning";
     base.entry = { word: q.word || q.prompt || "", reading: q.reading || "",
                    meaning: q.meaning || "" };
