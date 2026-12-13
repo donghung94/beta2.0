@@ -1770,6 +1770,12 @@
       /* Audio luyện nghe để trên Cloudflare R2 (90 file, không đẩy vào repo);
          bank JSON vẫn ghi đường dẫn assets/audio/nghe/*.mp3, đổi tại đây. */
       var NGHE_BASE = "https://pub-0607caf5edbd46e886725b0de2195f0f.r2.dev/classroom-nghe/";
+      /* Giọng cô Aria đọc đề + công bố đáp án cho ngân hàng thật, lưu R2
+         theo cấp: classroom-voice/{level}/{q|a}{chỉ số câu}.mp3.
+         Hiện đã thu N5; cấp chưa thu thì voice=null, game chạy như cũ. */
+      var VOICE_BASE = "https://pub-0607caf5edbd46e886725b0de2195f0f.r2.dev/classroom-voice/";
+      var VOICE_LEVELS = { N5: true };
+      var INTRO_URL = VOICE_BASE + "intro.mp3";
       var bankCache = {};   // level -> {counts, questions}
       var bankCounts = null; // counts của cấp đang học (null = bộ thử)
       var bankLevelLoaded = "";
@@ -1785,13 +1791,17 @@
           .then(function (r) { if (!r.ok) throw new Error("bank " + r.status); return r.json(); })
           .then(function (data) {
             var catName = { vocab: "Từ vựng", kanji: "Hán tự", grammar: "Ngữ pháp", listening: "Luyện nghe", jlpt: "Luyện JLPT" };
-            var qs = (data.q || []).map(function (a) {
+            var qs = (data.q || []).map(function (a, idx) {
               return {
                 cat: a[0], level: level + " · " + (catName[a[0]] || a[0]),
                 prompt: a[1], main: a[2], sub: a[3] || "", options: a[4],
                 answer: a[5], explain: a[6] || "",
                 audio: a[7] ? String(a[7]).replace(/^assets\/audio\/nghe\//, NGHE_BASE) : null,
-                dur: a[8] || 0, voice: null
+                dur: a[8] || 0,
+                voice: VOICE_LEVELS[level] ? {
+                  q: VOICE_BASE + level.toLowerCase() + "/q" + idx + ".mp3",
+                  a: VOICE_BASE + level.toLowerCase() + "/a" + idx + ".mp3"
+                } : null
               };
             });
             if (!qs.length) throw new Error("bank empty");
@@ -1992,11 +2002,28 @@
       voiceEl.preload = "auto";
       var soundOn = true;
       function clipName(prefix, n) { return prefix + ("0" + n).slice(-2); }
+      /* q.voice: bộ thử = số thứ tự clip assets/audio; ngân hàng thật =
+         {q: url, a: url} trên R2. Trả về tên clip hoặc URL để playVoice. */
+      function voiceClip(q, kind) {
+        if (!q || !q.voice) return null;
+        if (typeof q.voice === "object") return q.voice[kind] || null;
+        return clipName(kind, q.voice);
+      }
+      var introPlayed = false, introPlaying = false;
+      function playIntroOnce() {
+        if (introPlayed || !soundOn) return;
+        introPlayed = true; introPlaying = true;
+        playVoice(INTRO_URL);
+      }
+      function stopIntro() {
+        if (introPlaying) { introPlaying = false; stopVoice(); }
+      }
       function playVoice(name) {
         if (!soundOn || !name) return;
+        if (name !== INTRO_URL) introPlaying = false; // clip khác thay giới thiệu
         try {
           voiceEl.pause();
-          voiceEl.src = "assets/audio/" + name + ".mp3";
+          voiceEl.src = /^https?:\/\//.test(name) ? name : "assets/audio/" + name + ".mp3";
           voiceEl.currentTime = 0;
           var pr = voiceEl.play();
           if (pr && pr.catch) pr.catch(function () {});
@@ -3104,7 +3131,7 @@
         var exEl = $("q-explain");
         exEl.style.display = "none"; exEl.textContent = "";
         setFeedback('<span class="explain">' + (pcLayout.matches ? "Bấm hoặc nhấn phím A-D để trả lời — đáp án bạn chọn sẽ nhấp nháy 3 lần để xác nhận rồi biến mất." : "Chạm thanh đáp án để trả lời — chọn xong sẽ nhấp nháy xác nhận.") + '</span>');
-        if (withVoice) teacherSay("Câu " + (state.qIndex + 1) + " — " + q.level + ". Nghe cô đọc đề rồi giơ tay nào!", q.voice ? clipName("q", q.voice) : null);
+        if (withVoice) teacherSay("Câu " + (state.qIndex + 1) + " — " + q.level + ". Nghe cô đọc đề rồi giơ tay nào!", voiceClip(q, "q"));
         if (q.audio) setTimeout(function () { playListening(q); }, q.voice ? 2500 : 600);
 
         var opts = $("options");
@@ -3262,7 +3289,7 @@
         if (soundOn && hasVoice) {
           voiceEndHandler = function () { scheduleAdvanceIn(1400); };
           voiceEl.addEventListener("ended", voiceEndHandler);
-          scheduleAdvanceIn(30000); // dự phòng: clip lỗi hoặc không phát được thì vẫn tự chuyển
+          scheduleAdvanceIn(20000); // dự phòng: clip lỗi/không phát được vẫn tự chuyển, tối đa 20s
         } else if (soundOn) {
           scheduleAdvanceIn(8000); // câu chưa có clip giọng cô: chờ đủ để đọc đáp án + giải thích
         } else {
@@ -3279,7 +3306,7 @@
         var q = state.bank[state.qIndex];
         sfx("bell");
         if (state.me && state.me.picked === q.answer) sfxClap();
-        teacherSay("Đáp án đúng là " + "ABCD"[q.answer] + " — " + q.options[q.answer] + ". " + q.explain, q.voice ? clipName("a", q.voice) : null);
+        teacherSay("Đáp án đúng là " + "ABCD"[q.answer] + " — " + q.options[q.answer] + ". " + q.explain, voiceClip(q, "a"));
         addSystem("Đáp án câu " + (state.qIndex + 1) + ": " + "ABCD"[q.answer] + " — " + q.options[q.answer], "gold");
         var reactors = state.players.filter(function (p) { return p.kind === "bot" && p.picked >= 0; }).slice(0, 2);
         reactors.forEach(function (bot, i) {
@@ -3291,9 +3318,12 @@
         maybeAutoPunish();
         scheduleReseat(); // công bố xong: ai đúng nhiều lên ngồi bàn đầu
         if (typeof MP !== "undefined" && MP.active && MP.isHost) {
-          /* Deadline công bố cố định để mọi máy chuyển câu cùng lúc:
-             câu có giọng cô 8s, câu không giọng 7s. */
-          MP.phaseEndsAtMs = Date.now() + (q.voice ? 8000 : 7000);
+          /* Deadline công bố để mọi máy chuyển câu cùng lúc: câu có giọng
+             cô chờ theo độ dài giải thích (clip công bố), tối đa 20s;
+             câu không giọng 7s. */
+          MP.phaseEndsAtMs = Date.now() + (q.voice
+            ? Math.min(20000, 6500 + (q.explain || "").length * 95)
+            : 7000);
           MP.phaseSeq++;
           mpPublishRoom();
         }
@@ -3803,6 +3833,7 @@
       $("join-form").addEventListener("submit", function (e) {
         e.preventDefault();
         audioCtx();
+        playIntroOnce(); // cô giới thiệu game một lần khi vào lớp
         setSelectLock(false);
         var name = currentPlayerName();
         /* Ưu tiên phòng thật nhiều người (Firestore theo cấp N5–N1). Mạng
@@ -3881,7 +3912,7 @@
         setTeacher("08-vay-chao");
         updateSignSub();
         renderBoard(); // lúc này bảng top vẫn còn điểm cũ của 10 bạn học ảo đang học dở
-        teacherSay("Chào " + name + "! Bạn ngồi ở dãy bàn đầu nhé — cả lớp đang học sẵn rồi, có bạn mới vào nên bảng điểm làm mới từ đầu cho công bằng nhé.", "greet");
+        if (!introPlayed) teacherSay("Chào " + name + "! Bạn ngồi ở dãy bàn đầu nhé — cả lớp đang học sẵn rồi, có bạn mới vào nên bảng điểm làm mới từ đầu cho công bằng nhé.", "greet");
 
         // Vài bạn học ảo chào bạn mới trong phần bình luận
         var greeters = state.players.filter(function (p) { return p.kind === "bot"; }).slice(0, 4);
@@ -4718,6 +4749,8 @@
         var phaseKey = MP.phaseSeq + "|" + phase + "|" + MP.lessonId + "|" + state.qIndex + "|" +
           (vote ? vote.voteId + "|" + (vote.winner || "") : "");
         var isTransition = phaseKey !== MP.lastPhaseKey;
+        /* Vào muộn giữa tiết: bỏ đoạn giới thiệu, học tiếp cùng lớp luôn. */
+        if (!MP.lastPhaseKey && (phase === "live" || phase === "reveal")) stopIntro();
         var remainingMs = MP.phaseEndsAtMs - Date.now();
         state.phase = phase;
 
@@ -4789,7 +4822,7 @@
             if (remainingMs > 3500) {
               sfx("bell");
               if (state.me && q && state.me.picked === q.answer) sfxClap();
-              if (q && q.voice) playVoice(clipName("a", q.voice));
+              if (q && q.voice) playVoice(voiceClip(q, "a"));
             }
           }
           mpSubscribeAnswers();
@@ -5021,7 +5054,7 @@
         mpBecomeHost(false);
         state.players.forEach(function (p) { mpPublishPlayer(p, true); });
         renderNextLessonTabs();
-        teacherSay("Chào " + me.name + "! Cả lớp chọn bài cho tiết này nhé.", "greet");
+        if (!introPlayed) teacherSay("Chào " + me.name + "! Cả lớp chọn bài cho tiết này nhé.", "greet");
         mpGreetHuman(me);
         startVote("entry");
       }
