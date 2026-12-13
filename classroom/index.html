@@ -2112,6 +2112,20 @@
       function esc(s) {
         return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
       }
+      /* Nội dung ngân hàng câu chứa furigana dạng <ruby>漢字<rt>かんじ</rt></ruby>
+         (bộ câu thử còn có <u> gạch dưới). Hiển thị an toàn: escape toàn bộ
+         rồi chỉ khôi phục đúng các thẻ ruby/rt/u không thuộc tính — mọi thẻ
+         khác vẫn hiện thành chữ, không chạy được HTML lạ. Dùng cho mọi bề
+         mặt hiện nội dung câu hỏi (đề, đáp án, công bố, giải thích). */
+      function richText(s) {
+        return esc(s == null ? "" : s)
+          .replace(/&lt;ruby&gt;/g, "<ruby>")
+          .replace(/&lt;\/ruby&gt;/g, "</ruby>")
+          .replace(/&lt;rt&gt;/g, "<rt>")
+          .replace(/&lt;\/rt&gt;/g, "</rt>")
+          .replace(/&lt;u&gt;/g, "<u>")
+          .replace(/&lt;\/u&gt;/g, "</u>");
+      }
       function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
       function teacherSay(text, voiceName) {
         // Thanh hiển thị lời cô đã bỏ theo yêu cầu — chỉ còn giọng đọc của cô.
@@ -3083,9 +3097,9 @@
         $("topbar-progress").textContent = "Câu " + (state.qIndex + 1) + "/" + state.bank.length;
         updateSignSub();
         renderPodium();
-        $("q-prompt").textContent = q.prompt;
-        $("q-main").innerHTML = q.main.replace(/＿＿/g, '<span class="blank">＿＿</span>');
-        $("q-sub").textContent = q.sub || "";
+        $("q-prompt").innerHTML = richText(q.prompt);
+        $("q-main").innerHTML = richText(q.main).replace(/＿＿/g, '<span class="blank">＿＿</span>');
+        $("q-sub").innerHTML = richText(q.sub || "");
         $("q-sub").style.display = q.sub ? "block" : "none";
         var exEl = $("q-explain");
         exEl.style.display = "none"; exEl.textContent = "";
@@ -3099,7 +3113,7 @@
           var btn = document.createElement("button");
           btn.type = "button";
           btn.className = "opt-btn";
-          btn.innerHTML = '<span class="opt-letter">' + "ABCD"[i] + '</span><span class="opt-text jp">' + opt + "</span>";
+          btn.innerHTML = '<span class="opt-letter">' + "ABCD"[i] + '</span><span class="opt-text jp">' + richText(opt) + "</span>";
           btn.addEventListener("click", function () { submitAnswer(state.me, i, "button"); });
           opts.appendChild(btn);
         });
@@ -3298,10 +3312,10 @@
         // phấn ngay trên bảng đen, đồng bộ với lúc cô đang đọc công bố.
         $("options").className = "sc-answers";
         $("q-prompt").textContent = "Đáp án đúng:";
-        $("q-main").innerHTML = '<span class="blank">' + "ABCD"[q.answer] + "</span> — " + esc(q.options[q.answer]);
+        $("q-main").innerHTML = '<span class="blank">' + "ABCD"[q.answer] + "</span> — " + richText(q.options[q.answer]);
         $("q-sub").style.display = "none";
         var exEl2 = $("q-explain");
-        exEl2.textContent = q.explain;
+        exEl2.innerHTML = richText(q.explain);
         exEl2.style.display = "block";
         var myPicked = state.me ? state.me.picked : -1;
         var meRight = myPicked === q.answer;
