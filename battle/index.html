@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Đấu từ vựng — SoraKanji</title>
-<!-- SORA_BATTLE_V17 -->
+<!-- SORA_BATTLE_V19 -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&family=Noto+Sans+JP:wght@500;700&display=swap" rel="stylesheet">
 <style>
@@ -376,7 +376,7 @@
   .pvpRow .nm{ font:800 15px "Be Vietnam Pro",sans-serif; color:#fff; white-space:nowrap;
     overflow:hidden; text-overflow:ellipsis; }
   .pvpRow .meta{ font:600 12.5px "Be Vietnam Pro",sans-serif; color:#aeb8dd; margin-top:3px; line-height:1.5; }
-  .pvpRow .meta .realm{ color:#ffd166; }
+  .pvpRow .meta .realm{ color:#ffd166; font-weight:800; } /* V18: inline color per realm overrides this fallback */
   .pvpRow .left{ color:#8fe3a8; }
   .pvpClaim{ flex:0 0 auto; appearance:none; border:none; border-radius:12px; padding:11px 14px;
     background:var(--verm); color:#fff; font:800 14px "Be Vietnam Pro",sans-serif; cursor:pointer; }
@@ -399,6 +399,55 @@
     background:rgba(64,6,20,.92); color:#ffe9c4; border-radius:12px; padding:11px;
     font:800 14px "Be Vietnam Pro",sans-serif; cursor:pointer; }
   #btnPvpRetry.show{ display:block; }
+
+  /* ===== V19: Bảng xếp hạng Tuần + Tổng (đợt 3) ===== */
+  .lbEntry{ display:block; width:100%; max-width:560px; margin:10px auto 0; appearance:none;
+    border:1.5px solid rgba(255,194,31,.55); border-radius:16px; padding:13px 14px; cursor:pointer;
+    background:rgba(10,16,38,.9); color:#ffe9c4;
+    font:800 16px "Be Vietnam Pro",sans-serif; letter-spacing:.02em;
+    box-shadow:0 8px 22px rgba(0,0,0,.45); }
+  .lbEntry small{ display:block; font:600 12px "Be Vietnam Pro",sans-serif; color:#aeb8dd; margin-top:3px; }
+  .lbEntry:active{ transform:scale(.98); }
+  #lbScreen{ display:none; position:relative; z-index:2; flex:1 1 auto; min-height:0;
+    width:100%; max-width:560px; margin:8px auto 0; flex-direction:column; }
+  #lbScreen.on{ display:flex; }
+  #lbScreen h2{ color:#fff; font-size:21px; font-weight:800; text-align:center;
+    text-shadow:0 2px 10px rgba(0,0,0,.9); }
+  #lbScreen .sub{ color:#d5dbf7; font-size:13px; text-align:center; margin:5px 0 10px; line-height:1.5;
+    text-shadow:0 1px 6px rgba(0,0,0,.9); }
+  .lbTabs{ display:flex; gap:8px; margin-bottom:9px; }
+  .lbTabs button{ flex:1 1 0; min-width:0; appearance:none; border-radius:12px; padding:11px 8px;
+    border:1.5px solid rgba(120,140,220,.45); background:rgba(10,16,38,.85); color:#c3cbf0;
+    font:800 14.5px "Be Vietnam Pro",sans-serif; cursor:pointer; }
+  .lbTabs button.on{ border-color:rgba(255,194,31,.85); color:#fff;
+    background:linear-gradient(180deg, rgba(120,10,32,.92), rgba(64,6,20,.94)); }
+  #lbStatus{ color:#ffd9a8; font:600 13px "Be Vietnam Pro",sans-serif; text-align:center;
+    min-height:18px; margin-bottom:8px; line-height:1.45; }
+  .lbList{ flex:1 1 auto; min-height:90px; overflow-y:auto; overscroll-behavior:contain;
+    -webkit-overflow-scrolling:touch; padding-right:2px; }
+  .lbRow{ display:flex; align-items:center; gap:10px; background:rgba(10,16,38,.88);
+    border:1.5px solid #2a3357; border-radius:14px; padding:9px 12px; margin-bottom:7px; }
+  .lbRow.me{ border-color:rgba(255,194,31,.9); background:rgba(64,6,20,.9);
+    box-shadow:0 0 14px rgba(255,51,85,.25); }
+  .lbRank{ flex:0 0 40px; text-align:center; font:800 16px "Be Vietnam Pro",sans-serif; color:#ffd166; }
+  .lbRow .who{ flex:1 1 auto; min-width:0; }
+  .lbRow .nm{ font:800 14.5px "Be Vietnam Pro",sans-serif; color:#fff; white-space:nowrap;
+    overflow:hidden; text-overflow:ellipsis; }
+  .lbRow .meta{ font:600 12px "Be Vietnam Pro",sans-serif; color:#aeb8dd; margin-top:2px; }
+  .lbRow .meta .realm{ font-weight:800; }
+  .lbTuVi{ flex:0 0 auto; text-align:right; font:800 15px "Be Vietnam Pro",sans-serif; color:#8fe3a8; }
+  .lbTuVi small{ display:block; font:600 10.5px "Be Vietnam Pro",sans-serif; color:#aeb8dd; }
+  .lbMeBar{ margin-top:9px; }
+  .lbActions{ display:flex; gap:10px; margin-top:10px; }
+  .lbActions button{ flex:1 1 0; min-width:0; appearance:none; border-radius:13px; padding:13px 8px;
+    font:800 15px "Be Vietnam Pro",sans-serif; cursor:pointer;
+    border:1.5px solid rgba(120,140,220,.45); background:rgba(10,16,38,.85); color:#eef1ff; }
+  #lbLoginBox{ display:none; text-align:center; background:rgba(10,16,38,.9); border:1.5px solid #2a3357;
+    border-radius:16px; padding:22px 16px; margin-top:6px; }
+  #lbLoginBox.show{ display:block; }
+  #lbLoginBox p{ color:#e8ecff; font-size:14.5px; line-height:1.65; margin-bottom:16px; }
+  #lbLoginBox a{ display:inline-block; background:var(--verm); color:#fff; text-decoration:none;
+    border-radius:12px; padding:12px 20px; font:800 14.5px "Be Vietnam Pro",sans-serif; }
 </style>
 </head>
 <body>
@@ -475,6 +524,7 @@
       <div class="chargrid" id="charGrid"></div>
       <p class="sub">Chạm vào nhân vật để vào chọn trình độ</p>
       <button class="pvpEntry" id="btnPvpEntry" type="button">⚔️ Thách đấu<small>Đấu 20 câu với người thật — mở kèo hoặc nhận kèo trên bảng</small></button>
+      <button class="lbEntry" id="btnLbEntry" type="button">🏆 Bảng xếp hạng<small>Tu vi Tuần và Tổng — thắng 1 trận +10 tu vi</small></button>
       <button class="hbtn" id="btnPvpBackSel" type="button">← Bảng thách đấu</button>
     </div>
     <div class="selstep" id="levelStep" hidden>
@@ -524,6 +574,26 @@
       <button id="btnPvpCreate" type="button">＋ Mở kèo mới</button>
       <button id="btnPvpChar" type="button">Đổi nhân vật</button>
       <button id="btnPvpBack" type="button">← Màn chọn</button>
+    </div>
+  </section>
+
+  <section id="lbScreen">
+    <h2>🏆 Bảng xếp hạng</h2>
+    <p class="sub" id="lbSub">Thắng 1 trận +10 tu vi · trần 500/ngày · tuần tính từ Thứ Hai 00:00 giờ Việt Nam</p>
+    <div id="lbLoginBox">
+      <p>Bạn cần <b>đăng nhập</b> mới xem bảng xếp hạng được.<br>Khách chưa đăng nhập vẫn đấu máy bình thường nhé.</p>
+      <a href="/">← Trang chủ / Đăng nhập</a>
+    </div>
+    <div class="lbTabs" id="lbTabs">
+      <button id="btnLbWeek" type="button" class="on">Tuần này</button>
+      <button id="btnLbTotal" type="button">Tổng</button>
+    </div>
+    <p id="lbStatus"></p>
+    <div class="lbList" id="lbList"></div>
+    <div class="lbMeBar" id="lbMeBar"></div>
+    <div class="lbActions">
+      <button id="btnLbRefresh" type="button">↻ Làm mới</button>
+      <button id="btnLbBack" type="button">← Màn chọn</button>
     </div>
   </section>
 
@@ -1311,24 +1381,26 @@ function applyHomeTargets(){
    Name shown is the Google/Gmail account DISPLAY NAME (e.g. "Hung Dong"),
    never the email address. Fallback order: account displayName ->
    the part of the email before "@" -> "Khách" when signed out.
-   Realm/tier derive from tu vi with the locked table; Đại Đế from 83,700.
+   Realm/tier derive from tu vi with the locked table (V18 costs below:
+   20/40/60/100/150/220/320/450/650 per tier, 9 tiers each = 82 ranks);
+   Đại Đế from 18,090. Only a WIN pays +10 tu vi (daily cap 500).
    Labels are drawn on canvas with fillText (plain text only, user names
    can never inject HTML) and follow each fighter every frame.
    setFighterLabels() is the shared entry point: machine mode uses it now,
    Thách đấu will reuse it with the challenger's name/realm snapshot taken
    when the challenge was opened. */
 var REALMS = [
-  { name: "Luyện Khí", cost: 100,  color: "#b8c4d8" },
-  { name: "Trúc Cơ",   cost: 200,  color: "#7fe3a8" },
-  { name: "Kim Đan",   cost: 300,  color: "#ffd166" },
-  { name: "Nguyên Anh",cost: 500,  color: "#ff9f6e" },
-  { name: "Hóa Thần",  cost: 700,  color: "#ff6b9d" },
-  { name: "Luyện Hư",  cost: 1000, color: "#c05cff" },
-  { name: "Hợp Thể",   cost: 1500, color: "#6ea8ff" },
-  { name: "Đại Thừa",  cost: 2000, color: "#4de3ff" },
-  { name: "Độ Kiếp",   cost: 3000, color: "#ff3b30" }
+  { name: "Luyện Khí", cost: 20,  color: "#b8c4d8" },
+  { name: "Trúc Cơ",   cost: 40,  color: "#7fe3a8" },
+  { name: "Kim Đan",   cost: 60,  color: "#ffd166" },
+  { name: "Nguyên Anh",cost: 100, color: "#ff9f6e" },
+  { name: "Hóa Thần",  cost: 150, color: "#ff6b9d" },
+  { name: "Luyện Hư",  cost: 220, color: "#c05cff" },
+  { name: "Hợp Thể",   cost: 320, color: "#6ea8ff" },
+  { name: "Đại Thừa",  cost: 450, color: "#4de3ff" },
+  { name: "Độ Kiếp",   cost: 650, color: "#ff3b30" }
 ];
-var DAI_DE_TU_VI = 83700, DAI_DE_COLOR = "#ffe94d";
+var DAI_DE_TU_VI = 18090, DAI_DE_COLOR = "#ffe94d";
 function realmForTuVi(tuVi){
   var v = Math.max(0, Math.floor(Number(tuVi) || 0));
   if(v >= DAI_DE_TU_VI)
@@ -1474,6 +1546,8 @@ var FB_SDK = [
   "https://www.gstatic.com/firebasejs/10.12.2/firebase-functions-compat.js"
 ];
 var authUser = null, authReady = false, fbBootPromise = null;
+var authResolved = false; /* V18: true only when onAuthStateChanged actually fired (authReady may be force-set by the board fallback) */
+var authWaitTimedOut = false, fbBootSettled = false;
 function bootFirebaseSync(){
   if(fbBootPromise) return fbBootPromise;
   var chain = Promise.resolve();
@@ -1482,7 +1556,7 @@ function bootFirebaseSync(){
     if(typeof firebase === "undefined" || !firebase.initializeApp || !firebase.auth) return;
     if(!(firebase.apps && firebase.apps.length)) firebase.initializeApp(SK_FB_CONFIG);
     firebase.auth().onAuthStateChanged(function(user){
-      authUser = user || null; authReady = true;
+      authUser = user || null; authReady = true; authResolved = true;
       playerIdentity = { name: displayNameFromUser(user), tuVi: 0 };
       playerName = playerIdentity.name;
       if(!pvp) syncMachineLabels(); /* never clobber PvP opponent label */
@@ -1502,6 +1576,7 @@ function bootFirebaseSync(){
       }
     });
   }).catch(function(){ /* offline / SDK blocked: guest name still applies */ });
+  fbBootPromise.then(function(){ fbBootSettled = true; });
   return fbBootPromise;
 }
 function refreshLoadMsg(){
@@ -3353,14 +3428,19 @@ function stageLoop(ts){
 var LEVELS = ["N5", "N4", "N3", "N2", "N1"];
 var LV_COUNT = { N5: "1.209 từ", N4: "1.346 từ", N3: "881 từ", N2: "2.284 từ", N1: "4.813 từ" };
 var el = {};
-["lvGrid","loadMsg","levelScreen","gameScreen","resultScreen","qNow","qRight","qType","qWord","opts","timerFill","hpP","hpE","hpPv","hpEv","clock","hudTop","hudNameP","hudNameE","comboTag","arena","stage","rTitle","rSub","missedBox","btnAgain","btnChange","btnLevel","btnSound","charGrid","hudAvatarP","btnExit","modeScreen","modeTitle","modeMsg","btnModeBack","btnHira","charStep","levelStep","btnCharBack","matchBadge","pvpScreen","pvpList","pvpStatus","pvpSub","pvpLoginBox","pvpFilters","pvpActions","pvpFilterLevel","pvpFilterMode","btnPvpRefresh","btnPvpCreate","btnPvpChar","btnPvpBack","btnPvpEntry","btnPvpBackSel","btnPvpBoard","btnPvpRetry","pvpCtxNoteChar","pvpCtxNoteLevel","pvpCtxNoteMode"].forEach(function(id){ el[id] = document.getElementById(id); });
+["lvGrid","loadMsg","levelScreen","gameScreen","resultScreen","qNow","qRight","qType","qWord","opts","timerFill","hpP","hpE","hpPv","hpEv","clock","hudTop","hudNameP","hudNameE","comboTag","arena","stage","rTitle","rSub","missedBox","btnAgain","btnChange","btnLevel","btnSound","charGrid","hudAvatarP","btnExit","modeScreen","modeTitle","modeMsg","btnModeBack","btnHira","charStep","levelStep","btnCharBack","matchBadge","pvpScreen","pvpList","pvpStatus","pvpSub","pvpLoginBox","pvpFilters","pvpActions","pvpFilterLevel","pvpFilterMode","btnPvpRefresh","btnPvpCreate","btnPvpChar","btnPvpBack","btnPvpEntry","btnPvpBackSel","btnPvpBoard","btnPvpRetry","pvpCtxNoteChar","pvpCtxNoteLevel","pvpCtxNoteMode","lbScreen","lbList","lbStatus","lbSub","lbLoginBox","lbTabs","lbMeBar","btnLbEntry","btnLbWeek","btnLbTotal","btnLbRefresh","btnLbBack"].forEach(function(id){ el[id] = document.getElementById(id); });
 var curLevel = null, curMode = "vocab", pool = [], state = null, curQ = null, usedIdx = {}, answering = false, lastPick = -1;
+/* V18 machine tu vi: machine = null | {scored, fallback:'guest'|'error'|null,
+   sessionId, queue:[curQ], answers:[{choice,claimedMs}], gen, tuViBefore,
+   realmBeforeLabel, result, submitError, submitStarted, extending, outcome}.
+   machineGen invalidates in-flight machine async work on leave/restart. */
+var machine = null, machineGen = 0;
 var MODE_LABEL = { vocab: "Từ vựng", grammar: "Ngữ pháp", particles: "Trợ từ" };
 var hiraOn = true;
 try{ var savedHira = window.localStorage.getItem("sk_battle_hira"); if(savedHira != null) hiraOn = savedHira === "1"; }catch(_){}
 var ENEMY_NAMES = { N5: "Yêu Thú", N4: "Yêu Thú", N3: "Yêu Thú", N2: "Yêu Thú", N1: "Yêu Thú" }; /* V16: machine enemy is Yêu Thú at the player realm; JLPT level goes to the corner badge */
 var playerName = "Khách";
-var qTimerId = null, qDeadline = 0, clockId = null, matchStart = 0, rageWarned = false, lastTickSec = -1;
+var qTimerId = null, qDeadline = 0, clockId = null, matchStart = 0, clockPausedAt = 0, rageWarned = false, lastTickSec = -1;
 
 function renderLevels(){
   el.lvGrid.innerHTML = "";
@@ -3415,6 +3495,7 @@ function showScreen(name, step){
   el.resultScreen.classList.toggle("on", name === "result");
   if(el.modeScreen) el.modeScreen.classList.toggle("on", name === "mode");
   if(el.pvpScreen) el.pvpScreen.classList.toggle("on", name === "pvp");
+  if(el.lbScreen) el.lbScreen.classList.toggle("on", name === "lb");
   if(name !== "pvp" && typeof stopPvpBoardTimers === "function") stopPvpBoardTimers();
   if(name === "level") showSelectStep(step || selectStep || "char");
   if(name === "mode" && el.modeScreen){
@@ -3432,13 +3513,28 @@ function fmtClock(ms){
   var s = Math.floor(ms / 1000);
   return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");
 }
+function tickClock(){ el.clock.textContent = fmtClock(Date.now() - matchStart); }
 function startClock(){
   matchStart = Date.now();
+  clockPausedAt = 0;
   el.clock.textContent = "0:00";
   stopClock();
-  clockId = setInterval(function(){ el.clock.textContent = fmtClock(Date.now() - matchStart); }, 500);
+  clockId = setInterval(tickClock, 500);
 }
 function stopClock(){ if(clockId){ clearInterval(clockId); clockId = null; } }
+/* V18: pause the match clock while more server questions load (extend),
+   so loading time never counts against the player. */
+function pauseClock(){
+  if(clockId && !clockPausedAt){ clockPausedAt = Date.now(); stopClock(); }
+}
+function resumeClock(){
+  if(!clockPausedAt) return;
+  matchStart += Date.now() - clockPausedAt;
+  clockPausedAt = 0;
+  stopClock();
+  clockId = setInterval(tickClock, 500);
+  tickClock();
+}
 function showModeSelect(lv){
   curLevel = lv;
   el.modeTitle.textContent = (pvpIntent === "create" ? "⚔️ Mở kèo · Cấp " : "Cấp ") + lv + " — chọn chế độ";
@@ -3464,19 +3560,58 @@ function poolForMode(lv, mode){
   var arr = (bank || {})[lv];
   return Array.isArray(arr) ? arr.slice() : [];
 }
+/* V18: wait (briefly) for the real auth state before deciding whether a
+   machine match scores tu vi — a logged-in player who taps fast must not
+   be treated as a guest. Resolves early when the SDK is unavailable, and
+   only ever waits once if auth never resolves (offline guest). */
+function waitForAuthReady(timeoutMs){
+  if(authResolved || authWaitTimedOut) return Promise.resolve();
+  bootFirebaseSync();
+  return new Promise(function(resolve){
+    var started = Date.now();
+    (function poll(){
+      if(authResolved) return resolve();
+      if(fbBootSettled && typeof firebase === "undefined")
+        return resolve(); /* SDK blocked/offline: no auth is coming */
+      if(Date.now() - started >= timeoutMs){ authWaitTimedOut = true; return resolve(); }
+      setTimeout(poll, 50);
+    })();
+  });
+}
 function startMatch(lv, mode){
   mode = mode || curMode || "vocab";
-  loadModeData(mode).then(function(){
+  var gen = ++machineGen;
+  var dataP = loadModeData(mode).then(function(){ return true; },
+                                      function(){ return false; });
+  Promise.all([dataP, waitForAuthReady(2500)]).then(function(r){
+    if(gen !== machineGen) return;
     pool = poolForMode(lv, mode);
-    if(!pool.length){
-      showScreen("mode");
-      el.modeMsg.textContent = "Chưa có dữ liệu " + MODE_LABEL[mode] + " cấp " + lv + ". Kiểm tra mạng rồi thử lại nhé.";
-      return;
+    function fallbackLocal(kind){
+      if(gen !== machineGen) return;
+      if(!pool.length){
+        showScreen("mode");
+        el.modeMsg.textContent = r[0]
+          ? "Chưa có dữ liệu " + MODE_LABEL[mode] + " cấp " + lv + ". Kiểm tra mạng rồi thử lại nhé."
+          : "Chưa tải được dữ liệu " + MODE_LABEL[mode] + ". Kiểm tra mạng rồi thử lại nhé.";
+        return;
+      }
+      beginMatch(lv, mode, { scored: false, fallback: kind });
     }
-    beginMatch(lv, mode);
-  }).catch(function(){
-    showScreen("mode");
-    el.modeMsg.textContent = "Chưa tải được dữ liệu " + MODE_LABEL[mode] + ". Kiểm tra mạng rồi thử lại nhé.";
+    if(!pvpLoggedIn()){ fallbackLocal("guest"); return; }
+    /* Logged in (not anonymous): server-scored match, +10 tu vi on a win.
+       Any start failure still lets the player play locally, unscored. */
+    pvpCall("battleMachineStart", { level: lv, mode: mode })
+      .then(function(resp){
+        if(gen !== machineGen) return;
+        var queue = (resp && Array.isArray(resp.questions) ? resp.questions : [])
+          .map(function(q){ return serverQuestionToCurQ(q, mode); })
+          .filter(Boolean);
+        if(!resp || !resp.sessionId || !queue.length){ fallbackLocal("error"); return; }
+        beginMatch(lv, mode, { scored: true, sessionId: resp.sessionId, queue: queue,
+                               tuViTotal: typeof resp.tuViTotal === "number" ? resp.tuViTotal : null,
+                               realm: resp.realm });
+      })
+      .catch(function(){ fallbackLocal("error"); });
   });
 }
 
@@ -3532,14 +3667,24 @@ if(window.addEventListener && window.visualViewport && window.visualViewport.add
 function leaveMatch(step){
   var wasPvpMatch = !!pvp && !pvpResult;
   if(pvp){ pvp = null; pvpResult = false; pvpGen++; hidePvpRetry(); }
+  machine = null; machineGen++; clockPausedAt = 0; /* abandon any scored session unscored */
   sfx("click"); stopQTimer(); stopClock(); stopStage();
   exitFullscreen(); renderLevels(); renderChars();
   if(wasPvpMatch){ openPvpBoard(); return; } /* abandoning a challenge returns to the board */
   showScreen("level", step === "level" ? "level" : "char");
 }
 
-function beginMatch(lv, mode){
+function beginMatch(lv, mode, cfg){
   pvp = null; pvpResult = false; hidePvpRetry(); /* machine mode */
+  cfg = cfg || { scored: false, fallback: "guest" };
+  machine = { scored: !!cfg.scored, fallback: cfg.fallback || null,
+              sessionId: cfg.sessionId || null, queue: cfg.queue || [],
+              answers: [], gen: machineGen, result: null, submitError: null,
+              submitStarted: false, extending: false, outcome: null,
+              tuViBefore: typeof cfg.tuViTotal === "number" ? cfg.tuViTotal : playerIdentity.tuVi,
+              realmBeforeLabel: cfg.realm ? realmText(cfg.realm)
+                                           : realmForTuVi(typeof cfg.tuViTotal === "number" ? cfg.tuViTotal : playerIdentity.tuVi).label };
+  if(typeof cfg.tuViTotal === "number") playerIdentity.tuVi = cfg.tuViTotal;
   curLevel = lv; curMode = mode || "vocab";
   preloadMatchSounds(curCharId, enemyCharForLevel(lv));
   pool = poolForMode(lv, curMode);
@@ -3638,10 +3783,16 @@ function renderOptions(){
 function nextQuestion(){
   var out = matchOutcome(state);
   if(out){ endMatch(out); return; }
-  curQ = curMode === "vocab" ? buildQuestion(pool, Math.random, usedIdx)
-                             : buildFixedQuestion(pool, Math.random, usedIdx);
-  if(!curQ){ usedIdx = {}; curQ = curMode === "vocab" ? buildQuestion(pool, Math.random, usedIdx) : buildFixedQuestion(pool, Math.random, usedIdx); }
-  if(!curQ){ endMatch(matchOutcome(state) || "draw"); return; }
+  if(machine && machine.scored){
+    /* V18: play the server question queue; empty queue -> extend (clocks paused) */
+    if(!machine.queue.length){ extendMachineQueue(0); return; }
+    curQ = machine.queue.shift();
+  } else {
+    curQ = curMode === "vocab" ? buildQuestion(pool, Math.random, usedIdx)
+                               : buildFixedQuestion(pool, Math.random, usedIdx);
+    if(!curQ){ usedIdx = {}; curQ = curMode === "vocab" ? buildQuestion(pool, Math.random, usedIdx) : buildFixedQuestion(pool, Math.random, usedIdx); }
+    if(!curQ){ endMatch(matchOutcome(state) || "draw"); return; }
+  }
   answering = false; lastPick = -1;
   el.qType.textContent = curMode === "vocab" ? QTYPE_LABEL[curQ.type]
     : (curMode === "grammar" ? "Ngữ pháp · điền vào chỗ trống" : "Trợ từ · chọn trợ từ đúng");
@@ -3672,6 +3823,12 @@ function answer(i){
   if(answering || !curQ) return;
   answering = true; lastPick = i;
   stopQTimer();
+  if(machine && machine.scored){
+    /* V18: record for battleMachineSubmit; timeout = choice -1, 10000ms */
+    machine.answers.push({ choice: i,
+      claimedMs: i < 0 ? Q_SECONDS * 1000
+                       : Math.max(0, Math.min(Q_SECONDS * 1000, Date.now() - qShownAt)) });
+  }
   renderPrompt(true); /* reveal furigana after answering (reading questions) */
   var ok = i === curQ.correctIndex;
   var btns = el.opts.querySelectorAll(".opt");
@@ -3701,14 +3858,20 @@ function answer(i){
   }
   updateHp(); updateMeta();
   /* next question on the old rhythm; a KO only trims the result wait */
-  setTimeout(nextQuestion, koNow ? 800 : 950);
+  var stRef = state, genRef = machineGen;
+  setTimeout(function(){
+    if(state === stRef && genRef === machineGen && !pvp) nextQuestion();
+  }, koNow ? 800 : 950);
 }
 function onTimeout(){
   if(answering || !curQ) return;
   if(pvp) pvpAnswer(-1); else answer(-1);
 }
 function endMatch(out){
-  stopQTimer(); stopClock();
+  stopQTimer(); stopClock(); clockPausedAt = 0;
+  if(machine && !machine.outcome) machine.outcome = out;
+  if(machine && machine.scored && !machine.submitStarted)
+    submitMachineResult(machine, out, 0); /* V18: fire now, award line fills in async */
   var elapsed = fmtClock(Date.now() - matchStart);
   var ko = state.hpP <= 0 || state.hpE <= 0;
   if(ko){
@@ -3717,7 +3880,11 @@ function endMatch(out){
     if(loser.mode !== "fallen") setDeath(loser, winner);
     else if(winner.mode !== "win"){ winner.mode = "win"; winner.t0 = animT; }
     sfx(out);
-    setTimeout(function(){ fillResult(out, elapsed); showScreen("result"); stopStage(); }, 700);
+    var stRef = state, genRef = machineGen;
+    setTimeout(function(){
+      if(state !== stRef || genRef !== machineGen) return; /* left during KO anim */
+      fillResult(out, elapsed); showScreen("result"); stopStage();
+    }, 700);
     return;
   }
   sfx(out);
@@ -3731,7 +3898,9 @@ function fillResult(out, t){
   el.btnChange.textContent = "Đổi trình độ";
   el.rTitle.textContent = out === "win" ? "🏆 THẮNG!" : out === "lose" ? "💥 THUA" : "🤝 HÒA";
   el.rTitle.style.color = out === "win" ? "#1d9e57" : out === "lose" ? "#C8102E" : "#8a6d1d";
-  el.rSub.innerHTML = "Cấp " + curLevel + " · " + MODE_LABEL[curMode] + " · Đúng " + state.right + "/" + state.asked + " câu · Máu của bạn " + state.hpP + " — địch " + state.hpE + " · Thời gian " + t;
+  var tuViLine = machineTuViText(machine, out);
+  el.rSub.innerHTML = "Cấp " + curLevel + " · " + MODE_LABEL[curMode] + " · Đúng " + state.right + "/" + state.asked + " câu · Máu của bạn " + state.hpP + " — địch " + state.hpE + " · Thời gian " + t +
+    (tuViLine ? '<br><span id="tuViLine">' + escHtml(tuViLine) + "</span>" : "");
   if(state.missed.length){
     var h = "<h3>Câu đã sai (" + state.missed.length + ") — ôn lại nhé:</h3>";
     state.missed.forEach(function(e){
@@ -3800,6 +3969,10 @@ if(el.btnExit) el.btnExit.addEventListener("click", function(){ leaveMatch("char
      battleGetChallenge({id}) -> {status,role,level,mode,openerName,
         openerRealm,receiverName,receiverRealm,hpOpener,hpReceiver,
         current,winnerUid}
+   V18: when a challenge finishes, the submit/next response and
+   battleGetChallenge also carry tuViAward {winnerUid,amount,capped,
+   pairLimited,winnerTuViTotal,winnerRealm} — winner +10 tu vi,
+   daily cap 500, max 3 scored wins per pair per day.
    The server sends ONE question at a time and its clock starts when the
    client asks — so the next question is only requested after the move
    animation (~950ms). If the client stays away >15s the server times the
@@ -3886,6 +4059,7 @@ function updatePvpContextUi(){
   });
   if(el.btnPvpBackSel) el.btnPvpBackSel.classList.toggle("show", !!pvpIntent);
   if(el.btnPvpEntry) el.btnPvpEntry.style.display = pvpIntent ? "none" : "";
+  if(el.btnLbEntry) el.btnLbEntry.style.display = pvpIntent ? "none" : "";
 }
 function showPvpRetry(action){
   pvpRetryAction = action;
@@ -3903,6 +4077,7 @@ function stopPvpBoardTimers(){
 }
 function onAuthForPvp(){
   if(el.pvpScreen && el.pvpScreen.classList.contains("on")) refreshPvpBoard();
+  if(el.lbScreen && el.lbScreen.classList.contains("on")) refreshLeaderboard();
 }
 function openPvpBoard(){
   showScreen("pvp");
@@ -3910,7 +4085,7 @@ function openPvpBoard(){
 }
 function refreshPvpBoard(){
   if(el.pvpSub) el.pvpSub.textContent =
-    "20 câu · mỗi bên 100 máu · thua 1 câu mất 5 máu · kèo hết hạn sau 48 giờ · Nhân vật của bạn: " + curChar().name;
+    "20 câu · mỗi bên 100 máu · thua 1 câu mất 5 máu · thắng +10 tu vi (trần 500/ngày) · kèo hết hạn sau 48 giờ · Nhân vật của bạn: " + curChar().name;
   if(!authReady){
     if(el.pvpStatus) el.pvpStatus.textContent = "Đang kiểm tra đăng nhập…";
     if(el.pvpLoginBox) el.pvpLoginBox.classList.remove("show");
@@ -3975,6 +4150,7 @@ function renderPvpList(items){
     var meta = document.createElement("div"); meta.className = "meta";
     var realm = document.createElement("span"); realm.className = "realm";
     realm.textContent = realmText(item.openerRealm);
+    realm.style.color = realmColorOf(item.openerRealm); /* V18: colour per realm, not fixed gold */
     meta.appendChild(realm);
     var cn = charNameById(item.openerChar);
     meta.appendChild(document.createTextNode(
@@ -4007,6 +4183,107 @@ function tickPvpCountdowns(){
       if(btn) btn.disabled = true;
     }
   });
+}
+/* ---- V19: Bảng xếp hạng Tuần + Tổng (đợt 3) ---- */
+var lbScope = "week";
+function openLeaderboard(){
+  showScreen("lb");
+  refreshLeaderboard();
+}
+function refreshLeaderboard(){
+  if(el.btnLbWeek) el.btnLbWeek.classList.toggle("on", lbScope === "week");
+  if(el.btnLbTotal) el.btnLbTotal.classList.toggle("on", lbScope === "total");
+  if(!authReady){
+    if(el.lbStatus) el.lbStatus.textContent = "Đang kiểm tra đăng nhập…";
+    bootFirebaseSync().then(function(){
+      if(el.lbScreen && el.lbScreen.classList.contains("on") && !authReady){
+        authReady = true; authUser = null; refreshLeaderboard();
+      }
+    });
+    return;
+  }
+  if(!pvpLoggedIn()){
+    if(el.lbLoginBox) el.lbLoginBox.classList.add("show");
+    if(el.lbTabs) el.lbTabs.style.display = "none";
+    if(el.lbList) el.lbList.style.display = "none";
+    if(el.lbMeBar) el.lbMeBar.innerHTML = "";
+    if(el.lbStatus) el.lbStatus.textContent = "";
+    return;
+  }
+  if(el.lbLoginBox) el.lbLoginBox.classList.remove("show");
+  if(el.lbTabs) el.lbTabs.style.display = "";
+  if(el.lbList) el.lbList.style.display = "";
+  loadLeaderboard();
+}
+function loadLeaderboard(){
+  if(!pvpLoggedIn()) return;
+  if(el.lbStatus) el.lbStatus.textContent = "Đang tải bảng xếp hạng…";
+  pvpCall("battleLeaderboard", { scope: lbScope })
+    .then(function(res){
+      if(!(el.lbScreen && el.lbScreen.classList.contains("on"))) return;
+      renderLeaderboard(res || {});
+      if(el.lbStatus) el.lbStatus.textContent = "";
+    })
+    .catch(function(e){
+      if(el.lbStatus) el.lbStatus.textContent = "Chưa tải được bảng xếp hạng: " + pvpErrMsg(e);
+    });
+}
+function lbRow(item, isMeRow){
+  var row = document.createElement("div");
+  row.className = "lbRow" + (item.isMe || isMeRow ? " me" : "");
+  var rank = document.createElement("div"); rank.className = "lbRank";
+  rank.textContent = item.rank ? "#" + item.rank : "—";
+  var who = document.createElement("div"); who.className = "who";
+  var nm = document.createElement("div"); nm.className = "nm";
+  nm.textContent = cleanDisplayName(item.name) || "Người chơi"; /* chữ thuần, không chạy HTML */
+  if(item.isMe || isMeRow) nm.textContent += " (bạn)";
+  var meta = document.createElement("div"); meta.className = "meta";
+  var realm = document.createElement("span"); realm.className = "realm";
+  realm.textContent = realmText(item.realm);
+  realm.style.color = realmColorOf(item.realm);
+  meta.appendChild(realm);
+  if(typeof item.wins === "number")
+    meta.appendChild(document.createTextNode(" · " + item.wins + " trận thắng"));
+  who.appendChild(nm); who.appendChild(meta);
+  var tv = document.createElement("div"); tv.className = "lbTuVi";
+  tv.textContent = String(item.tuVi || 0);
+  var small = document.createElement("small");
+  small.textContent = lbScope === "week" ? "tu vi tuần" : "tu vi tổng";
+  tv.appendChild(small);
+  row.appendChild(rank); row.appendChild(who); row.appendChild(tv);
+  return row;
+}
+function renderLeaderboard(res){
+  var list = el.lbList;
+  if(!list) return;
+  list.innerHTML = "";
+  var items = Array.isArray(res.items) ? res.items : [];
+  if(!items.length){
+    var empty = document.createElement("div");
+    empty.className = "pvpEmpty";
+    empty.textContent = lbScope === "week"
+      ? "Tuần này chưa ai có tu vi. Thắng 1 trận để lên bảng trước nhé!"
+      : "Chưa ai có tu vi. Thắng 1 trận để lên bảng trước nhé!";
+    list.appendChild(empty);
+  } else {
+    items.forEach(function(item){ list.appendChild(lbRow(item, false)); });
+  }
+  if(el.lbMeBar){
+    el.lbMeBar.innerHTML = "";
+    var me = res.me || {};
+    if(me.inTop){
+      /* dòng của mình đã nổi bật trong top 50 */
+    } else if(me.rank){
+      el.lbMeBar.appendChild(lbRow(
+        { rank: me.rank, name: me.name, realm: me.realm, tuVi: me.tuVi, isMe: true }, true));
+    } else {
+      var note = document.createElement("div");
+      note.className = "pvpEmpty";
+      note.textContent = "Bạn chưa có tu vi " + (lbScope === "week" ? "tuần này" : "")
+        + " — thắng 1 trận (+10 tu vi) để vào bảng xếp hạng nhé!";
+      el.lbMeBar.appendChild(note);
+    }
+  }
 }
 function claimPvp(item, btn){
   if(btn) btn.disabled = true;
@@ -4046,6 +4323,7 @@ function startPvpCreate(lv, mode){
 
 /* ---- Playing a challenge: one server question at a time ---- */
 function beginPvpMatch(cfg){
+  machine = null; machineGen++; clockPausedAt = 0; /* V18: no machine session inside PvP */
   pvp = { id: cfg.id, role: cfg.role, level: cfg.level, mode: cfg.mode,
           oppName: cfg.oppName, oppRealm: cfg.oppRealm,
           qIndex: 0, right: 0, gen: ++pvpGen, qLabel: "" };
@@ -4249,8 +4527,18 @@ function finishPvp(resp){
     .then(function(info){
       if(!pvp || pvp.gen !== gen) return;
       syncPvpHp(info || {});
+      /* V18: tuViAward may live on either response — merge before showing */
+      var merged = {};
+      for(var k in resp) merged[k] = resp[k];
+      if(info){
+        if(info.tuViAward && !merged.tuViAward) merged.tuViAward = info.tuViAward;
+        if(typeof info.right === "number" && typeof merged.right !== "number")
+          merged.right = info.right;
+        if(typeof info.totalMs === "number" && typeof merged.totalMs !== "number")
+          merged.totalMs = info.totalMs;
+      }
       fillPvpResult(info && info.winnerUid !== undefined ? info.winnerUid : null,
-                    resp, elapsed);
+                    merged, elapsed);
     })
     .catch(function(){
       if(!pvp || pvp.gen !== gen) return;
@@ -4280,10 +4568,21 @@ function fillPvpResult(winnerUid, resp, elapsed){
     el.rTitle.style.color = out === "win" ? "#1d9e57" : out === "lose" ? "#C8102E" : "#8a6d1d";
     var total = typeof resp.totalMs === "number"
       ? " · Tổng thời gian trả lời " + (resp.totalMs / 1000).toFixed(1) + " giây" : "";
+    /* V18: tu vi award (receiver only; opener screen unchanged) */
+    var award = resp.tuViAward || null;
+    var realmBeforeLabel = realmForTuVi(playerIdentity.tuVi).label;
+    var awardLine = pvpTuViText(out, award, realmBeforeLabel);
+    if(award && authUser && award.winnerUid === authUser.uid &&
+       typeof award.winnerTuViTotal === "number"){
+      playerIdentity.tuVi = award.winnerTuViTotal;
+      syncMachineLabels();
+      updateHudIdentity();
+    }
     el.rSub.innerHTML = "Đấu với " + escHtml(pvp.oppName) + " (" + escHtml(realmText(pvp.oppRealm)) + ")" +
       " · Cấp " + pvp.level + " · " + MODE_LABEL[pvp.mode] +
       "<br>Đúng " + right + "/20 câu · Máu của bạn " + state.hpP + " — đối thủ " + state.hpE +
-      total + " · Thời gian trận " + elapsed;
+      total + " · Thời gian trận " + elapsed +
+      (awardLine ? "<br>" + escHtml(awardLine) : "");
     el.missedBox.innerHTML = out === "win"
       ? "<h3>Thắng đẹp! Mở kèo mới để giữ phong độ nhé ⚔️</h3>"
       : out === "draw" ? "<h3>Ngang tài ngang sức! Thử kèo khác xem sao ⚔️</h3>"
@@ -4292,6 +4591,167 @@ function fillPvpResult(winnerUid, resp, elapsed){
   showScreen("result");
   stopStage();
 }
+/* ================= V18: tu vi — machine scoring + award text =================
+   Server contract (Cloud Functions, asia-northeast1, httpsCallable via pvpCall):
+     battleMachineStart({level,mode}) -> {sessionId, questions:[{type,prompt,
+        options,optionReadings,correctIndex,word,reading,meaning,explain}],
+        tuViTotal, realm}
+     battleMachineExtend({sessionId}) -> {questions:[...40 more]}
+     battleMachineSubmit({sessionId, answers:[{choice,claimedMs}]}) ->
+        {outcome,right,asked,hpP,hpE,tuViAward:{amount,capped},
+         tuViTotal,realm,realmBefore}
+   Only a WIN pays +10 tu vi, daily cap 500 (machine + challenge alike).
+   Guests / anonymous play locally unscored; a logged-in start failure
+   also falls back to local play, flagged on the result screen. */
+/* Convert one server question into the local curQ shape. Vocab keeps
+   entry {word,reading,meaning}; grammar/particles become fixed
+   entry {q,o,a,ex} so the missed list renders exactly as before.
+   Returns null for a malformed question (no usable correctIndex). */
+function serverQuestionToCurQ(q, mode){
+  if(!q || !Array.isArray(q.options) || q.options.length < 2) return null;
+  var ci = typeof q.correctIndex === "number" ? q.correctIndex : -1;
+  if(ci < 0 || ci >= q.options.length) return null;
+  var base = { prompt: q.prompt || q.word || "", correct: q.options[ci],
+               options: q.options.slice(), correctIndex: ci,
+               optionReadings: Array.isArray(q.optionReadings) ? q.optionReadings.slice() : null,
+               explain: q.explain || "" };
+  if(mode === "vocab"){
+    base.type = q.type || "meaning";
+    base.entry = { word: q.word || q.prompt || "", reading: q.reading || "",
+                   meaning: q.meaning || "" };
+  } else {
+    base.type = "fixed";
+    base.entry = { q: q.prompt || "", o: q.options.slice(), a: ci, ex: q.explain || "" };
+  }
+  return base;
+}
+/* Award line for the machine result screen (plain text; caller escapes). */
+function machineTuViText(m, out){
+  if(!m) return "";
+  if(!m.scored){
+    if(m.fallback === "error")
+      return "⚠️ Trận này không tính tu vi do lỗi kết nối máy chủ.";
+    if(out === "win")
+      return "💡 Đăng nhập để tích tu vi và lên cảnh giới nhé!";
+    return "";
+  }
+  if(m.submitError)
+    return "⚠️ Chưa tính được tu vi (lỗi mạng) — trận này có thể chưa được ghi nhận.";
+  if(!m.result) return "⏳ Đang tính tu vi…";
+  var r = m.result, award = r.tuViAward || {};
+  var amount = Number(award.amount) || 0;
+  var total = typeof r.tuViTotal === "number" ? r.tuViTotal : null;
+  var realmAfter = r.realm ? realmText(r.realm)
+                   : (total != null ? realmForTuVi(total).label : "");
+  var realmBefore = r.realmBefore ? realmText(r.realmBefore) : m.realmBeforeLabel;
+  var tail = (realmAfter ? " · Cảnh giới: " + realmAfter : "") +
+             (total != null ? " (tổng " + total + " tu vi)" : "");
+  var outcome = r.outcome || out;
+  if(amount > 0){
+    var s = "✨ +" + amount + " tu vi" + tail;
+    if(realmBefore && realmAfter && realmBefore !== realmAfter)
+      s += " · 🎉 Lên bậc: " + realmAfter;
+    return s;
+  }
+  if(outcome === "win"){
+    if(award.capped) return "✨ Đã chạm trần 500 tu vi hôm nay" + tail;
+    return "✨ Trận này không được cộng tu vi" + tail;
+  }
+  return (outcome === "draw" ? "🤝 Hòa nên không cộng tu vi"
+                             : "✨ Thua nên không cộng tu vi") + tail;
+}
+/* Award line for the challenge receiver result screen (plain text). */
+function pvpTuViText(out, award, realmBeforeLabel){
+  if(!award) return "";
+  var amount = Number(award.amount) || 0;
+  if(out !== "win")
+    return out === "draw" ? "🤝 Hòa nên không cộng tu vi"
+                          : "✨ Thua nên không cộng tu vi";
+  if(amount > 0){
+    var realmAfter = award.winnerRealm ? realmText(award.winnerRealm) : "";
+    var s = "✨ +" + amount + " tu vi" +
+      (realmAfter ? " · Cảnh giới: " + realmAfter : "") +
+      (typeof award.winnerTuViTotal === "number"
+        ? " (tổng " + award.winnerTuViTotal + " tu vi)" : "");
+    if(realmBeforeLabel && realmAfter && realmAfter !== realmBeforeLabel)
+      s += " · 🎉 Lên bậc: " + realmAfter;
+    return s;
+  }
+  if(award.capped) return "✨ Đã chạm trần 500 tu vi hôm nay";
+  if(award.pairLimited)
+    return "✨ Cặp đấu này đã đủ 3 trận tính tu vi hôm nay — trận này không cộng tu vi";
+  return "✨ Trận này không cộng tu vi";
+}
+/* Queue ran dry mid-match: pause both clocks, fetch 40 more, resume.
+   Auto-retries, then offers the retry button — never a stuck screen. */
+function extendMachineQueue(attempt){
+  var m = machine;
+  if(!m || !m.scored || m.extending) return;
+  var gen = machineGen;
+  m.extending = true;
+  answering = true; /* block keys/taps while loading */
+  stopQTimer(); pauseClock();
+  el.qType.textContent = attempt
+    ? "⏳ Mất kết nối — đang tải thêm câu hỏi…"
+    : "⏳ Đang tải thêm câu hỏi…";
+  el.qWord.className = "qword"; el.qWord.textContent = "…";
+  el.opts.innerHTML = "";
+  pvpCall("battleMachineExtend", { sessionId: m.sessionId })
+    .then(function(resp){
+      m.extending = false;
+      if(machine !== m || gen !== machineGen) return;
+      var qs = (resp && Array.isArray(resp.questions) ? resp.questions : [])
+        .map(function(q){ return serverQuestionToCurQ(q, curMode); })
+        .filter(Boolean);
+      if(!qs.length) throw new Error("Máy chủ chưa trả thêm câu hỏi.");
+      m.queue = m.queue.concat(qs);
+      hidePvpRetry();
+      resumeClock();
+      answering = false;
+      nextQuestion();
+    })
+    .catch(function(e){
+      m.extending = false;
+      if(machine !== m || gen !== machineGen) return;
+      if(attempt < 4){
+        setTimeout(function(){
+          if(machine === m && gen === machineGen) extendMachineQueue(attempt + 1);
+        }, Math.min(1000 * (attempt + 1), 4000));
+      } else {
+        el.qType.textContent = "⏳ Chưa tải thêm được câu hỏi: " + pvpErrMsg(e);
+        showPvpRetry(function(){ extendMachineQueue(0); });
+      }
+    });
+}
+function updateMachineTuViLine(m){
+  if(machine !== m) return; /* a newer match owns the result screen now */
+  var span = document.getElementById("tuViLine");
+  if(span) span.textContent = machineTuViText(m, m.outcome);
+}
+function submitMachineResult(m, out, attempt){
+  m.submitStarted = true;
+  pvpCall("battleMachineSubmit", { sessionId: m.sessionId, answers: m.answers })
+    .then(function(resp){
+      m.result = resp || {};
+      m.submitError = null;
+      if(typeof m.result.tuViTotal === "number"){
+        playerIdentity.tuVi = m.result.tuViTotal;
+        if(!pvp) syncMachineLabels();
+        updateHudIdentity();
+      }
+      updateMachineTuViLine(m);
+    })
+    .catch(function(e){
+      if(attempt < 3 && isRetryablePvpError(e)){
+        setTimeout(function(){ submitMachineResult(m, out, attempt + 1); },
+                   1000 * (attempt + 1));
+        return;
+      }
+      m.submitError = e;
+      updateMachineTuViLine(m);
+    });
+}
+
 /* PvP entry / board wiring */
 if(el.btnPvpEntry) el.btnPvpEntry.addEventListener("click", function(){
   ensureAudio(); sfx("click"); pvpIntent = null; updatePvpContextUi(); openPvpBoard();
@@ -4312,6 +4772,21 @@ if(el.btnPvpChar) el.btnPvpChar.addEventListener("click", function(){
 });
 if(el.btnPvpRefresh) el.btnPvpRefresh.addEventListener("click", function(){
   sfx("click"); loadPvpList();
+});
+if(el.btnLbEntry) el.btnLbEntry.addEventListener("click", function(){
+  ensureAudio(); sfx("click"); openLeaderboard();
+});
+if(el.btnLbWeek) el.btnLbWeek.addEventListener("click", function(){
+  sfx("click"); lbScope = "week"; refreshLeaderboard();
+});
+if(el.btnLbTotal) el.btnLbTotal.addEventListener("click", function(){
+  sfx("click"); lbScope = "total"; refreshLeaderboard();
+});
+if(el.btnLbRefresh) el.btnLbRefresh.addEventListener("click", function(){
+  sfx("click"); loadLeaderboard();
+});
+if(el.btnLbBack) el.btnLbBack.addEventListener("click", function(){
+  sfx("click"); renderChars(); showScreen("level", "char");
 });
 if(el.pvpFilterLevel) el.pvpFilterLevel.addEventListener("change", function(){ loadPvpList(); });
 if(el.pvpFilterMode) el.pvpFilterMode.addEventListener("change", function(){ loadPvpList(); });
@@ -4382,7 +4857,7 @@ loadData().then(function(){
   el.loadMsg.textContent = "Không tải được dữ liệu từ vựng. Kiểm tra mạng rồi tải lại trang nhé.";
 });
 if(typeof module !== "undefined" && module.exports){
-  module.exports = { meaningsOverlap: meaningsOverlap, buildQuestion: buildQuestion, newMatch: newMatch, applyAnswer: applyAnswer, matchOutcome: matchOutcome, premiumIsActive: premiumIsActive, levelLocked: levelLocked, poolFor: poolFor, audioSettings: audioSettings, sfx: sfx, homeTarget: homeTarget, isMobileDevice: isMobileDevice, QTYPE_LABEL: QTYPE_LABEL, choosePlayerMove: choosePlayerMove, chooseEnemyMove: chooseEnemyMove, moveKanjiFor: moveKanjiFor, moveNameFor: moveNameFor, ultInfoFor: ultInfoFor, tierForCombo: tierForCombo, nextMoveIn: nextMoveIn, moveInfoFor: moveInfoFor, enemyMoveInfo: enemyMoveInfo, MOVE_CUES: MOVE_CUES, IMPACT_SOUNDS: IMPACT_SOUNDS, enemyCharForLevel: enemyCharForLevel, cuesForMove: cuesForMove, impactSoundsFor: impactSoundsFor, moveDur: moveDur, impactP: impactP, MOVE_SETS: MOVE_SETS, TIER_COLORS: TIER_COLORS, CHARACTERS: CHARACTERS, curChar: curChar, applyCharacter: applyCharacter, dmgForCombo: dmgForCombo, buildFixedQuestion: buildFixedQuestion, renderFuri: renderFuri, stripFuri: stripFuri, wordRubyHtml: wordRubyHtml, realmForTuVi: realmForTuVi, displayNameFromUser: displayNameFromUser, cleanDisplayName: cleanDisplayName, tuViFromDoc: tuViFromDoc, truncateToWidth: truncateToWidth, layoutLabels: layoutLabels, REALMS: REALMS, fmtPvpLeft: fmtPvpLeft, realmText: realmText, pvpDeadline: pvpDeadline };
+  module.exports = { meaningsOverlap: meaningsOverlap, buildQuestion: buildQuestion, newMatch: newMatch, applyAnswer: applyAnswer, matchOutcome: matchOutcome, premiumIsActive: premiumIsActive, levelLocked: levelLocked, poolFor: poolFor, audioSettings: audioSettings, sfx: sfx, homeTarget: homeTarget, isMobileDevice: isMobileDevice, QTYPE_LABEL: QTYPE_LABEL, choosePlayerMove: choosePlayerMove, chooseEnemyMove: chooseEnemyMove, moveKanjiFor: moveKanjiFor, moveNameFor: moveNameFor, ultInfoFor: ultInfoFor, tierForCombo: tierForCombo, nextMoveIn: nextMoveIn, moveInfoFor: moveInfoFor, enemyMoveInfo: enemyMoveInfo, MOVE_CUES: MOVE_CUES, IMPACT_SOUNDS: IMPACT_SOUNDS, enemyCharForLevel: enemyCharForLevel, cuesForMove: cuesForMove, impactSoundsFor: impactSoundsFor, moveDur: moveDur, impactP: impactP, MOVE_SETS: MOVE_SETS, TIER_COLORS: TIER_COLORS, CHARACTERS: CHARACTERS, curChar: curChar, applyCharacter: applyCharacter, dmgForCombo: dmgForCombo, buildFixedQuestion: buildFixedQuestion, renderFuri: renderFuri, stripFuri: stripFuri, wordRubyHtml: wordRubyHtml, realmForTuVi: realmForTuVi, displayNameFromUser: displayNameFromUser, cleanDisplayName: cleanDisplayName, tuViFromDoc: tuViFromDoc, truncateToWidth: truncateToWidth, layoutLabels: layoutLabels, REALMS: REALMS, fmtPvpLeft: fmtPvpLeft, realmText: realmText, pvpDeadline: pvpDeadline, DAI_DE_TU_VI: DAI_DE_TU_VI, realmColorOf: realmColorOf, serverQuestionToCurQ: serverQuestionToCurQ, machineTuViText: machineTuViText, pvpTuViText: pvpTuViText };
 }
 </script>
 </body>
