@@ -1775,7 +1775,7 @@
          Đã thu đủ N5–N1 (2026-12-13); cấp chưa thu thì voice=null, game chạy như cũ. */
       var VOICE_BASE = "https://pub-0607caf5edbd46e886725b0de2195f0f.r2.dev/classroom-voice/";
       var VOICE_LEVELS = { N5: true, N4: true, N3: true, N2: true, N1: true };
-      var INTRO_URL = VOICE_BASE + "intro.mp3";
+      var INTRO_URL = VOICE_BASE + "intro.mp3?v=2";
       var bankCache = {};   // level -> {counts, questions}
       var bankCounts = null; // counts của cấp đang học (null = bộ thử)
       var bankLevelLoaded = "";
@@ -1799,8 +1799,8 @@
                 audio: a[7] ? String(a[7]).replace(/^assets\/audio\/nghe\//, NGHE_BASE) : null,
                 dur: a[8] || 0,
                 voice: VOICE_LEVELS[level] ? {
-                  q: VOICE_BASE + level.toLowerCase() + "/q" + idx + ".mp3",
-                  a: VOICE_BASE + level.toLowerCase() + "/a" + idx + ".mp3"
+                  q: VOICE_BASE + level.toLowerCase() + "/q" + idx + ".mp3?v=2",
+                  a: VOICE_BASE + level.toLowerCase() + "/a" + idx + ".mp3?v=2"
                 } : null
               };
             });
