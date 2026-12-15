@@ -783,7 +783,441 @@
      name: "十年後の私へ — Riki Nihongo Podcast", level: "", lines: 8, dur: "0:44",
      thumb: "https://i.ytimg.com/vi/iathELcOWhI/mqdefault.jpg",
      alt: "Ảnh xem trước video 十年後の私へ của kênh Riki Nihongo"},
-
+    {id: "SV197", cat: "podcast", series: "Riki Nihongo Podcast", channel: "Riki Nihongo",
+     name: "なぜ私たちが友達になったかと言うと — Riki Nihongo Podcast", level: "", lines: 2, dur: "0:11",
+     thumb: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV197.jpg",
+     alt: "Ảnh xem trước video なぜ私たちが友達になったかと言うと của kênh Riki Nihongo",
+     videoUrl: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV197.mp4"},
+    {id: "SV198", cat: "podcast", series: "Riki Nihongo Podcast", channel: "Riki Nihongo",
+     name: "今は他のことを考えなくてもいい — Riki Nihongo Podcast", level: "", lines: 4, dur: "0:14",
+     thumb: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV198.jpg",
+     alt: "Ảnh xem trước video 今は他のことを考えなくてもいい của kênh Riki Nihongo",
+     videoUrl: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV198.mp4"},
+    {id: "SV199", cat: "podcast", series: "Riki Nihongo Podcast", channel: "Riki Nihongo",
+     name: "もう子供じゃないから — Riki Nihongo Podcast", level: "", lines: 3, dur: "0:08",
+     thumb: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV199.jpg",
+     alt: "Ảnh xem trước video もう子供じゃないから của kênh Riki Nihongo",
+     videoUrl: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV199.mp4"},
+    {id: "SV200", cat: "podcast", series: "Riki Nihongo Podcast", channel: "Riki Nihongo",
+     name: "私気づいたんだ — Riki Nihongo Podcast", level: "", lines: 4, dur: "0:14",
+     thumb: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV200.jpg",
+     alt: "Ảnh xem trước video 私気づいたんだ của kênh Riki Nihongo",
+     videoUrl: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV200.mp4"},
+    {id: "SV201", cat: "podcast", series: "Riki Nihongo Podcast", channel: "Riki Nihongo",
+     name: "この世界は騒がし過ぎるから — Riki Nihongo Podcast", level: "", lines: 3, dur: "0:12",
+     thumb: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV201.jpg",
+     alt: "Ảnh xem trước video この世界は騒がし過ぎるから của kênh Riki Nihongo",
+     videoUrl: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV201.mp4"},
+    {id: "SV202", cat: "podcast", series: "Riki Nihongo Podcast", channel: "Riki Nihongo",
+     name: "2025年が終わる前に — Riki Nihongo Podcast", level: "", lines: 10, dur: "0:26",
+     thumb: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV202.jpg",
+     alt: "Ảnh xem trước video 2025年が終わる前に của kênh Riki Nihongo",
+     videoUrl: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV202.mp4"},
+    {id: "SV203", cat: "podcast", series: "Riki Nihongo Podcast", channel: "Riki Nihongo",
+     name: "お乗りの皆様 — Riki Nihongo Podcast", level: "", lines: 7, dur: "0:21",
+     thumb: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV203.jpg",
+     alt: "Ảnh xem trước video お乗りの皆様 của kênh Riki Nihongo",
+     videoUrl: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV203.mp4"},
+    {id: "SV204", cat: "podcast", series: "Riki Nihongo Podcast", channel: "Riki Nihongo",
+     name: "こんにちは！ — Riki Nihongo Podcast", level: "", lines: 3, dur: "0:12",
+     thumb: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV204.jpg",
+     alt: "Ảnh xem trước video こんにちは！ của kênh Riki Nihongo",
+     videoUrl: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV204.mp4"},
+    {id: "SV205", cat: "podcast", series: "Riki Nihongo Podcast", channel: "Riki Nihongo",
+     name: "恋がなくなって、すてきな人生は絶対にあるはずだ — Riki Nihongo Podcast", level: "", lines: 3, dur: "0:16",
+     thumb: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV205.jpg",
+     alt: "Ảnh xem trước video 恋がなくなって、すてきな人生は絶対にあるはずだ của kênh Riki Nihongo",
+     videoUrl: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV205.mp4"},
+    {id: "SV206", cat: "podcast", series: "Riki Nihongo Podcast", channel: "Riki Nihongo",
+     name: "人間はコントロールできないことは多すぎだ — Riki Nihongo Podcast", level: "", lines: 3, dur: "0:12",
+     thumb: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV206.jpg",
+     alt: "Ảnh xem trước video 人間はコントロールできないことは多すぎだ của kênh Riki Nihongo",
+     videoUrl: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV206.mp4"},
+    {id: "SV207", cat: "podcast", series: "Riki Nihongo Podcast", channel: "Riki Nihongo",
+     name: "今回だけで — Riki Nihongo Podcast", level: "", lines: 4, dur: "0:17",
+     thumb: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV207.jpg",
+     alt: "Ảnh xem trước video 今回だけで của kênh Riki Nihongo",
+     videoUrl: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV207.mp4"},
+    {id: "SV208", cat: "podcast", series: "Riki Nihongo Podcast", channel: "Riki Nihongo",
+     name: "自分らしくしてていいよ — Riki Nihongo Podcast", level: "", lines: 4, dur: "0:15",
+     thumb: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV208.jpg",
+     alt: "Ảnh xem trước video 自分らしくしてていいよ của kênh Riki Nihongo",
+     videoUrl: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV208.mp4"},
+    {id: "SV209", cat: "podcast", series: "Riki Nihongo Podcast", channel: "Riki Nihongo",
+     name: "実は、大したことじゃない — Riki Nihongo Podcast", level: "", lines: 4, dur: "0:17",
+     thumb: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV209.jpg",
+     alt: "Ảnh xem trước video 実は、大したことじゃない của kênh Riki Nihongo",
+     videoUrl: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV209.mp4"},
+    {id: "SV210", cat: "podcast", series: "Riki Nihongo Podcast", channel: "Riki Nihongo",
+     name: "一日三四時間寝ていて — Riki Nihongo Podcast", level: "", lines: 4, dur: "0:19",
+     thumb: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV210.jpg",
+     alt: "Ảnh xem trước video 一日三四時間寝ていて của kênh Riki Nihongo",
+     videoUrl: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV210.mp4"},
+    {id: "SV211", cat: "podcast", series: "Riki Nihongo Podcast", channel: "Riki Nihongo",
+     name: "悔しって — Riki Nihongo Podcast", level: "", lines: 6, dur: "0:14",
+     thumb: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV211.jpg",
+     alt: "Ảnh xem trước video 悔しって của kênh Riki Nihongo",
+     videoUrl: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV211.mp4"},
+    {id: "SV212", cat: "podcast", series: "Riki Nihongo Podcast", channel: "Riki Nihongo",
+     name: "あなたにいい人を大事にして — Riki Nihongo Podcast", level: "", lines: 3, dur: "0:16",
+     thumb: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV212.jpg",
+     alt: "Ảnh xem trước video あなたにいい人を大事にして của kênh Riki Nihongo",
+     videoUrl: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV212.mp4"},
+    {id: "SV213", cat: "podcast", series: "Riki Nihongo Podcast", channel: "Riki Nihongo",
+     name: "生活は苦しいと思わないよ — Riki Nihongo Podcast", level: "", lines: 5, dur: "0:18",
+     thumb: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV213.jpg",
+     alt: "Ảnh xem trước video 生活は苦しいと思わないよ của kênh Riki Nihongo",
+     videoUrl: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV213.mp4"},
+    {id: "SV214", cat: "podcast", series: "Riki Nihongo Podcast", channel: "Riki Nihongo",
+     name: "ある人はおかしい — Riki Nihongo Podcast", level: "", lines: 6, dur: "0:26",
+     thumb: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV214.jpg",
+     alt: "Ảnh xem trước video ある人はおかしい của kênh Riki Nihongo",
+     videoUrl: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV214.mp4"},
+    {id: "SV215", cat: "podcast", series: "Riki Nihongo Podcast", channel: "Riki Nihongo",
+     name: "お父さん — Riki Nihongo Podcast", level: "", lines: 18, dur: "0:44",
+     thumb: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV215.jpg",
+     alt: "Ảnh xem trước video お父さん của kênh Riki Nihongo",
+     videoUrl: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV215.mp4"},
+    {id: "SV216", cat: "podcast", series: "Riki Nihongo Podcast", channel: "Riki Nihongo",
+     name: "ねえ — Riki Nihongo Podcast", level: "", lines: 6, dur: "0:18",
+     thumb: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV216.jpg",
+     alt: "Ảnh xem trước video ねえ của kênh Riki Nihongo",
+     videoUrl: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV216.mp4"},
+    {id: "SV217", cat: "podcast", series: "Riki Nihongo Podcast", channel: "Riki Nihongo",
+     name: "そんな顔してどうしたの？ — Riki Nihongo Podcast", level: "", lines: 6, dur: "0:16",
+     thumb: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV217.jpg",
+     alt: "Ảnh xem trước video そんな顔してどうしたの？ của kênh Riki Nihongo",
+     videoUrl: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV217.mp4"},
+    {id: "SV218", cat: "podcast", series: "Riki Nihongo Podcast", channel: "Riki Nihongo",
+     name: "眠りたいな — Riki Nihongo Podcast", level: "", lines: 6, dur: "0:23",
+     thumb: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV218.jpg",
+     alt: "Ảnh xem trước video 眠りたいな của kênh Riki Nihongo",
+     videoUrl: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV218.mp4"},
+    {id: "SV219", cat: "podcast", series: "Riki Nihongo Podcast", channel: "Riki Nihongo",
+     name: "頑張りすぎるなよ — Riki Nihongo Podcast", level: "", lines: 6, dur: "0:16",
+     thumb: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV219.jpg",
+     alt: "Ảnh xem trước video 頑張りすぎるなよ của kênh Riki Nihongo",
+     videoUrl: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV219.mp4"},
+    {id: "SV220", cat: "podcast", series: "Riki Nihongo Podcast", channel: "Riki Nihongo",
+     name: "好きっていう言葉では軽すぎる — Riki Nihongo Podcast", level: "", lines: 4, dur: "0:12",
+     thumb: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV220.jpg",
+     alt: "Ảnh xem trước video 好きっていう言葉では軽すぎる của kênh Riki Nihongo",
+     videoUrl: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV220.mp4"},
+    {id: "SV221", cat: "podcast", series: "Riki Nihongo Podcast", channel: "Riki Nihongo",
+     name: "私が好きだという選択をした以上 — Riki Nihongo Podcast", level: "", lines: 4, dur: "0:16",
+     thumb: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV221.jpg",
+     alt: "Ảnh xem trước video 私が好きだという選択をした以上 của kênh Riki Nihongo",
+     videoUrl: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV221.mp4"},
+    {id: "SV222", cat: "podcast", series: "Riki Nihongo Podcast", channel: "Riki Nihongo",
+     name: "初めて雪を見たのに — Riki Nihongo Podcast", level: "", lines: 4, dur: "0:19",
+     thumb: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV222.jpg",
+     alt: "Ảnh xem trước video 初めて雪を見たのに của kênh Riki Nihongo",
+     videoUrl: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV222.mp4"},
+    {id: "SV223", cat: "podcast", series: "Riki Nihongo Podcast", channel: "Riki Nihongo",
+     name: "おめでとう！やったね — Riki Nihongo Podcast", level: "", lines: 4, dur: "0:16",
+     thumb: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV223.jpg",
+     alt: "Ảnh xem trước video おめでとう！やったね của kênh Riki Nihongo",
+     videoUrl: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV223.mp4"},
+    {id: "SV224", cat: "podcast", series: "Riki Nihongo Podcast", channel: "Riki Nihongo",
+     name: "全ての人に本当の自分を — Riki Nihongo Podcast", level: "", lines: 3, dur: "0:12",
+     thumb: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV224.jpg",
+     alt: "Ảnh xem trước video 全ての人に本当の自分を của kênh Riki Nihongo",
+     videoUrl: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV224.mp4"},
+    {id: "SV225", cat: "podcast", series: "Riki Nihongo Podcast", channel: "Riki Nihongo",
+     name: "”I Love You”を”月が綺麗ですね”と — Riki Nihongo Podcast", level: "", lines: 5, dur: "0:17",
+     thumb: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV225.jpg",
+     alt: "Ảnh xem trước video ”I Love You”を”月が綺麗ですね”と của kênh Riki Nihongo",
+     videoUrl: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV225.mp4"},
+    {id: "SV226", cat: "podcast", series: "Riki Nihongo Podcast", channel: "Riki Nihongo",
+     name: "私は大丈夫 — Riki Nihongo Podcast", level: "", lines: 4, dur: "0:11",
+     thumb: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV226.jpg",
+     alt: "Ảnh xem trước video 私は大丈夫 của kênh Riki Nihongo",
+     videoUrl: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV226.mp4"},
+    {id: "SV227", cat: "podcast", series: "Riki Nihongo Podcast", channel: "Riki Nihongo",
+     name: "私は生きてもいいですか — Riki Nihongo Podcast", level: "", lines: 5, dur: "0:22",
+     thumb: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV227.jpg",
+     alt: "Ảnh xem trước video 私は生きてもいいですか của kênh Riki Nihongo",
+     videoUrl: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV227.mp4"},
+    {id: "SV228", cat: "podcast", series: "Riki Nihongo Podcast", channel: "Riki Nihongo",
+     name: "大人いつも言うよね — Riki Nihongo Podcast", level: "", lines: 7, dur: "0:21",
+     thumb: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV228.jpg",
+     alt: "Ảnh xem trước video 大人いつも言うよね của kênh Riki Nihongo",
+     videoUrl: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV228.mp4"},
+    {id: "SV229", cat: "podcast", series: "Riki Nihongo Podcast", channel: "Riki Nihongo",
+     name: "神様 — Riki Nihongo Podcast", level: "", lines: 12, dur: "0:33",
+     thumb: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV229.jpg",
+     alt: "Ảnh xem trước video 神様 của kênh Riki Nihongo",
+     videoUrl: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV229.mp4"},
+    {id: "SV230", cat: "podcast", series: "Riki Nihongo Podcast", channel: "Riki Nihongo",
+     name: "ごめんなさい — Riki Nihongo Podcast", level: "", lines: 7, dur: "0:19",
+     thumb: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV230.jpg",
+     alt: "Ảnh xem trước video ごめんなさい của kênh Riki Nihongo",
+     videoUrl: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV230.mp4"},
+    {id: "SV231", cat: "podcast", series: "Riki Nihongo Podcast", channel: "Riki Nihongo",
+     name: "思い出ってなんだろうね — Riki Nihongo Podcast", level: "", lines: 11, dur: "0:23",
+     thumb: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV231.jpg",
+     alt: "Ảnh xem trước video 思い出ってなんだろうね của kênh Riki Nihongo",
+     videoUrl: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV231.mp4"},
+    {id: "SV232", cat: "podcast", series: "Riki Nihongo Podcast", channel: "Riki Nihongo",
+     name: "明日から頑張ろう — Riki Nihongo Podcast", level: "", lines: 9, dur: "0:20",
+     thumb: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV232.jpg",
+     alt: "Ảnh xem trước video 明日から頑張ろう của kênh Riki Nihongo",
+     videoUrl: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV232.mp4"},
+    {id: "SV233", cat: "podcast", series: "Riki Nihongo Podcast", channel: "Riki Nihongo",
+     name: "ねえ — Riki Nihongo Podcast", level: "", lines: 14, dur: "0:31",
+     thumb: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV233.jpg",
+     alt: "Ảnh xem trước video ねえ của kênh Riki Nihongo",
+     videoUrl: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV233.mp4"},
+    {id: "SV234", cat: "podcast", series: "Riki Nihongo Podcast", channel: "Riki Nihongo",
+     name: "子供の時ずっとと思ってた — Riki Nihongo Podcast", level: "", lines: 12, dur: "0:32",
+     thumb: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV234.jpg",
+     alt: "Ảnh xem trước video 子供の時ずっとと思ってた của kênh Riki Nihongo",
+     videoUrl: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV234.mp4"},
+    {id: "SV235", cat: "podcast", series: "Riki Nihongo Podcast", channel: "Riki Nihongo",
+     name: "疲れているんですか — Riki Nihongo Podcast", level: "", lines: 11, dur: "0:21",
+     thumb: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV235.jpg",
+     alt: "Ảnh xem trước video 疲れているんですか của kênh Riki Nihongo",
+     videoUrl: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV235.mp4"},
+    {id: "SV236", cat: "podcast", series: "Riki Nihongo Podcast", channel: "Riki Nihongo",
+     name: "もしかしたら — Riki Nihongo Podcast", level: "", lines: 3, dur: "0:11",
+     thumb: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV236.jpg",
+     alt: "Ảnh xem trước video もしかしたら của kênh Riki Nihongo",
+     videoUrl: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV236.mp4"},
+    {id: "SV237", cat: "podcast", series: "Riki Nihongo Podcast", channel: "Riki Nihongo",
+     name: "ひどい、本当にひどい — Riki Nihongo Podcast", level: "", lines: 8, dur: "0:16",
+     thumb: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV237.jpg",
+     alt: "Ảnh xem trước video ひどい、本当にひどい của kênh Riki Nihongo",
+     videoUrl: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV237.mp4"},
+    {id: "SV238", cat: "podcast", series: "Riki Nihongo Podcast", channel: "Riki Nihongo",
+     name: "今までありがとう — Riki Nihongo Podcast", level: "", lines: 5, dur: "0:18",
+     thumb: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV238.jpg",
+     alt: "Ảnh xem trước video 今までありがとう của kênh Riki Nihongo",
+     videoUrl: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV238.mp4"},
+    {id: "SV239", cat: "podcast", series: "Riki Nihongo Podcast", channel: "Riki Nihongo",
+     name: "生きていく中で大事なのは — Riki Nihongo Podcast", level: "", lines: 8, dur: "0:19",
+     thumb: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV239.jpg",
+     alt: "Ảnh xem trước video 生きていく中で大事なのは của kênh Riki Nihongo",
+     videoUrl: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV239.mp4"},
+    {id: "SV240", cat: "podcast", series: "Riki Nihongo Podcast", channel: "Riki Nihongo",
+     name: "朝、目が覚めると — Riki Nihongo Podcast", level: "", lines: 8, dur: "0:25",
+     thumb: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV240.jpg",
+     alt: "Ảnh xem trước video 朝、目が覚めると của kênh Riki Nihongo",
+     videoUrl: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV240.mp4"},
+    {id: "SV241", cat: "podcast", series: "Riki Nihongo Podcast", channel: "Riki Nihongo",
+     name: "諦めているようでもあるし — Riki Nihongo Podcast", level: "", lines: 6, dur: "0:19",
+     thumb: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV241.jpg",
+     alt: "Ảnh xem trước video 諦めているようでもあるし của kênh Riki Nihongo",
+     videoUrl: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV241.mp4"},
+    {id: "SV242", cat: "podcast", series: "Riki Nihongo Podcast", channel: "Riki Nihongo",
+     name: "心が疲れたら — Riki Nihongo Podcast", level: "", lines: 5, dur: "0:13",
+     thumb: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV242.jpg",
+     alt: "Ảnh xem trước video 心が疲れたら của kênh Riki Nihongo",
+     videoUrl: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV242.mp4"},
+    {id: "SV243", cat: "podcast", series: "Riki Nihongo Podcast", channel: "Riki Nihongo",
+     name: "疲れてる? — Riki Nihongo Podcast", level: "", lines: 9, dur: "0:21",
+     thumb: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV243.jpg",
+     alt: "Ảnh xem trước video 疲れてる? của kênh Riki Nihongo",
+     videoUrl: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV243.mp4"},
+    {id: "SV244", cat: "podcast", series: "Riki Nihongo Podcast", channel: "Riki Nihongo",
+     name: "午後まで部屋で寝ていて — Riki Nihongo Podcast", level: "", lines: 5, dur: "0:17",
+     thumb: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV244.jpg",
+     alt: "Ảnh xem trước video 午後まで部屋で寝ていて của kênh Riki Nihongo",
+     videoUrl: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV244.mp4"},
+    {id: "SV245", cat: "podcast", series: "Riki Nihongo Podcast", channel: "Riki Nihongo",
+     name: "バラは朽ちるものだ — Riki Nihongo Podcast", level: "", lines: 3, dur: "0:11",
+     thumb: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV245.jpg",
+     alt: "Ảnh xem trước video バラは朽ちるものだ của kênh Riki Nihongo",
+     videoUrl: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV245.mp4"},
+    {id: "SV246", cat: "podcast", series: "Riki Nihongo Podcast", channel: "Riki Nihongo",
+     name: "小さい頃は早く大人になりたいと思っていた — Riki Nihongo Podcast", level: "", lines: 5, dur: "0:17",
+     thumb: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV246.jpg",
+     alt: "Ảnh xem trước video 小さい頃は早く大人になりたいと思っていた của kênh Riki Nihongo",
+     videoUrl: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV246.mp4"},
+    {id: "SV247", cat: "podcast", series: "Riki Nihongo Podcast", channel: "Riki Nihongo",
+     name: "疲れたら — Riki Nihongo Podcast", level: "", lines: 8, dur: "0:20",
+     thumb: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV247.jpg",
+     alt: "Ảnh xem trước video 疲れたら của kênh Riki Nihongo",
+     videoUrl: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV247.mp4"},
+    {id: "SV248", cat: "podcast", series: "Riki Nihongo Podcast", channel: "Riki Nihongo",
+     name: "どうした?疲れたの? — Riki Nihongo Podcast", level: "", lines: 20, dur: "0:47",
+     thumb: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV248.jpg",
+     alt: "Ảnh xem trước video どうした?疲れたの? của kênh Riki Nihongo",
+     videoUrl: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV248.mp4"},
+    {id: "SV249", cat: "podcast", series: "Riki Nihongo Podcast", channel: "Riki Nihongo",
+     name: "あなたが日本に来た目的は何 — Riki Nihongo Podcast", level: "", lines: 7, dur: "0:18",
+     thumb: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV249.jpg",
+     alt: "Ảnh xem trước video あなたが日本に来た目的は何 của kênh Riki Nihongo",
+     videoUrl: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV249.mp4"},
+    {id: "SV250", cat: "podcast", series: "Riki Nihongo Podcast", channel: "Riki Nihongo",
+     name: "今日一日大変だったね — Riki Nihongo Podcast", level: "", lines: 6, dur: "0:16",
+     thumb: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV250.jpg",
+     alt: "Ảnh xem trước video 今日一日大変だったね của kênh Riki Nihongo",
+     videoUrl: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV250.mp4"},
+    {id: "SV251", cat: "podcast", series: "Riki Nihongo Podcast", channel: "Riki Nihongo",
+     name: "よさ — Riki Nihongo Podcast", level: "", lines: 8, dur: "0:15",
+     thumb: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV251.jpg",
+     alt: "Ảnh xem trước video よさ của kênh Riki Nihongo",
+     videoUrl: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV251.mp4"},
+    {id: "SV252", cat: "podcast", series: "Riki Nihongo Podcast", channel: "Riki Nihongo",
+     name: "大人になるのは本当に大変だな — Riki Nihongo Podcast", level: "", lines: 8, dur: "0:23",
+     thumb: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV252.jpg",
+     alt: "Ảnh xem trước video 大人になるのは本当に大変だな của kênh Riki Nihongo",
+     videoUrl: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV252.mp4"},
+    {id: "SV253", cat: "podcast", series: "Riki Nihongo Podcast", channel: "Riki Nihongo",
+     name: "君にとって — Riki Nihongo Podcast", level: "", lines: 9, dur: "0:23",
+     thumb: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV253.jpg",
+     alt: "Ảnh xem trước video 君にとって của kênh Riki Nihongo",
+     videoUrl: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV253.mp4"},
+    {id: "SV254", cat: "podcast", series: "Riki Nihongo Podcast", channel: "Riki Nihongo",
+     name: "時間に一時停止ボタンがあれば — Riki Nihongo Podcast", level: "", lines: 6, dur: "0:21",
+     thumb: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV254.jpg",
+     alt: "Ảnh xem trước video 時間に一時停止ボタンがあれば của kênh Riki Nihongo",
+     videoUrl: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV254.mp4"},
+    {id: "SV255", cat: "podcast", series: "Riki Nihongo Podcast", channel: "Riki Nihongo",
+     name: "人の心って本当に複雑 — Riki Nihongo Podcast", level: "", lines: 9, dur: "0:22",
+     thumb: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV255.jpg",
+     alt: "Ảnh xem trước video 人の心って本当に複雑 của kênh Riki Nihongo",
+     videoUrl: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV255.mp4"},
+    {id: "SV256", cat: "podcast", series: "Riki Nihongo Podcast", channel: "Riki Nihongo",
+     name: "可愛いね — Riki Nihongo Podcast", level: "", lines: 7, dur: "0:12",
+     thumb: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV256.jpg",
+     alt: "Ảnh xem trước video 可愛いね của kênh Riki Nihongo",
+     videoUrl: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV256.mp4"},
+    {id: "SV257", cat: "podcast", series: "Riki Nihongo Podcast", channel: "Riki Nihongo",
+     name: "ねえ — Riki Nihongo Podcast", level: "", lines: 5, dur: "0:11",
+     thumb: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV257.jpg",
+     alt: "Ảnh xem trước video ねえ của kênh Riki Nihongo",
+     videoUrl: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV257.mp4"},
+    {id: "SV258", cat: "podcast", series: "Riki Nihongo Podcast", channel: "Riki Nihongo",
+     name: "約束だよ — Riki Nihongo Podcast", level: "", lines: 3, dur: "0:08",
+     thumb: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV258.jpg",
+     alt: "Ảnh xem trước video 約束だよ của kênh Riki Nihongo",
+     videoUrl: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV258.mp4"},
+    {id: "SV259", cat: "podcast", series: "Riki Nihongo Podcast", channel: "Riki Nihongo",
+     name: "へえ — Riki Nihongo Podcast", level: "", lines: 6, dur: "0:15",
+     thumb: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV259.jpg",
+     alt: "Ảnh xem trước video へえ của kênh Riki Nihongo",
+     videoUrl: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV259.mp4"},
+    {id: "SV260", cat: "podcast", series: "Riki Nihongo Podcast", channel: "Riki Nihongo",
+     name: "どんなに泣いても眠る時は眠るし — Riki Nihongo Podcast", level: "", lines: 6, dur: "0:13",
+     thumb: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV260.jpg",
+     alt: "Ảnh xem trước video どんなに泣いても眠る時は眠るし của kênh Riki Nihongo",
+     videoUrl: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV260.mp4"},
+    {id: "SV261", cat: "podcast", series: "Riki Nihongo Podcast", channel: "Riki Nihongo",
+     name: "やっぱりあるんだよね — Riki Nihongo Podcast", level: "", lines: 3, dur: "0:08",
+     thumb: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV261.jpg",
+     alt: "Ảnh xem trước video やっぱりあるんだよね của kênh Riki Nihongo",
+     videoUrl: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV261.mp4"},
+    {id: "SV262", cat: "podcast", series: "Riki Nihongo Podcast", channel: "Riki Nihongo",
+     name: "よく優しい人って言われるんだけど — Riki Nihongo Podcast", level: "", lines: 10, dur: "0:23",
+     thumb: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV262.jpg",
+     alt: "Ảnh xem trước video よく優しい人って言われるんだけど của kênh Riki Nihongo",
+     videoUrl: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV262.mp4"},
+    {id: "SV263", cat: "podcast", series: "Riki Nihongo Podcast", channel: "Riki Nihongo",
+     name: "それなら — Riki Nihongo Podcast", level: "", lines: 8, dur: "0:20",
+     thumb: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV263.jpg",
+     alt: "Ảnh xem trước video それなら của kênh Riki Nihongo",
+     videoUrl: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV263.mp4"},
+    {id: "SV264", cat: "podcast", series: "Riki Nihongo Podcast", channel: "Riki Nihongo",
+     name: "泣くな — Riki Nihongo Podcast", level: "", lines: 13, dur: "0:35",
+     thumb: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV264.jpg",
+     alt: "Ảnh xem trước video 泣くな của kênh Riki Nihongo",
+     videoUrl: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV264.mp4"},
+    {id: "SV265", cat: "podcast", series: "Riki Nihongo Podcast", channel: "Riki Nihongo",
+     name: "違うそんなのって違う — Riki Nihongo Podcast", level: "", lines: 5, dur: "0:16",
+     thumb: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV265.jpg",
+     alt: "Ảnh xem trước video 違うそんなのって違う của kênh Riki Nihongo",
+     videoUrl: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV265.mp4"},
+    {id: "SV266", cat: "podcast", series: "Riki Nihongo Podcast", channel: "Riki Nihongo",
+     name: "泣いているんじゃない — Riki Nihongo Podcast", level: "", lines: 6, dur: "0:21",
+     thumb: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV266.jpg",
+     alt: "Ảnh xem trước video 泣いているんじゃない của kênh Riki Nihongo",
+     videoUrl: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV266.mp4"},
+    {id: "SV267", cat: "podcast", series: "Riki Nihongo Podcast", channel: "Riki Nihongo",
+     name: "人生は短すぎる — Riki Nihongo Podcast", level: "", lines: 7, dur: "0:16",
+     thumb: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV267.jpg",
+     alt: "Ảnh xem trước video 人生は短すぎる của kênh Riki Nihongo",
+     videoUrl: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV267.mp4"},
+    {id: "SV268", cat: "podcast", series: "Riki Nihongo Podcast", channel: "Riki Nihongo",
+     name: "あなたは一人じゃない — Riki Nihongo Podcast", level: "", lines: 10, dur: "0:30",
+     thumb: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV268.jpg",
+     alt: "Ảnh xem trước video あなたは一人じゃない của kênh Riki Nihongo",
+     videoUrl: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV268.mp4"},
+    {id: "SV269", cat: "podcast", series: "Riki Nihongo Podcast", channel: "Riki Nihongo",
+     name: "あの時、本当に好きだった — Riki Nihongo Podcast", level: "", lines: 6, dur: "0:24",
+     thumb: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV269.jpg",
+     alt: "Ảnh xem trước video あの時、本当に好きだった của kênh Riki Nihongo",
+     videoUrl: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV269.mp4"},
+    {id: "SV270", cat: "podcast", series: "Riki Nihongo Podcast", channel: "Riki Nihongo",
+     name: "神様 — Riki Nihongo Podcast", level: "", lines: 8, dur: "0:39",
+     thumb: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV270.jpg",
+     alt: "Ảnh xem trước video 神様 của kênh Riki Nihongo",
+     videoUrl: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV270.mp4"},
+    {id: "SV271", cat: "podcast", series: "Riki Nihongo Podcast", channel: "Riki Nihongo",
+     name: "私は大丈夫だと思うの？ — Riki Nihongo Podcast", level: "", lines: 6, dur: "0:31",
+     thumb: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV271.jpg",
+     alt: "Ảnh xem trước video 私は大丈夫だと思うの？ của kênh Riki Nihongo",
+     videoUrl: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV271.mp4"},
+    {id: "SV272", cat: "podcast", series: "Riki Nihongo Podcast", channel: "Riki Nihongo",
+     name: "君が変わったなってよく言われる — Riki Nihongo Podcast", level: "", lines: 3, dur: "0:15",
+     thumb: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV272.jpg",
+     alt: "Ảnh xem trước video 君が変わったなってよく言われる của kênh Riki Nihongo",
+     videoUrl: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV272.mp4"},
+    {id: "SV273", cat: "podcast", series: "Riki Nihongo Podcast", channel: "Riki Nihongo",
+     name: "この世界は騒がしすぎるから — Riki Nihongo Podcast", level: "", lines: 5, dur: "0:12",
+     thumb: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV273.jpg",
+     alt: "Ảnh xem trước video この世界は騒がしすぎるから của kênh Riki Nihongo",
+     videoUrl: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV273.mp4"},
+    {id: "SV274", cat: "podcast", series: "Riki Nihongo Podcast", channel: "Riki Nihongo",
+     name: "やめろやめろやめろ — Riki Nihongo Podcast", level: "", lines: 5, dur: "0:13",
+     thumb: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV274.jpg",
+     alt: "Ảnh xem trước video やめろやめろやめろ của kênh Riki Nihongo",
+     videoUrl: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV274.mp4"},
+    {id: "SV275", cat: "podcast", series: "Riki Nihongo Podcast", channel: "Riki Nihongo",
+     name: "知ってる — Riki Nihongo Podcast", level: "", lines: 7, dur: "0:15",
+     thumb: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV275.jpg",
+     alt: "Ảnh xem trước video 知ってる của kênh Riki Nihongo",
+     videoUrl: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV275.mp4"},
+    {id: "SV276", cat: "podcast", series: "Riki Nihongo Podcast", channel: "Riki Nihongo",
+     name: "誰もが花火に目を向ける — Riki Nihongo Podcast", level: "", lines: 4, dur: "0:19",
+     thumb: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV276.jpg",
+     alt: "Ảnh xem trước video 誰もが花火に目を向ける của kênh Riki Nihongo",
+     videoUrl: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV276.mp4"},
+    {id: "SV277", cat: "podcast", series: "Riki Nihongo Podcast", channel: "Riki Nihongo",
+     name: "これからは、 — Riki Nihongo Podcast", level: "", lines: 5, dur: "0:12",
+     thumb: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV277.jpg",
+     alt: "Ảnh xem trước video これからは、 của kênh Riki Nihongo",
+     videoUrl: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV277.mp4"},
+    {id: "SV278", cat: "podcast", series: "Riki Nihongo Podcast", channel: "Riki Nihongo",
+     name: "愛してるよ — Riki Nihongo Podcast", level: "", lines: 4, dur: "0:13",
+     thumb: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV278.jpg",
+     alt: "Ảnh xem trước video 愛してるよ của kênh Riki Nihongo",
+     videoUrl: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV278.mp4"},
+    {id: "SV279", cat: "podcast", series: "Riki Nihongo Podcast", channel: "Riki Nihongo",
+     name: "約束っていうのは — Riki Nihongo Podcast", level: "", lines: 3, dur: "0:12",
+     thumb: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV279.jpg",
+     alt: "Ảnh xem trước video 約束っていうのは của kênh Riki Nihongo",
+     videoUrl: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV279.mp4"},
+    {id: "SV280", cat: "podcast", series: "Riki Nihongo Podcast", channel: "Riki Nihongo",
+     name: "おい — Riki Nihongo Podcast", level: "", lines: 13, dur: "0:31",
+     thumb: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV280.jpg",
+     alt: "Ảnh xem trước video おい của kênh Riki Nihongo",
+     videoUrl: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV280.mp4"},
+    {id: "SV281", cat: "podcast", series: "Riki Nihongo Podcast", channel: "Riki Nihongo",
+     name: "もういい加減にしろよ — Riki Nihongo Podcast", level: "", lines: 8, dur: "0:16",
+     thumb: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV281.jpg",
+     alt: "Ảnh xem trước video もういい加減にしろよ của kênh Riki Nihongo",
+     videoUrl: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV281.mp4"},
+    {id: "SV282", cat: "podcast", series: "Riki Nihongo Podcast", channel: "Riki Nihongo",
+     name: "愛は風と共に — Riki Nihongo Podcast", level: "", lines: 4, dur: "0:14",
+     thumb: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV282.jpg",
+     alt: "Ảnh xem trước video 愛は風と共に của kênh Riki Nihongo",
+     videoUrl: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV282.mp4"},
+    {id: "SV284", cat: "podcast", series: "Riki Nihongo Podcast", channel: "Riki Nihongo",
+     name: "人生は短すぎる — Riki Nihongo Podcast", level: "", lines: 7, dur: "0:16",
+     thumb: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV284.jpg",
+     alt: "Ảnh xem trước video 人生は短すぎる của kênh Riki Nihongo",
+     videoUrl: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV284.mp4"},
   ];
 
   var SVU_DATA = {};
@@ -7013,4 +7447,2555 @@
     facadeAlt: "Ảnh xem trước video 十年後の私へ của kênh Riki Nihongo",
     facadeLabel: "Phát video 十年後の私へ — Riki Nihongo Podcast",
     wide: true
+  };
+
+  /* ---------- Bài 197: なぜ私たちが友達になったかと言うと — Riki Nihongo Podcast (Podcast tab) ----------
+     Video doc 576x1024, 0:11, host Cloudflare R2.
+     2 cau lay DUNG tu phu de chay san trong video (doi chieu tung dong qua frame);
+     Whisper base + small chi dung lay moc thoi gian. Khong watermark. */
+  var SV197_ID = "SV197";
+  var SV197_DUR = 11.35;
+  var SV197_SUBS = [
+    {t:0.94, e:4.22, ja:"なぜ私たちが友達になったかと言うと", fj:"なぜ私[わたし]たちが友達[ともだち]になったかと言う[いう]と", furi:"なぜわたしたちがともだちになったかというと", romaji:"naze watashi-tachi ga tomodachi ni natta ka to iu to", vi:"Nếu hỏi vì sao chúng ta trở thành bạn", wt:[0.94,1.54,1.88,2.36,2.88,3.5,3.72,3.98]},
+    {t:5.4, e:7.52, ja:"それは運命的なものだよ", fj:"それは運命[うんめい]的[てき]なものだよ", furi:"それはうんめいてきなものだよ", romaji:"sore wa unmei-teki na mono da yo", vi:"Nếu hỏi vì sao chúng ta trở thành bạn", wt:[5.4,6.0,6.5,6.66,7.07]}
+  ];
+  var SV197_WIN = SV197_SUBS.map(function(s){ return {start: s.t, end: s.e}; });
+  SVU_DATA[SV197_ID] = {
+    id: SV197_ID, dur: SV197_DUR, subs: SV197_SUBS, win: SV197_WIN,
+    practice: SV197_SUBS.slice(),
+    fill: SV197_SUBS.filter(function(s){ return !!s.blank; }),
+    headTitle: "Shadowing · Hội thoại",
+    headSub: "なぜ私たちが友達になったかと言うと — Riki Nihongo Podcast - Học tiếng Nhật qua podcast (Vietsub + Romaji)",
+    srcNote: "Lời thoại và bản dịch tiếng Việt đã đối chiếu từng khung hình với phụ đề trong video · video gốc của kênh Riki Nihongo.",
+    facadeImg: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV197.jpg",
+    facadeAlt: "Ảnh xem trước video なぜ私たちが友達になったかと言うと của kênh Riki Nihongo",
+    facadeLabel: "Phát video なぜ私たちが友達になったかと言うと — Riki Nihongo Podcast",
+    wide: true,
+    videoUrl: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV197.mp4"
+  };
+
+  /* ---------- Bài 198: 今は他のことを考えなくてもいい — Riki Nihongo Podcast (Podcast tab) ----------
+     Video doc 576x1024, 0:14, host Cloudflare R2.
+     4 cau lay DUNG tu phu de chay san trong video (doi chieu tung dong qua frame);
+     Whisper base + small chi dung lay moc thoi gian. Khong watermark. */
+  var SV198_ID = "SV198";
+  var SV198_DUR = 13.61;
+  var SV198_SUBS = [
+    {t:0, e:4.04, ja:"今は他のことを考えなくてもいい", fj:"今[いま]は他[た]のことを考え[かんがえ]なくてもいい", furi:"いまはたのことをかんがえなくてもいい", romaji:"ima wa ta no koto wo kangaenaku te mo ii", vi:"Lúc này cứ tạm gác mọi thứ khác lại", wt:[0.0,0.3,0.72,1.34,1.84,2.04,2.62,3.14]},
+    {t:4.04, e:7.34, ja:"良いことは必ずやってくるの", fj:"良い[よい]ことは必ず[かならず]やってくるの", furi:"よいことはかならずやってくるの", romaji:"yoi koto wa kanarazu yattekuru no", vi:"Điều tốt đẹp rồi sẽ tới thôi", wt:[4.04,4.52,4.84,5.16,6.26,6.96]},
+    {t:7.78, e:10.5, ja:"例え遅く来ても", fj:"例え[たとえ]遅く[おそく]来[き]ても", furi:"たとえおそくきても", romaji:"tatoe osoku kite mo", vi:"Kể cả khi nó đến trễ", wt:[7.78,8.68,9.46,9.68]},
+    {t:10.5, e:12.96, ja:"サプライズとも言えるね", fj:"サプライズとも言える[いえる]ね", furi:"サプライズともいえるね", romaji:"sapuraizu to mo ieru ne", vi:"Thì cũng có thể coi như một điều bất ngờ", wt:[10.5,11.56,11.96,12.72]}
+  ];
+  var SV198_WIN = SV198_SUBS.map(function(s){ return {start: s.t, end: s.e}; });
+  SVU_DATA[SV198_ID] = {
+    id: SV198_ID, dur: SV198_DUR, subs: SV198_SUBS, win: SV198_WIN,
+    practice: SV198_SUBS.slice(),
+    fill: SV198_SUBS.filter(function(s){ return !!s.blank; }),
+    headTitle: "Shadowing · Hội thoại",
+    headSub: "今は他のことを考えなくてもいい — Riki Nihongo Podcast - Học tiếng Nhật qua podcast (Vietsub + Romaji)",
+    srcNote: "Lời thoại và bản dịch tiếng Việt đã đối chiếu từng khung hình với phụ đề trong video · video gốc của kênh Riki Nihongo.",
+    facadeImg: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV198.jpg",
+    facadeAlt: "Ảnh xem trước video 今は他のことを考えなくてもいい của kênh Riki Nihongo",
+    facadeLabel: "Phát video 今は他のことを考えなくてもいい — Riki Nihongo Podcast",
+    wide: true,
+    videoUrl: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV198.mp4"
+  };
+
+  /* ---------- Bài 199: もう子供じゃないから — Riki Nihongo Podcast (Podcast tab) ----------
+     Video doc 720x1280, 0:08, host Cloudflare R2.
+     3 cau lay DUNG tu phu de chay san trong video (doi chieu tung dong qua frame);
+     Whisper base + small chi dung lay moc thoi gian. Khong watermark. */
+  var SV199_ID = "SV199";
+  var SV199_DUR = 7.92;
+  var SV199_SUBS = [
+    {t:0, e:3.27, ja:"もう子供じゃないから", fj:"もう子供[こども]じゃないから", furi:"もうこどもじゃないから", romaji:"mou kodomo janai kara", vi:"Không còn là trẻ con nữa rồi", wt:[0.0,1.02,1.78,2.41]},
+    {t:3.27, e:5.66, ja:"悲しくても泣かないで", fj:"悲しく[かなしく]ても泣か[なか]ないで", furi:"かなしくてもなかないで", romaji:"kanashikute mo nakanai de", vi:"Nên dù có buồn cũng đừng khóc", wt:[3.27,4.08,4.74,5.18]},
+    {t:6.32, e:7.2, ja:"荒れないで", fj:"荒れ[あれ]ないで", furi:"あれないで", romaji:"arenai de", vi:"Đừng để bản thân rối loạn", wt:[6.32,6.74]}
+  ];
+  var SV199_WIN = SV199_SUBS.map(function(s){ return {start: s.t, end: s.e}; });
+  SVU_DATA[SV199_ID] = {
+    id: SV199_ID, dur: SV199_DUR, subs: SV199_SUBS, win: SV199_WIN,
+    practice: SV199_SUBS.slice(),
+    fill: SV199_SUBS.filter(function(s){ return !!s.blank; }),
+    headTitle: "Shadowing · Hội thoại",
+    headSub: "もう子供じゃないから — Riki Nihongo Podcast - Học tiếng Nhật qua podcast (Vietsub + Romaji)",
+    srcNote: "Lời thoại và bản dịch tiếng Việt đã đối chiếu từng khung hình với phụ đề trong video · video gốc của kênh Riki Nihongo.",
+    facadeImg: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV199.jpg",
+    facadeAlt: "Ảnh xem trước video もう子供じゃないから của kênh Riki Nihongo",
+    facadeLabel: "Phát video もう子供じゃないから — Riki Nihongo Podcast",
+    wide: true,
+    videoUrl: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV199.mp4"
+  };
+
+  /* ---------- Bài 200: 私気づいたんだ — Riki Nihongo Podcast (Podcast tab) ----------
+     Video doc 576x1024, 0:14, host Cloudflare R2.
+     4 cau lay DUNG tu phu de chay san trong video (doi chieu tung dong qua frame);
+     Whisper base + small chi dung lay moc thoi gian. Khong watermark. */
+  var SV200_ID = "SV200";
+  var SV200_DUR = 13.91;
+  var SV200_SUBS = [
+    {t:0.68, e:3.78, ja:"私気づいたんだ", fj:"私[わたし]気づい[きづい]たんだ", furi:"わたしきづいたんだ", romaji:"watashi kizuita n da", vi:"Tôi nhận ra rồi", wt:[0.68,2.22,2.56]},
+    {t:3.78, e:7.3, ja:"この世界は本当に大きいなぁって", fj:"この世界[せかい]は本当に[ほんとうに]大きい[おおきい]なぁって", furi:"このせかいはほんとうにおおきいなぁって", romaji:"kono sekai wa hontouni ookii naぁ tte", vi:"Thế giới này thật sự rộng lớn", wt:[3.78,4.18,4.52,4.72,5.24,5.8]},
+    {t:7.3, e:9.5, ja:"わざわざ会いに行かないと", fj:"わざわざ会い[あい]に行か[いか]ないと", furi:"わざわざあいにいかないと", romaji:"wazawaza ai ni ikanai to", vi:"Nếu không cố ý đi gặp nhau", wt:[7.3,8.05,8.26,8.42,8.72]},
+    {t:9.5, e:11.44, ja:"二度と会えないよ", fj:"二度と[にどと]会え[あえ]ないよ", furi:"にどとあえないよ", romaji:"nidoto aenai yo", vi:"Thì có thể sẽ không bao giờ gặp lại nữa", wt:[9.5,9.94,10.98]}
+  ];
+  var SV200_WIN = SV200_SUBS.map(function(s){ return {start: s.t, end: s.e}; });
+  SVU_DATA[SV200_ID] = {
+    id: SV200_ID, dur: SV200_DUR, subs: SV200_SUBS, win: SV200_WIN,
+    practice: SV200_SUBS.slice(),
+    fill: SV200_SUBS.filter(function(s){ return !!s.blank; }),
+    headTitle: "Shadowing · Hội thoại",
+    headSub: "私気づいたんだ — Riki Nihongo Podcast - Học tiếng Nhật qua podcast (Vietsub + Romaji)",
+    srcNote: "Lời thoại và bản dịch tiếng Việt đã đối chiếu từng khung hình với phụ đề trong video · video gốc của kênh Riki Nihongo.",
+    facadeImg: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV200.jpg",
+    facadeAlt: "Ảnh xem trước video 私気づいたんだ của kênh Riki Nihongo",
+    facadeLabel: "Phát video 私気づいたんだ — Riki Nihongo Podcast",
+    wide: true,
+    videoUrl: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV200.mp4"
+  };
+
+  /* ---------- Bài 201: この世界は騒がし過ぎるから — Riki Nihongo Podcast (Podcast tab) ----------
+     Video doc 576x1024, 0:12, host Cloudflare R2.
+     3 cau lay DUNG tu phu de chay san trong video (doi chieu tung dong qua frame);
+     Whisper base + small chi dung lay moc thoi gian. Khong watermark. */
+  var SV201_ID = "SV201";
+  var SV201_DUR = 12.12;
+  var SV201_SUBS = [
+    {t:0.58, e:2.88, ja:"この世界は騒がし過ぎるから", fj:"この世界[せかい]は騒がし[さわがし]過ぎる[すぎる]から", furi:"このせかいはさわがしすぎるから", romaji:"kono sekai wa sawagashi sugiru kara", vi:"Thế giới này ồn ào quá đỗi", wt:[0.58,1.1,1.42,1.68,2.18,2.56]},
+    {t:3.39, e:8.27, ja:"聞かないで、見ないで、構わないで", fj:"聞か[きか]ないで、見[み]ないで、構わ[かまわ]ないで", furi:"きかないで、みないで、かまわないで", romaji:"kikanai de, minai de, kamawanai de", vi:"Đừng nghe, đừng nhìn, đừng bận tâm", wt:[3.39,4.08,4.64,4.64,5.52,6.48,6.48,7.5]},
+    {t:8.76, e:10.55, ja:"そして前にすすめ！", fj:"そして前[まえ]にすすめ！", furi:"そしてまえにすすめ！", romaji:"soshite mae ni susume!", vi:"Và hãy cứ bước thẳng về phía trước!", wt:[8.76,9.54,9.82]}
+  ];
+  var SV201_WIN = SV201_SUBS.map(function(s){ return {start: s.t, end: s.e}; });
+  SVU_DATA[SV201_ID] = {
+    id: SV201_ID, dur: SV201_DUR, subs: SV201_SUBS, win: SV201_WIN,
+    practice: SV201_SUBS.slice(),
+    fill: SV201_SUBS.filter(function(s){ return !!s.blank; }),
+    headTitle: "Shadowing · Hội thoại",
+    headSub: "この世界は騒がし過ぎるから — Riki Nihongo Podcast - Học tiếng Nhật qua podcast (Vietsub + Romaji)",
+    srcNote: "Lời thoại và bản dịch tiếng Việt đã đối chiếu từng khung hình với phụ đề trong video · video gốc của kênh Riki Nihongo.",
+    facadeImg: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV201.jpg",
+    facadeAlt: "Ảnh xem trước video この世界は騒がし過ぎるから của kênh Riki Nihongo",
+    facadeLabel: "Phát video この世界は騒がし過ぎるから — Riki Nihongo Podcast",
+    wide: true,
+    videoUrl: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV201.mp4"
+  };
+
+  /* ---------- Bài 202: 2025年が終わる前に — Riki Nihongo Podcast (Podcast tab) ----------
+     Video doc 1080x1920, 0:26, host Cloudflare R2.
+     10 cau lay DUNG tu phu de chay san trong video (doi chieu tung dong qua frame);
+     Whisper base + small chi dung lay moc thoi gian. Khong watermark. */
+  var SV202_ID = "SV202";
+  var SV202_DUR = 25.59;
+  var SV202_SUBS = [
+    {t:0, e:3.26, ja:"2025年が終わる前に", fj:"2025年[ねん]が終わる[おわる]前[まえ]に", furi:"にせんにじゅうごねんがおわるまえに", romaji:"nisennijuugonen ga owaru mae ni", vi:"Trước khi năm 2025 kết thúc", wt:[0.0,1.38,1.66,2.04,2.24]},
+    {t:3.26, e:5.24, ja:"伝えたいことがあるんだ", fj:"伝え[つたえ]たいことがあるんだ", furi:"つたえたいことがあるんだ", romaji:"tsutaetai koto ga aru n da", vi:"Tớ có điều muốn nói với cậu", wt:[3.26,3.62,4.12]},
+    {t:5.84, e:9.38, ja:"そばにいてくれて、本当にありがとう", fj:"そばにいてくれて、本当に[ほんとうに]ありがとう", furi:"そばにいてくれて、ほんとうにありがとう", romaji:"soba ni ite kurete, hontouni arigatou", vi:"Cảm ơn vì cậu đã luôn ở cạnh tớ", wt:[5.84,6.72,8.26,8.26,8.92,9.16]},
+    {t:10.06, e:12.8, ja:"話しを聞いてくれて", fj:"話し[はなし]を聞い[きい]てくれて", furi:"はなしをきいてくれて", romaji:"hanashi wo kiite kurete", vi:"Lắng nghe mọi chuyện của tớ", wt:[10.22,10.4,10.76,11.11]},
+    {t:12.8, e:13.56, ja:"ありがとう", fj:"ありがとう", furi:"ありがとう", romaji:"arigatou", vi:"Cảm ơn cậu", wt:[12.8,13.11]},
+    {t:13.56, e:16.12, ja:"わかってくれて", fj:"わかってくれて", furi:"わかってくれて", romaji:"wakatte kurete", vi:"Hiểu cho nỗi lòng của tớ", wt:[14.12,14.32]},
+    {t:16.12, e:17.02, ja:"ありがとう", fj:"ありがとう", furi:"ありがとう", romaji:"arigatou", vi:"Cảm ơn cậu", wt:[16.12,16.34]},
+    {t:17.02, e:19.74, ja:"支えてくれて", fj:"支え[ささえ]てくれて", furi:"ささえてくれて", romaji:"sasaete kurete", vi:"Luôn nâng đỡ tớ", wt:[17.54,17.87]},
+    {t:19.74, e:21.2, ja:"ありがとう", fj:"ありがとう", furi:"ありがとう", romaji:"arigatou", vi:"Cảm ơn cậu", wt:[19.74,20.05]},
+    {t:21.5, e:24.48, ja:"すべてに感謝してる", fj:"すべてに感謝[かんしゃ]してる", furi:"すべてにかんしゃしてる", romaji:"subete ni kansha shi teru", vi:"Tớ biết ơn cậu vì tất cả", wt:[21.5,22.96,23.98]}
+  ];
+  var SV202_WIN = SV202_SUBS.map(function(s){ return {start: s.t, end: s.e}; });
+  SVU_DATA[SV202_ID] = {
+    id: SV202_ID, dur: SV202_DUR, subs: SV202_SUBS, win: SV202_WIN,
+    practice: SV202_SUBS.slice(),
+    fill: SV202_SUBS.filter(function(s){ return !!s.blank; }),
+    headTitle: "Shadowing · Hội thoại",
+    headSub: "2025年が終わる前に — Riki Nihongo Podcast - Học tiếng Nhật qua podcast (Vietsub + Romaji)",
+    srcNote: "Lời thoại và bản dịch tiếng Việt đã đối chiếu từng khung hình với phụ đề trong video · video gốc của kênh Riki Nihongo.",
+    facadeImg: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV202.jpg",
+    facadeAlt: "Ảnh xem trước video 2025年が終わる前に của kênh Riki Nihongo",
+    facadeLabel: "Phát video 2025年が終わる前に — Riki Nihongo Podcast",
+    wide: true,
+    videoUrl: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV202.mp4"
+  };
+
+  /* ---------- Bài 203: お乗りの皆様 — Riki Nihongo Podcast (Podcast tab) ----------
+     Video doc 576x1024, 0:21, host Cloudflare R2.
+     7 cau lay DUNG tu phu de chay san trong video (doi chieu tung dong qua frame);
+     Whisper base + small chi dung lay moc thoi gian. Khong watermark. */
+  var SV203_ID = "SV203";
+  var SV203_DUR = 21.41;
+  var SV203_SUBS = [
+    {t:0, e:2, ja:"お乗りの皆様", fj:"お乗り[のり]の皆様[みなさま]", furi:"おのりのみなさま", romaji:"onori no minasama", vi:"Xin chào các quý hành khách", wt:[0.0,0.42,0.72,0.84]},
+    {t:2, e:5.5, ja:"K2025次、もうすぐ終点です", fj:"K2025次[じ]、もうすぐ終点[しゅうてん]です", furi:"K2025じ、もうすぐしゅうてんです", romaji:"K2025-ji, mou sugu shuuten desu", vi:"Chuyến tàu 2025 đã sắp tới điểm cuối", wt:[2.0,2.46,3.88,3.88,4.28,4.62]},
+    {t:5.5, e:7.18, ja:"悲しみを降り", fj:"悲しみ[かなしみ]を降り[ふり]", furi:"かなしみをふり", romaji:"kanashimi wo furi", vi:"Mong mọi người hãy bước ra khỏi nỗi buồn", wt:[5.5,6.21,6.31]},
+    {t:7.18, e:9.46, ja:"笑顔と幸せを携えて", fj:"笑顔[えがお]と幸せ[しあわせ]を携え[たずさえ]て", furi:"えがおとしあわせをたずさえて", romaji:"egao to shiawase wo tazusaete", vi:"Mang theo nụ cười và hạnh phúc", wt:[7.2,7.54,7.72,8.26,8.51,8.87]},
+    {t:9.46, e:12.94, ja:"G2026次へ、旅を続けてください", fj:"G2026次[じ]へ、旅[たび]を続け[つづけ]てください", furi:"G2026じへ、たびをつづけてください", romaji:"G2026-ji e, tabi wo tsuzukete kudasai", vi:"Và tiếp tục hành trình trên chuyến 2026", wt:[9.6,10.14,11.22,11.36,11.86,12.0,12.31]},
+    {t:13.5, e:15.7, ja:"乗務員の「人間論」より", fj:"乗務[じょうむ]員[いん]の「人間[にんげん]論[ろん]」より", furi:"じょうむいんの「にんげんろん」より", romaji:"joumu-in no 「ningen-ron」 yori", vi:"Theo 'Nhân luận' của nhân viên điều hành", wt:[13.5,13.85,14.02,14.28,14.82,15.14,15.14]},
+    {t:15.7, e:19.74, ja:"次の旅が、幸せに満ちたものになりますように", fj:"次[つぎ]の旅[たび]が、幸せ[しあわせ]に満ち[みち]たものになりますように", furi:"つぎのたびが、しあわせにみちたものになりますように", romaji:"tsugi no tabi ga, shiawase ni michita mono ni narimasu you ni", vi:"Mong rằng hành trình tiếp theo của quý vị sẽ tràn đầy hạnh phúc", wt:[16.08,16.46,16.62,16.88,17.04,17.92,18.03,18.26,18.49,18.77,19.49]}
+  ];
+  var SV203_WIN = SV203_SUBS.map(function(s){ return {start: s.t, end: s.e}; });
+  SVU_DATA[SV203_ID] = {
+    id: SV203_ID, dur: SV203_DUR, subs: SV203_SUBS, win: SV203_WIN,
+    practice: SV203_SUBS.slice(),
+    fill: SV203_SUBS.filter(function(s){ return !!s.blank; }),
+    headTitle: "Shadowing · Hội thoại",
+    headSub: "お乗りの皆様 — Riki Nihongo Podcast - Học tiếng Nhật qua podcast (Vietsub + Romaji)",
+    srcNote: "Lời thoại và bản dịch tiếng Việt đã đối chiếu từng khung hình với phụ đề trong video · video gốc của kênh Riki Nihongo.",
+    facadeImg: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV203.jpg",
+    facadeAlt: "Ảnh xem trước video お乗りの皆様 của kênh Riki Nihongo",
+    facadeLabel: "Phát video お乗りの皆様 — Riki Nihongo Podcast",
+    wide: true,
+    videoUrl: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV203.mp4"
+  };
+
+  /* ---------- Bài 204: こんにちは！ — Riki Nihongo Podcast (Podcast tab) ----------
+     Video doc 576x1024, 0:12, host Cloudflare R2.
+     3 cau lay DUNG tu phu de chay san trong video (doi chieu tung dong qua frame);
+     Whisper base + small chi dung lay moc thoi gian. Khong watermark. */
+  var SV204_ID = "SV204";
+  var SV204_DUR = 12.42;
+  var SV204_SUBS = [
+    {t:0, e:2.74, ja:"こんにちは！", fj:"こんにちは！", furi:"こんにちは！", romaji:"konnichiwa!", vi:"Chào cậu!", wt:[1.2,1.66,2.74]},
+    {t:2.74, e:4.1, ja:"そして、", fj:"そして、", furi:"そして、", romaji:"soshite,", vi:"Và...", wt:[2.74]},
+    {t:4.1, e:6.1, ja:"あけましておめでとうございます", fj:"あけましておめでとうございます", furi:"あけましておめでとうございます", romaji:"akemashi te omedetougozaimasu", vi:"Chúc mừng năm mới!", wt:[4.1,4.84,5.4,5.89]}
+  ];
+  var SV204_WIN = SV204_SUBS.map(function(s){ return {start: s.t, end: s.e}; });
+  SVU_DATA[SV204_ID] = {
+    id: SV204_ID, dur: SV204_DUR, subs: SV204_SUBS, win: SV204_WIN,
+    practice: SV204_SUBS.slice(),
+    fill: SV204_SUBS.filter(function(s){ return !!s.blank; }),
+    headTitle: "Shadowing · Hội thoại",
+    headSub: "こんにちは！ — Riki Nihongo Podcast - Học tiếng Nhật qua podcast (Vietsub + Romaji)",
+    srcNote: "Lời thoại và bản dịch tiếng Việt đã đối chiếu từng khung hình với phụ đề trong video · video gốc của kênh Riki Nihongo.",
+    facadeImg: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV204.jpg",
+    facadeAlt: "Ảnh xem trước video こんにちは！ của kênh Riki Nihongo",
+    facadeLabel: "Phát video こんにちは！ — Riki Nihongo Podcast",
+    wide: true,
+    videoUrl: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV204.mp4"
+  };
+
+  /* ---------- Bài 205: 恋がなくなって、すてきな人生は絶対にあるはずだ — Riki Nihongo Podcast (Podcast tab) ----------
+     Video doc 576x1024, 0:16, host Cloudflare R2.
+     3 cau lay DUNG tu phu de chay san trong video (doi chieu tung dong qua frame);
+     Whisper base + small chi dung lay moc thoi gian. Khong watermark. */
+  var SV205_ID = "SV205";
+  var SV205_DUR = 16.21;
+  var SV205_SUBS = [
+    {t:1.12, e:5.48, ja:"恋がなくなって、すてきな人生は絶対にあるはずだ", fj:"恋[こい]がなくなって、すてきな人生[じんせい]は絶対[ぜったい]にあるはずだ", furi:"こいがなくなって、すてきなじんせいはぜったいにあるはずだ", romaji:"koi ga nakunatte, suteki na jinsei wa zettai ni aru hazu da", vi:"Dù tình yêu có biến mất, cuộc đời đẹp đẽ vẫn sẽ tồn tại", wt:[1.12,1.72,2.33,2.59,3.64,4.02,4.18,4.62,5.2]},
+    {t:6.56, e:8.33, ja:"月並みな言葉だけど", fj:"月並み[つきなみ]な言葉[ことば]だけど", furi:"つきなみなことばだけど", romaji:"tsukinami na kotoba da kedo", vi:"Nghe có vẻ chỉ là những lời quen thuộc", wt:[6.56,7.25,7.48,7.88]},
+    {t:9.21, e:13.66, ja:"前を向こう、ちゃんと生きてることが一番大事なんだ", fj:"前[まえ]を向こ[むこ]う、ちゃんと生き[いき]てることが一番[いちばん]大事[だいじ]なんだ", furi:"まえをむこう、ちゃんといきてることがいちばんだいじなんだ", romaji:"mae wo mukou, chanto iki teru koto ga ichiban-daiji na n da", vi:"Nhưng nhìn về phía trước và sống cho tử tế mới là điều quan trọng nhất", wt:[9.3,9.66,9.82,10.14,10.94,11.54,11.8,12.3,12.5,12.9,13.3]}
+  ];
+  var SV205_WIN = SV205_SUBS.map(function(s){ return {start: s.t, end: s.e}; });
+  SVU_DATA[SV205_ID] = {
+    id: SV205_ID, dur: SV205_DUR, subs: SV205_SUBS, win: SV205_WIN,
+    practice: SV205_SUBS.slice(),
+    fill: SV205_SUBS.filter(function(s){ return !!s.blank; }),
+    headTitle: "Shadowing · Hội thoại",
+    headSub: "恋がなくなって、すてきな人生は絶対にあるはずだ — Riki Nihongo Podcast - Học tiếng Nhật qua podcast (Vietsub + Romaji)",
+    srcNote: "Lời thoại và bản dịch tiếng Việt đã đối chiếu từng khung hình với phụ đề trong video · video gốc của kênh Riki Nihongo.",
+    facadeImg: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV205.jpg",
+    facadeAlt: "Ảnh xem trước video 恋がなくなって、すてきな人生は絶対にあるはずだ của kênh Riki Nihongo",
+    facadeLabel: "Phát video 恋がなくなって、すてきな人生は絶対にあるはずだ — Riki Nihongo Podcast",
+    wide: true,
+    videoUrl: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV205.mp4"
+  };
+
+  /* ---------- Bài 206: 人間はコントロールできないことは多すぎだ — Riki Nihongo Podcast (Podcast tab) ----------
+     Video doc 576x1024, 0:12, host Cloudflare R2.
+     3 cau lay DUNG tu phu de chay san trong video (doi chieu tung dong qua frame);
+     Whisper base + small chi dung lay moc thoi gian. Khong watermark. */
+  var SV206_ID = "SV206";
+  var SV206_DUR = 12.21;
+  var SV206_SUBS = [
+    {t:1.08, e:4.14, ja:"人間はコントロールできないことは多すぎだ", fj:"人間[にんげん]はコントロールできないことは多[おお]すぎだ", furi:"にんげんはコントロールできないことはおおすぎだ", romaji:"ningen wa kontorooru dekinai koto wa oo sugi da", vi:"Có quá nhiều điều con người không thể kiểm soát", wt:[1.08,1.78,2.52,2.75,3.38,3.52,3.67]},
+    {t:5.44, e:7.12, ja:"だから大丈夫よ", fj:"だから大丈夫[だいじょうぶ]よ", furi:"だからだいじょうぶよ", romaji:"dakara daijoubu yo", vi:"Nên là không sao đâu mà", wt:[5.44,5.69,5.82,6.26]},
+    {t:7.72, e:9.8, ja:"全力で行けばそれでいいんだ", fj:"全力[ぜんりょく]で行け[いけ]ばそれでいいんだ", furi:"ぜんりょくでいけばそれでいいんだ", romaji:"zenryoku de ike ba sorede ii n da", vi:"Chỉ cần bản thân đã dốc hết sức mình là đủ rồi", wt:[7.72,8.38,8.72,8.98,9.34]}
+  ];
+  var SV206_WIN = SV206_SUBS.map(function(s){ return {start: s.t, end: s.e}; });
+  SVU_DATA[SV206_ID] = {
+    id: SV206_ID, dur: SV206_DUR, subs: SV206_SUBS, win: SV206_WIN,
+    practice: SV206_SUBS.slice(),
+    fill: SV206_SUBS.filter(function(s){ return !!s.blank; }),
+    headTitle: "Shadowing · Hội thoại",
+    headSub: "人間はコントロールできないことは多すぎだ — Riki Nihongo Podcast - Học tiếng Nhật qua podcast (Vietsub + Romaji)",
+    srcNote: "Lời thoại và bản dịch tiếng Việt đã đối chiếu từng khung hình với phụ đề trong video · video gốc của kênh Riki Nihongo.",
+    facadeImg: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV206.jpg",
+    facadeAlt: "Ảnh xem trước video 人間はコントロールできないことは多すぎだ của kênh Riki Nihongo",
+    facadeLabel: "Phát video 人間はコントロールできないことは多すぎだ — Riki Nihongo Podcast",
+    wide: true,
+    videoUrl: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV206.mp4"
+  };
+
+  /* ---------- Bài 207: 今回だけで — Riki Nihongo Podcast (Podcast tab) ----------
+     Video doc 576x1024, 0:17, host Cloudflare R2.
+     4 cau lay DUNG tu phu de chay san trong video (doi chieu tung dong qua frame);
+     Whisper base + small chi dung lay moc thoi gian. Khong watermark. */
+  var SV207_ID = "SV207";
+  var SV207_DUR = 16.58;
+  var SV207_SUBS = [
+    {t:0.27, e:1.9, ja:"今回だけで", fj:"今回[こんかい]だけで", furi:"こんかいだけで", romaji:"konkai dakede", vi:"Chỉ lần này nữa thôi.", wt:[0.54,0.94]},
+    {t:1.9, e:4.84, ja:"君が振り返ったらまた君を探していく", fj:"君[きみ]が振り返っ[ふりかえっ]たらまた君[きみ]を探し[さがし]ていく", furi:"きみがふりかえったらまたきみをさがしていく", romaji:"kimi ga furikaettara mata kimi wo sagashite iku", vi:"Nếu cậu quay đầu, tớ sẽ lại đi tìm cậu.", wt:[1.98,2.14,2.58,2.79,3.66,3.92,4.08,4.42]},
+    {t:5.77, e:7.49, ja:"君が振り返らないなら", fj:"君[きみ]が振り返ら[ふりかえら]ないなら", furi:"きみがふりかえらないなら", romaji:"kimi ga furikaeranai nara", vi:"Còn nếu cậu không quay lại,", wt:[5.78,6.18,6.66,7.04]},
+    {t:8.5, e:11.4, ja:"私も前に向かおう", fj:"私[わたし]も前[まえ]に向かお[むかお]う", furi:"わたしもまえにむかおう", romaji:"watashi mo mae ni mukaou", vi:"Tớ cũng sẽ hướng về phía trước thôi.", wt:[8.5,9.18,10.16,10.32,10.52,11.04]}
+  ];
+  var SV207_WIN = SV207_SUBS.map(function(s){ return {start: s.t, end: s.e}; });
+  SVU_DATA[SV207_ID] = {
+    id: SV207_ID, dur: SV207_DUR, subs: SV207_SUBS, win: SV207_WIN,
+    practice: SV207_SUBS.slice(),
+    fill: SV207_SUBS.filter(function(s){ return !!s.blank; }),
+    headTitle: "Shadowing · Hội thoại",
+    headSub: "今回だけで — Riki Nihongo Podcast - Học tiếng Nhật qua podcast (Vietsub + Romaji)",
+    srcNote: "Lời thoại và bản dịch tiếng Việt đã đối chiếu từng khung hình với phụ đề trong video · video gốc của kênh Riki Nihongo.",
+    facadeImg: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV207.jpg",
+    facadeAlt: "Ảnh xem trước video 今回だけで của kênh Riki Nihongo",
+    facadeLabel: "Phát video 今回だけで — Riki Nihongo Podcast",
+    wide: true,
+    videoUrl: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV207.mp4"
+  };
+
+  /* ---------- Bài 208: 自分らしくしてていいよ — Riki Nihongo Podcast (Podcast tab) ----------
+     Video doc 576x1024, 0:15, host Cloudflare R2.
+     4 cau lay DUNG tu phu de chay san trong video (doi chieu tung dong qua frame);
+     Whisper base + small chi dung lay moc thoi gian. Khong watermark. */
+  var SV208_ID = "SV208";
+  var SV208_DUR = 14.98;
+  var SV208_SUBS = [
+    {t:0.48, e:2.48, ja:"自分らしくしてていいよ", fj:"自分[じぶん]らしくしてていいよ", furi:"じぶんらしくしてていいよ", romaji:"jibunrashiku shi tete ii yo", vi:"Cứ là chính mình cũng được", wt:[0.52,1.14,1.88]},
+    {t:3.22, e:4.92, ja:"少し変わっても大丈夫", fj:"少し[すこし]変わっ[かわっ]ても大丈夫[だいじょうぶ]", furi:"すこしかわってもだいじょうぶ", romaji:"sukoshi kawatte mo daijoubu", vi:"Có thay đổi một chút cũng không sao", wt:[3.32,3.92,4.29,4.54]},
+    {t:5.8, e:7.98, ja:"他人と違っても大丈夫", fj:"他人[たにん]と違っ[ちがっ]ても大丈夫[だいじょうぶ]", furi:"たにんとちがってもだいじょうぶ", romaji:"tanin to chigatte mo daijoubu", vi:"Khác với người khác cũng không sao", wt:[5.8,6.4,6.73,7.22,7.54]},
+    {t:9, e:14, ja:"いつかきっとあなたの側にいってくれる人が来るのよ", fj:"いつかきっとあなたの側[がわ]にいってくれる人[ひと]が来る[くる]のよ", furi:"いつかきっとあなたのがわにいってくれるひとがくるのよ", romaji:"itsuka kitto anata no gawa ni itte kureru hito ga kuru no yo", vi:"Rồi sẽ có người đến, đứng về phía bạn", wt:[9.0,9.66,10.04,11.18,11.44,12.72,12.94,13.18,13.34,13.66]}
+  ];
+  var SV208_WIN = SV208_SUBS.map(function(s){ return {start: s.t, end: s.e}; });
+  SVU_DATA[SV208_ID] = {
+    id: SV208_ID, dur: SV208_DUR, subs: SV208_SUBS, win: SV208_WIN,
+    practice: SV208_SUBS.slice(),
+    fill: SV208_SUBS.filter(function(s){ return !!s.blank; }),
+    headTitle: "Shadowing · Hội thoại",
+    headSub: "自分らしくしてていいよ — Riki Nihongo Podcast - Học tiếng Nhật qua podcast (Vietsub + Romaji)",
+    srcNote: "Lời thoại và bản dịch tiếng Việt đã đối chiếu từng khung hình với phụ đề trong video · video gốc của kênh Riki Nihongo.",
+    facadeImg: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV208.jpg",
+    facadeAlt: "Ảnh xem trước video 自分らしくしてていいよ của kênh Riki Nihongo",
+    facadeLabel: "Phát video 自分らしくしてていいよ — Riki Nihongo Podcast",
+    wide: true,
+    videoUrl: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV208.mp4"
+  };
+
+  /* ---------- Bài 209: 実は、大したことじゃない — Riki Nihongo Podcast (Podcast tab) ----------
+     Video doc 576x1024, 0:17, host Cloudflare R2.
+     4 cau lay DUNG tu phu de chay san trong video (doi chieu tung dong qua frame);
+     Whisper base + small chi dung lay moc thoi gian. Khong watermark. */
+  var SV209_ID = "SV209";
+  var SV209_DUR = 16.95;
+  var SV209_SUBS = [
+    {t:0, e:2.62, ja:"実は、大したことじゃない", fj:"実は[じつは]、大した[たいした]ことじゃない", furi:"じつは、たいしたことじゃない", romaji:"jitsu wa, taishita koto janai", vi:"Thật ra cũng chẳng có gì to tát", wt:[0.0,1.38,1.38,1.96,2.16]},
+    {t:4.18, e:6.08, ja:"ただ残念", fj:"ただ残念[ざんねん]", furi:"ただざんねん", romaji:"tada zannen", vi:"Chỉ là cảm thấy tiếc thôi", wt:[4.18,5.05]},
+    {t:6.76, e:8.9, ja:"そんなに込めた感情", fj:"そんなに込め[こめ]た感情[かんじょう]", furi:"そんなにこめたかんじょう", romaji:"sonnani kometa kanjou", vi:"Bao nhiêu cảm xúc đã đặt vào đó", wt:[6.96,7.6,7.9,8.06]},
+    {t:8.9, e:10.68, ja:"消えちゃった", fj:"消え[きえ]ちゃった", furi:"きえちゃった", romaji:"kie chatta", vi:"giờ thì... tan biến mất rồi", wt:[8.9,10.04]}
+  ];
+  var SV209_WIN = SV209_SUBS.map(function(s){ return {start: s.t, end: s.e}; });
+  SVU_DATA[SV209_ID] = {
+    id: SV209_ID, dur: SV209_DUR, subs: SV209_SUBS, win: SV209_WIN,
+    practice: SV209_SUBS.slice(),
+    fill: SV209_SUBS.filter(function(s){ return !!s.blank; }),
+    headTitle: "Shadowing · Hội thoại",
+    headSub: "実は、大したことじゃない — Riki Nihongo Podcast - Học tiếng Nhật qua podcast (Vietsub + Romaji)",
+    srcNote: "Lời thoại và bản dịch tiếng Việt đã đối chiếu từng khung hình với phụ đề trong video · video gốc của kênh Riki Nihongo.",
+    facadeImg: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV209.jpg",
+    facadeAlt: "Ảnh xem trước video 実は、大したことじゃない của kênh Riki Nihongo",
+    facadeLabel: "Phát video 実は、大したことじゃない — Riki Nihongo Podcast",
+    wide: true,
+    videoUrl: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV209.mp4"
+  };
+
+  /* ---------- Bài 210: 一日三四時間寝ていて — Riki Nihongo Podcast (Podcast tab) ----------
+     Video doc 576x1024, 0:19, host Cloudflare R2.
+     4 cau lay DUNG tu phu de chay san trong video (doi chieu tung dong qua frame);
+     Whisper base + small chi dung lay moc thoi gian. Khong watermark. */
+  var SV210_ID = "SV210";
+  var SV210_DUR = 18.72;
+  var SV210_SUBS = [
+    {t:0.68, e:3.68, ja:"一日三四時間寝ていて", fj:"一[いち]日[にち]三[さん]四[よん]時間[じかん]寝[ね]ていて", furi:"いちにちさんよんじかんねていて", romaji:"ichi-nichi-san-yon-jikan nete ite", vi:"Ngày nào cũng chỉ ngủ được 3-4 tiếng", wt:[0.68,1.22,1.44,1.73,2.02,2.59,2.88]},
+    {t:3.68, e:8.22, ja:"食欲が減退して", fj:"食欲[しょくよく]が減退[げんたい]して", furi:"しょくよくがげんたいして", romaji:"shokuyoku ga gentai shite", vi:"Ăn uống thì thất thường", wt:[4.4,5.56,5.87,6.48]},
+    {t:8.22, e:10.08, ja:"気性も荒くなった", fj:"気性[きしょう]も荒く[あらく]なった", furi:"きしょうもあらくなった", romaji:"kishou mo araku natta", vi:"Tính khí cũng dần tệ đi", wt:[8.22,8.56,8.8,9.22]},
+    {t:10.87, e:14.76, ja:"結局私はまたその状態の戻ってきた", fj:"結局[けっきょく]私[わたし]はまたその状態[じょうたい]の戻っ[もどっ]てきた", furi:"けっきょくわたしはまたそのじょうたいのもどってきた", romaji:"kekkyoku-watashi wa mata sono joutai no modotte kita", vi:"Cuối cùng, tôi lại rơi về trạng thái cũ ấy rồi", wt:[11.12,11.82,12.48,13.28,13.72,13.94,14.32]}
+  ];
+  var SV210_WIN = SV210_SUBS.map(function(s){ return {start: s.t, end: s.e}; });
+  SVU_DATA[SV210_ID] = {
+    id: SV210_ID, dur: SV210_DUR, subs: SV210_SUBS, win: SV210_WIN,
+    practice: SV210_SUBS.slice(),
+    fill: SV210_SUBS.filter(function(s){ return !!s.blank; }),
+    headTitle: "Shadowing · Hội thoại",
+    headSub: "一日三四時間寝ていて — Riki Nihongo Podcast - Học tiếng Nhật qua podcast (Vietsub + Romaji)",
+    srcNote: "Lời thoại và bản dịch tiếng Việt đã đối chiếu từng khung hình với phụ đề trong video · video gốc của kênh Riki Nihongo.",
+    facadeImg: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV210.jpg",
+    facadeAlt: "Ảnh xem trước video 一日三四時間寝ていて của kênh Riki Nihongo",
+    facadeLabel: "Phát video 一日三四時間寝ていて — Riki Nihongo Podcast",
+    wide: true,
+    videoUrl: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV210.mp4"
+  };
+
+  /* ---------- Bài 211: 悔しって — Riki Nihongo Podcast (Podcast tab) ----------
+     Video doc 720x1280, 0:14, host Cloudflare R2.
+     6 cau lay DUNG tu phu de chay san trong video (doi chieu tung dong qua frame);
+     Whisper base + small chi dung lay moc thoi gian. Khong watermark. */
+  var SV211_ID = "SV211";
+  var SV211_DUR = 13.51;
+  var SV211_SUBS = [
+    {t:0, e:1.18, ja:"悔しって", fj:"悔し[くやし]って", furi:"くやしって", romaji:"kuyashi tte", vi:"Cảm giác không cam tâm", wt:[0.0,1.0]},
+    {t:1.18, e:2.44, ja:"どうやっていうの", fj:"どうやっていうの", furi:"どうやっていうの", romaji:"dou yatteiu no", vi:"thì phải nói thế nào đây?", wt:[1.18,2.0]},
+    {t:3.26, e:4.66, ja:"あなたに私は", fj:"あなたに私[わたし]は", furi:"あなたにわたしは", romaji:"anata ni watashi wa", vi:"Là khi trong mắt anh, tôi chỉ là", wt:[3.26,4.08,4.46]},
+    {t:4.66, e:6.86, ja:"涙が多いだけだと思われる", fj:"涙[なみだ]が多い[おおい]だけだと思わ[おもわ]れる", furi:"なみだがおおいだけだとおもわれる", romaji:"namida ga ooi dake da to omowa reru", vi:"một người hay rơi nước mắt,", wt:[4.66,5.28,5.5,5.74,6.25,6.66]},
+    {t:6.86, e:8.28, ja:"泣き虫で", fj:"泣き虫[なきむし]で", furi:"なきむしで", romaji:"nakimushi de", vi:"Vừa hay khóc", wt:[6.86,7.84,8.04]},
+    {t:8.28, e:9.56, ja:"めんどくさい", fj:"めんどくさい", furi:"めんどくさい", romaji:"mendokusai", vi:"vừa rắc rối", wt:[8.96,9.46]}
+  ];
+  var SV211_WIN = SV211_SUBS.map(function(s){ return {start: s.t, end: s.e}; });
+  SVU_DATA[SV211_ID] = {
+    id: SV211_ID, dur: SV211_DUR, subs: SV211_SUBS, win: SV211_WIN,
+    practice: SV211_SUBS.slice(),
+    fill: SV211_SUBS.filter(function(s){ return !!s.blank; }),
+    headTitle: "Shadowing · Hội thoại",
+    headSub: "悔しって — Riki Nihongo Podcast - Học tiếng Nhật qua podcast (Vietsub + Romaji)",
+    srcNote: "Lời thoại và bản dịch tiếng Việt đã đối chiếu từng khung hình với phụ đề trong video · video gốc của kênh Riki Nihongo.",
+    facadeImg: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV211.jpg",
+    facadeAlt: "Ảnh xem trước video 悔しって của kênh Riki Nihongo",
+    facadeLabel: "Phát video 悔しって — Riki Nihongo Podcast",
+    wide: true,
+    videoUrl: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV211.mp4"
+  };
+
+  /* ---------- Bài 212: あなたにいい人を大事にして — Riki Nihongo Podcast (Podcast tab) ----------
+     Video doc 1080x1920, 0:16, host Cloudflare R2.
+     3 cau lay DUNG tu phu de chay san trong video (doi chieu tung dong qua frame);
+     Whisper base + small chi dung lay moc thoi gian. Khong watermark. */
+  var SV212_ID = "SV212";
+  var SV212_DUR = 15.81;
+  var SV212_SUBS = [
+    {t:0, e:3.16, ja:"あなたにいい人を大事にして", fj:"あなたにいい人[ひと]を大事[だいじ]にして", furi:"あなたにいいひとをだいじにして", romaji:"anata ni ii hito wo daiji ni shite", vi:"Hãy trân trọng người đối xử tốt với bạn", wt:[0.0,1.58,1.9,2.06,2.28,2.7]},
+    {t:3.16, e:6.64, ja:"失ったら", fj:"失っ[うしなっ]たら", furi:"うしなったら", romaji:"ushinattara", vi:"Vì một khi đã đánh mất", wt:[3.16,4.95]},
+    {t:8.34, e:10.82, ja:"本当に帰ってこないから", fj:"本当に[ほんとうに]帰っ[かえっ]てこないから", furi:"ほんとうにかえってこないから", romaji:"hontouni kaette konai kara", vi:"thì thật sự sẽ không bao giờ quay trở lại nữa", wt:[8.48,9.29,9.87,10.62]}
+  ];
+  var SV212_WIN = SV212_SUBS.map(function(s){ return {start: s.t, end: s.e}; });
+  SVU_DATA[SV212_ID] = {
+    id: SV212_ID, dur: SV212_DUR, subs: SV212_SUBS, win: SV212_WIN,
+    practice: SV212_SUBS.slice(),
+    fill: SV212_SUBS.filter(function(s){ return !!s.blank; }),
+    headTitle: "Shadowing · Hội thoại",
+    headSub: "あなたにいい人を大事にして — Riki Nihongo Podcast - Học tiếng Nhật qua podcast (Vietsub + Romaji)",
+    srcNote: "Lời thoại và bản dịch tiếng Việt đã đối chiếu từng khung hình với phụ đề trong video · video gốc của kênh Riki Nihongo.",
+    facadeImg: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV212.jpg",
+    facadeAlt: "Ảnh xem trước video あなたにいい人を大事にして của kênh Riki Nihongo",
+    facadeLabel: "Phát video あなたにいい人を大事にして — Riki Nihongo Podcast",
+    wide: true,
+    videoUrl: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV212.mp4"
+  };
+
+  /* ---------- Bài 213: 生活は苦しいと思わないよ — Riki Nihongo Podcast (Podcast tab) ----------
+     Video doc 720x1280, 0:18, host Cloudflare R2.
+     5 cau lay DUNG tu phu de chay san trong video (doi chieu tung dong qua frame);
+     Whisper base + small chi dung lay moc thoi gian. Khong watermark. */
+  var SV213_ID = "SV213";
+  var SV213_DUR = 17.9;
+  var SV213_SUBS = [
+    {t:0.21, e:3.72, ja:"生活は苦しいと思わないよ", fj:"生活[せいかつ]は苦しい[くるしい]と思わ[おもわ]ないよ", furi:"せいかつはくるしいとおもわないよ", romaji:"seikatsu wa kurushii to omowanai yo", vi:"Tớ không nghĩ cuộc sống này khổ sở.", wt:[0.48,0.92,1.16,1.68,1.87,2.32]},
+    {t:3.72, e:5.27, ja:"ただ君に聞かれて", fj:"ただ君[きみ]に聞か[きか]れて", furi:"ただきみにきかれて", romaji:"tada kimi ni kika rete", vi:"Chỉ là khi cậu hỏi tớ:", wt:[3.72,4.12,4.44,4.58,4.88]},
+    {t:6.4, e:8.97, ja:"最近は何か面白いことがあったの？", fj:"最近[さいきん]は何[なに]か面白い[おもしろい]ことがあったの？", furi:"さいきんはなにかおもしろいことがあったの？", romaji:"saikin wa nani ka omoshiroi koto ga atta no?", vi:"“Dạo này có chuyện gì vui không?”", wt:[6.4,7.06,7.18,7.4,7.64,8.16,8.34,8.97]},
+    {t:9.67, e:11.26, ja:"しばらく考えたけど", fj:"しばらく考え[かんがえ]たけど", furi:"しばらくかんがえたけど", romaji:"shibaraku kangaeta kedo", vi:"tớ đã nghĩ khá lâu,", wt:[9.68,10.5,10.8]},
+    {t:11.26, e:14.62, ja:"答えられないんだ", fj:"答え[こたえ]られないんだ", furi:"こたえられないんだ", romaji:"kotae rarenai n da", vi:"nhưng cuối cùng vẫn không trả lời được.", wt:[11.26,13.56,14.37]}
+  ];
+  var SV213_WIN = SV213_SUBS.map(function(s){ return {start: s.t, end: s.e}; });
+  SVU_DATA[SV213_ID] = {
+    id: SV213_ID, dur: SV213_DUR, subs: SV213_SUBS, win: SV213_WIN,
+    practice: SV213_SUBS.slice(),
+    fill: SV213_SUBS.filter(function(s){ return !!s.blank; }),
+    headTitle: "Shadowing · Hội thoại",
+    headSub: "生活は苦しいと思わないよ — Riki Nihongo Podcast - Học tiếng Nhật qua podcast (Vietsub + Romaji)",
+    srcNote: "Lời thoại và bản dịch tiếng Việt đã đối chiếu từng khung hình với phụ đề trong video · video gốc của kênh Riki Nihongo.",
+    facadeImg: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV213.jpg",
+    facadeAlt: "Ảnh xem trước video 生活は苦しいと思わないよ của kênh Riki Nihongo",
+    facadeLabel: "Phát video 生活は苦しいと思わないよ — Riki Nihongo Podcast",
+    wide: true,
+    videoUrl: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV213.mp4"
+  };
+
+  /* ---------- Bài 214: ある人はおかしい — Riki Nihongo Podcast (Podcast tab) ----------
+     Video doc 1080x1920, 0:26, host Cloudflare R2.
+     6 cau lay DUNG tu phu de chay san trong video (doi chieu tung dong qua frame);
+     Whisper base + small chi dung lay moc thoi gian. Khong watermark. */
+  var SV214_ID = "SV214";
+  var SV214_DUR = 25.54;
+  var SV214_SUBS = [
+    {t:0, e:3.02, ja:"ある人はおかしい", fj:"ある人[ひと]はおかしい", furi:"あるひとはおかしい", romaji:"aru hito wa okashii", vi:"Có những người thật kỳ lạ.", wt:[0.0,1.0,1.34,2.56]},
+    {t:3.54, e:5.62, ja:"君が好きではないのに", fj:"君[きみ]が好き[すき]ではないのに", furi:"きみがすきではないのに", romaji:"kimi ga sukide wanai noni", vi:"Không hề thích cậu,", wt:[3.6,4.1,4.28,4.6,4.86]},
+    {t:5.66, e:8.2, ja:"君を放棄しない", fj:"君[きみ]を放棄[ほうき]しない", furi:"きみをほうきしない", romaji:"kimi wo houki shinai", vi:"vậy mà chẳng muốn buông cậu ra.", wt:[5.66,6.86,7.08,7.64]},
+    {t:9.16, e:11.2, ja:"もっと変な人がいる", fj:"もっと変[へん]な人[ひと]がいる", furi:"もっとへんなひとがいる", romaji:"motto hen na hito ga iru", vi:"Rồi lại có những người kỳ lạ hơn.", wt:[9.18,10.01,10.19,10.38,10.66]},
+    {t:12.16, e:13.86, ja:"君が好きなのに", fj:"君[きみ]が好き[すき]なのに", furi:"きみがすきなのに", romaji:"kimi ga suki na noni", vi:"Rõ ràng thích cậu,", wt:[12.4,12.7,12.9,13.26]},
+    {t:13.98, e:16.14, ja:"君を放棄する", fj:"君[きみ]を放棄[ほうき]する", furi:"きみをほうきする", romaji:"kimi wo houki suru", vi:"nhưng lại chọn cách rời xa cậu.", wt:[13.98,15.1,15.28,15.74]}
+  ];
+  var SV214_WIN = SV214_SUBS.map(function(s){ return {start: s.t, end: s.e}; });
+  SVU_DATA[SV214_ID] = {
+    id: SV214_ID, dur: SV214_DUR, subs: SV214_SUBS, win: SV214_WIN,
+    practice: SV214_SUBS.slice(),
+    fill: SV214_SUBS.filter(function(s){ return !!s.blank; }),
+    headTitle: "Shadowing · Hội thoại",
+    headSub: "ある人はおかしい — Riki Nihongo Podcast - Học tiếng Nhật qua podcast (Vietsub + Romaji)",
+    srcNote: "Lời thoại và bản dịch tiếng Việt đã đối chiếu từng khung hình với phụ đề trong video · video gốc của kênh Riki Nihongo.",
+    facadeImg: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV214.jpg",
+    facadeAlt: "Ảnh xem trước video ある人はおかしい của kênh Riki Nihongo",
+    facadeLabel: "Phát video ある人はおかしい — Riki Nihongo Podcast",
+    wide: true,
+    videoUrl: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV214.mp4"
+  };
+
+  /* ---------- Bài 215: お父さん — Riki Nihongo Podcast (Podcast tab) ----------
+     Video doc 1080x1920, 0:44, host Cloudflare R2.
+     18 cau lay DUNG tu phu de chay san trong video (doi chieu tung dong qua frame);
+     Whisper base + small chi dung lay moc thoi gian. Khong watermark. */
+  var SV215_ID = "SV215";
+  var SV215_DUR = 44.49;
+  var SV215_SUBS = [
+    {t:0, e:1.74, ja:"お父さん", fj:"お父さん[おとうさん]", furi:"おとうさん", romaji:"otousan", vi:"Bố ơi", wt:[0.0,0.44]},
+    {t:1.74, e:3.42, ja:"お母さん", fj:"お母さん[おかあさん]", furi:"おかあさん", romaji:"okaasan", vi:"Mẹ ơi", wt:[1.74,2.14]},
+    {t:3.42, e:5.08, ja:"私は今", fj:"私[わたし]は今[いま]", furi:"わたしはいま", romaji:"watashi wa ima", vi:"Con bây giờ", wt:[3.42,3.78,3.96]},
+    {t:5.08, e:6.9, ja:"遠い場所で", fj:"遠い[とおい]場所[ばしょ]で", furi:"とおいばしょで", romaji:"tooi basho de", vi:"Đang ở một nơi xa", wt:[5.08,5.68,6.0]},
+    {t:6.9, e:8.48, ja:"毎日頑張っています", fj:"毎日[まいにち]頑張っ[がんばっ]ています", furi:"まいにちがんばっています", romaji:"mainichi ganbatte imasu", vi:"Mỗi ngày đều cố gắng", wt:[6.9,7.42,8.0]},
+    {t:8.96, e:11.88, ja:"うまくいかない日も多いけど", fj:"うまくいかない日[ひ]も多い[おおい]けど", furi:"うまくいかないひもおおいけど", romaji:"umaku ikanai hi mo ooi kedo", vi:"Có những ngày chẳng suôn sẻ", wt:[9.16,9.84,10.06,10.28,10.44,10.74]},
+    {t:11.88, e:13.18, ja:"諦めてはいけません", fj:"諦め[あきらめ]てはいけません", furi:"あきらめてはいけません", romaji:"akiramete wa ikemasen", vi:"Nhưng con không thể bỏ cuộc", wt:[11.88,12.29,12.59]},
+    {t:13.78, e:15.54, ja:"「頑張っていない」", fj:"「頑張っ[がんばっ]ていない」", furi:"「がんばっていない」", romaji:"「ganbatte inai」", vi:"\"Mày chẳng cố gắng gì cả\"", wt:[13.78,13.78,14.52]},
+    {t:15.54, e:17.9, ja:"とは思われたくありません", fj:"とは思わ[おもわ]れたくありません", furi:"とはおもわれたくありません", romaji:"to wa omowa retaku arimasen", vi:"Con không muốn người ta nghĩ mình như vậy", wt:[15.54,15.96,16.96,17.5]},
+    {t:18.64, e:21.72, ja:"本当はいろいろ話したいことがあります", fj:"本当は[ほんとうは]いろいろ話し[はなし]たいことがあります", furi:"ほんとうはいろいろはなしたいことがあります", romaji:"hontouha iroiro hanashitai koto ga arimasu", vi:"Con có nhiều điều muốn kể lắm", wt:[18.64,19.84,20.34,20.73,21.2]},
+    {t:22.32, e:23.54, ja:"でも", fj:"でも", furi:"でも", romaji:"demo", vi:"Nhưng mà...", wt:[22.32]},
+    {t:23.54, e:26.72, ja:"心配させるのが怖くて言えません", fj:"心配[しんぱい]させるのが怖く[こわく]て言え[いえ]ません", furi:"しんぱいさせるのがこわくていえません", romaji:"shinpai sa seru no ga kowakute iemasen", vi:"Sợ làm bố mẹ lo nên chẳng thể nói", wt:[23.54,24.12,24.9,26.04,26.14,26.36]},
+    {t:26.72, e:28.34, ja:"だから今日も", fj:"だから今日[きょう]も", furi:"だからきょうも", romaji:"dakara kyou mo", vi:"Nên là ngày hôm nay", wt:[27.22,27.49,27.62,27.96]},
+    {t:28.34, e:30.5, ja:"一人で我慢しています", fj:"一[いち]人[にん]で我慢[がまん]しています", furi:"いちにんでがまんしています", romaji:"ichi-nin de gaman shite imasu", vi:"Con cũng chịu đựng một mình thôi", wt:[28.34,29.08,29.28,29.44,29.75]}
+  ];
+  var SV215_WIN = SV215_SUBS.map(function(s){ return {start: s.t, end: s.e}; }).concat([{"start":30.98,"end":33.82},{"start":34.4,"end":36.4},{"start":36.4,"end":38.98},{"start":39.64,"end":43.72}]);
+  SVU_DATA[SV215_ID] = {
+    id: SV215_ID, dur: SV215_DUR, subs: SV215_SUBS, win: SV215_WIN,
+    practice: SV215_SUBS.slice(),
+    fill: SV215_SUBS.filter(function(s){ return !!s.blank; }),
+    enc: {"__skenc":1,"v":1,"kind":"sv/SV215","count":4,"iv":"7jfNattVPhCl8wT0","data":"t/e4BBteZforTEP+WCJghffUokTMf9DKh5BUgK3IfkcXv4nDfKXUVV9zPiLUz52P97e28Wv57RA9ZY1bsRXasPZGsTQL4uMdea/96ORY26A/aH4D3zStmWK4KCcFaE9zIpPu4yYcq2+dYHSKcM2+x/0TiGhNyrbIlv+U8lvJHG9zZSxqvny4CA3EeyMYlTMuuMj5tGW4pgpE9P1V9NN3ROWyeMCe47w1vnbIi5MwwRSV5ebcWBX61ydAd15Wx9ZUFRzbm+s1JCcZx7/qLKdXZjL7wMAP5GWcWdXcR1RJAvskhsKSuJqjQzboNLxPPr4f2DKcEY/2S+4xEzXryf97F9pU6HmMnUhK1XR/Eo7X/nGKEv+RLCBFn3ftVqt1qpMLYJdVAbCuHjfA6lZmLTx6IGC5jSQRkzAumqs4QJZu3uh6evd2tdaCHsummMzm0//jN4EehVWCd1mnnXeZ7ZukxLjFv+V16KVeIsiq+sj7HhrxWcPSAsbNRVkSgrk0NIMOxoBnC4m0Dk/eDxv268nuua4FhhuYqEkgecky4xOiMJjYU8QQbubrj6/63m2YXWJpPw3Zcqv5p3jp9Eg/zIDGJ6zQcb3xIObj2IabH1kiNsmJ0aU8wbSBW8CwkJHQEUAiQYX4MPaTzTbp4RjJVHLtGDbll+aPRKO1xduAA6nmAiGVq5Ob0CNOpCu88elPjARlBnonK5phpwDF5NEJ6rduo5t1x7W4TkU8BygLh5+EMi4vns4dQUb2D6/MCrfKEgnNfWraAjZzMzh7bQw7V/wvOECF4rXpcOLqtvv1n2SujR8dVGESOI0kT4aOUl98Hxi8O1pfx3TKVSPGLDfj6/bMT0u+vpFNPBmXsZ6CWPDdPaZwh8WiKB3q2fi6ljOaok/XQFkJcC+OHSopcA2MZkCKpUCCfcD221Ygr5jYHelPEWp0BsaTuVBc+oCIqMzYH+AsCgViwmcWdqi6bBcSxBkQVLny1iUGv0zUx6NqUWMr9U8oYmfUxkfcjsjY/uZYD9nsxs5NuQGN0cvyNilEBAniHlcgkN7PBXj1oQ4tCmQIdvYE46FvYrBIV6s3/SAoxUOApqSse5WMvf+wPQAQqiIFd4cPdqp9LeYf11nV3jxN4+IrmxENsqhSlMhJ/aACtShFk3Xg3F+XBB6K1CBABPYdx1HG7Ebzdih6Ej5alpWESiE31Xt25XPb1VY7lvF0WFKwWnkJdCe3nKkQhe79FWq24lH4hNXBuPztFzPbZMuhSQzbE90zeqrnwlfy0a2saFn6SqT1R9ycURnfFg0xl1Y+uuvoTVbkpoXNynFD/wWfJHxqB8E0zWNEF7b2f8SthZcko+Ri3ByWM/GCWLKGHGqYcJEkRl9eVFoayxoxslyotm7i7g8NRtr6OlDQYFmm1VO91r8d/AoMHtWTiXDpv95L+TCYxH1zCrOER0TTVXIpaGFdH96unxnwCS5obwHOnj0nv/fff0EB6sdTaxExor4LdRNgwJ6hDwZ77WsODrCVDEZXrhnTX52xqZl/YepRBH7hvQyfG099JTWhtDjPenprGNMb/UVf4hrM/VG5rJ3GqWb5Y3BJQdfo/BRj1OiXRkfRymLCSZ5i+MHO3oGA9NJi77QxQaU8opQ0KygK2Phz+go0tM+xpKFaRM817IAGnFyFa3gnCtZCot6tbXy+z0uCYJYh88EO8gKtM8PR3qYP19F2Lbo7sH5+jR+8O5STL/sPFJ419/Y+ojg6mfc1ppVGGbIoYXGDa5crYaH10OBAbnaDHVvjxHiSjUlucanI4NaC6xbohnI="},
+    headTitle: "Shadowing · Hội thoại",
+    headSub: "お父さん — Riki Nihongo Podcast - Học tiếng Nhật qua podcast (Vietsub + Romaji)",
+    srcNote: "Lời thoại và bản dịch tiếng Việt đã đối chiếu từng khung hình với phụ đề trong video · video gốc của kênh Riki Nihongo.",
+    facadeImg: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV215.jpg",
+    facadeAlt: "Ảnh xem trước video お父さん của kênh Riki Nihongo",
+    facadeLabel: "Phát video お父さん — Riki Nihongo Podcast",
+    wide: true,
+    videoUrl: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV215.mp4"
+  };
+
+  /* ---------- Bài 216: ねえ — Riki Nihongo Podcast (Podcast tab) ----------
+     Video doc 1080x1920, 0:18, host Cloudflare R2.
+     6 cau lay DUNG tu phu de chay san trong video (doi chieu tung dong qua frame);
+     Whisper base + small chi dung lay moc thoi gian. Khong watermark. */
+  var SV216_ID = "SV216";
+  var SV216_DUR = 18.34;
+  var SV216_SUBS = [
+    {t:0.53, e:2.04, ja:"ねえ", fj:"ねえ", furi:"ねえ", romaji:"nee", vi:"Nè", wt:[0.62]},
+    {t:2.04, e:2.58, ja:"元気？", fj:"元気[げんき]？", furi:"げんき？", romaji:"genki?", vi:"Cậu khỏe không?", wt:[2.04,2.58]},
+    {t:2.58, e:6.5, ja:"最近はずいぶん寒くなってきたね", fj:"最近[さいきん]はずいぶん寒く[さむく]なってきたね", furi:"さいきんはずいぶんさむくなってきたね", romaji:"saikin wa zuibun samuku natte kita ne", vi:"Dạo này trời trở lạnh nhỉ", wt:[2.58,4.36,5.21,5.5,6.24]},
+    {t:7.22, e:9.26, ja:"体に気をつけてね", fj:"体[からだ]に気[き]をつけてね", furi:"からだにきをつけてね", romaji:"karada ni ki wo tsukete ne", vi:"Chú ý sức khỏe nha", wt:[7.64,7.84,8.1,8.28]},
+    {t:9.68, e:11.88, ja:"ちゃんとご飯を食べて", fj:"ちゃんとご飯[ごはん]を食べ[たべ]て", furi:"ちゃんとごはんをたべて", romaji:"chanto gohan wo tabete", vi:"Cố gắng ăn đủ bữa nữa", wt:[9.68,10.68,10.88,11.1,11.22,11.44]},
+    {t:12.7, e:14.3, ja:"細寝しないようにね", fj:"細[ほそ]寝[ね]しないようにね", furi:"ほそねしないようにね", romaji:"hoso ne shinai you ni ne", vi:"Và đừng có để mình thiếu ngủ nha", wt:[12.98,13.03,13.36,13.93]}
+  ];
+  var SV216_WIN = SV216_SUBS.map(function(s){ return {start: s.t, end: s.e}; });
+  SVU_DATA[SV216_ID] = {
+    id: SV216_ID, dur: SV216_DUR, subs: SV216_SUBS, win: SV216_WIN,
+    practice: SV216_SUBS.slice(),
+    fill: SV216_SUBS.filter(function(s){ return !!s.blank; }),
+    headTitle: "Shadowing · Hội thoại",
+    headSub: "ねえ — Riki Nihongo Podcast - Học tiếng Nhật qua podcast (Vietsub + Romaji)",
+    srcNote: "Lời thoại và bản dịch tiếng Việt đã đối chiếu từng khung hình với phụ đề trong video · video gốc của kênh Riki Nihongo.",
+    facadeImg: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV216.jpg",
+    facadeAlt: "Ảnh xem trước video ねえ của kênh Riki Nihongo",
+    facadeLabel: "Phát video ねえ — Riki Nihongo Podcast",
+    wide: true,
+    videoUrl: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV216.mp4"
+  };
+
+  /* ---------- Bài 217: そんな顔してどうしたの？ — Riki Nihongo Podcast (Podcast tab) ----------
+     Video doc 1080x1920, 0:16, host Cloudflare R2.
+     6 cau lay DUNG tu phu de chay san trong video (doi chieu tung dong qua frame);
+     Whisper base + small chi dung lay moc thoi gian. Khong watermark. */
+  var SV217_ID = "SV217";
+  var SV217_DUR = 16.49;
+  var SV217_SUBS = [
+    {t:0, e:2.14, ja:"そんな顔してどうしたの？", fj:"そんな顔[かお]してどうしたの？", furi:"そんなかおしてどうしたの？", romaji:"sonna kao shite dou shita no?", vi:"Sao lại làm vẻ mặt như thế vậy?", wt:[0.0,0.86,1.16,1.8]},
+    {t:2.52, e:4.92, ja:"君らしくないなあ", fj:"君[きみ]らしくないなあ", furi:"きみらしくないなあ", romaji:"kimirashikunai naa", vi:"Chẳng giống cậu chút nào", wt:[2.52,3.16,3.86]},
+    {t:4.92, e:7.16, ja:"ほら笑って", fj:"ほら笑っ[わらっ]て", furi:"ほらわらって", romaji:"hora waratte", vi:"Thôi cười lên cái coi", wt:[4.92,5.9,6.74]},
+    {t:7.16, e:9.08, ja:"こう！", fj:"こう！", furi:"こう！", romaji:"kou!", vi:"Như này nè", wt:[7.16]},
+    {t:11.48, e:12.6, ja:"そう！", fj:"そう！", furi:"そう！", romaji:"sou!", vi:"Đúng rồi", wt:[11.48]},
+    {t:12.6, e:15.66, ja:"君は笑顔によく似合う", fj:"君[きみ]は笑顔[えがお]によく似合う[にあう]", furi:"きみはえがおによくにあう", romaji:"kimi wa egao ni yoku niau", vi:"Cậu hợp với gương mặt cười hơn đó", wt:[12.6,13.2,13.54,14.52,15.14]}
+  ];
+  var SV217_WIN = SV217_SUBS.map(function(s){ return {start: s.t, end: s.e}; });
+  SVU_DATA[SV217_ID] = {
+    id: SV217_ID, dur: SV217_DUR, subs: SV217_SUBS, win: SV217_WIN,
+    practice: SV217_SUBS.slice(),
+    fill: SV217_SUBS.filter(function(s){ return !!s.blank; }),
+    headTitle: "Shadowing · Hội thoại",
+    headSub: "そんな顔してどうしたの？ — Riki Nihongo Podcast - Học tiếng Nhật qua podcast (Vietsub + Romaji)",
+    srcNote: "Lời thoại và bản dịch tiếng Việt đã đối chiếu từng khung hình với phụ đề trong video · video gốc của kênh Riki Nihongo.",
+    facadeImg: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV217.jpg",
+    facadeAlt: "Ảnh xem trước video そんな顔してどうしたの？ của kênh Riki Nihongo",
+    facadeLabel: "Phát video そんな顔してどうしたの？ — Riki Nihongo Podcast",
+    wide: true,
+    videoUrl: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV217.mp4"
+  };
+
+  /* ---------- Bài 218: 眠りたいな — Riki Nihongo Podcast (Podcast tab) ----------
+     Video doc 1080x1920, 0:23, host Cloudflare R2.
+     6 cau lay DUNG tu phu de chay san trong video (doi chieu tung dong qua frame);
+     Whisper base + small chi dung lay moc thoi gian. Khong watermark. */
+  var SV218_ID = "SV218";
+  var SV218_DUR = 23.48;
+  var SV218_SUBS = [
+    {t:0.02, e:1.7, ja:"眠りたいな", fj:"眠り[ねむり]たいな", furi:"ねむりたいな", romaji:"nemuritai na", vi:"Mình muốn đi ngủ quá", wt:[0.02,0.62]},
+    {t:1.7, e:4.3, ja:"少しだけでもいい", fj:"少し[すこし]だけでもいい", furi:"すこしだけでもいい", romaji:"sukoshi dake demo ii", vi:"Một chút thôi cũng được", wt:[1.82,2.8,3.2]},
+    {t:6.36, e:9.58, ja:"世界は残酷だね", fj:"世界[せかい]は残酷[ざんこく]だね", furi:"せかいはざんこくだね", romaji:"sekai wa zankoku da ne", vi:"Thế giới này khắc nghiệt quá nhỉ", wt:[6.44,6.88,7.16,7.66]},
+    {t:9.7, e:11.3, ja:"我慢できるけど", fj:"我慢[がまん]できるけど", furi:"がまんできるけど", romaji:"gaman dekiru kedo", vi:"Mình có thể chịu đựng được", wt:[9.7,10.66]},
+    {t:12.88, e:14.72, ja:"限界があるんだよ", fj:"限界[げんかい]があるんだよ", furi:"げんかいがあるんだよ", romaji:"genkai ga aru n da yo", vi:"Những cái gì cũng có giới hạn thôi", wt:[12.92,13.62,14.24]},
+    {t:14.72, e:18.6, ja:"いつか爆弾になっていく", fj:"いつか爆弾[ばくだん]になっていく", furi:"いつかばくだんになっていく", romaji:"itsuka-bakudan ni natte iku", vi:"Rồi lúc nào đó mình sẽ vỡ tan mất", wt:[16.98,17.32,17.76,18.46]}
+  ];
+  var SV218_WIN = SV218_SUBS.map(function(s){ return {start: s.t, end: s.e}; });
+  SVU_DATA[SV218_ID] = {
+    id: SV218_ID, dur: SV218_DUR, subs: SV218_SUBS, win: SV218_WIN,
+    practice: SV218_SUBS.slice(),
+    fill: SV218_SUBS.filter(function(s){ return !!s.blank; }),
+    headTitle: "Shadowing · Hội thoại",
+    headSub: "眠りたいな — Riki Nihongo Podcast - Học tiếng Nhật qua podcast (Vietsub + Romaji)",
+    srcNote: "Lời thoại và bản dịch tiếng Việt đã đối chiếu từng khung hình với phụ đề trong video · video gốc của kênh Riki Nihongo.",
+    facadeImg: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV218.jpg",
+    facadeAlt: "Ảnh xem trước video 眠りたいな của kênh Riki Nihongo",
+    facadeLabel: "Phát video 眠りたいな — Riki Nihongo Podcast",
+    wide: true,
+    videoUrl: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV218.mp4"
+  };
+
+  /* ---------- Bài 219: 頑張りすぎるなよ — Riki Nihongo Podcast (Podcast tab) ----------
+     Video doc 576x1024, 0:16, host Cloudflare R2.
+     6 cau lay DUNG tu phu de chay san trong video (doi chieu tung dong qua frame);
+     Whisper base + small chi dung lay moc thoi gian. Khong watermark. */
+  var SV219_ID = "SV219";
+  var SV219_DUR = 15.98;
+  var SV219_SUBS = [
+    {t:0.05, e:1.73, ja:"頑張りすぎるなよ", fj:"頑張り[がんばり]すぎるなよ", furi:"がんばりすぎるなよ", romaji:"ganbari sugiru na yo", vi:"Đừng có cố gắng quá", wt:[0.05,0.81]},
+    {t:2.37, e:4.11, ja:"元気じゃないときは", fj:"元気[げんき]じゃないときは", furi:"げんきじゃないときは", romaji:"genki janai toki wa", vi:"Đôi khi không khỏe", wt:[2.39,2.99,3.43]},
+    {t:4.11, e:5.23, ja:"それでもいいんだ", fj:"それでもいいんだ", furi:"それでもいいんだ", romaji:"soredemo ii n da", vi:"Cũng được mà", wt:[4.11,4.55]},
+    {t:8.04, e:9.14, ja:"たいへんだったな！", fj:"たいへんだったな！", furi:"たいへんだったな！", romaji:"taihendatta na!", vi:"Cậu đã vất vả nhiều rồi", wt:[8.08,8.62,8.96]},
+    {t:9.14, e:10.5, ja:"大丈夫か？", fj:"大丈夫[だいじょうぶ]か？", furi:"だいじょうぶか？", romaji:"daijoubu ka?", vi:"Cậu có ổn không?", wt:[9.72,10.08]},
+    {t:11.3, e:14.6, ja:"俺お前のことずっと心配してるんだ", fj:"俺[おれ]お前[おまえ]のことずっと心配[しんぱい]してるんだ", furi:"おれおまえのことずっとしんぱいしてるんだ", romaji:"ore-omae no koto zutto shinpai shi teru n da", vi:"Tớ lo cho cậu lắm đó!", wt:[11.34,12.32,12.42,12.82,13.08,13.54,13.96]}
+  ];
+  var SV219_WIN = SV219_SUBS.map(function(s){ return {start: s.t, end: s.e}; });
+  SVU_DATA[SV219_ID] = {
+    id: SV219_ID, dur: SV219_DUR, subs: SV219_SUBS, win: SV219_WIN,
+    practice: SV219_SUBS.slice(),
+    fill: SV219_SUBS.filter(function(s){ return !!s.blank; }),
+    headTitle: "Shadowing · Hội thoại",
+    headSub: "頑張りすぎるなよ — Riki Nihongo Podcast - Học tiếng Nhật qua podcast (Vietsub + Romaji)",
+    srcNote: "Lời thoại và bản dịch tiếng Việt đã đối chiếu từng khung hình với phụ đề trong video · video gốc của kênh Riki Nihongo.",
+    facadeImg: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV219.jpg",
+    facadeAlt: "Ảnh xem trước video 頑張りすぎるなよ của kênh Riki Nihongo",
+    facadeLabel: "Phát video 頑張りすぎるなよ — Riki Nihongo Podcast",
+    wide: true,
+    videoUrl: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV219.mp4"
+  };
+
+  /* ---------- Bài 220: 好きっていう言葉では軽すぎる — Riki Nihongo Podcast (Podcast tab) ----------
+     Video doc 576x1024, 0:12, host Cloudflare R2.
+     4 cau lay DUNG tu phu de chay san trong video (doi chieu tung dong qua frame);
+     Whisper base + small chi dung lay moc thoi gian. Khong watermark. */
+  var SV220_ID = "SV220";
+  var SV220_DUR = 11.75;
+  var SV220_SUBS = [
+    {t:0, e:2.66, ja:"好きっていう言葉では軽すぎる", fj:"好き[すき]っていう言葉[ことば]では軽[かる]すぎる", furi:"すきっていうことばではかるすぎる", romaji:"suki tteiu kotoba de wa karu sugiru", vi:"Nói “thích” thì quá nhẹ", wt:[0.0,0.36,0.72,1.16,1.36,1.6]},
+    {t:2.66, e:5.48, ja:"愛してるという言葉では曖昧過ぎる", fj:"愛し[あいし]てるという言葉[ことば]では曖昧[あいまい]過ぎる[すぎる]", furi:"あいしてるということばではあいまいすぎる", romaji:"aishi teru toiu kotoba de wa aimai sugiru", vi:"Nói “yêu” lại quá mơ hồ", wt:[2.66,3.09,3.45,3.64,4.16,4.4,4.67]},
+    {t:5.48, e:9.22, ja:"だから、なんで書けば一番正しいのか", fj:"だから、なんで書け[かけ]ば一番[いちばん]正しい[ただしい]のか", furi:"だから、なんでかけばいちばんただしいのか", romaji:"dakara, nande kake ba ichiban tadashii no ka", vi:"Vậy thì phải dùng từ gì mới đúng nhất", wt:[5.94,6.23,6.38,6.97,7.3,7.4,7.81,8.3]},
+    {t:9.22, e:10.76, ja:"この気持ちを表せるのか", fj:"この気持ち[きもち]を表せる[あらわせる]のか", furi:"このきもちをあらわせるのか", romaji:"kono kimochi wo arawaseru no ka", vi:"để có thể diễn tả được cảm xúc này đây?", wt:[9.22,9.22,9.76,9.88,10.46]}
+  ];
+  var SV220_WIN = SV220_SUBS.map(function(s){ return {start: s.t, end: s.e}; });
+  SVU_DATA[SV220_ID] = {
+    id: SV220_ID, dur: SV220_DUR, subs: SV220_SUBS, win: SV220_WIN,
+    practice: SV220_SUBS.slice(),
+    fill: SV220_SUBS.filter(function(s){ return !!s.blank; }),
+    headTitle: "Shadowing · Hội thoại",
+    headSub: "好きっていう言葉では軽すぎる — Riki Nihongo Podcast - Học tiếng Nhật qua podcast (Vietsub + Romaji)",
+    srcNote: "Lời thoại và bản dịch tiếng Việt đã đối chiếu từng khung hình với phụ đề trong video · video gốc của kênh Riki Nihongo.",
+    facadeImg: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV220.jpg",
+    facadeAlt: "Ảnh xem trước video 好きっていう言葉では軽すぎる của kênh Riki Nihongo",
+    facadeLabel: "Phát video 好きっていう言葉では軽すぎる — Riki Nihongo Podcast",
+    wide: true,
+    videoUrl: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV220.mp4"
+  };
+
+  /* ---------- Bài 221: 私が好きだという選択をした以上 — Riki Nihongo Podcast (Podcast tab) ----------
+     Video doc 720x1280, 0:16, host Cloudflare R2.
+     4 cau lay DUNG tu phu de chay san trong video (doi chieu tung dong qua frame);
+     Whisper base + small chi dung lay moc thoi gian. Khong watermark. */
+  var SV221_ID = "SV221";
+  var SV221_DUR = 15.74;
+  var SV221_SUBS = [
+    {t:0, e:2.96, ja:"私が好きだという選択をした以上", fj:"私[わたし]が好き[すき]だという選択[せんたく]をした以上[いじょう]", furi:"わたしがすきだというせんたくをしたいじょう", romaji:"watashi ga suki da toiu sentaku wo shita ijou", vi:"Một khi tớ đã chọn thích cậu", wt:[0.0,0.54,0.76,1.06,1.29,1.48,2.08,2.62]},
+    {t:3.44, e:6.42, ja:"あなたを簡単に忘れられるわけがない", fj:"あなたを簡単[かんたん]に忘れ[わすれ]られるわけがない", furi:"あなたをかんたんにわすれられるわけがない", romaji:"anata wo kantan ni wasure rareru wake ga nai", vi:"thì sẽ không dễ dàng quên đi cậu", wt:[3.44,4.32,4.76,4.92,5.38,5.98]},
+    {t:7.52, e:11.18, ja:"私は新鮮さを求めている人間ではない", fj:"私[わたし]は新鮮[しんせん]さを求め[もとめ]ている人間[にんげん]ではない", furi:"わたしはしんせんさをもとめているにんげんではない", romaji:"watashi wa shinsen-sa wo motomete iru ningen de wa nai", vi:"Tớ không phải kiểu người chạy theo sự mới mẻ", wt:[7.54,7.98,8.34,8.86,9.28,9.61,9.98,10.4,10.68]},
+    {t:11.76, e:15.24, ja:"君への愛はどんどん深くなるばかりだ", fj:"君[きみ]への愛[あい]はどんどん深く[ふかく]なるばかりだ", furi:"きみへのあいはどんどんふかくなるばかりだ", romaji:"kimi e no ai wa dondon fukaku naru bakari da", vi:"Tình cảm dành cho cậu chỉ ngày càng sâu hơn mà thôi", wt:[11.76,12.2,12.58,12.74,14.04,14.48,14.96]}
+  ];
+  var SV221_WIN = SV221_SUBS.map(function(s){ return {start: s.t, end: s.e}; });
+  SVU_DATA[SV221_ID] = {
+    id: SV221_ID, dur: SV221_DUR, subs: SV221_SUBS, win: SV221_WIN,
+    practice: SV221_SUBS.slice(),
+    fill: SV221_SUBS.filter(function(s){ return !!s.blank; }),
+    headTitle: "Shadowing · Hội thoại",
+    headSub: "私が好きだという選択をした以上 — Riki Nihongo Podcast - Học tiếng Nhật qua podcast (Vietsub + Romaji)",
+    srcNote: "Lời thoại và bản dịch tiếng Việt đã đối chiếu từng khung hình với phụ đề trong video · video gốc của kênh Riki Nihongo.",
+    facadeImg: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV221.jpg",
+    facadeAlt: "Ảnh xem trước video 私が好きだという選択をした以上 của kênh Riki Nihongo",
+    facadeLabel: "Phát video 私が好きだという選択をした以上 — Riki Nihongo Podcast",
+    wide: true,
+    videoUrl: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV221.mp4"
+  };
+
+  /* ---------- Bài 222: 初めて雪を見たのに — Riki Nihongo Podcast (Podcast tab) ----------
+     Video doc 576x1024, 0:19, host Cloudflare R2.
+     4 cau lay DUNG tu phu de chay san trong video (doi chieu tung dong qua frame);
+     Whisper base + small chi dung lay moc thoi gian. Khong watermark. */
+  var SV222_ID = "SV222";
+  var SV222_DUR = 18.81;
+  var SV222_SUBS = [
+    {t:0.11, e:2.45, ja:"初めて雪を見たのに", fj:"初めて[はじめて]雪[ゆき]を見[み]たのに", furi:"はじめてゆきをみたのに", romaji:"hajimete yuki wo mita noni", vi:"Dù là lần đầu tiên nhìn thấy tuyết", wt:[0.11,1.17,1.41,1.51,1.63]},
+    {t:2.45, e:4.77, ja:"感じたのは寒さではなかった", fj:"感じ[かんじ]たのは寒[さむ]さではなかった", furi:"かんじたのはさむさではなかった", romaji:"kanjita no wa samu sa de wa nakatta", vi:"nhưng điều tôi cảm nhận không phải là cái lạnh", wt:[2.65,2.91,3.33,3.59,3.96,4.44]},
+    {t:5.83, e:9.45, ja:"幸せがあっという間に消えてしまうのが怖かった", fj:"幸せ[しあわせ]があっという間に[あっというまに]消え[きえ]てしまうのが怖かっ[こわかっ]た", furi:"しあわせがあっというまにきえてしまうのがこわかった", romaji:"shiawase ga attoiumani kiete shimau no ga kowakatta", vi:"Mà là nỗi sợ hạnh phúc sẽ tan biến trong chớp mắt", wt:[5.87,6.65,7.09,7.19,7.57,7.86,8.53,8.69,9.26]},
+    {t:10.33, e:12.61, ja:"そして、忘れてしまうことも怖かった", fj:"そして、忘れ[わすれ]てしまうことも怖かっ[こわかっ]た", furi:"そして、わすれてしまうこともこわかった", romaji:"soshite, wasurete shimau koto mo kowakatta", vi:"Và cả nỗi sợ... một ngày nào đó mình sẽ quên đi nó", wt:[10.33,10.77,11.39,12.21,12.39,12.55]}
+  ];
+  var SV222_WIN = SV222_SUBS.map(function(s){ return {start: s.t, end: s.e}; });
+  SVU_DATA[SV222_ID] = {
+    id: SV222_ID, dur: SV222_DUR, subs: SV222_SUBS, win: SV222_WIN,
+    practice: SV222_SUBS.slice(),
+    fill: SV222_SUBS.filter(function(s){ return !!s.blank; }),
+    headTitle: "Shadowing · Hội thoại",
+    headSub: "初めて雪を見たのに — Riki Nihongo Podcast - Học tiếng Nhật qua podcast (Vietsub + Romaji)",
+    srcNote: "Lời thoại và bản dịch tiếng Việt đã đối chiếu từng khung hình với phụ đề trong video · video gốc của kênh Riki Nihongo.",
+    facadeImg: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV222.jpg",
+    facadeAlt: "Ảnh xem trước video 初めて雪を見たのに của kênh Riki Nihongo",
+    facadeLabel: "Phát video 初めて雪を見たのに — Riki Nihongo Podcast",
+    wide: true,
+    videoUrl: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV222.mp4"
+  };
+
+  /* ---------- Bài 223: おめでとう！やったね — Riki Nihongo Podcast (Podcast tab) ----------
+     Video doc 720x1280, 0:16, host Cloudflare R2.
+     4 cau lay DUNG tu phu de chay san trong video (doi chieu tung dong qua frame);
+     Whisper base + small chi dung lay moc thoi gian. Khong watermark. */
+  var SV223_ID = "SV223";
+  var SV223_DUR = 15.74;
+  var SV223_SUBS = [
+    {t:1.26, e:3.08, ja:"おめでとう！やったね", fj:"おめでとう！やったね", furi:"おめでとう！やったね", romaji:"omedetou! yatta ne", vi:"Chúc mừng nhé! Cậu làm tốt lắm", wt:[1.26,1.84,2.18]},
+    {t:4.34, e:7.52, ja:"今のお前が良くなってて嬉しい", fj:"今[いま]のお前[おまえ]が良く[よく]なってて嬉しい[うれしい]", furi:"いまのおまえがよくなっててうれしい", romaji:"ima no omae ga yoku nattete ureshii", vi:"Tớ rất vui vì giờ cậu đã trở nên tốt hơn", wt:[4.34,4.74,5.6,5.78,5.92,6.22,6.64]},
+    {t:8.04, e:9.7, ja:"私は忘れられても", fj:"私[わたし]は忘れ[わすれ]られても", furi:"わたしはわすれられても", romaji:"watashi wa wasure rarete mo", vi:"Dù cậu có quên tớ đi cũng không sao", wt:[8.04,8.44,8.72,9.1]},
+    {t:11.42, e:14.08, ja:"それじゃさよなら", fj:"それじゃさよなら", furi:"それじゃさよなら", romaji:"sore ja sayonara", vi:"Giờ thì... tạm biệt nhé", wt:[11.42,13.66]}
+  ];
+  var SV223_WIN = SV223_SUBS.map(function(s){ return {start: s.t, end: s.e}; });
+  SVU_DATA[SV223_ID] = {
+    id: SV223_ID, dur: SV223_DUR, subs: SV223_SUBS, win: SV223_WIN,
+    practice: SV223_SUBS.slice(),
+    fill: SV223_SUBS.filter(function(s){ return !!s.blank; }),
+    headTitle: "Shadowing · Hội thoại",
+    headSub: "おめでとう！やったね — Riki Nihongo Podcast - Học tiếng Nhật qua podcast (Vietsub + Romaji)",
+    srcNote: "Lời thoại và bản dịch tiếng Việt đã đối chiếu từng khung hình với phụ đề trong video · video gốc của kênh Riki Nihongo.",
+    facadeImg: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV223.jpg",
+    facadeAlt: "Ảnh xem trước video おめでとう！やったね của kênh Riki Nihongo",
+    facadeLabel: "Phát video おめでとう！やったね — Riki Nihongo Podcast",
+    wide: true,
+    videoUrl: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV223.mp4"
+  };
+
+  /* ---------- Bài 224: 全ての人に本当の自分を — Riki Nihongo Podcast (Podcast tab) ----------
+     Video doc 576x1024, 0:12, host Cloudflare R2.
+     3 cau lay DUNG tu phu de chay san trong video (doi chieu tung dong qua frame);
+     Whisper base + small chi dung lay moc thoi gian. Khong watermark. */
+  var SV224_ID = "SV224";
+  var SV224_DUR = 11.66;
+  var SV224_SUBS = [
+    {t:0, e:6.04, ja:"全ての人に本当の自分を見せる必要はない", fj:"全て[すべて]の人[ひと]に本当[ほんとう]の自分[じぶん]を見せる[みせる]必要[ひつよう]はない", furi:"すべてのひとにほんとうのじぶんをみせるひつようはない", romaji:"subete no hito ni hontou no jibun wo miseru hitsuyou wa nai", vi:"Bạn không cần cho tất cả mọi người thấy con người thật của mình", wt:[0.0,2.28,2.44,2.64,2.9,3.34,3.5,3.78,3.88,4.32,4.74]},
+    {t:6.04, e:7.48, ja:"世の中は", fj:"世の中[よのなか]は", furi:"よのなかは", romaji:"yononaka wa", vi:"Vì trên đời này", wt:[6.04,6.16,6.4]},
+    {t:7.48, e:10.62, ja:"誰も君が受けてることを理解できない", fj:"誰[だれ]も君[きみ]が受け[うけ]てることを理解[りかい]できない", furi:"だれもきみがうけてることをりかいできない", romaji:"dare mo kimi ga uke teru koto wo rikai dekinai", vi:"không ai có thể hiểu được những gì bạn đang trải qua", wt:[7.48,7.48,7.8,8.4,8.6,8.82,9.24,9.49,9.99]}
+  ];
+  var SV224_WIN = SV224_SUBS.map(function(s){ return {start: s.t, end: s.e}; });
+  SVU_DATA[SV224_ID] = {
+    id: SV224_ID, dur: SV224_DUR, subs: SV224_SUBS, win: SV224_WIN,
+    practice: SV224_SUBS.slice(),
+    fill: SV224_SUBS.filter(function(s){ return !!s.blank; }),
+    headTitle: "Shadowing · Hội thoại",
+    headSub: "全ての人に本当の自分を — Riki Nihongo Podcast - Học tiếng Nhật qua podcast (Vietsub + Romaji)",
+    srcNote: "Lời thoại và bản dịch tiếng Việt đã đối chiếu từng khung hình với phụ đề trong video · video gốc của kênh Riki Nihongo.",
+    facadeImg: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV224.jpg",
+    facadeAlt: "Ảnh xem trước video 全ての人に本当の自分を của kênh Riki Nihongo",
+    facadeLabel: "Phát video 全ての人に本当の自分を — Riki Nihongo Podcast",
+    wide: true,
+    videoUrl: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV224.mp4"
+  };
+
+  /* ---------- Bài 225: ”I Love You”を”月が綺麗ですね”と — Riki Nihongo Podcast (Podcast tab) ----------
+     Video doc 576x1024, 0:17, host Cloudflare R2.
+     5 cau lay DUNG tu phu de chay san trong video (doi chieu tung dong qua frame);
+     Whisper base + small chi dung lay moc thoi gian. Khong watermark. */
+  var SV225_ID = "SV225";
+  var SV225_DUR = 17.41;
+  var SV225_SUBS = [
+    {t:0.72, e:6.12, ja:"”I Love You”を”月が綺麗ですね”と訳した夏目漱石は", fj:"”I Love You”を”月[つき]が綺麗[きれい]ですね”と訳し[やくし]た夏目[なつめ]漱石[そうせき]は", furi:"”I Love You”を”つきがきれいですね”とやくしたなつめそうせきは", romaji:"” I Love You ” wo ” tsuki ga kirei desu ne ” to yakushita natsume-souseki wa", vi:"Natsume Soseki đã từng dịch “I love you” là “Trăng đẹp quá nhỉ”", wt:[0.72,1.23,1.48,2.54,2.54,2.6,2.82,3.12,3.69,3.96,4.14,4.49,4.84]},
+    {t:6.12, e:8.94, ja:"どんな月を見ていたのでしょうか？", fj:"どんな月[つき]を見[み]ていたのでしょうか？", furi:"どんなつきをみていたのでしょうか？", romaji:"donna tsuki wo mite ita no deshou ka?", vi:"Không biết lúc đó ông đã nhìn thấy một vầng trăng như thế nào?", wt:[6.12,6.34,6.52,6.72,6.83,7.4,8.94]},
+    {t:8.94, e:12.26, ja:"きっと、私が一人で今見ている月よりも", fj:"きっと、私[わたし]が一[いち]人[にん]で今[いま]見[み]ている月[つき]よりも", furi:"きっと、わたしがいちにんでいまみているつきよりも", romaji:"kitto, watashi ga ichi-nin de ima mite iru tsuki yori mo", vi:"Có lẽ, so với vầng trăng mà tôi đang một mình nhìn lúc này", wt:[8.94,9.14,9.14,9.5,9.66,9.82,9.94,10.06,10.24,10.38,10.68,10.88]},
+    {t:12.26, e:14.98, ja:"愛する人と一緒に見る月は", fj:"愛する[あいする]人[ひと]と一緒[いっしょ]に見る[みる]月[つき]は", furi:"あいするひとといっしょにみるつきは", romaji:"aisuru hito to issho ni miru tsuki wa", vi:"thì vầng trăng được ngắm cùng người mình yêu", wt:[12.26,12.54,12.76,12.92,13.16,13.28,13.44,13.68]},
+    {t:14.98, e:16.5, ja:"とても綺麗だったのでしょう", fj:"とても綺麗[きれい]だったのでしょう", furi:"とてもきれいだったのでしょう", romaji:"totemo kireidatta no deshou", vi:"hẳn là đẹp hơn rất nhiều", wt:[14.98,15.3,15.66,16.22]}
+  ];
+  var SV225_WIN = SV225_SUBS.map(function(s){ return {start: s.t, end: s.e}; });
+  SVU_DATA[SV225_ID] = {
+    id: SV225_ID, dur: SV225_DUR, subs: SV225_SUBS, win: SV225_WIN,
+    practice: SV225_SUBS.slice(),
+    fill: SV225_SUBS.filter(function(s){ return !!s.blank; }),
+    headTitle: "Shadowing · Hội thoại",
+    headSub: "”I Love You”を”月が綺麗ですね”と — Riki Nihongo Podcast - Học tiếng Nhật qua podcast (Vietsub + Romaji)",
+    srcNote: "Lời thoại và bản dịch tiếng Việt đã đối chiếu từng khung hình với phụ đề trong video · video gốc của kênh Riki Nihongo.",
+    facadeImg: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV225.jpg",
+    facadeAlt: "Ảnh xem trước video ”I Love You”を”月が綺麗ですね”と của kênh Riki Nihongo",
+    facadeLabel: "Phát video ”I Love You”を”月が綺麗ですね”と — Riki Nihongo Podcast",
+    wide: true,
+    videoUrl: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV225.mp4"
+  };
+
+  /* ---------- Bài 226: 私は大丈夫 — Riki Nihongo Podcast (Podcast tab) ----------
+     Video doc 720x1280, 0:11, host Cloudflare R2.
+     4 cau lay DUNG tu phu de chay san trong video (doi chieu tung dong qua frame);
+     Whisper base + small chi dung lay moc thoi gian. Khong watermark. */
+  var SV226_ID = "SV226";
+  var SV226_DUR = 10.7;
+  var SV226_SUBS = [
+    {t:0.21, e:2.41, ja:"私は大丈夫", fj:"私[わたし]は大丈夫[だいじょうぶ]", furi:"わたしはだいじょうぶ", romaji:"watashi wa daijoubu", vi:"Tôi ổn thôi", wt:[0.21,0.89,1.07]},
+    {t:2.41, e:3.65, ja:"一人でも平気", fj:"一[いち]人[にん]でも平気[へいき]", furi:"いちにんでもへいき", romaji:"ichi-nin demo heiki", vi:"Một mình cũng không sao mà", wt:[2.41,2.63,2.79,3.16]},
+    {t:4.41, e:5.81, ja:"言い続けているうちに", fj:"言い[いい]続け[つづけ]ているうちに", furi:"いいつづけているうちに", romaji:"ii tsuzukete iru uchi ni", vi:"Cứ nói như thế mãi", wt:[4.41,4.84,5.23,5.74]},
+    {t:5.81, e:7.73, ja:"だんだん本当になっていく", fj:"だんだん本当に[ほんとうに]なっていく", furi:"だんだんほんとうになっていく", romaji:"dandan hontouni natte iku", vi:"Đến lúc nào đó... lại thành sự thật mất rồi", wt:[6.19,6.61,7.09]}
+  ];
+  var SV226_WIN = SV226_SUBS.map(function(s){ return {start: s.t, end: s.e}; });
+  SVU_DATA[SV226_ID] = {
+    id: SV226_ID, dur: SV226_DUR, subs: SV226_SUBS, win: SV226_WIN,
+    practice: SV226_SUBS.slice(),
+    fill: SV226_SUBS.filter(function(s){ return !!s.blank; }),
+    headTitle: "Shadowing · Hội thoại",
+    headSub: "私は大丈夫 — Riki Nihongo Podcast - Học tiếng Nhật qua podcast (Vietsub + Romaji)",
+    srcNote: "Lời thoại và bản dịch tiếng Việt đã đối chiếu từng khung hình với phụ đề trong video · video gốc của kênh Riki Nihongo.",
+    facadeImg: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV226.jpg",
+    facadeAlt: "Ảnh xem trước video 私は大丈夫 của kênh Riki Nihongo",
+    facadeLabel: "Phát video 私は大丈夫 — Riki Nihongo Podcast",
+    wide: true,
+    videoUrl: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV226.mp4"
+  };
+
+  /* ---------- Bài 227: 私は生きてもいいですか — Riki Nihongo Podcast (Podcast tab) ----------
+     Video doc 1080x1920, 0:22, host Cloudflare R2.
+     5 cau lay DUNG tu phu de chay san trong video (doi chieu tung dong qua frame);
+     Whisper base + small chi dung lay moc thoi gian. Khong watermark. */
+  var SV227_ID = "SV227";
+  var SV227_DUR = 22.11;
+  var SV227_SUBS = [
+    {t:0, e:3, ja:"私は生きてもいいですか", fj:"私[わたし]は生き[いき]てもいいですか", furi:"わたしはいきてもいいですか", romaji:"watashi wa ikite mo ii desu ka", vi:"Tôi có thể sống tiếp không?", wt:[0.0,0.44,0.66,2.22,2.46,2.72]},
+    {t:4.26, e:7.14, ja:"私は空を見上げたりしてもいいですか", fj:"私[わたし]は空[そら]を見上げ[みあげ]たりしてもいいですか", furi:"わたしはそらをみあげたりしてもいいですか", romaji:"watashi wa sora wo miagetari shite mo ii desu ka", vi:"Tôi có thể lại nhìn lên bầu trời nữa không?", wt:[4.3,4.78,5.04,5.4,5.6,5.98,6.56,6.87]},
+    {t:8.86, e:10.98, ja:"私は泣いてもいいですか", fj:"私[わたし]は泣い[ない]てもいいですか", furi:"わたしはないてもいいですか", romaji:"watashi wa naite mo ii desu ka", vi:"Tôi có thể khóc không?", wt:[8.94,9.42,9.68,10.13,10.38,10.71]},
+    {t:12.26, e:16.9, ja:"私はもう我慢しなくてもいいですか", fj:"私[わたし]はもう我慢[がまん]しなくてもいいですか", furi:"わたしはもうがまんしなくてもいいですか", romaji:"watashi wa mou gaman shinaku te mo ii desu ka", vi:"Tôi có thể không cần chịu đựng nữa không?", wt:[12.26,12.74,13.32,13.59,14.12,14.74,15.03]},
+    {t:16.9, e:20.42, ja:"私は幸せでいていいですか", fj:"私[わたし]は幸せ[しあわせ]でいていいですか", furi:"わたしはしあわせでいていいですか", romaji:"watashi wa shiawasede ite ii desu ka", vi:"Tôi có thể được hạnh phúc không?", wt:[16.9,17.16,17.6,19.44,20.0]}
+  ];
+  var SV227_WIN = SV227_SUBS.map(function(s){ return {start: s.t, end: s.e}; });
+  SVU_DATA[SV227_ID] = {
+    id: SV227_ID, dur: SV227_DUR, subs: SV227_SUBS, win: SV227_WIN,
+    practice: SV227_SUBS.slice(),
+    fill: SV227_SUBS.filter(function(s){ return !!s.blank; }),
+    headTitle: "Shadowing · Hội thoại",
+    headSub: "私は生きてもいいですか — Riki Nihongo Podcast - Học tiếng Nhật qua podcast (Vietsub + Romaji)",
+    srcNote: "Lời thoại và bản dịch tiếng Việt đã đối chiếu từng khung hình với phụ đề trong video · video gốc của kênh Riki Nihongo.",
+    facadeImg: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV227.jpg",
+    facadeAlt: "Ảnh xem trước video 私は生きてもいいですか của kênh Riki Nihongo",
+    facadeLabel: "Phát video 私は生きてもいいですか — Riki Nihongo Podcast",
+    wide: true,
+    videoUrl: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV227.mp4"
+  };
+
+  /* ---------- Bài 228: 大人いつも言うよね — Riki Nihongo Podcast (Podcast tab) ----------
+     Video doc 720x1280, 0:21, host Cloudflare R2.
+     7 cau lay DUNG tu phu de chay san trong video (doi chieu tung dong qua frame);
+     Whisper base + small chi dung lay moc thoi gian. Khong watermark. */
+  var SV228_ID = "SV228";
+  var SV228_DUR = 20.71;
+  var SV228_SUBS = [
+    {t:0, e:2.3, ja:"大人いつも言うよね", fj:"大人[おとな]いつも言う[いう]よね", furi:"おとないつもいうよね", romaji:"otona itsumo iu yo ne", vi:"Người lớn lúc nào cũng nói", wt:[0.0,0.52,1.0,1.28]},
+    {t:2.3, e:3.42, ja:"「いい人になる」って", fj:"「いい人[ひと]になる」って", furi:"「いいひとになる」って", romaji:"「ii hito ni naru」 tte", vi:"“hãy trở thành người tốt”", wt:[2.3,2.3,2.6,3.06]},
+    {t:3.96, e:8.06, ja:"でもいいひとって自分を苦しくめるはずじゃないよね", fj:"でもいいひとって自分[じぶん]を苦[く]しくめるはずじゃないよね", furi:"でもいいひとってじぶんをくしくめるはずじゃないよね", romaji:"demo ii hito tte jibun wo ku shikumeru hazu janai yo ne", vi:"Nhưng người tốt không phải là người tự làm khổ mình, đúng không?", wt:[3.98,4.22,4.73,4.98,5.38,5.48,5.66,6.3,6.72]},
+    {t:8.06, e:9.76, ja:"世界は残酷などところだ", fj:"世界[せかい]は残酷[ざんこく]などところだ", furi:"せかいはざんこくなどところだ", romaji:"sekai wa zankoku nado to koro da", vi:"Thế giới này là một nơi tàn nhẫn", wt:[8.06,8.14,8.52,8.98,9.29]},
+    {t:9.76, e:12.58, ja:"全部犠牲だとしても", fj:"全部[ぜんぶ]犠牲[ぎせい]だとしても", furi:"ぜんぶぎせいだとしても", romaji:"zenbu-gisei da toshite mo", vi:"Dù bạn có hy sinh tất cả đi nữa", wt:[9.76,10.66,11.08,11.4]},
+    {t:12.58, e:14.44, ja:"他人気づけないかもしれないから", fj:"他[た]人気[にんき]づけないかもしれないから", furi:"たにんきづけないかもしれないから", romaji:"taninki zukenai kamo shirenai kara", vi:"có thể người khác cũng sẽ không nhận ra đâu", wt:[12.58,12.58,12.88,13.52,14.04]},
+    {t:14.94, e:18.68, ja:"いい人より自分を愛する人になってほしい", fj:"いい人[ひと]より自分[じぶん]を愛する[あいする]人[ひと]になってほしい", furi:"いいひとよりじぶんをあいするひとになってほしい", romaji:"ii hito yori jibun wo aisuru hito ni natte hoshii", vi:"Vì vậy tôi mong bạn, thay vì là người tốt hãy trở thành người biết yêu thương chính mình", wt:[15.0,15.38,15.66,16.0,16.79,16.86,17.4,17.7,18.38]}
+  ];
+  var SV228_WIN = SV228_SUBS.map(function(s){ return {start: s.t, end: s.e}; });
+  SVU_DATA[SV228_ID] = {
+    id: SV228_ID, dur: SV228_DUR, subs: SV228_SUBS, win: SV228_WIN,
+    practice: SV228_SUBS.slice(),
+    fill: SV228_SUBS.filter(function(s){ return !!s.blank; }),
+    headTitle: "Shadowing · Hội thoại",
+    headSub: "大人いつも言うよね — Riki Nihongo Podcast - Học tiếng Nhật qua podcast (Vietsub + Romaji)",
+    srcNote: "Lời thoại và bản dịch tiếng Việt đã đối chiếu từng khung hình với phụ đề trong video · video gốc của kênh Riki Nihongo.",
+    facadeImg: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV228.jpg",
+    facadeAlt: "Ảnh xem trước video 大人いつも言うよね của kênh Riki Nihongo",
+    facadeLabel: "Phát video 大人いつも言うよね — Riki Nihongo Podcast",
+    wide: true,
+    videoUrl: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV228.mp4"
+  };
+
+  /* ---------- Bài 229: 神様 — Riki Nihongo Podcast (Podcast tab) ----------
+     Video doc 720x1280, 0:33, host Cloudflare R2.
+     12 cau lay DUNG tu phu de chay san trong video (doi chieu tung dong qua frame);
+     Whisper base + small chi dung lay moc thoi gian. Khong watermark. */
+  var SV229_ID = "SV229";
+  var SV229_DUR = 33.27;
+  var SV229_SUBS = [
+    {t:0, e:2.5, ja:"神様", fj:"神様[かみさま]", furi:"かみさま", romaji:"kamisama", vi:"Thần linh ơi", wt:[0.0]},
+    {t:2.5, e:5.6, ja:"どうか彼を守ってください", fj:"どうか彼[かれ]を守っ[まもっ]てください", furi:"どうかかれをまもってください", romaji:"douka kare wo mamotte kudasai", vi:"Xin hãy bảo vệ anh ấy", wt:[2.5,2.8,3.12,3.24,3.54]},
+    {t:5.6, e:8.14, ja:"たとえ何があろうと", fj:"たとえ何[なに]があろうと", furi:"たとえなにがあろうと", romaji:"tatoe nani ga arou to", vi:"Dù có chuyện gì xảy ra đi nữa", wt:[5.6,5.88,6.02,6.36]},
+    {t:8.14, e:9.82, ja:"負けませんように", fj:"負け[まけ]ませんように", furi:"まけませんように", romaji:"makemasen you ni", vi:"Mong rằng anh ấy sẽ không thua cuộc", wt:[8.14,8.3,8.93]},
+    {t:9.82, e:12.88, ja:"くじけませんように", fj:"くじけませんように", furi:"くじけませんように", romaji:"kujikemasen you ni", vi:"Mong rằng anh ấy sẽ không gục ngã", wt:[9.82,10.67]},
+    {t:12.88, e:14.58, ja:"何度泣いても", fj:"何[なん]度[ど]泣い[ない]ても", furi:"なんどないても", romaji:"nan-do naite mo", vi:"Dù có khóc bao nhiêu lần", wt:[12.88,12.88,13.09,13.43]},
+    {t:14.58, e:16.28, ja:"何度ぶつかっても", fj:"何[なん]度[ど]ぶつかっても", furi:"なんどぶつかっても", romaji:"nan-do butsukatte mo", vi:"Dù có vấp ngã bao nhiêu lần", wt:[14.58,14.58,14.86,15.3]},
+    {t:16.28, e:19.4, ja:"立ち上がる強さを", fj:"立ち上がる[たちあがる]強[つよ]さを", furi:"たちあがるつよさを", romaji:"tachiagaru tsuyo sa wo", vi:"Hãy cho anh ấy sức mạnh để đứng dậy", wt:[16.28,16.9,17.24,17.52]},
+    {t:19.4, e:21.82, ja:"彼が出会う人たちが", fj:"彼[かれ]が出会う[であう]人[ひと]たちが", furi:"かれがであうひとたちが", romaji:"kare ga deau hito-tachi ga", vi:"Những người mà anh ấy gặp", wt:[19.4,19.92,20.06,20.38,20.58]},
+    {t:21.82, e:25.4, ja:"温かい人たちでありますように", fj:"温かい[あたたかい]人[ひと]たちでありますように", furi:"あたたかいひとたちでありますように", romaji:"atatakai hito-tachidearimasu you ni", vi:"Mong rằng đều là những người ấm áp", wt:[21.82,22.28,22.52,22.94,23.51]},
+    {t:25.4, e:28.9, ja:"どうか、どうか", fj:"どうか、どうか", furi:"どうか、どうか", romaji:"dou ka, dou ka", vi:"Xin người", wt:[25.4,26.75,26.75]},
+    {t:28.9, e:30.36, ja:"彼を守ってください", fj:"彼[かれ]を守っ[まもっ]てください", furi:"かれをまもってください", romaji:"kare wo mamotte kudasai", vi:"Hãy bảo vệ anh ấy", wt:[28.98,29.5,29.66,30.0]}
+  ];
+  var SV229_WIN = SV229_SUBS.map(function(s){ return {start: s.t, end: s.e}; });
+  SVU_DATA[SV229_ID] = {
+    id: SV229_ID, dur: SV229_DUR, subs: SV229_SUBS, win: SV229_WIN,
+    practice: SV229_SUBS.slice(),
+    fill: SV229_SUBS.filter(function(s){ return !!s.blank; }),
+    headTitle: "Shadowing · Hội thoại",
+    headSub: "神様 — Riki Nihongo Podcast - Học tiếng Nhật qua podcast (Vietsub + Romaji)",
+    srcNote: "Lời thoại và bản dịch tiếng Việt đã đối chiếu từng khung hình với phụ đề trong video · video gốc của kênh Riki Nihongo.",
+    facadeImg: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV229.jpg",
+    facadeAlt: "Ảnh xem trước video 神様 của kênh Riki Nihongo",
+    facadeLabel: "Phát video 神様 — Riki Nihongo Podcast",
+    wide: true,
+    videoUrl: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV229.mp4"
+  };
+
+  /* ---------- Bài 230: ごめんなさい — Riki Nihongo Podcast (Podcast tab) ----------
+     Video doc 720x1280, 0:19, host Cloudflare R2.
+     7 cau lay DUNG tu phu de chay san trong video (doi chieu tung dong qua frame);
+     Whisper base + small chi dung lay moc thoi gian. Khong watermark. */
+  var SV230_ID = "SV230";
+  var SV230_DUR = 18.62;
+  var SV230_SUBS = [
+    {t:0, e:1.84, ja:"ごめんなさい", fj:"ごめんなさい", furi:"ごめんなさい", romaji:"gomennasai", vi:"Xin lỗi", wt:[0.0,0.91]},
+    {t:1.84, e:4.54, ja:"すべてを我慢させてごめんなさい", fj:"すべてを我慢[がまん]させてごめんなさい", furi:"すべてをがまんさせてごめんなさい", romaji:"subete wo gaman sa sete gomennasai", vi:"Xin lỗi vì đã khiến cậu phải chịu đựng tất cả", wt:[1.84,2.7,3.12,3.88]},
+    {t:5.2, e:7.94, ja:"後ろから抱きしめたい", fj:"後ろ[うしろ]から抱きしめ[だきしめ]たい", furi:"うしろからだきしめたい", romaji:"ushiro kara dakishimetai", vi:"Tớ muốn ôm cậu từ phía sau", wt:[5.2,5.94,6.16,6.8]},
+    {t:7.94, e:9, ja:"そして言った", fj:"そして言っ[いっ]た", furi:"そしていった", romaji:"soshite itta", vi:"Và rồi nói rằng", wt:[7.94,8.44,8.78]},
+    {t:9.62, e:13.04, ja:"自分の間違いを正すことを約束します", fj:"自分[じぶん]の間違い[まちがい]を正す[ただす]ことを約束[やくそく]します", furi:"じぶんのまちがいをただすことをやくそくします", romaji:"jibun no machigai wo tadasu koto wo yakusoku shimasu", vi:"Tớ hứa sẽ sửa chữa những sai lầm", wt:[9.62,10.26,10.44,10.98,11.14,11.58,11.72,11.96,12.4]},
+    {t:13.72, e:15.34, ja:"愛してる", fj:"愛し[あいし]てる", furi:"あいしてる", romaji:"aishi teru", vi:"Tớ yêu cậu", wt:[13.72,14.33]},
+    {t:15.34, e:17.32, ja:"一緒に夢を追いましょう", fj:"一緒[いっしょ]に夢[ゆめ]を追い[おい]ましょう", furi:"いっしょにゆめをおいましょう", romaji:"issho ni yume wo oimashou", vi:"Mình cùng nhau theo đuổi ước mơ nhé", wt:[15.34,16.0,16.18,16.48,16.64,16.96]}
+  ];
+  var SV230_WIN = SV230_SUBS.map(function(s){ return {start: s.t, end: s.e}; });
+  SVU_DATA[SV230_ID] = {
+    id: SV230_ID, dur: SV230_DUR, subs: SV230_SUBS, win: SV230_WIN,
+    practice: SV230_SUBS.slice(),
+    fill: SV230_SUBS.filter(function(s){ return !!s.blank; }),
+    headTitle: "Shadowing · Hội thoại",
+    headSub: "ごめんなさい — Riki Nihongo Podcast - Học tiếng Nhật qua podcast (Vietsub + Romaji)",
+    srcNote: "Lời thoại và bản dịch tiếng Việt đã đối chiếu từng khung hình với phụ đề trong video · video gốc của kênh Riki Nihongo.",
+    facadeImg: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV230.jpg",
+    facadeAlt: "Ảnh xem trước video ごめんなさい của kênh Riki Nihongo",
+    facadeLabel: "Phát video ごめんなさい — Riki Nihongo Podcast",
+    wide: true,
+    videoUrl: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV230.mp4"
+  };
+
+  /* ---------- Bài 231: 思い出ってなんだろうね — Riki Nihongo Podcast (Podcast tab) ----------
+     Video doc 720x1280, 0:23, host Cloudflare R2.
+     11 cau lay DUNG tu phu de chay san trong video (doi chieu tung dong qua frame);
+     Whisper base + small chi dung lay moc thoi gian. Khong watermark. */
+  var SV231_ID = "SV231";
+  var SV231_DUR = 22.99;
+  var SV231_SUBS = [
+    {t:0, e:2.38, ja:"思い出ってなんだろうね", fj:"思い出[おもいで]ってなんだろうね", furi:"おもいでってなんだろうね", romaji:"omoide ttena n darou ne", vi:"Ký ức là gì nhỉ", wt:[0.0,0.48,0.6,1.86]},
+    {t:2.38, e:4.08, ja:"振り返ってみると", fj:"振り返っ[ふりかえっ]てみると", furi:"ふりかえってみると", romaji:"furikaette miru to", vi:"Khi ngoảnh lại nhìn", wt:[2.8,3.18,3.47]},
+    {t:4.08, e:5.3, ja:"バカみたいに", fj:"バカみたいに", furi:"バカみたいに", romaji:"baka-mitai ni", vi:"Một cách ngốc nghếch", wt:[4.08,5.2]},
+    {t:5.3, e:8.02, ja:"一緒に過ごした時間を思い出して", fj:"一緒[いっしょ]に過ごし[すごし]た時間[じかん]を思い出し[おもいだし]て", furi:"いっしょにすごしたじかんをおもいだして", romaji:"issho ni sugoshita jikan wo omoidashite", vi:"Lại nhớ về những khoảng thời gian đã cùng nhau trải qua", wt:[5.5,6.0,6.14,6.51,6.62,6.98,7.54,7.85]},
+    {t:8.02, e:9.56, ja:"笑顔になるな", fj:"笑顔[えがお]になるな", furi:"えがおになるな", romaji:"egao ni naru na", vi:"Rồi bất giác mỉm cười", wt:[8.02,8.88]},
+    {t:10.14, e:11.2, ja:"喧嘩したり", fj:"喧嘩[けんか]したり", furi:"けんかしたり", romaji:"kenka shitari", vi:"Những lần cãi nhau", wt:[10.14,10.76]},
+    {t:11.2, e:12.3, ja:"泣いたり", fj:"泣い[ない]たり", furi:"ないたり", romaji:"naitari", vi:"Những lần khóc", wt:[11.26,11.97]},
+    {t:12.3, e:14, ja:"笑ったりしたこと", fj:"笑っ[わらっ]たりしたこと", furi:"わらったりしたこと", romaji:"warattari shita koto", vi:"Những lần đã cười", wt:[12.3,13.08,13.81]},
+    {t:14.44, e:16.2, ja:"それがそばにいてくれる", fj:"それがそばにいてくれる", furi:"それがそばにいてくれる", romaji:"sore ga soba ni ite kureru", vi:"Tất cả những điều đó", wt:[14.44,15.12,16.0]},
+    {t:16.2, e:18.54, ja:"友達との大事な思いでから", fj:"友達[ともだち]との大事[だいじ]な思い[おもい]でから", furi:"ともだちとのだいじなおもいでから", romaji:"tomodachi to no daiji na omoi de kara", vi:"Là những kỷ niệm quý giá với bạn bè luôn ở bên cạnh", wt:[16.52,17.06,17.34,17.7,17.84,18.12,18.38]},
+    {t:18.54, e:20.28, ja:"わすれないでね", fj:"わすれないでね", furi:"わすれないでね", romaji:"wasurenai de ne", vi:"Đừng quên nhé", wt:[18.54,19.8]}
+  ];
+  var SV231_WIN = SV231_SUBS.map(function(s){ return {start: s.t, end: s.e}; });
+  SVU_DATA[SV231_ID] = {
+    id: SV231_ID, dur: SV231_DUR, subs: SV231_SUBS, win: SV231_WIN,
+    practice: SV231_SUBS.slice(),
+    fill: SV231_SUBS.filter(function(s){ return !!s.blank; }),
+    headTitle: "Shadowing · Hội thoại",
+    headSub: "思い出ってなんだろうね — Riki Nihongo Podcast - Học tiếng Nhật qua podcast (Vietsub + Romaji)",
+    srcNote: "Lời thoại và bản dịch tiếng Việt đã đối chiếu từng khung hình với phụ đề trong video · video gốc của kênh Riki Nihongo.",
+    facadeImg: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV231.jpg",
+    facadeAlt: "Ảnh xem trước video 思い出ってなんだろうね của kênh Riki Nihongo",
+    facadeLabel: "Phát video 思い出ってなんだろうね — Riki Nihongo Podcast",
+    wide: true,
+    videoUrl: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV231.mp4"
+  };
+
+  /* ---------- Bài 232: 明日から頑張ろう — Riki Nihongo Podcast (Podcast tab) ----------
+     Video doc 720x1280, 0:20, host Cloudflare R2.
+     9 cau lay DUNG tu phu de chay san trong video (doi chieu tung dong qua frame);
+     Whisper base + small chi dung lay moc thoi gian. Khong watermark. */
+  var SV232_ID = "SV232";
+  var SV232_DUR = 19.58;
+  var SV232_SUBS = [
+    {t:0, e:1.9, ja:"明日から頑張ろう", fj:"明日[あした]から頑張ろ[がんばろ]う", furi:"あしたからがんばろう", romaji:"ashita kara ganbarou", vi:"“Ngày mai mình sẽ cố gắng”", wt:[0.0,0.64,0.9,1.36]},
+    {t:1.9, e:3.34, ja:"明日から節約だと", fj:"明日[あした]から節約[せつやく]だと", furi:"あしたからせつやくだと", romaji:"ashita kara setsuyaku da to", vi:"“ngày mai mình sẽ bắt đầu tiết kiệm”", wt:[1.9,2.08,2.32,2.92]},
+    {t:3.34, e:5.26, ja:"その考え方がダメ", fj:"その考え方[かんがえかた]がダメ", furi:"そのかんがえかたがダメ", romaji:"sono kangaekata ga dame", vi:"Cách nghĩ đó là không được", wt:[3.34,4.44,4.66]},
+    {t:5.26, e:7.24, ja:"明日から頑張るんじゃない", fj:"明日[あした]から頑張る[がんばる]んじゃない", furi:"あしたからがんばるんじゃない", romaji:"ashita kara ganbaru n janai", vi:"Không phải từ \"ngày mai\" mới cố gắng", wt:[5.76,6.22,6.44,6.84]},
+    {t:7.24, e:7.74, ja:"今日", fj:"今日[きょう]", furi:"きょう", romaji:"kyou", vi:"Mà là hôm nay", wt:[7.28]},
+    {t:7.74, e:9.9, ja:"今日だけ頑張るんだ", fj:"今日[きょう]だけ頑張る[がんばる]んだ", furi:"きょうだけがんばるんだ", romaji:"kyou dake ganbaru n da", vi:"chỉ cần cố gắng từ hôm nay thôi", wt:[8.26,8.58,8.98,9.62]},
+    {t:10.4, e:12.2, ja:"今日頑張ったもの", fj:"今日[きょう]頑張っ[がんばっ]たもの", furi:"きょうがんばったもの", romaji:"kyou ganbatta mono", vi:"Chỉ những người đã cố gắng hôm nay,", wt:[10.4,10.72,11.7,12.03]},
+    {t:12.8, e:15.06, ja:"今日頑張り始めたものにのみ", fj:"今日[きょう]頑張り[がんばり]始め[はじめ]たものにのみ", furi:"きょうがんばりはじめたものにのみ", romaji:"kyou ganbari hajimeta mono ni nomi", vi:"những người bắt đầu cố gắng từ hôm nay,", wt:[12.8,13.26,14.08,14.48,14.73,14.91]},
+    {t:15.06, e:16.9, ja:"明日が来るんだよ", fj:"明日[あした]が来る[くる]んだよ", furi:"あしたがくるんだよ", romaji:"ashita ga kuru n da yo", vi:"mới thật sự có ngày mai.", wt:[15.34,15.84,15.98,16.26]}
+  ];
+  var SV232_WIN = SV232_SUBS.map(function(s){ return {start: s.t, end: s.e}; });
+  SVU_DATA[SV232_ID] = {
+    id: SV232_ID, dur: SV232_DUR, subs: SV232_SUBS, win: SV232_WIN,
+    practice: SV232_SUBS.slice(),
+    fill: SV232_SUBS.filter(function(s){ return !!s.blank; }),
+    headTitle: "Shadowing · Hội thoại",
+    headSub: "明日から頑張ろう — Riki Nihongo Podcast - Học tiếng Nhật qua podcast (Vietsub + Romaji)",
+    srcNote: "Lời thoại và bản dịch tiếng Việt đã đối chiếu từng khung hình với phụ đề trong video · video gốc của kênh Riki Nihongo.",
+    facadeImg: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV232.jpg",
+    facadeAlt: "Ảnh xem trước video 明日から頑張ろう của kênh Riki Nihongo",
+    facadeLabel: "Phát video 明日から頑張ろう — Riki Nihongo Podcast",
+    wide: true,
+    videoUrl: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV232.mp4"
+  };
+
+  /* ---------- Bài 233: ねえ — Riki Nihongo Podcast (Podcast tab) ----------
+     Video doc 1080x1920, 0:31, host Cloudflare R2.
+     14 cau lay DUNG tu phu de chay san trong video (doi chieu tung dong qua frame);
+     Whisper base + small chi dung lay moc thoi gian. Khong watermark. */
+  var SV233_ID = "SV233";
+  var SV233_DUR = 30.63;
+  var SV233_SUBS = [
+    {t:0.24, e:1.8, ja:"ねえ", fj:"ねえ", furi:"ねえ", romaji:"nee", vi:"Này ...", wt:[0.24]},
+    {t:1.8, e:3.6, ja:"どうしたの", fj:"どうしたの", furi:"どうしたの", romaji:"dou shita no", vi:"Có chuyện gì sao?", wt:[1.8]},
+    {t:3.6, e:4.5, ja:"寂しい", fj:"寂しい[さびしい]", furi:"さびしい", romaji:"sabishii", vi:"Bạn thấy cô đơn à?", wt:[4.08]},
+    {t:5.5, e:7.28, ja:"はは...はは", fj:"はは...はは", furi:"はは...はは", romaji:"wa wa ... wa wa", vi:"", wt:[5.94,6.38,6.83]},
+    {t:7.28, e:11, ja:"諦めるつもりなの？", fj:"諦める[あきらめる]つもりなの？", furi:"あきらめるつもりなの？", romaji:"akirameru tsumori na no?", vi:"Bạn định bỏ cuộc sao?", wt:[8.6,9.42,9.72]},
+    {t:11.44, e:12.86, ja:"それはダメだよ", fj:"それはダメだよ", furi:"それはダメだよ", romaji:"sore wa dame da yo", vi:"Như vậy là không được đâu", wt:[11.44,12.08]},
+    {t:13.48, e:15.2, ja:"なぜなら", fj:"なぜなら", furi:"なぜなら", romaji:"nazenara", vi:"Bởi vì ...", wt:[13.52]},
+    {t:15.2, e:17.2, ja:"きっと大丈夫だから", fj:"きっと大丈夫[だいじょうぶ]だから", furi:"きっとだいじょうぶだから", romaji:"kitto daijoubu da kara", vi:"mọi chuyện rồi sẽ ổn thôi", wt:[15.2,15.56,15.96,16.28]},
+    {t:17.2, e:19.6, ja:"この人生の主人公は", fj:"この人生[じんせい]の主人公[しゅじんこう]は", furi:"このじんせいのしゅじんこうは", romaji:"kono jinsei no shujinkou wa", vi:"Nhân vật chính của cuộc đời này", wt:[17.2,17.78,18.16,18.34,18.88]},
+    {t:19.6, e:20.88, ja:"君自信だ", fj:"君[きみ]自信[じしん]だ", furi:"きみじしんだ", romaji:"kimi-jishin da", vi:"chính là bạn", wt:[19.6,20.14,20.6]},
+    {t:21.64, e:23.2, ja:"だからね", fj:"だからね", furi:"だからね", romaji:"dakara ne", vi:"Vì thế...", wt:[21.66,21.95]},
+    {t:23.2, e:25, ja:"自分は君でいいんだ", fj:"自分[じぶん]は君[きみ]でいいんだ", furi:"じぶんはきみでいいんだ", romaji:"jibun wa kimi de ii n da", vi:"Cậu cứ là chính mình là đủ rồi", wt:[23.24,23.86,24.06,24.3]},
+    {t:25.92, e:27.4, ja:"君ならもう", fj:"君[きみ]ならもう", furi:"きみならもう", romaji:"kimi nara mou", vi:"Với cậu thì", wt:[25.92,26.48,27.06]},
+    {t:27.4, e:29, ja:"一人でできる", fj:"一[いち]人[にん]でできる", furi:"いちにんでできる", romaji:"ichi-nin de dekiru", vi:"chắc chắn có thể tự mình bước tiếp.", wt:[27.4,28.2,28.4,28.68]}
+  ];
+  var SV233_WIN = SV233_SUBS.map(function(s){ return {start: s.t, end: s.e}; });
+  SVU_DATA[SV233_ID] = {
+    id: SV233_ID, dur: SV233_DUR, subs: SV233_SUBS, win: SV233_WIN,
+    practice: SV233_SUBS.slice(),
+    fill: SV233_SUBS.filter(function(s){ return !!s.blank; }),
+    headTitle: "Shadowing · Hội thoại",
+    headSub: "ねえ — Riki Nihongo Podcast - Học tiếng Nhật qua podcast (Vietsub + Romaji)",
+    srcNote: "Lời thoại và bản dịch tiếng Việt đã đối chiếu từng khung hình với phụ đề trong video · video gốc của kênh Riki Nihongo.",
+    facadeImg: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV233.jpg",
+    facadeAlt: "Ảnh xem trước video ねえ của kênh Riki Nihongo",
+    facadeLabel: "Phát video ねえ — Riki Nihongo Podcast",
+    wide: true,
+    videoUrl: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV233.mp4"
+  };
+
+  /* ---------- Bài 234: 子供の時ずっとと思ってた — Riki Nihongo Podcast (Podcast tab) ----------
+     Video doc 576x1024, 0:32, host Cloudflare R2.
+     12 cau lay DUNG tu phu de chay san trong video (doi chieu tung dong qua frame);
+     Whisper base + small chi dung lay moc thoi gian. Khong watermark. */
+  var SV234_ID = "SV234";
+  var SV234_DUR = 31.74;
+  var SV234_SUBS = [
+    {t:0.18, e:2.72, ja:"子供の時ずっとと思ってた", fj:"子供[こども]の時[とき]ずっとと思っ[おもっ]てた", furi:"こどものときずっととおもってた", romaji:"kodomo no toki zutto to omotteta", vi:"Hồi còn nhỏ tôi luôn nghĩ rằng", wt:[0.18,0.84,1.02,1.62,1.94,2.0,2.3]},
+    {t:2.72, e:7.3, ja:"勉強して、卒業して、仕事探して", fj:"勉強[べんきょう]して、卒業[そつぎょう]して、仕事[しごと]探し[さがし]て", furi:"べんきょうして、そつぎょうして、しごとさがして", romaji:"benkyou shite, sotsugyou shite, shigoto sagashite", vi:"Chỉ cần học hành, tốt nghiệp, tìm việc", wt:[3.1,3.72,4.54,4.92,5.9,6.1,6.59]},
+    {t:7.3, e:8.5, ja:"お金を稼ぐ", fj:"お金[おかね]を稼ぐ[かせぐ]", furi:"おかねをかせぐ", romaji:"okane wo kasegu", vi:"và kiếm tiền", wt:[7.5,7.5,7.72,7.92]},
+    {t:8.96, e:10.8, ja:"何でもできて", fj:"何[なに]でもできて", furi:"なにでもできて", romaji:"nani demo dekite", vi:"Là có thể làm được mọi thứ", wt:[8.96,9.4,9.74]},
+    {t:10.8, e:15.2, ja:"立派な大人になれると思った", fj:"立派[りっぱ]な大人[おとな]になれると思っ[おもっ]た", furi:"りっぱなおとなになれるとおもった", romaji:"rippa na otona ni nareru to omotta", vi:"và trở thành một người lớn thật tài ba", wt:[11.06,11.3,11.45,11.74,12.47,12.86]},
+    {t:15.2, e:16.84, ja:"では実際はそうもない", fj:"では実際[じっさい]はそうもない", furi:"ではじっさいはそうもない", romaji:"de wa jissai wa sou mo nai", vi:"Nhưng thực tế lại không hẳn như vậy", wt:[15.2,15.66,16.02,16.58]},
+    {t:16.84, e:19.2, ja:"「自分が何がしたいのか」", fj:"「自分[じぶん]が何[なに]がしたいのか」", furi:"「じぶんがなにがしたいのか」", romaji:"「jibun ga nani ga shitai no ka」", vi:"“Bản thân mình thật sự muốn làm gì”", wt:[16.84,16.84,17.7,17.86,18.06,18.74]},
+    {t:19.2, e:20.6, ja:"「何かやりたいも」", fj:"「何[なに]かやりたいも」", furi:"「なにかやりたいも」", romaji:"「nani ka yaritai mo」", vi:"“Muốn thực hiện điều gì”", wt:[19.34,19.34,19.56,20.2]},
+    {t:20.6, e:21.54, ja:"わからない", fj:"わからない", furi:"わからない", romaji:"wakaranai", vi:"cũng không biết", wt:[20.84,21.04]},
+    {t:22.06, e:25.14, ja:"本当はずっと昔と同じ", fj:"本当は[ほんとうは]ずっと昔[むかし]と同じ[おなじ]", furi:"ほんとうはずっとむかしとおなじ", romaji:"hontouha zutto mukashi to onaji", vi:"Vẫn giống hệt như ngày xưa", wt:[22.06,23.52,24.02,24.4,24.58]},
+    {t:25.14, e:26.66, ja:"まだ迷ってる", fj:"まだ迷っ[まよっ]てる", furi:"まだまよってる", romaji:"mada mayotteru", vi:"Vẫn đang lạc lối", wt:[25.14,25.94,26.35]},
+    {t:27.34, e:29.72, ja:"まだ道を探してる", fj:"まだ道[みち]を探し[さがし]てる", furi:"まだみちをさがしてる", romaji:"mada michi wo sagashi teru", vi:"Vẫn đang đi tìm con đường của chính mình", wt:[27.38,28.04,28.48,28.92,29.36]}
+  ];
+  var SV234_WIN = SV234_SUBS.map(function(s){ return {start: s.t, end: s.e}; });
+  SVU_DATA[SV234_ID] = {
+    id: SV234_ID, dur: SV234_DUR, subs: SV234_SUBS, win: SV234_WIN,
+    practice: SV234_SUBS.slice(),
+    fill: SV234_SUBS.filter(function(s){ return !!s.blank; }),
+    headTitle: "Shadowing · Hội thoại",
+    headSub: "子供の時ずっとと思ってた — Riki Nihongo Podcast - Học tiếng Nhật qua podcast (Vietsub + Romaji)",
+    srcNote: "Lời thoại và bản dịch tiếng Việt đã đối chiếu từng khung hình với phụ đề trong video · video gốc của kênh Riki Nihongo.",
+    facadeImg: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV234.jpg",
+    facadeAlt: "Ảnh xem trước video 子供の時ずっとと思ってた của kênh Riki Nihongo",
+    facadeLabel: "Phát video 子供の時ずっとと思ってた — Riki Nihongo Podcast",
+    wide: true,
+    videoUrl: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV234.mp4"
+  };
+
+  /* ---------- Bài 235: 疲れているんですか — Riki Nihongo Podcast (Podcast tab) ----------
+     Video doc 1080x1920, 0:21, host Cloudflare R2.
+     11 cau lay DUNG tu phu de chay san trong video (doi chieu tung dong qua frame);
+     Whisper base + small chi dung lay moc thoi gian. Khong watermark. */
+  var SV235_ID = "SV235";
+  var SV235_DUR = 20.97;
+  var SV235_SUBS = [
+    {t:0, e:2, ja:"疲れているんですか", fj:"疲れ[つかれ]ているんですか", furi:"つかれているんですか", romaji:"tsukarete iru n desu ka", vi:"Rất mệt phải không?", wt:[0.0,0.56,1.13]},
+    {t:2.12, e:3.92, ja:"うん、疲れてる", fj:"うん、疲れ[つかれ]てる", furi:"うん、つかれてる", romaji:"un, tsukare teru", vi:"Ừ, rất mệt", wt:[2.12,2.92,3.43]},
+    {t:3.92, e:5.58, ja:"しんどいですか", fj:"しんどいですか", furi:"しんどいですか", romaji:"shindoi desu ka", vi:"Kiệt sức rồi phải không?", wt:[3.92,5.29]},
+    {t:6, e:7.52, ja:"しんどいっす", fj:"しんどいっす", furi:"しんどいっす", romaji:"shindoissu", vi:"Cạn kiệt lắm rồi", wt:[6.0,7.06]},
+    {t:7.52, e:9.2, ja:"諦めたいですか", fj:"諦め[あきらめ]たいですか", furi:"あきらめたいですか", romaji:"akirametai desu ka", vi:"Có muốn bỏ cuộc không?", wt:[7.94,8.5,8.88]},
+    {t:9.74, e:10.7, ja:"諦めたい", fj:"諦め[あきらめ]たい", furi:"あきらめたい", romaji:"akirametai", vi:"Rất muốn bỏ cuộc", wt:[9.74,10.36]},
+    {t:10.7, e:13.24, ja:"諦められますか", fj:"諦め[あきらめ]られますか", furi:"あきらめられますか", romaji:"akirame raremasu ka", vi:"Có dám bỏ cuộc không?", wt:[10.7,11.92]},
+    {t:13.24, e:14.56, ja:"諦められない", fj:"諦め[あきらめ]られない", furi:"あきらめられない", romaji:"akirame rarenai", vi:"Không bỏ được", wt:[13.24,13.92]},
+    {t:15.12, e:16.52, ja:"諦めたら", fj:"諦め[あきらめ]たら", furi:"あきらめたら", romaji:"akirametara", vi:"Vì nếu bỏ cuộc", wt:[15.12,15.96]},
+    {t:16.52, e:18.2, ja:"全部", fj:"全部[ぜんぶ]", furi:"ぜんぶ", romaji:"zenbu", vi:"Mọi thứ", wt:[16.52]},
+    {t:18.2, e:20.12, ja:"無駄になるから", fj:"無駄[むだ]になるから", furi:"むだになるから", romaji:"muda ni naru kara", vi:"sẽ trở nên vô nghĩa", wt:[18.2,19.24,19.97]}
+  ];
+  var SV235_WIN = SV235_SUBS.map(function(s){ return {start: s.t, end: s.e}; });
+  SVU_DATA[SV235_ID] = {
+    id: SV235_ID, dur: SV235_DUR, subs: SV235_SUBS, win: SV235_WIN,
+    practice: SV235_SUBS.slice(),
+    fill: SV235_SUBS.filter(function(s){ return !!s.blank; }),
+    headTitle: "Shadowing · Hội thoại",
+    headSub: "疲れているんですか — Riki Nihongo Podcast - Học tiếng Nhật qua podcast (Vietsub + Romaji)",
+    srcNote: "Lời thoại và bản dịch tiếng Việt đã đối chiếu từng khung hình với phụ đề trong video · video gốc của kênh Riki Nihongo.",
+    facadeImg: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV235.jpg",
+    facadeAlt: "Ảnh xem trước video 疲れているんですか của kênh Riki Nihongo",
+    facadeLabel: "Phát video 疲れているんですか — Riki Nihongo Podcast",
+    wide: true,
+    videoUrl: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV235.mp4"
+  };
+
+  /* ---------- Bài 236: もしかしたら — Riki Nihongo Podcast (Podcast tab) ----------
+     Video doc 1080x1920, 0:11, host Cloudflare R2.
+     3 cau lay DUNG tu phu de chay san trong video (doi chieu tung dong qua frame);
+     Whisper base + small chi dung lay moc thoi gian. Khong watermark. */
+  var SV236_ID = "SV236";
+  var SV236_DUR = 11.22;
+  var SV236_SUBS = [
+    {t:0.46, e:2.8, ja:"もしかしたら", fj:"もしかしたら", furi:"もしかしたら", romaji:"moshika shitara", vi:"Có lẽ là ...", wt:[0.46,1.26]},
+    {t:2.8, e:3.8, ja:"どこか", fj:"どこか", furi:"どこか", romaji:"doko ka", vi:"ở đâu đó", wt:[2.8]},
+    {t:3.8, e:5.3, ja:"別の世界では", fj:"別[べつ]の世界[せかい]では", furi:"べつのせかいでは", romaji:"betsu no sekai de wa", vi:"trong một thế giới khác...", wt:[3.8,4.42,4.66,4.98]}
+  ];
+  var SV236_WIN = SV236_SUBS.map(function(s){ return {start: s.t, end: s.e}; });
+  SVU_DATA[SV236_ID] = {
+    id: SV236_ID, dur: SV236_DUR, subs: SV236_SUBS, win: SV236_WIN,
+    practice: SV236_SUBS.slice(),
+    fill: SV236_SUBS.filter(function(s){ return !!s.blank; }),
+    headTitle: "Shadowing · Hội thoại",
+    headSub: "もしかしたら — Riki Nihongo Podcast - Học tiếng Nhật qua podcast (Vietsub + Romaji)",
+    srcNote: "Lời thoại và bản dịch tiếng Việt đã đối chiếu từng khung hình với phụ đề trong video · video gốc của kênh Riki Nihongo.",
+    facadeImg: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV236.jpg",
+    facadeAlt: "Ảnh xem trước video もしかしたら của kênh Riki Nihongo",
+    facadeLabel: "Phát video もしかしたら — Riki Nihongo Podcast",
+    wide: true,
+    videoUrl: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV236.mp4"
+  };
+
+  /* ---------- Bài 237: ひどい、本当にひどい — Riki Nihongo Podcast (Podcast tab) ----------
+     Video doc 720x1280, 0:16, host Cloudflare R2.
+     8 cau lay DUNG tu phu de chay san trong video (doi chieu tung dong qua frame);
+     Whisper base + small chi dung lay moc thoi gian. Khong watermark. */
+  var SV237_ID = "SV237";
+  var SV237_DUR = 16.37;
+  var SV237_SUBS = [
+    {t:0.27, e:2.55, ja:"ひどい、本当にひどい", fj:"ひどい、本当に[ほんとうに]ひどい", furi:"ひどい、ほんとうにひどい", romaji:"hidoi, hontouni hidoi", vi:"Tồi quá, cậu thật tồi", wt:[0.27,1.19,2.06]},
+    {t:2.75, e:3.8, ja:"なんで行くの？", fj:"なんで行く[いく]の？", furi:"なんでいくの？", romaji:"nande iku no?", vi:"Sao cậu lại đi chứ?", wt:[2.8,3.32,3.53]},
+    {t:3.8, e:5.52, ja:"どうして私を置いていくの？", fj:"どうして私[わたし]を置い[おい]ていくの？", furi:"どうしてわたしをおいていくの？", romaji:"doushite watashi wo oite iku no?", vi:"Tại sao lại bỏ mình lại một mình như vậy?", wt:[4.08,4.38,4.57,4.77,5.05]},
+    {t:5.82, e:7.88, ja:"私これから何するっていうの？", fj:"私[わたし]これから何[なに]するっていうの？", furi:"わたしこれからなにするっていうの？", romaji:"watashi korekara nani suru tteiu no?", vi:"Từ giờ mình phải làm gì đây?", wt:[5.84,6.06,6.45,6.56,6.8,7.44]},
+    {t:8.29, e:9.8, ja:"ねえ教えてよ", fj:"ねえ教え[おしえ]てよ", furi:"ねえおしえてよ", romaji:"nee oshiete yo", vi:"Này... nói cho mình biết đi,", wt:[8.36,9.02,9.34]},
+    {t:10.34, e:11.2, ja:"お願い", fj:"お願い[おねがい]", furi:"おねがい", romaji:"onegai", vi:"làm ơn...", wt:[10.34,10.42]},
+    {t:11.2, e:12.4, ja:"聞かないでよ", fj:"聞か[きか]ないでよ", furi:"きかないでよ", romaji:"kikanai de yo", vi:"Đừng bỏ mặc mình như thế...", wt:[11.2,11.62,12.06]},
+    {t:13.28, e:16, ja:"お願い", fj:"お願い[おねがい]", furi:"おねがい", romaji:"onegai", vi:"làm ơn đấy"}
+  ];
+  var SV237_WIN = SV237_SUBS.map(function(s){ return {start: s.t, end: s.e}; });
+  SVU_DATA[SV237_ID] = {
+    id: SV237_ID, dur: SV237_DUR, subs: SV237_SUBS, win: SV237_WIN,
+    practice: SV237_SUBS.slice(),
+    fill: SV237_SUBS.filter(function(s){ return !!s.blank; }),
+    headTitle: "Shadowing · Hội thoại",
+    headSub: "ひどい、本当にひどい — Riki Nihongo Podcast - Học tiếng Nhật qua podcast (Vietsub + Romaji)",
+    srcNote: "Lời thoại và bản dịch tiếng Việt đã đối chiếu từng khung hình với phụ đề trong video · video gốc của kênh Riki Nihongo.",
+    facadeImg: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV237.jpg",
+    facadeAlt: "Ảnh xem trước video ひどい、本当にひどい của kênh Riki Nihongo",
+    facadeLabel: "Phát video ひどい、本当にひどい — Riki Nihongo Podcast",
+    wide: true,
+    videoUrl: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV237.mp4"
+  };
+
+  /* ---------- Bài 238: 今までありがとう — Riki Nihongo Podcast (Podcast tab) ----------
+     Video doc 1080x1920, 0:18, host Cloudflare R2.
+     5 cau lay DUNG tu phu de chay san trong video (doi chieu tung dong qua frame);
+     Whisper base + small chi dung lay moc thoi gian. Khong watermark. */
+  var SV238_ID = "SV238";
+  var SV238_DUR = 17.63;
+  var SV238_SUBS = [
+    {t:0.53, e:4.54, ja:"今までありがとう", fj:"今[いま]までありがとう", furi:"いままでありがとう", romaji:"ima made arigatou", vi:"Cảm ơn vì tất cả những gì đã qua", wt:[0.53,1.09,1.35,1.64]},
+    {t:4.54, e:5.48, ja:"この思い出は", fj:"この思い出[おもいで]は", furi:"このおもいでは", romaji:"kono omoide wa", vi:"Những kỷ niệm này", wt:[4.54,5.17,5.33]},
+    {t:5.48, e:7.34, ja:"絶対に忘れない", fj:"絶対[ぜったい]に忘れ[わすれ]ない", furi:"ぜったいにわすれない", romaji:"zettai ni wasurenai", vi:"mình chắc chắn sẽ không bao giờ quên", wt:[5.48,6.62,6.76,7.06]},
+    {t:8.28, e:10.04, ja:"ごめんね", fj:"ごめんね", furi:"ごめんね", romaji:"gomen ne", vi:"Xin lỗi nhé...", wt:[8.32]},
+    {t:10.04, e:12.26, ja:"そして、さようなら", fj:"そして、さようなら", furi:"そして、さようなら", romaji:"soshite, sayounara", vi:"và chào tạm biệt", wt:[10.04,11.4]}
+  ];
+  var SV238_WIN = SV238_SUBS.map(function(s){ return {start: s.t, end: s.e}; });
+  SVU_DATA[SV238_ID] = {
+    id: SV238_ID, dur: SV238_DUR, subs: SV238_SUBS, win: SV238_WIN,
+    practice: SV238_SUBS.slice(),
+    fill: SV238_SUBS.filter(function(s){ return !!s.blank; }),
+    headTitle: "Shadowing · Hội thoại",
+    headSub: "今までありがとう — Riki Nihongo Podcast - Học tiếng Nhật qua podcast (Vietsub + Romaji)",
+    srcNote: "Lời thoại và bản dịch tiếng Việt đã đối chiếu từng khung hình với phụ đề trong video · video gốc của kênh Riki Nihongo.",
+    facadeImg: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV238.jpg",
+    facadeAlt: "Ảnh xem trước video 今までありがとう của kênh Riki Nihongo",
+    facadeLabel: "Phát video 今までありがとう — Riki Nihongo Podcast",
+    wide: true,
+    videoUrl: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV238.mp4"
+  };
+
+  /* ---------- Bài 239: 生きていく中で大事なのは — Riki Nihongo Podcast (Podcast tab) ----------
+     Video doc 576x1024, 0:19, host Cloudflare R2.
+     8 cau lay DUNG tu phu de chay san trong video (doi chieu tung dong qua frame);
+     Whisper base + small chi dung lay moc thoi gian. Khong watermark. */
+  var SV239_ID = "SV239";
+  var SV239_DUR = 19.02;
+  var SV239_SUBS = [
+    {t:0.46, e:2.8, ja:"生きていく中で大事なのは", fj:"生き[いき]ていく中[なか]で大事[だいじ]なのは", furi:"いきていくなかでだいじなのは", romaji:"ikite iku naka de daiji na no wa", vi:"Điều quan trọng trong cuộc sống này", wt:[0.46,1.1,1.38,1.58,1.74,2.08]},
+    {t:2.8, e:3.8, ja:"人を責めず", fj:"人[ひと]を責め[せめ]ず", furi:"ひとをせめず", romaji:"hito wo semezu", vi:"là không trách người khác", wt:[2.8,2.94,3.11,3.42]},
+    {t:3.8, e:5.64, ja:"自分も苦しめないこと", fj:"自分[じぶん]も苦しめ[くるしめ]ないこと", furi:"じぶんもくるしめないこと", romaji:"jibun mo kurushimenai koto", vi:"và cũng không làm khổ chính mình", wt:[4.08,4.5,4.68,5.16]},
+    {t:6.82, e:8.2, ja:"他人は他人", fj:"他人[たにん]は他人[たにん]", furi:"たにんはたにん", romaji:"tanin wa tanin", vi:"Người khác là người khác", wt:[6.82,7.32,7.48]},
+    {t:8.2, e:9.2, ja:"自分は自分", fj:"自分[じぶん]は自分[じぶん]", furi:"じぶんはじぶん", romaji:"jibun wa jibun", vi:"mình là mình", wt:[8.38,8.76,8.88]},
+    {t:9.2, e:11.2, ja:"何も期待しなければ", fj:"何[なに]も期待[きたい]しなければ", furi:"なにもきたいしなければ", romaji:"nani mo kitai shinakere ba", vi:"Nếu không kỳ vọng quá nhiều", wt:[9.46,9.68,9.9,10.16]},
+    {t:11.2, e:13.64, ja:"人生はもっと楽になる", fj:"人生[じんせい]はもっと楽[らく]になる", furi:"じんせいはもっとらくになる", romaji:"jinsei wa motto raku ni naru", vi:"cuộc sống sẽ nhẹ nhàng hơn", wt:[11.5,11.84,12.18,12.38,12.56]},
+    {t:13.64, e:16.18, ja:"自分の思考で自分を傷つけないでね", fj:"自分[じぶん]の思考[しこう]で自分[じぶん]を傷つけ[きずつけ]ないでね", furi:"じぶんのしこうでじぶんをきずつけないでね", romaji:"jibun no shikou de jibun wo kizutsukenai de ne", vi:"Đừng tự làm tổn thương bản thân bằng chính suy nghĩ của mình nhé", wt:[13.64,14.16,14.28,14.58,14.72,15.12,15.22,15.74,16.0]}
+  ];
+  var SV239_WIN = SV239_SUBS.map(function(s){ return {start: s.t, end: s.e}; });
+  SVU_DATA[SV239_ID] = {
+    id: SV239_ID, dur: SV239_DUR, subs: SV239_SUBS, win: SV239_WIN,
+    practice: SV239_SUBS.slice(),
+    fill: SV239_SUBS.filter(function(s){ return !!s.blank; }),
+    headTitle: "Shadowing · Hội thoại",
+    headSub: "生きていく中で大事なのは — Riki Nihongo Podcast - Học tiếng Nhật qua podcast (Vietsub + Romaji)",
+    srcNote: "Lời thoại và bản dịch tiếng Việt đã đối chiếu từng khung hình với phụ đề trong video · video gốc của kênh Riki Nihongo.",
+    facadeImg: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV239.jpg",
+    facadeAlt: "Ảnh xem trước video 生きていく中で大事なのは của kênh Riki Nihongo",
+    facadeLabel: "Phát video 生きていく中で大事なのは — Riki Nihongo Podcast",
+    wide: true,
+    videoUrl: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV239.mp4"
+  };
+
+  /* ---------- Bài 240: 朝、目が覚めると — Riki Nihongo Podcast (Podcast tab) ----------
+     Video doc 720x1280, 0:25, host Cloudflare R2.
+     8 cau lay DUNG tu phu de chay san trong video (doi chieu tung dong qua frame);
+     Whisper base + small chi dung lay moc thoi gian. Khong watermark. */
+  var SV240_ID = "SV240";
+  var SV240_DUR = 24.59;
+  var SV240_SUBS = [
+    {t:0.4, e:3.2, ja:"朝、目が覚めると", fj:"朝[あさ]、目[め]が覚める[さめる]と", furi:"あさ、めがさめると", romaji:"asa, me ga sameru to", vi:"Buổi sáng khi thức dậy", wt:[0.4,1.88,1.88,2.1,2.3,2.72]},
+    {t:3.2, e:5.72, ja:"なぜか泣いている", fj:"なぜか泣い[ない]ている", furi:"なぜかないている", romaji:"naze ka naite iru", vi:"chẳng hiểu sao tôi lại đang khóc", wt:[3.2,4.34,5.34]},
+    {t:6.7, e:9.18, ja:"そういうことが時々ある", fj:"そういうことが時々[ときどき]ある", furi:"そういうことがときどきある", romaji:"souiu koto ga tokidoki aru", vi:"Những chuyện như vậy thỉnh thoảng vẫn xảy ra", wt:[6.7,7.47,7.92,8.78]},
+    {t:10.02, e:11.8, ja:"見ていたはずの夢は", fj:"見[み]ていたはずの夢[ゆめ]は", furi:"みていたはずのゆめは", romaji:"mite ita hazu no yume wa", vi:"Giấc mơ mình vừa trải qua", wt:[10.02,10.3,11.02,11.3,11.5]},
+    {t:11.8, e:13.86, ja:"いつも思い出せない", fj:"いつも思い出せ[おもいだせ]ない", furi:"いつもおもいだせない", romaji:"itsumo omoidasenai", vi:"thì lúc nào cũng không thể nhớ lại", wt:[11.8,12.82,13.16,13.48]},
+    {t:14.64, e:15.9, ja:"ただ", fj:"ただ", furi:"ただ", romaji:"tada", vi:"Chỉ biết rằng", wt:[15.26]},
+    {t:15.9, e:18.2, ja:"ずっと何かを", fj:"ずっと何[なに]かを", furi:"ずっとなにかを", romaji:"zutto nani ka wo", vi:"mình vẫn luôn tìm kiếm một điều gì đó", wt:[15.9,16.66,16.86]},
+    {t:18.2, e:20.76, ja:"誰かを探してる", fj:"誰[だれ]かを探し[さがし]てる", furi:"だれかをさがしてる", romaji:"dare ka wo sagashi teru", vi:"hoặc một ai đó", wt:[18.2,18.4,19.68,20.42]}
+  ];
+  var SV240_WIN = SV240_SUBS.map(function(s){ return {start: s.t, end: s.e}; });
+  SVU_DATA[SV240_ID] = {
+    id: SV240_ID, dur: SV240_DUR, subs: SV240_SUBS, win: SV240_WIN,
+    practice: SV240_SUBS.slice(),
+    fill: SV240_SUBS.filter(function(s){ return !!s.blank; }),
+    headTitle: "Shadowing · Hội thoại",
+    headSub: "朝、目が覚めると — Riki Nihongo Podcast - Học tiếng Nhật qua podcast (Vietsub + Romaji)",
+    srcNote: "Lời thoại và bản dịch tiếng Việt đã đối chiếu từng khung hình với phụ đề trong video · video gốc của kênh Riki Nihongo.",
+    facadeImg: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV240.jpg",
+    facadeAlt: "Ảnh xem trước video 朝、目が覚めると của kênh Riki Nihongo",
+    facadeLabel: "Phát video 朝、目が覚めると — Riki Nihongo Podcast",
+    wide: true,
+    videoUrl: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV240.mp4"
+  };
+
+  /* ---------- Bài 241: 諦めているようでもあるし — Riki Nihongo Podcast (Podcast tab) ----------
+     Video doc 720x1280, 0:19, host Cloudflare R2.
+     6 cau lay DUNG tu phu de chay san trong video (doi chieu tung dong qua frame);
+     Whisper base + small chi dung lay moc thoi gian. Khong watermark. */
+  var SV241_ID = "SV241";
+  var SV241_DUR = 18.97;
+  var SV241_SUBS = [
+    {t:0, e:2.93, ja:"諦めているようでもあるし", fj:"諦め[あきらめ]ているようでもあるし", furi:"あきらめているようでもあるし", romaji:"akiramete iru youde mo aru shi", vi:"Có lúc như thể đã buông bỏ,", wt:[0.0,1.07,1.88,2.22]},
+    {t:2.93, e:5.44, ja:"待っているようでもある", fj:"待っ[まっ]ているようでもある", furi:"まっているようでもある", romaji:"matte iru youde mo aru", vi:"nhưng cũng như vẫn đang chờ đợi.", wt:[3.64,3.88,4.74,5.08]},
+    {t:6.84, e:10, ja:"本当は予感はあったし", fj:"本当は[ほんとうは]予感[よかん]はあったし", furi:"ほんとうはよかんはあったし", romaji:"hontouha yokan wa atta shi", vi:"Thật ra trong lòng đã có linh cảm,", wt:[6.84,7.88,8.44]},
+    {t:10, e:12.5, ja:"知っていた", fj:"知っ[しっ]ていた", furi:"しっていた", romaji:"shitte ita", vi:"và cũng đã biết rồi.", wt:[10.0,10.32]},
+    {t:12.5, e:15, ja:"最後のあがきは", fj:"最後[さいご]のあがきは", furi:"さいごのあがきは", romaji:"saigo no agaki wa", vi:"Sự vùng vẫy cuối cùng ấy...", wt:[12.5,12.92,13.58]},
+    {t:15, e:17.16, ja:"後悔を残したくないだけなんだ", fj:"後悔[こうかい]を残し[のこし]たくないだけなんだ", furi:"こうかいをのこしたくないだけなんだ", romaji:"koukai wo nokoshitakunai dake na n da", vi:"chỉ là vì không muốn để lại hối tiếc mà thôi", wt:[15.0,15.24,15.46,15.85,16.64]}
+  ];
+  var SV241_WIN = SV241_SUBS.map(function(s){ return {start: s.t, end: s.e}; });
+  SVU_DATA[SV241_ID] = {
+    id: SV241_ID, dur: SV241_DUR, subs: SV241_SUBS, win: SV241_WIN,
+    practice: SV241_SUBS.slice(),
+    fill: SV241_SUBS.filter(function(s){ return !!s.blank; }),
+    headTitle: "Shadowing · Hội thoại",
+    headSub: "諦めているようでもあるし — Riki Nihongo Podcast - Học tiếng Nhật qua podcast (Vietsub + Romaji)",
+    srcNote: "Lời thoại và bản dịch tiếng Việt đã đối chiếu từng khung hình với phụ đề trong video · video gốc của kênh Riki Nihongo.",
+    facadeImg: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV241.jpg",
+    facadeAlt: "Ảnh xem trước video 諦めているようでもあるし của kênh Riki Nihongo",
+    facadeLabel: "Phát video 諦めているようでもあるし — Riki Nihongo Podcast",
+    wide: true,
+    videoUrl: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV241.mp4"
+  };
+
+  /* ---------- Bài 242: 心が疲れたら — Riki Nihongo Podcast (Podcast tab) ----------
+     Video doc 576x1024, 0:13, host Cloudflare R2.
+     5 cau lay DUNG tu phu de chay san trong video (doi chieu tung dong qua frame);
+     Whisper base + small chi dung lay moc thoi gian. Khong watermark. */
+  var SV242_ID = "SV242";
+  var SV242_DUR = 12.61;
+  var SV242_SUBS = [
+    {t:0, e:2.26, ja:"心が疲れたら", fj:"心[こころ]が疲れ[つかれ]たら", furi:"こころがつかれたら", romaji:"kokoro ga tsukaretara", vi:"Nếu trái tim bạn đã thấm mệt", wt:[0.0,0.38,0.63,0.97]},
+    {t:2.26, e:3.48, ja:"立ち止まってもいい", fj:"立ち止まっ[たちどまっ]てもいい", furi:"たちどまってもいい", romaji:"tachidomatte mo ii", vi:"Dừng lại một chút cũng được", wt:[2.26,2.68,2.97,3.22]},
+    {t:4.74, e:7.12, ja:"深呼吸して", fj:"深呼吸[しんこきゅう]して", furi:"しんこきゅうして", romaji:"shinkokyuu shite", vi:"Hít một hơi thật sâu", wt:[4.74,5.6]},
+    {t:7.12, e:8.62, ja:"静かに休むことも", fj:"静か[しずか]に休む[やすむ]ことも", furi:"しずかにやすむことも", romaji:"shizuka ni yasumu koto mo", vi:"và yên tĩnh nghỉ ngơi", wt:[7.12,7.46,7.62,8.02,8.22]},
+    {t:8.62, e:11.66, ja:"大切な歩みの一歩だから", fj:"大切[たいせつ]な歩み[あゆみ]の一[いち]歩[ほ]だから", furi:"たいせつなあゆみのいちほだから", romaji:"taisetsu na ayumi no ichi-ho da kara", vi:"cũng là một bước tiến trên hành trình của bạn", wt:[8.74,9.78,10.1,10.48,10.66,11.26,11.38,11.57]}
+  ];
+  var SV242_WIN = SV242_SUBS.map(function(s){ return {start: s.t, end: s.e}; });
+  SVU_DATA[SV242_ID] = {
+    id: SV242_ID, dur: SV242_DUR, subs: SV242_SUBS, win: SV242_WIN,
+    practice: SV242_SUBS.slice(),
+    fill: SV242_SUBS.filter(function(s){ return !!s.blank; }),
+    headTitle: "Shadowing · Hội thoại",
+    headSub: "心が疲れたら — Riki Nihongo Podcast - Học tiếng Nhật qua podcast (Vietsub + Romaji)",
+    srcNote: "Lời thoại và bản dịch tiếng Việt đã đối chiếu từng khung hình với phụ đề trong video · video gốc của kênh Riki Nihongo.",
+    facadeImg: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV242.jpg",
+    facadeAlt: "Ảnh xem trước video 心が疲れたら của kênh Riki Nihongo",
+    facadeLabel: "Phát video 心が疲れたら — Riki Nihongo Podcast",
+    wide: true,
+    videoUrl: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV242.mp4"
+  };
+
+  /* ---------- Bài 243: 疲れてる? — Riki Nihongo Podcast (Podcast tab) ----------
+     Video doc 576x1024, 0:21, host Cloudflare R2.
+     9 cau lay DUNG tu phu de chay san trong video (doi chieu tung dong qua frame);
+     Whisper base + small chi dung lay moc thoi gian. Khong watermark. */
+  var SV243_ID = "SV243";
+  var SV243_DUR = 21.02;
+  var SV243_SUBS = [
+    {t:0.08, e:1.58, ja:"疲れてる?", fj:"疲れ[つかれ]てる?", furi:"つかれてる?", romaji:"tsukare teru ?", vi:"Đang rất mệt đúng không?", wt:[0.08,0.63]},
+    {t:1.58, e:3.08, ja:"迷ってる?", fj:"迷っ[まよっ]てる?", furi:"まよってる?", romaji:"mayotteru ?", vi:"Hay là đang lạc lối?", wt:[1.58,2.03]},
+    {t:3.08, e:3.96, ja:"苦しんでる?", fj:"苦しん[くるしん]でる?", furi:"くるしんでる?", romaji:"kurushin deru ?", vi:"Đang đau lòng sao?", wt:[3.28,3.7]},
+    {t:5.32, e:7.6, ja:"人は誰しもこんな時があるよね", fj:"人[ひと]は誰[だれ]しもこんな時[とき]があるよね", furi:"ひとはだれしもこんなときがあるよね", romaji:"hito wa dare shimo konna toki ga aru yo ne", vi:"Ai rồi cũng có những lúc như vậy mà", wt:[5.32,5.74,5.88,6.04,6.36,6.75,6.96]},
+    {t:9.22, e:11.26, ja:"でも信じて", fj:"でも信じ[しんじ]て", furi:"でもしんじて", romaji:"demo shinjite", vi:"Nhưng hãy tin nhé", wt:[9.22,9.7,10.36]},
+    {t:11.26, e:13.02, ja:"時間は物事をろ過して", fj:"時間[じかん]は物事[ものごと]をろ過[ろか]して", furi:"じかんはものごとをろかして", romaji:"jikan wa monogoto wo roka shite", vi:"Thời gian sẽ gột rửa mọi thứ", wt:[11.26,11.46,11.68,12.34,12.61,12.74]},
+    {t:13.86, e:14.8, ja:"最後には", fj:"最後[さいご]には", furi:"さいごには", romaji:"saigo ni wa", vi:"Để đến cuối cùng", wt:[13.94,14.42]},
+    {t:14.8, e:17.6, ja:"一番いいものを残してくれるから", fj:"一番[いちばん]いいものを残し[のこし]てくれるから", furi:"いちばんいいものをのこしてくれるから", romaji:"ichiban ii mono wo nokoshite kureru kara", vi:"sẽ giữ lại điều tốt đẹp nhất cho bạn", wt:[14.9,15.8,16.2,16.54,16.82,17.44]},
+    {t:18.4, e:20.1, ja:"本当にお疲れ様", fj:"本当に[ほんとうに]お疲れ様[おつかれさま]", furi:"ほんとうにおつかれさま", romaji:"hontouni otsukaresama", vi:"Thật sự... bạn đã vất vả rồi.", wt:[18.54,19.28,19.78]}
+  ];
+  var SV243_WIN = SV243_SUBS.map(function(s){ return {start: s.t, end: s.e}; });
+  SVU_DATA[SV243_ID] = {
+    id: SV243_ID, dur: SV243_DUR, subs: SV243_SUBS, win: SV243_WIN,
+    practice: SV243_SUBS.slice(),
+    fill: SV243_SUBS.filter(function(s){ return !!s.blank; }),
+    headTitle: "Shadowing · Hội thoại",
+    headSub: "疲れてる? — Riki Nihongo Podcast - Học tiếng Nhật qua podcast (Vietsub + Romaji)",
+    srcNote: "Lời thoại và bản dịch tiếng Việt đã đối chiếu từng khung hình với phụ đề trong video · video gốc của kênh Riki Nihongo.",
+    facadeImg: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV243.jpg",
+    facadeAlt: "Ảnh xem trước video 疲れてる? của kênh Riki Nihongo",
+    facadeLabel: "Phát video 疲れてる? — Riki Nihongo Podcast",
+    wide: true,
+    videoUrl: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV243.mp4"
+  };
+
+  /* ---------- Bài 244: 午後まで部屋で寝ていて — Riki Nihongo Podcast (Podcast tab) ----------
+     Video doc 576x1024, 0:17, host Cloudflare R2.
+     5 cau lay DUNG tu phu de chay san trong video (doi chieu tung dong qua frame);
+     Whisper base + small chi dung lay moc thoi gian. Khong watermark. */
+  var SV244_ID = "SV244";
+  var SV244_DUR = 17.44;
+  var SV244_SUBS = [
+    {t:0.18, e:3.24, ja:"午後まで部屋で寝ていて", fj:"午後[ごご]まで部屋[へや]で寝[ね]ていて", furi:"ごごまでへやでねていて", romaji:"gogo made heya de nete ite", vi:"Ngủ vùi trong phòng đến tận chiều", wt:[0.18,0.86,2.06,2.26,2.42,2.52]},
+    {t:4.24, e:5.86, ja:"目が覚めたら", fj:"目[め]が覚め[さめ]たら", furi:"めがさめたら", romaji:"me ga sametara", vi:"đến khi tỉnh giấc,", wt:[4.24,4.76,4.94,5.26]},
+    {t:5.86, e:9.12, ja:"携帯からの連絡は全然ない", fj:"携帯[けいたい]からの連絡[れんらく]は全然[ぜんぜん]ない", furi:"けいたいからのれんらくはぜんぜんない", romaji:"keitai kara no renraku wa zenzen nai", vi:"cũng chẳng có tin nhắn hay cuộc gọi nhỡ nào", wt:[5.86,6.8,7.36,7.74,8.06,8.62]},
+    {t:10.1, e:13.52, ja:"まるでこの世界に", fj:"まるでこの世界[せかい]に", furi:"まるでこのせかいに", romaji:"marude kono sekai ni", vi:"cứ như thể trên thế giới này", wt:[10.12,11.72,12.74,13.12]},
+    {t:13.52, e:16.44, ja:"私しかいないかのようだ", fj:"私[わたし]しかいないかのようだ", furi:"わたししかいないかのようだ", romaji:"watashi shika inai ka no you da", vi:"chỉ còn lại một mình tôi.", wt:[13.52,14.74,15.21,15.88]}
+  ];
+  var SV244_WIN = SV244_SUBS.map(function(s){ return {start: s.t, end: s.e}; });
+  SVU_DATA[SV244_ID] = {
+    id: SV244_ID, dur: SV244_DUR, subs: SV244_SUBS, win: SV244_WIN,
+    practice: SV244_SUBS.slice(),
+    fill: SV244_SUBS.filter(function(s){ return !!s.blank; }),
+    headTitle: "Shadowing · Hội thoại",
+    headSub: "午後まで部屋で寝ていて — Riki Nihongo Podcast - Học tiếng Nhật qua podcast (Vietsub + Romaji)",
+    srcNote: "Lời thoại và bản dịch tiếng Việt đã đối chiếu từng khung hình với phụ đề trong video · video gốc của kênh Riki Nihongo.",
+    facadeImg: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV244.jpg",
+    facadeAlt: "Ảnh xem trước video 午後まで部屋で寝ていて của kênh Riki Nihongo",
+    facadeLabel: "Phát video 午後まで部屋で寝ていて — Riki Nihongo Podcast",
+    wide: true,
+    videoUrl: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV244.mp4"
+  };
+
+  /* ---------- Bài 245: バラは朽ちるものだ — Riki Nihongo Podcast (Podcast tab) ----------
+     Video doc 576x1024, 0:11, host Cloudflare R2.
+     3 cau lay DUNG tu phu de chay san trong video (doi chieu tung dong qua frame);
+     Whisper base + small chi dung lay moc thoi gian. Khong watermark. */
+  var SV245_ID = "SV245";
+  var SV245_DUR = 11.4;
+  var SV245_SUBS = [
+    {t:0.02, e:2.54, ja:"バラは朽ちるものだ", fj:"バラは朽ちる[くちる]ものだ", furi:"バラはくちるものだ", romaji:"bara wa kuchiru mono da", vi:"Hoa hồng nào rồi cũng sẽ tàn", wt:[0.02,1.18,1.84]},
+    {t:3.7, e:7.62, ja:"ところが咲いた時に", fj:"ところが咲い[さい]た時[とき]に", furi:"ところがさいたときに", romaji:"tokoroga saita toki ni", vi:"Nhưng khi nở,", wt:[3.74,4.91,6.1,6.4,6.7]},
+    {t:7.62, e:10.3, ja:"人を驚かせることがある", fj:"人[ひと]を驚か[おどろか]せることがある", furi:"ひとをおどろかせることがある", romaji:"hito wo odoroka seru koto ga aru", vi:"nó có thể khiến con người phải kinh ngạc", wt:[7.62,8.14,8.56,9.28,9.76]}
+  ];
+  var SV245_WIN = SV245_SUBS.map(function(s){ return {start: s.t, end: s.e}; });
+  SVU_DATA[SV245_ID] = {
+    id: SV245_ID, dur: SV245_DUR, subs: SV245_SUBS, win: SV245_WIN,
+    practice: SV245_SUBS.slice(),
+    fill: SV245_SUBS.filter(function(s){ return !!s.blank; }),
+    headTitle: "Shadowing · Hội thoại",
+    headSub: "バラは朽ちるものだ — Riki Nihongo Podcast - Học tiếng Nhật qua podcast (Vietsub + Romaji)",
+    srcNote: "Lời thoại và bản dịch tiếng Việt đã đối chiếu từng khung hình với phụ đề trong video · video gốc của kênh Riki Nihongo.",
+    facadeImg: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV245.jpg",
+    facadeAlt: "Ảnh xem trước video バラは朽ちるものだ của kênh Riki Nihongo",
+    facadeLabel: "Phát video バラは朽ちるものだ — Riki Nihongo Podcast",
+    wide: true,
+    videoUrl: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV245.mp4"
+  };
+
+  /* ---------- Bài 246: 小さい頃は早く大人になりたいと思っていた — Riki Nihongo Podcast (Podcast tab) ----------
+     Video doc 1080x1920, 0:17, host Cloudflare R2.
+     5 cau lay DUNG tu phu de chay san trong video (doi chieu tung dong qua frame);
+     Whisper base + small chi dung lay moc thoi gian. Khong watermark. */
+  var SV246_ID = "SV246";
+  var SV246_DUR = 17.11;
+  var SV246_SUBS = [
+    {t:0.08, e:5.02, ja:"小さい頃は早く大人になりたいと思っていた", fj:"小さい[ちいさい]頃[ころ]は早く[はやく]大人[おとな]になりたいと思っ[おもっ]ていた", furi:"ちいさいころははやくおとなになりたいとおもっていた", romaji:"chiisai koro wa hayaku otona ni naritai to omotte ita", vi:"Khi còn nhỏ tụi mình từng muốn nhanh nhanh lớn lên", wt:[0.08,0.84,1.1,1.4,3.14,3.38,4.04,4.19,4.51]},
+    {t:6.64, e:7.2, ja:"でも", fj:"でも", furi:"でも", romaji:"demo", vi:"Nhưng mà", wt:[6.64]},
+    {t:7.2, e:11.94, ja:"大人になったら子供に戻りたいと思った", fj:"大人[おとな]になったら子供[こども]に戻り[もどり]たいと思っ[おもっ]た", furi:"おとなになったらこどもにもどりたいとおもった", romaji:"otona ni nattara kodomo ni modoritai to omotta", vi:"Sau này lớn rồi lại muốn quay về làm trẻ con", wt:[7.2,7.92,9.38,10.16,10.4,10.84,11.28,11.58]},
+    {t:12.56, e:14.54, ja:"面白いよね?", fj:"面白い[おもしろい]よね?", furi:"おもしろいよね?", romaji:"omoshiroi yo ne ?", vi:"Buồn cười thật nhỉ", wt:[12.56,13.6]},
+    {t:14.54, e:16.32, ja:"本当に疲れたんだよ", fj:"本当に[ほんとうに]疲れ[つかれ]たんだよ", furi:"ほんとうにつかれたんだよ", romaji:"hontouni tsukareta n da yo", vi:"Chắc tại chúng mình mệt quá rồi thôi", wt:[14.54,15.28,15.68]}
+  ];
+  var SV246_WIN = SV246_SUBS.map(function(s){ return {start: s.t, end: s.e}; });
+  SVU_DATA[SV246_ID] = {
+    id: SV246_ID, dur: SV246_DUR, subs: SV246_SUBS, win: SV246_WIN,
+    practice: SV246_SUBS.slice(),
+    fill: SV246_SUBS.filter(function(s){ return !!s.blank; }),
+    headTitle: "Shadowing · Hội thoại",
+    headSub: "小さい頃は早く大人になりたいと思っていた — Riki Nihongo Podcast - Học tiếng Nhật qua podcast (Vietsub + Romaji)",
+    srcNote: "Lời thoại và bản dịch tiếng Việt đã đối chiếu từng khung hình với phụ đề trong video · video gốc của kênh Riki Nihongo.",
+    facadeImg: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV246.jpg",
+    facadeAlt: "Ảnh xem trước video 小さい頃は早く大人になりたいと思っていた của kênh Riki Nihongo",
+    facadeLabel: "Phát video 小さい頃は早く大人になりたいと思っていた — Riki Nihongo Podcast",
+    wide: true,
+    videoUrl: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV246.mp4"
+  };
+
+  /* ---------- Bài 247: 疲れたら — Riki Nihongo Podcast (Podcast tab) ----------
+     Video doc 720x1280, 0:20, host Cloudflare R2.
+     8 cau lay DUNG tu phu de chay san trong video (doi chieu tung dong qua frame);
+     Whisper base + small chi dung lay moc thoi gian. Khong watermark. */
+  var SV247_ID = "SV247";
+  var SV247_DUR = 19.95;
+  var SV247_SUBS = [
+    {t:0, e:1.62, ja:"疲れたら", fj:"疲れ[つかれ]たら", furi:"つかれたら", romaji:"tsukaretara", vi:"Khi cảm thấy mệt mỏi", wt:[0.0,0.59]},
+    {t:1.62, e:3.32, ja:"カーテンを閉めて", fj:"カーテンを閉め[しめ]て", furi:"カーテンをしめて", romaji:"kaaten wo shimete", vi:"thì hãy kéo rèm lại", wt:[1.62,2.16,2.51]},
+    {t:3.32, e:6, ja:"携帯と目覚まし時計をオフにして", fj:"携帯[けいたい]と目覚まし[めざまし]時計[とけい]をオフにして", furi:"けいたいとめざましとけいをオフにして", romaji:"keitai to mezamashi-tokei wo ofu ni shite", vi:"tắt điện thoại và đồng hồ báo thức", wt:[3.32,3.87,4.28,4.8,4.92,5.66]},
+    {t:6.62, e:8.5, ja:"深呼吸してから", fj:"深呼吸[しんこきゅう]してから", furi:"しんこきゅうしてから", romaji:"shinkokyuu shite kara", vi:"hít thở sâu...", wt:[6.62,7.3,7.85]},
+    {t:8.5, e:10.78, ja:"一気に布団に潜り込んで", fj:"一気に[いっきに]布団[ふとん]に潜り込ん[もぐりこん]で", furi:"いっきにふとんにもぐりこんで", romaji:"ikkini futon ni mogurikonde", vi:"rồi chui vào chăn một cái thật nhanh", wt:[8.5,8.78,9.46,10.1,10.28]},
+    {t:11.22, e:13.22, ja:"何も考えずに寝るの", fj:"何[なに]も考え[かんがえ]ずに寝る[ねる]の", furi:"なにもかんがえずにねるの", romaji:"nani mo kangaezu ni neru no", vi:"ngủ 1 giấc mà không nghĩ gì cả", wt:[11.22,11.64,11.88,12.42,12.66,12.92]},
+    {t:13.22, e:14.94, ja:"辛い日々には", fj:"辛い[つらい]日々[ひび]には", furi:"つらいひびには", romaji:"tsurai hibi ni wa", vi:"Vì những ngày khó khăn...", wt:[13.82,14.32,14.6]},
+    {t:15.5, e:18.88, ja:"いつもより多くのエネルギーが必要だから", fj:"いつもより多く[おおく]のエネルギーが必要[ひつよう]だから", furi:"いつもよりおおくのエネルギーがひつようだから", romaji:"itsumo yori ooku no enerugii ga hitsuyou da kara", vi:"cần nhiều năng lượng hơn bình thường", wt:[15.7,16.12,16.4,16.78,17.5,17.72,18.56,18.77]}
+  ];
+  var SV247_WIN = SV247_SUBS.map(function(s){ return {start: s.t, end: s.e}; });
+  SVU_DATA[SV247_ID] = {
+    id: SV247_ID, dur: SV247_DUR, subs: SV247_SUBS, win: SV247_WIN,
+    practice: SV247_SUBS.slice(),
+    fill: SV247_SUBS.filter(function(s){ return !!s.blank; }),
+    headTitle: "Shadowing · Hội thoại",
+    headSub: "疲れたら — Riki Nihongo Podcast - Học tiếng Nhật qua podcast (Vietsub + Romaji)",
+    srcNote: "Lời thoại và bản dịch tiếng Việt đã đối chiếu từng khung hình với phụ đề trong video · video gốc của kênh Riki Nihongo.",
+    facadeImg: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV247.jpg",
+    facadeAlt: "Ảnh xem trước video 疲れたら của kênh Riki Nihongo",
+    facadeLabel: "Phát video 疲れたら — Riki Nihongo Podcast",
+    wide: true,
+    videoUrl: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV247.mp4"
+  };
+
+  /* ---------- Bài 248: どうした?疲れたの? — Riki Nihongo Podcast (Podcast tab) ----------
+     Video doc 720x1280, 0:47, host Cloudflare R2.
+     20 cau lay DUNG tu phu de chay san trong video (doi chieu tung dong qua frame);
+     Whisper base + small chi dung lay moc thoi gian. Khong watermark. */
+  var SV248_ID = "SV248";
+  var SV248_DUR = 46.74;
+  var SV248_SUBS = [
+    {t:0.08, e:1.86, ja:"どうした?疲れたの?", fj:"どうした?疲れ[つかれ]たの?", furi:"どうした?つかれたの?", romaji:"dou shita ? tsukareta no ?", vi:"Sao vậy? Mệt rồi à?", wt:[0.08,1.02,1.45]},
+    {t:2.72, e:4.52, ja:"もう諦めたいのか?", fj:"もう諦め[あきらめ]たいのか?", furi:"もうあきらめたいのか?", romaji:"mou akirametai no ka ?", vi:"Muốn bỏ cuộc rồi sao?", wt:[2.72,3.12,3.8,4.52]},
+    {t:5.3, e:6.44, ja:"いいよ", fj:"いいよ", furi:"いいよ", romaji:"ii yo", vi:"Được thôi", wt:[5.3]},
+    {t:6.44, e:9.12, ja:"諦めたいなら、諦めてもいいよ", fj:"諦め[あきらめ]たいなら、諦め[あきらめ]てもいいよ", furi:"あきらめたいなら、あきらめてもいいよ", romaji:"akirametai nara, akiramete mo ii yo", vi:"nếu muốn thì bạn có thể bỏ cuộc...", wt:[6.54,7.02,8.08,8.27,8.66]},
+    {t:9.96, e:11.54, ja:"でもね", fj:"でもね", furi:"でもね", romaji:"demo ne", vi:"Nhưng mà", wt:[10.1,10.48]},
+    {t:11.54, e:12.74, ja:"諦めたら", fj:"諦め[あきらめ]たら", furi:"あきらめたら", romaji:"akirametara", vi:"nếu bỏ cuộc", wt:[11.54,12.3]},
+    {t:12.74, e:16.58, ja:"美しい未来があなたを待ってくれないからね", fj:"美しい[うつくしい]未来[みらい]があなたを待っ[まっ]てくれないからね", furi:"うつくしいみらいがあなたをまってくれないからね", romaji:"utsukushii mirai ga anata wo matte kurenai kara ne", vi:"tương lai tươi đẹp sẽ không còn chờ bạn nữa đâu", wt:[12.74,13.8,14.1,15.22,15.37,15.94]},
+    {t:16.58, e:17.98, ja:"どう?", fj:"どう?", furi:"どう?", romaji:"dou ?", vi:"Thế nào?", wt:[16.58]},
+    {t:17.98, e:19.52, ja:"それで大丈夫なの?", fj:"それで大丈夫[だいじょうぶ]なの?", furi:"それでだいじょうぶなの?", romaji:"sorede daijoubu na no ?", vi:"Như vậy ổn không?", wt:[18.0,18.5,19.0]},
+    {t:20.16, e:20.96, ja:"嫌でしょ?", fj:"嫌[いや]でしょ?", furi:"いやでしょ?", romaji:"iya desho ?", vi:"Không muốn đúng không?", wt:[20.16,20.5]},
+    {t:21.96, e:23.48, ja:"なんなら諦めるな", fj:"なんなら諦める[あきらめる]な", furi:"なんならあきらめるな", romaji:"nan nara akirameru na", vi:"Vậy thì đừng bỏ cuộc", wt:[21.96,22.62,23.3]},
+    {t:24.16, e:26.02, ja:"愛してる人がいるでしょ?", fj:"愛し[あいし]てる人[ひと]がいるでしょ?", furi:"あいしてるひとがいるでしょ?", romaji:"aishi teru hito ga iru desho ?", vi:"Bạn có người mà bạn yêu đúng không?", wt:[24.16,24.83,25.12,25.27,25.8]},
+    {t:26.98, e:29.26, ja:"幸せにしたい人がいるでしょ?", fj:"幸せ[しあわせ]にしたい人[ひと]がいるでしょ?", furi:"しあわせにしたいひとがいるでしょ?", romaji:"shiawase ni shitai hito ga iru desho ?", vi:"Có người bạn muốn khiến họ hạnh phúc đúng không?", wt:[27.14,27.78,28.32,28.45,29.0]}
+  ];
+  var SV248_WIN = SV248_SUBS.map(function(s){ return {start: s.t, end: s.e}; }).concat([{"start":30.16,"end":32.78},{"start":33.64,"end":35.78},{"start":35.86,"end":38.42},{"start":39,"end":40.72},{"start":41.08,"end":43.74},{"start":43.74,"end":44.5},{"start":45.14,"end":45.68}]);
+  SVU_DATA[SV248_ID] = {
+    id: SV248_ID, dur: SV248_DUR, subs: SV248_SUBS, win: SV248_WIN,
+    practice: SV248_SUBS.slice(),
+    fill: SV248_SUBS.filter(function(s){ return !!s.blank; }),
+    enc: {"__skenc":1,"v":1,"kind":"sv/SV248","count":7,"iv":"p0gybK7grpfkFE6R","data":"hnmCMzRPZ7MwKKeoi9pVUO3iffzoo5TAPbIagMzEHqq0u6m5IjVI6HL7Row8vRWgJUIKqYubzjNEXqoGuxmkG80DfZPmSH17Q0Ee8xbtyLJ18LH4X4Ea0Z2iwU49ypDnqlY9OPPQOEb9LNu2BIYMdhcnrRpMu41waDs0/mF3wHtNcIcuN0RnMLePX4PvGO6rD4t/tnLd9Ax5ycQvmlApv2n48HJIah8XLatZlX7D0RFVYIQzikbHBkZKOBqRgrjmbNo6kabOVpUxg7i6wrY0rrUC+buEa6ax/k3hGe6dpetnV2E2rFLimP9kZxS+hXRynwgXdzs/yvQBSM9oxH9jOU7ZKRXPTWkbQVLe+RzWHYDeMDYLLm+TlrB70eoJEkpo5q7lrQoeFb4Q5ttFvT7j62eNF3IiE237TknpURPrwIJuN32fecx1UQ1xYjeCYDEYgqAib3cMenRdrX0UTjYK5vsUgMsODhf7TGltRXBJ//4fDycpxUbMwWG8V4y+/BLX4EdMhObpIHGq7vZD3hT6C1l0LfaLqTpb/WS/9IDwg9FIwQs7RPZ3+kwOw/a/Ptw2NZpWf84ygfi2h61ddCHKiBd8XPiW9Y16FHYL9/0hN7Xg4aL+Ef5mivcr0dAsJYfTA+HzXLqiwdG6N7fv4H/1BQsFvKG2D3LsPUrbEh7+gEwk6Ncg6Mmuzdf5FiOTTtpgr0CdIQbHPkfaQI/cRFJSMbfZH2O/Uu/hciQlVgs7hQtE8PPyEkjb+rZWFqrUBG6s8iKiyHyy/guUuvtPSwp67WSEm1JnwobMe/6lhEIpAIfXk8luR/WCUSE+v4QgClwCCnI1xKmNq8KBArgbE7FgJOgwls601ohrmiVWtXoasAICw15BdRIsHJKxVtwbOf3sODhoWYIbd+Rw56UAhOa/k408V51xzqOrxaYRih/H0t7jVOmoYj7HA6CEfx+Clqio++3kP/WDNvRCouoQD8njtjE6geU+XTe08o/rno8MmsnBKnhW8+DcZ+wh6aj+1H6hg1U2Ay1h2P8xyVE19AwtrGT+OoMDqI8U19XaFduARjzwp9+ZzTbMBg8bGMl2aoaaAnmmpYbtQlDlTZbylN4K95oCSJns1XDfKoOcO1tDGYJ3kkmLOuqz8BLzFeUJInSu42h7g6mBipUOAA5LfY5cf9bemPe8DkptGznCClqwQh+WvYkqlf0P6ICn4FOub5JL6NOuZUk/LjsURZPlO0EWW5SiegHAFl3UA8T/zCP4vS8cp0fsLSInjnOM8PDPFGxnnhYB/L+QVqiVRrTWAeiY1ogKkhcQc92jJkun3+A8mlhXIKzAn0XmbtfWdDvPqsZvly4LPbuBINGiyfzA7oa9apFbFXBZsq6Fc85LRFvKoQjSS/YmKis3nHn5b+cdM/GjxgCAODZbbUMsukirni/m+qVFgLspozAMDrnJH2sdYnDQsI1DYZ693wbtgKZs77mnL96dsqVBbglFZcVITVSC6U+HuMSZbEOtVwQX+SxhOw5E07sA2MeAPcHGI+0Brn6v7SioNr1o9NY+sKmjwYvjXhFiCqsB7fel1Hx1iSzg1jFabE3D2Y0ABzcbQZBnjkR9rKKxyaNprXQUzbll+8o5fme+6TQYcVcY/XEFKT8i+mO1OhDgQ+L4orKxdAhDIti+ado2UEgLryekl0E9Hipn6FXk3uTdwiVtgPriue4Nbj9tV3Q10wJ/N88gTMmYdk+dWiWDHVbAetImO23q9gCWrT4X67xg2fNTfArPk/cODgZPx50CjqkgBTG7TP8PqinFO7LawpbyKo9zNIo0hme/e3Q1D4gtpYqij+QR6jeD6rgGi9uKdA2Nou9+jtLqs7BDAeUSbSW4A6MoNe+NU8uuqAXLEo4pBfTFEwRsajOH+uKU6ZVvo2+ucZM/Jp0VshmCImtQk7JyPAk+ElLEfr3FiVsEAbabBQmoudzcITEhdORP3W3QjyX/1WWMJ4wIWfZDvdeQRHebSmKX0182fWAgvi5+jFPftyiDviM/0hyB8gdQXM50JS3wdBfjYpW2qRUi01AmaK7PFqPiFoyYm2uM3o+7qormS0NHFC9WLqbS1XOJA1Z+4mN1fRb3uqIMK2BO7Du9Z7a/xaVDmpA0VX1zHQ7y/0k5u0tjrVvdhMloKcD1BtRDCbLqW6iH05hKijZN1b9aSB/uvtfLm4qaJs9KyZiJyTUH20odZhJT2TcDodhgNSMbwM+BFrvU9MZxXvG7JKW55bKfJKYp3bZ7Hg7QWzq4k9QdonmcUHSmKS0mNU2kAP9DE6jg7xjV9LauYYurfOdQxqobCuiOfW9GlupcQbKC4CXnEyWz8Ag+b5K0KA=="},
+    headTitle: "Shadowing · Hội thoại",
+    headSub: "どうした?疲れたの? — Riki Nihongo Podcast - Học tiếng Nhật qua podcast (Vietsub + Romaji)",
+    srcNote: "Lời thoại và bản dịch tiếng Việt đã đối chiếu từng khung hình với phụ đề trong video · video gốc của kênh Riki Nihongo.",
+    facadeImg: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV248.jpg",
+    facadeAlt: "Ảnh xem trước video どうした?疲れたの? của kênh Riki Nihongo",
+    facadeLabel: "Phát video どうした?疲れたの? — Riki Nihongo Podcast",
+    wide: true,
+    videoUrl: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV248.mp4"
+  };
+
+  /* ---------- Bài 249: あなたが日本に来た目的は何 — Riki Nihongo Podcast (Podcast tab) ----------
+     Video doc 720x1280, 0:18, host Cloudflare R2.
+     7 cau lay DUNG tu phu de chay san trong video (doi chieu tung dong qua frame);
+     Whisper base + small chi dung lay moc thoi gian. Khong watermark. */
+  var SV249_ID = "SV249";
+  var SV249_DUR = 18.32;
+  var SV249_SUBS = [
+    {t:0, e:2.04, ja:"あなたが日本に来た目的は何", fj:"あなたが日本[にっぽん]に来[き]た目的[もくてき]は何[なに]", furi:"あなたがにっぽんにきたもくてきはなに", romaji:"anata ga nippon ni kita mokuteki wa nani", vi:"Mục đích bạn đến Nhật là gì?", wt:[0.0,0.68,0.94,1.14,1.24,1.34,1.7,1.86]},
+    {t:2.46, e:4.82, ja:"私の理由はたった一つだけ", fj:"私[わたし]の理由[りゆう]はたった一つ[ひとつ]だけ", furi:"わたしのりゆうはたったひとつだけ", romaji:"watashi no riyuu wa tatta hitotsu dake", vi:"Còn lý do của tôi chỉ có một", wt:[2.48,2.8,2.98,3.2,4.28,4.62]},
+    {t:5.66, e:7.04, ja:"それはお金を稼ぐこと", fj:"それはお金[おかね]を稼ぐ[かせぐ]こと", furi:"それはおかねをかせぐこと", romaji:"sore wa okane wo kasegu koto", vi:"Đó là kiếm tiền", wt:[5.72,6.04,6.22,6.4,6.56,6.86]},
+    {t:7.46, e:9.32, ja:"人生を変えたいとは思わないけど", fj:"人生[じんせい]を変え[かえ]たいとは思わ[おもわ]ないけど", furi:"じんせいをかえたいとはおもわないけど", romaji:"jinsei wo kaetai to wa omowanai kedo", vi:"Tôi không nghĩ đến việc thay đổi cuộc đời", wt:[7.68,8.02,8.16,8.42,8.68,8.8,9.02]},
+    {t:10.04, e:11.6, ja:"両親の苦労を減らしたい", fj:"両親[りょうしん]の苦労[くろう]を減らし[へらし]たい", furi:"りょうしんのくろうをへらしたい", romaji:"ryoushin no kurou wo herashitai", vi:"chỉ là muốn giảm bớt gánh nặng cho bố mẹ", wt:[10.18,10.52,10.66,10.88,11.0,11.28]},
+    {t:12.48, e:14.22, ja:"両親が楽になりさえすれば", fj:"両親[りょうしん]が楽[らく]になりさえすれば", furi:"りょうしんがらくになりさえすれば", romaji:"ryoushin ga raku ni nari sae sure ba", vi:"Chỉ cần bố mẹ được sống nhẹ nhàng hơn,", wt:[12.5,12.92,13.08,13.24,13.76]},
+    {t:15, e:16.1, ja:"私は何でも耐えられる", fj:"私[わたし]は何[なに]でも耐え[たえ]られる", furi:"わたしはなにでもたえられる", romaji:"watashi wa nani demo tae rareru", vi:"thì tôi có thể chịu đựng bất cứ điều gì.", wt:[15.0,15.14,15.28,15.42,15.61,15.78]}
+  ];
+  var SV249_WIN = SV249_SUBS.map(function(s){ return {start: s.t, end: s.e}; });
+  SVU_DATA[SV249_ID] = {
+    id: SV249_ID, dur: SV249_DUR, subs: SV249_SUBS, win: SV249_WIN,
+    practice: SV249_SUBS.slice(),
+    fill: SV249_SUBS.filter(function(s){ return !!s.blank; }),
+    headTitle: "Shadowing · Hội thoại",
+    headSub: "あなたが日本に来た目的は何 — Riki Nihongo Podcast - Học tiếng Nhật qua podcast (Vietsub + Romaji)",
+    srcNote: "Lời thoại và bản dịch tiếng Việt đã đối chiếu từng khung hình với phụ đề trong video · video gốc của kênh Riki Nihongo.",
+    facadeImg: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV249.jpg",
+    facadeAlt: "Ảnh xem trước video あなたが日本に来た目的は何 của kênh Riki Nihongo",
+    facadeLabel: "Phát video あなたが日本に来た目的は何 — Riki Nihongo Podcast",
+    wide: true,
+    videoUrl: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV249.mp4"
+  };
+
+  /* ---------- Bài 250: 今日一日大変だったね — Riki Nihongo Podcast (Podcast tab) ----------
+     Video doc 720x1280, 0:16, host Cloudflare R2.
+     6 cau lay DUNG tu phu de chay san trong video (doi chieu tung dong qua frame);
+     Whisper base + small chi dung lay moc thoi gian. Khong watermark. */
+  var SV250_ID = "SV250";
+  var SV250_DUR = 15.63;
+  var SV250_SUBS = [
+    {t:0, e:2.28, ja:"今日一日大変だったね", fj:"今日[きょう]一[いち]日[にち]大変[たいへん]だったね", furi:"きょういちにちたいへんだったね", romaji:"kyou-ichi-nichi-taihendatta ne", vi:"Hôm nay hẳn là 1 ngày mệt mỏi nhỉ", wt:[0.0,0.74,1.02,1.2,1.72]},
+    {t:2.96, e:4.52, ja:"お疲れ", fj:"お疲れ[つかれ]", furi:"おつかれ", romaji:"otsukare", vi:"Bạn đã vất vả rồi", wt:[3.04,3.48]},
+    {t:4.52, e:6.32, ja:"ちゃんと食べて", fj:"ちゃんと食べ[たべ]て", furi:"ちゃんとたべて", romaji:"chanto tabete", vi:"Nhớ ăn uống đàng hoàng,", wt:[4.78,5.42,5.66]},
+    {t:6.32, e:7.64, ja:"お風呂に入って", fj:"お風呂[ふろ]に入っ[はいっ]て", furi:"おふろにはいって", romaji:"ofuro ni haitte", vi:"Đi tắm rửa", wt:[6.32,6.76,7.02,7.3,7.5]},
+    {t:8.72, e:10.02, ja:"休め", fj:"休め[やすめ]", furi:"やすめ", romaji:"yasume", vi:"rồi nghỉ ngơi đi", wt:[8.72]},
+    {t:10.76, e:11.7, ja:"おやすみ", fj:"おやすみ", furi:"おやすみ", romaji:"oyasumi", vi:"Chúc bạn ngủ ngon", wt:[10.82]}
+  ];
+  var SV250_WIN = SV250_SUBS.map(function(s){ return {start: s.t, end: s.e}; });
+  SVU_DATA[SV250_ID] = {
+    id: SV250_ID, dur: SV250_DUR, subs: SV250_SUBS, win: SV250_WIN,
+    practice: SV250_SUBS.slice(),
+    fill: SV250_SUBS.filter(function(s){ return !!s.blank; }),
+    headTitle: "Shadowing · Hội thoại",
+    headSub: "今日一日大変だったね — Riki Nihongo Podcast - Học tiếng Nhật qua podcast (Vietsub + Romaji)",
+    srcNote: "Lời thoại và bản dịch tiếng Việt đã đối chiếu từng khung hình với phụ đề trong video · video gốc của kênh Riki Nihongo.",
+    facadeImg: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV250.jpg",
+    facadeAlt: "Ảnh xem trước video 今日一日大変だったね của kênh Riki Nihongo",
+    facadeLabel: "Phát video 今日一日大変だったね — Riki Nihongo Podcast",
+    wide: true,
+    videoUrl: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV250.mp4"
+  };
+
+  /* ---------- Bài 251: よさ — Riki Nihongo Podcast (Podcast tab) ----------
+     Video doc 1080x1920, 0:15, host Cloudflare R2.
+     8 cau lay DUNG tu phu de chay san trong video (doi chieu tung dong qua frame);
+     Whisper base + small chi dung lay moc thoi gian. Khong watermark. */
+  var SV251_ID = "SV251";
+  var SV251_DUR = 14.84;
+  var SV251_SUBS = [
+    {t:0, e:1.5, ja:"よさ", fj:"よさ", furi:"よさ", romaji:"yo sa", vi:"Này,", wt:[0.0]},
+    {t:1.5, e:2.68, ja:"どっちがいいんだろうか", fj:"どっちがいいんだろうか", furi:"どっちがいいんだろうか", romaji:"dotchi ga ii n darou ka", vi:"không biết chọn như nào thì tốt đúng k?", wt:[1.52,2.16,2.49]},
+    {t:2.68, e:4.62, ja:"お前の人生だからさ", fj:"お前[おまえ]の人生[じんせい]だからさ", furi:"おまえのじんせいだからさ", romaji:"omae no jinsei da kara sa", vi:"Vì đây là cuộc đời của m,", wt:[2.68,2.82,2.9,3.04,3.32,3.47]},
+    {t:4.62, e:6.78, ja:"お前にも決めるんだろうな", fj:"お前[おまえ]にも決める[きめる]んだろうな", furi:"おまえにもきめるんだろうな", romaji:"omae ni mo kimeru n darou na", vi:"nên chính m cũng phải tự quyết định thôi", wt:[4.62,4.8,4.96,5.2,5.56]},
+    {t:6.78, e:8.06, ja:"いくら大変でも", fj:"いくら大変[たいへん]でも", furi:"いくらたいへんでも", romaji:"ikura taihen demo", vi:"Dù có vất vả đến đâu,", wt:[6.88,7.37,7.72]},
+    {t:8.06, e:9.78, ja:"文句とか言っちゃってもいいけど", fj:"文句[もんく]とか言っ[いっ]ちゃってもいいけど", furi:"もんくとかいっちゃってもいいけど", romaji:"monku toka itchatte mo ii kedo", vi:"than vãn cũng được,", wt:[8.06,8.58,8.74,9.01,9.4]},
+    {t:10.74, e:11.74, ja:"諦めないで", fj:"諦め[あきらめ]ないで", furi:"あきらめないで", romaji:"akiramenai de", vi:"nhưng đừng bỏ cuộc,", wt:[10.86,11.38]},
+    {t:12.36, e:14.46, ja:"もっと強く立ち上がれ", fj:"もっと強く[つよく]立ち上がれ[たちあがれ]", furi:"もっとつよくたちあがれ", romaji:"motto tsuyoku tachiagare", vi:"hãy đứng dậy mạnh mẽ hơn nữa", wt:[12.36,12.98,13.38,13.68]}
+  ];
+  var SV251_WIN = SV251_SUBS.map(function(s){ return {start: s.t, end: s.e}; });
+  SVU_DATA[SV251_ID] = {
+    id: SV251_ID, dur: SV251_DUR, subs: SV251_SUBS, win: SV251_WIN,
+    practice: SV251_SUBS.slice(),
+    fill: SV251_SUBS.filter(function(s){ return !!s.blank; }),
+    headTitle: "Shadowing · Hội thoại",
+    headSub: "よさ — Riki Nihongo Podcast - Học tiếng Nhật qua podcast (Vietsub + Romaji)",
+    srcNote: "Lời thoại và bản dịch tiếng Việt đã đối chiếu từng khung hình với phụ đề trong video · video gốc của kênh Riki Nihongo.",
+    facadeImg: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV251.jpg",
+    facadeAlt: "Ảnh xem trước video よさ của kênh Riki Nihongo",
+    facadeLabel: "Phát video よさ — Riki Nihongo Podcast",
+    wide: true,
+    videoUrl: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV251.mp4"
+  };
+
+  /* ---------- Bài 252: 大人になるのは本当に大変だな — Riki Nihongo Podcast (Podcast tab) ----------
+     Video doc 576x1024, 0:23, host Cloudflare R2.
+     8 cau lay DUNG tu phu de chay san trong video (doi chieu tung dong qua frame);
+     Whisper base + small chi dung lay moc thoi gian. Khong watermark. */
+  var SV252_ID = "SV252";
+  var SV252_DUR = 22.64;
+  var SV252_SUBS = [
+    {t:0.58, e:5.11, ja:"大人になるのは本当に大変だな", fj:"大人[おとな]になるのは本当に[ほんとうに]大変[たいへん]だな", furi:"おとなになるのはほんとうにたいへんだな", romaji:"otona ni naru no wa hontouni taihen da na", vi:"Trở thành người lớn thật sự rất vất vả", wt:[0.58,1.32,1.94,2.59,3.0]},
+    {t:5.11, e:6.67, ja:"前は大人になって", fj:"前[まえ]は大人[おとな]になって", furi:"まえはおとなになって", romaji:"mae wa otona ni natte", vi:"Trước đây mình từng nghĩ rằng khi lớn lên", wt:[5.11,5.5,5.68,6.04]},
+    {t:6.67, e:8.96, ja:"何でもできると思ってたけど", fj:"何[なに]でもできると思っ[おもっ]てたけど", furi:"なにでもできるとおもってたけど", romaji:"nani demo dekiru to omotteta kedo", vi:"sẽ làm được mọi thứ...", wt:[6.67,7.44,7.64,8.18,8.41]},
+    {t:10.48, e:12.14, ja:"そうじゃなかった", fj:"そうじゃなかった", furi:"そうじゃなかった", romaji:"sou janakatta", vi:"nhưng hóa ra không phải vậy", wt:[10.58,11.28]},
+    {t:13, e:14.5, ja:"はは", fj:"はは", furi:"はは", romaji:"wa wa", vi:""},
+    {t:14.5, e:16.5, ja:"ああ", fj:"ああ", furi:"ああ", romaji:"aa", vi:""},
+    {t:16.5, e:18, ja:"ただ", fj:"ただ", furi:"ただ", romaji:"tada", vi:"Chỉ là..."},
+    {t:18, e:22.5, ja:"戻りたいな", fj:"戻り[もどり]たいな", furi:"もどりたいな", romaji:"modoritai na", vi:"muốn quay lại thôi", wt:[18.0,18.52]}
+  ];
+  var SV252_WIN = SV252_SUBS.map(function(s){ return {start: s.t, end: s.e}; });
+  SVU_DATA[SV252_ID] = {
+    id: SV252_ID, dur: SV252_DUR, subs: SV252_SUBS, win: SV252_WIN,
+    practice: SV252_SUBS.slice(),
+    fill: SV252_SUBS.filter(function(s){ return !!s.blank; }),
+    headTitle: "Shadowing · Hội thoại",
+    headSub: "大人になるのは本当に大変だな — Riki Nihongo Podcast - Học tiếng Nhật qua podcast (Vietsub + Romaji)",
+    srcNote: "Lời thoại và bản dịch tiếng Việt đã đối chiếu từng khung hình với phụ đề trong video · video gốc của kênh Riki Nihongo.",
+    facadeImg: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV252.jpg",
+    facadeAlt: "Ảnh xem trước video 大人になるのは本当に大変だな của kênh Riki Nihongo",
+    facadeLabel: "Phát video 大人になるのは本当に大変だな — Riki Nihongo Podcast",
+    wide: true,
+    videoUrl: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV252.mp4"
+  };
+
+  /* ---------- Bài 253: 君にとって — Riki Nihongo Podcast (Podcast tab) ----------
+     Video doc 720x1280, 0:23, host Cloudflare R2.
+     9 cau lay DUNG tu phu de chay san trong video (doi chieu tung dong qua frame);
+     Whisper base + small chi dung lay moc thoi gian. Khong watermark. */
+  var SV253_ID = "SV253";
+  var SV253_DUR = 22.92;
+  var SV253_SUBS = [
+    {t:0, e:1.5, ja:"君にとって", fj:"君[きみ]にとって", furi:"きみにとって", romaji:"kimi nitotte", vi:"Đối với bạn,", wt:[0.0,0.82,1.08]},
+    {t:1.5, e:4.22, ja:"生きるっていうのはどういうこと", fj:"生きる[いきる]っていうのはどういうこと", furi:"いきるっていうのはどういうこと", romaji:"ikiru tteiu no wa douiu koto", vi:"\"sống\" có nghĩa là gì?", wt:[1.5,2.2,2.67,3.36]},
+    {t:4.22, e:6.5, ja:"生きるっていうのはね", fj:"生きる[いきる]っていうのはね", furi:"いきるっていうのはね", romaji:"ikiru tteiu no wa ne", vi:"\"Sống\" ấy hả", wt:[4.22,4.54,5.08]},
+    {t:6.5, e:8.86, ja:"誰かと心を通わせること", fj:"誰[だれ]かと心[こころ]を通わ[かよわ]せること", furi:"だれかとこころをかよわせること", romaji:"dare ka to kokoro wo kayowa seru koto", vi:"là khi ta có thể kết nối trái tim với ai đó", wt:[6.5,6.5,6.86,7.2,7.45,7.84]},
+    {t:8.86, e:10.74, ja:"誰かを認める", fj:"誰[だれ]かを認める[みとめる]", furi:"だれかをみとめる", romaji:"dare ka wo mitomeru", vi:"Là công nhận một người", wt:[8.9,9.12,9.54]},
+    {t:10.74, e:12.56, ja:"誰かを好きになる", fj:"誰[だれ]かを好き[すき]になる", furi:"だれかをすきになる", romaji:"dare ka wo suki ni naru", vi:"là thích một người", wt:[10.74,11.18,11.6,11.96]},
+    {t:12.56, e:15.26, ja:"誰かを嫌いになる", fj:"誰[だれ]かを嫌い[きらい]になる", furi:"だれかをきらいになる", romaji:"dare ka wo kirai ni naru", vi:"là ghét một người", wt:[12.94,13.38,13.85,14.3]},
+    {t:15.26, e:18.6, ja:"誰かと一緒にいて楽しい", fj:"誰[だれ]かと一緒[いっしょ]にいて楽しい[たのしい]", furi:"だれかといっしょにいてたのしい", romaji:"dare ka to issho ni ite tanoshii", vi:"Là khi ở bên ai đó và cảm thấy vui vẻ", wt:[15.26,15.7,16.06,16.38,16.72]},
+    {t:18.6, e:20.2, ja:"それが生きる", fj:"それが生きる[いきる]", furi:"それがいきる", romaji:"sore ga ikiru", vi:"Đó chính là sống.", wt:[18.62,19.28]}
+  ];
+  var SV253_WIN = SV253_SUBS.map(function(s){ return {start: s.t, end: s.e}; });
+  SVU_DATA[SV253_ID] = {
+    id: SV253_ID, dur: SV253_DUR, subs: SV253_SUBS, win: SV253_WIN,
+    practice: SV253_SUBS.slice(),
+    fill: SV253_SUBS.filter(function(s){ return !!s.blank; }),
+    headTitle: "Shadowing · Hội thoại",
+    headSub: "君にとって — Riki Nihongo Podcast - Học tiếng Nhật qua podcast (Vietsub + Romaji)",
+    srcNote: "Lời thoại và bản dịch tiếng Việt đã đối chiếu từng khung hình với phụ đề trong video · video gốc của kênh Riki Nihongo.",
+    facadeImg: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV253.jpg",
+    facadeAlt: "Ảnh xem trước video 君にとって của kênh Riki Nihongo",
+    facadeLabel: "Phát video 君にとって — Riki Nihongo Podcast",
+    wide: true,
+    videoUrl: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV253.mp4"
+  };
+
+  /* ---------- Bài 254: 時間に一時停止ボタンがあれば — Riki Nihongo Podcast (Podcast tab) ----------
+     Video doc 720x1280, 0:21, host Cloudflare R2.
+     6 cau lay DUNG tu phu de chay san trong video (doi chieu tung dong qua frame);
+     Whisper base + small chi dung lay moc thoi gian. Khong watermark. */
+  var SV254_ID = "SV254";
+  var SV254_DUR = 20.64;
+  var SV254_SUBS = [
+    {t:0.02, e:4.36, ja:"時間に一時停止ボタンがあれば", fj:"時間[じかん]に一時[いちじ]停止[ていし]ボタンがあれば", furi:"じかんにいちじていしボタンがあれば", romaji:"jikan ni ichiji-teishi-botan ga are ba", vi:"Nếu thời gian có nút tạm dừng,", wt:[0.02,0.78,1.42,2.26,2.7,3.36]},
+    {t:4.36, e:8.3, ja:"どこかで止める人が多いと思う", fj:"どこかで止める[とめる]人[ひと]が多い[おおい]と思う[おもう]", furi:"どこかでとめるひとがおおいとおもう", romaji:"doko ka de tomeru hito ga ooi to omou", vi:"chắc nhiều người sẽ muốn dừng lại ở 1 thời điểm nào đó", wt:[4.36,4.94,5.08,5.5,5.78,6.06,6.92,7.13]},
+    {t:8.3, e:10.84, ja:"後話がなくても", fj:"後[こう]話[はなし]がなくても", furi:"こうはなしがなくても", romaji:"kouhanashi ga nakute mo", vi:"Dù không có phần tiếp theo,", wt:[8.5,8.78,9.26]},
+    {t:10.84, e:13.36, ja:"ここに止めたらいい", fj:"ここに止め[とめ]たらいい", furi:"ここにとめたらいい", romaji:"koko ni tometara ii", vi:"dừng lại ở đây cũng được", wt:[10.84,11.32,11.64]},
+    {t:13.36, e:15.7, ja:"後話がないと", fj:"後[こう]話[はなし]がないと", furi:"こうはなしがないと", romaji:"kouhanashi ga nai to", vi:"Vì nếu không có phần sau,", wt:[13.36,13.63,13.9]},
+    {t:15.7, e:18.62, ja:"外れた願いもないからだ", fj:"外れ[はずれ]た願い[ねがい]もないからだ", furi:"はずれたねがいもないからだ", romaji:"hazureta negai mo nai kara da", vi:"thì cũng sẽ không có những ước mong bị lỡ dở", wt:[15.7,16.3,16.44,16.8,18.25]}
+  ];
+  var SV254_WIN = SV254_SUBS.map(function(s){ return {start: s.t, end: s.e}; });
+  SVU_DATA[SV254_ID] = {
+    id: SV254_ID, dur: SV254_DUR, subs: SV254_SUBS, win: SV254_WIN,
+    practice: SV254_SUBS.slice(),
+    fill: SV254_SUBS.filter(function(s){ return !!s.blank; }),
+    headTitle: "Shadowing · Hội thoại",
+    headSub: "時間に一時停止ボタンがあれば — Riki Nihongo Podcast - Học tiếng Nhật qua podcast (Vietsub + Romaji)",
+    srcNote: "Lời thoại và bản dịch tiếng Việt đã đối chiếu từng khung hình với phụ đề trong video · video gốc của kênh Riki Nihongo.",
+    facadeImg: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV254.jpg",
+    facadeAlt: "Ảnh xem trước video 時間に一時停止ボタンがあれば của kênh Riki Nihongo",
+    facadeLabel: "Phát video 時間に一時停止ボタンがあれば — Riki Nihongo Podcast",
+    wide: true,
+    videoUrl: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV254.mp4"
+  };
+
+  /* ---------- Bài 255: 人の心って本当に複雑 — Riki Nihongo Podcast (Podcast tab) ----------
+     Video doc 720x1280, 0:22, host Cloudflare R2.
+     9 cau lay DUNG tu phu de chay san trong video (doi chieu tung dong qua frame);
+     Whisper base + small chi dung lay moc thoi gian. Khong watermark. */
+  var SV255_ID = "SV255";
+  var SV255_DUR = 21.53;
+  var SV255_SUBS = [
+    {t:0.94, e:3.66, ja:"人の心って本当に複雑", fj:"人[ひと]の心[こころ]って本当に[ほんとうに]複雑[ふくざつ]", furi:"ひとのこころってほんとうにふくざつ", romaji:"hito no kokoro tte hontouni fukuzatsu", vi:"Lòng người thật sự rất phức tạp", wt:[1.04,1.36,1.54,1.76,2.04,3.28]},
+    {t:3.66, e:6.44, ja:"優しさの裏に嘘も隠れてる", fj:"優し[やさし]さの裏[うら]に嘘[うそ]も隠れ[かくれ]てる", furi:"やさしさのうらにうそもかくれてる", romaji:"yasashi sa no ura ni uso mo kakure teru", vi:"Đằng sau sự tử tế cũng có thể ẩn giấu những lời nói dối", wt:[3.68,4.36,4.66,4.78,4.98,5.28,5.46,5.7]},
+    {t:6.44, e:6.98, ja:"だからね", fj:"だからね", furi:"だからね", romaji:"dakara ne", vi:"Vì vậy,"},
+    {t:6.98, e:8.7, ja:"自分が生きたいように生きていいんだよ", fj:"自分[じぶん]が生き[いき]たいように生き[いき]ていいんだよ", furi:"じぶんがいきたいようにいきていいんだよ", romaji:"jibun ga ikitai you ni ikite ii n da yo", vi:"hãy sống cuộc đời mà bạn muốn", wt:[6.98,7.26,7.38,7.56,7.98,8.18,8.52]},
+    {t:8.7, e:10.54, ja:"全部分かろうとしなくていいし", fj:"全部[ぜんぶ]分かろ[わかろ]うとしなくていいし", furi:"ぜんぶわかろうとしなくていいし", romaji:"zenbu wakarou to shinaku te ii shi", vi:"Không cần phải hiểu chuyện quá", wt:[8.7,9.26,9.64,9.83,10.34]},
+    {t:10.54, e:11.74, ja:"考えすぎなくていい", fj:"考え[かんがえ]すぎなくていい", furi:"かんがえすぎなくていい", romaji:"kangae suginaku te ii", vi:"cũng không cần phải suy nghĩ quá nhiều", wt:[10.54,11.26,11.63]},
+    {t:11.74, e:14.66, ja:"人生なんてほんの数十年", fj:"人生[じんせい]なんてほんの数[すう]十[じゅう]年[ねん]", furi:"じんせいなんてほんのすうじゅうねん", romaji:"jinsei nante honno suu-juu-nen", vi:"Cuộc đời chỉ có vài chục năm thôi,", wt:[11.74,11.86,13.82,14.1,14.26,14.52]},
+    {t:14.66, e:17.02, ja:"笑える日が泣いた日より多ければ", fj:"笑える[わらえる]日[ひ]が泣い[ない]た日[ひ]より多けれ[おおけれ]ば", furi:"わらえるひがないたひよりおおければ", romaji:"waraeru hi ga naita hi yori ookere ba", vi:"Miễn sao lúc vui nhiều hơn lúc buồn", wt:[15.0,15.58,15.72,15.86,16.06,16.14,16.3,16.51,16.89]},
+    {t:17.02, e:19.28, ja:"それだけで十分素敵な人生だよ", fj:"それだけで十分[じゅうぶん]素敵[すてき]な人生[じんせい]だよ", furi:"それだけでじゅうぶんすてきなじんせいだよ", romaji:"sore dake de juubun-suteki na jinsei da yo", vi:"thì như vậy đã là một cuộc đời rất đẹp rồi", wt:[17.02,17.89,18.23,18.56,18.62,18.92]}
+  ];
+  var SV255_WIN = SV255_SUBS.map(function(s){ return {start: s.t, end: s.e}; });
+  SVU_DATA[SV255_ID] = {
+    id: SV255_ID, dur: SV255_DUR, subs: SV255_SUBS, win: SV255_WIN,
+    practice: SV255_SUBS.slice(),
+    fill: SV255_SUBS.filter(function(s){ return !!s.blank; }),
+    headTitle: "Shadowing · Hội thoại",
+    headSub: "人の心って本当に複雑 — Riki Nihongo Podcast - Học tiếng Nhật qua podcast (Vietsub + Romaji)",
+    srcNote: "Lời thoại và bản dịch tiếng Việt đã đối chiếu từng khung hình với phụ đề trong video · video gốc của kênh Riki Nihongo.",
+    facadeImg: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV255.jpg",
+    facadeAlt: "Ảnh xem trước video 人の心って本当に複雑 của kênh Riki Nihongo",
+    facadeLabel: "Phát video 人の心って本当に複雑 — Riki Nihongo Podcast",
+    wide: true,
+    videoUrl: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV255.mp4"
+  };
+
+  /* ---------- Bài 256: 可愛いね — Riki Nihongo Podcast (Podcast tab) ----------
+     Video doc 1080x1920, 0:12, host Cloudflare R2.
+     7 cau lay DUNG tu phu de chay san trong video (doi chieu tung dong qua frame);
+     Whisper base + small chi dung lay moc thoi gian. Khong watermark. */
+  var SV256_ID = "SV256";
+  var SV256_DUR = 11.87;
+  var SV256_SUBS = [
+    {t:0.34, e:1.72, ja:"可愛いね", fj:"可愛い[かわいい]ね", furi:"かわいいね", romaji:"kawaii ne", vi:"Bạn dễ thương", wt:[0.58,1.28]},
+    {t:1.72, e:3, ja:"優しいね", fj:"優しい[やさしい]ね", furi:"やさしいね", romaji:"yasashii ne", vi:"dịu dàng,", wt:[1.74,2.36]},
+    {t:3, e:4.5, ja:"偉いね", fj:"偉い[えらい]ね", furi:"えらいね", romaji:"erai ne", vi:"và rất tuyệt vời", wt:[3.04,4.02]},
+    {t:4.5, e:5.5, ja:"愛してる", fj:"愛し[あいし]てる", furi:"あいしてる", romaji:"aishi teru", vi:"Mình yêu bạn,", wt:[4.5,4.7]},
+    {t:5.5, e:7, ja:"大好きだよ", fj:"大好き[だいすき]だよ", furi:"だいすきだよ", romaji:"daisuki da yo", vi:"thật sự rất thích bạn", wt:[5.62,6.04]},
+    {t:7, e:8.28, ja:"無理しないでね", fj:"無理[むり]しないでね", furi:"むりしないでね", romaji:"muri shinai de ne", vi:"Đừng cố gắng quá nhé...", wt:[7.0,7.12,7.64]},
+    {t:8.28, e:10.14, ja:"生まれてきてくれてありがとう", fj:"生まれ[うまれ]てきてくれてありがとう", furi:"うまれてきてくれてありがとう", romaji:"umarete kite kurete arigatou", vi:"Cảm ơn vì bạn đã đến với thế giới này", wt:[8.28,8.72,9.32,9.9]}
+  ];
+  var SV256_WIN = SV256_SUBS.map(function(s){ return {start: s.t, end: s.e}; });
+  SVU_DATA[SV256_ID] = {
+    id: SV256_ID, dur: SV256_DUR, subs: SV256_SUBS, win: SV256_WIN,
+    practice: SV256_SUBS.slice(),
+    fill: SV256_SUBS.filter(function(s){ return !!s.blank; }),
+    headTitle: "Shadowing · Hội thoại",
+    headSub: "可愛いね — Riki Nihongo Podcast - Học tiếng Nhật qua podcast (Vietsub + Romaji)",
+    srcNote: "Lời thoại và bản dịch tiếng Việt đã đối chiếu từng khung hình với phụ đề trong video · video gốc của kênh Riki Nihongo.",
+    facadeImg: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV256.jpg",
+    facadeAlt: "Ảnh xem trước video 可愛いね của kênh Riki Nihongo",
+    facadeLabel: "Phát video 可愛いね — Riki Nihongo Podcast",
+    wide: true,
+    videoUrl: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV256.mp4"
+  };
+
+  /* ---------- Bài 257: ねえ — Riki Nihongo Podcast (Podcast tab) ----------
+     Video doc 1080x1920, 0:11, host Cloudflare R2.
+     5 cau lay DUNG tu phu de chay san trong video (doi chieu tung dong qua frame);
+     Whisper base + small chi dung lay moc thoi gian. Khong watermark. */
+  var SV257_ID = "SV257";
+  var SV257_DUR = 11.08;
+  var SV257_SUBS = [
+    {t:0.4, e:1.12, ja:"ねえ", fj:"ねえ", furi:"ねえ", romaji:"nee", vi:"Này,", wt:[0.4]},
+    {t:1.12, e:3.18, ja:"起きて", fj:"起き[おき]て", furi:"おきて", romaji:"okite", vi:"dậy đi...", wt:[2.0,2.28]},
+    {t:3.18, e:4.92, ja:"早く", fj:"早く[はやく]", furi:"はやく", romaji:"hayaku", vi:"nhanh lên", wt:[3.18]},
+    {t:4.92, e:6.94, ja:"今日も頑張るね", fj:"今日[きょう]も頑張る[がんばる]ね", furi:"きょうもがんばるね", romaji:"kyou mo ganbaru ne", vi:"hôm nay cũng phải cố gắng nhé", wt:[4.96,5.26,5.46,6.06]},
+    {t:6.94, e:8.58, ja:"このままじゃダメだよ", fj:"このままじゃダメだよ", furi:"このままじゃダメだよ", romaji:"kono mama ja dame da yo", vi:"Không thể cứ như thế này mãi được.", wt:[6.94,7.67]}
+  ];
+  var SV257_WIN = SV257_SUBS.map(function(s){ return {start: s.t, end: s.e}; });
+  SVU_DATA[SV257_ID] = {
+    id: SV257_ID, dur: SV257_DUR, subs: SV257_SUBS, win: SV257_WIN,
+    practice: SV257_SUBS.slice(),
+    fill: SV257_SUBS.filter(function(s){ return !!s.blank; }),
+    headTitle: "Shadowing · Hội thoại",
+    headSub: "ねえ — Riki Nihongo Podcast - Học tiếng Nhật qua podcast (Vietsub + Romaji)",
+    srcNote: "Lời thoại và bản dịch tiếng Việt đã đối chiếu từng khung hình với phụ đề trong video · video gốc của kênh Riki Nihongo.",
+    facadeImg: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV257.jpg",
+    facadeAlt: "Ảnh xem trước video ねえ của kênh Riki Nihongo",
+    facadeLabel: "Phát video ねえ — Riki Nihongo Podcast",
+    wide: true,
+    videoUrl: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV257.mp4"
+  };
+
+  /* ---------- Bài 258: 約束だよ — Riki Nihongo Podcast (Podcast tab) ----------
+     Video doc 720x1280, 0:08, host Cloudflare R2.
+     3 cau lay DUNG tu phu de chay san trong video (doi chieu tung dong qua frame);
+     Whisper base + small chi dung lay moc thoi gian. Khong watermark. */
+  var SV258_ID = "SV258";
+  var SV258_DUR = 8.48;
+  var SV258_SUBS = [
+    {t:0, e:2.38, ja:"約束だよ", fj:"約束[やくそく]だよ", furi:"やくそくだよ", romaji:"yakusoku da yo", vi:"Nhớ nhé, đã hứa rồi đấy", wt:[0.0,0.92]},
+    {t:2.38, e:3.6, ja:"大人になったら", fj:"大人[おとな]になったら", furi:"おとなになったら", romaji:"otona ni nattara", vi:"Sau này lớn lên", wt:[2.38,2.62]},
+    {t:3.6, e:5.22, ja:"リカとユウタは結婚するの", fj:"リカとユウタは結婚[けっこん]するの", furi:"リカとユウタはけっこんするの", romaji:"rika to yuuta wa kekkon suru no", vi:"Rika và Yuta sẽ cưới nhau nha", wt:[3.6,3.91,4.38,4.8]}
+  ];
+  var SV258_WIN = SV258_SUBS.map(function(s){ return {start: s.t, end: s.e}; });
+  SVU_DATA[SV258_ID] = {
+    id: SV258_ID, dur: SV258_DUR, subs: SV258_SUBS, win: SV258_WIN,
+    practice: SV258_SUBS.slice(),
+    fill: SV258_SUBS.filter(function(s){ return !!s.blank; }),
+    headTitle: "Shadowing · Hội thoại",
+    headSub: "約束だよ — Riki Nihongo Podcast - Học tiếng Nhật qua podcast (Vietsub + Romaji)",
+    srcNote: "Lời thoại và bản dịch tiếng Việt đã đối chiếu từng khung hình với phụ đề trong video · video gốc của kênh Riki Nihongo.",
+    facadeImg: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV258.jpg",
+    facadeAlt: "Ảnh xem trước video 約束だよ của kênh Riki Nihongo",
+    facadeLabel: "Phát video 約束だよ — Riki Nihongo Podcast",
+    wide: true,
+    videoUrl: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV258.mp4"
+  };
+
+  /* ---------- Bài 259: へえ — Riki Nihongo Podcast (Podcast tab) ----------
+     Video doc 720x1280, 0:15, host Cloudflare R2.
+     6 cau lay DUNG tu phu de chay san trong video (doi chieu tung dong qua frame);
+     Whisper base + small chi dung lay moc thoi gian. Khong watermark. */
+  var SV259_ID = "SV259";
+  var SV259_DUR = 14.75;
+  var SV259_SUBS = [
+    {t:0.05, e:1.67, ja:"へえ", fj:"へえ", furi:"へえ", romaji:"hee", vi:"Hể?", wt:[0.05]},
+    {t:1.67, e:2.89, ja:"バカじゃないの", fj:"バカじゃないの", furi:"バカじゃないの", romaji:"baka janai no", vi:"Cậu là đồ ngốc à?", wt:[1.67,2.33]},
+    {t:2.89, e:5.19, ja:"お前のこと好きじゃない", fj:"お前[おまえ]のこと好き[すき]じゃない", furi:"おまえのことすきじゃない", romaji:"omae no koto-suki janai", vi:"Tôi không thích cậu đâu", wt:[2.89,3.39,3.89,4.29,4.71]},
+    {t:5.85, e:7.35, ja:"でも", fj:"でも", furi:"でも", romaji:"demo", vi:"Nhưng mà...", wt:[5.87]},
+    {t:7.35, e:8.69, ja:"大大", fj:"大[だい]大[だい]", furi:"だいだい", romaji:"daidai", vi:"cực kỳ", wt:[7.35,7.87]},
+    {t:8.69, e:10.19, ja:"大好きだよ", fj:"大好き[だいすき]だよ", furi:"だいすきだよ", romaji:"daisuki da yo", vi:"Cực kỳ thích cậu", wt:[9.07,9.77]}
+  ];
+  var SV259_WIN = SV259_SUBS.map(function(s){ return {start: s.t, end: s.e}; });
+  SVU_DATA[SV259_ID] = {
+    id: SV259_ID, dur: SV259_DUR, subs: SV259_SUBS, win: SV259_WIN,
+    practice: SV259_SUBS.slice(),
+    fill: SV259_SUBS.filter(function(s){ return !!s.blank; }),
+    headTitle: "Shadowing · Hội thoại",
+    headSub: "へえ — Riki Nihongo Podcast - Học tiếng Nhật qua podcast (Vietsub + Romaji)",
+    srcNote: "Lời thoại và bản dịch tiếng Việt đã đối chiếu từng khung hình với phụ đề trong video · video gốc của kênh Riki Nihongo.",
+    facadeImg: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV259.jpg",
+    facadeAlt: "Ảnh xem trước video へえ của kênh Riki Nihongo",
+    facadeLabel: "Phát video へえ — Riki Nihongo Podcast",
+    wide: true,
+    videoUrl: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV259.mp4"
+  };
+
+  /* ---------- Bài 260: どんなに泣いても眠る時は眠るし — Riki Nihongo Podcast (Podcast tab) ----------
+     Video doc 576x1024, 0:13, host Cloudflare R2.
+     6 cau lay DUNG tu phu de chay san trong video (doi chieu tung dong qua frame);
+     Whisper base + small chi dung lay moc thoi gian. Khong watermark. */
+  var SV260_ID = "SV260";
+  var SV260_DUR = 13.21;
+  var SV260_SUBS = [
+    {t:0.46, e:3.38, ja:"どんなに泣いても眠る時は眠るし", fj:"どんなに泣い[ない]ても眠る[ねむる]時[とき]は眠る[ねむる]し", furi:"どんなにないてもねむるときはねむるし", romaji:"donnani naite mo nemuru toki wa nemuru shi", vi:"Dù có khóc nhiều đến đâu thì lúc cần ngủ vẫn ngủ,", wt:[0.46,0.65,0.89,1.2,1.56,1.76,1.94,2.3]},
+    {t:3.38, e:5.76, ja:"お腹だってつく", fj:"お腹[おなか]だってつく", furi:"おなかだってつく", romaji:"onaka datte tsuku", vi:"bụng thì vẫn đói,", wt:[3.38,3.78,3.98]},
+    {t:5.76, e:6.68, ja:"気がつくと", fj:"気[き]がつくと", furi:"きがつくと", romaji:"ki ga tsuku to", vi:"Khi bạn nhận ra điều đó thì", wt:[5.76,5.98]},
+    {t:6.68, e:10.38, ja:"昨日と同じことを繰り返したりしてる", fj:"昨日[きのう]と同じ[おなじ]ことを繰り返し[くりかえし]たりしてる", furi:"きのうとおなじことをくりかえしたりしてる", romaji:"kinou to onaji koto wo kurikaeshitari shi teru", vi:"Những điều y như ngày hôm qua lặp lại", wt:[6.82,7.52,7.7,8.0,8.2,8.58,8.75]},
+    {t:10.38, e:11.46, ja:"笑ったり", fj:"笑っ[わらっ]たり", furi:"わらったり", romaji:"warattari", vi:"Vẫn cười,", wt:[10.38,10.52]},
+    {t:11.46, e:12.5, ja:"何もなかったように", fj:"何[なに]もなかったように", furi:"なにもなかったように", romaji:"nani mo nakatta you ni", vi:"sống như thể chưa từng có chuyện gì xảy ra...", wt:[11.46,11.48,11.91]}
+  ];
+  var SV260_WIN = SV260_SUBS.map(function(s){ return {start: s.t, end: s.e}; });
+  SVU_DATA[SV260_ID] = {
+    id: SV260_ID, dur: SV260_DUR, subs: SV260_SUBS, win: SV260_WIN,
+    practice: SV260_SUBS.slice(),
+    fill: SV260_SUBS.filter(function(s){ return !!s.blank; }),
+    headTitle: "Shadowing · Hội thoại",
+    headSub: "どんなに泣いても眠る時は眠るし — Riki Nihongo Podcast - Học tiếng Nhật qua podcast (Vietsub + Romaji)",
+    srcNote: "Lời thoại và bản dịch tiếng Việt đã đối chiếu từng khung hình với phụ đề trong video · video gốc của kênh Riki Nihongo.",
+    facadeImg: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV260.jpg",
+    facadeAlt: "Ảnh xem trước video どんなに泣いても眠る時は眠るし của kênh Riki Nihongo",
+    facadeLabel: "Phát video どんなに泣いても眠る時は眠るし — Riki Nihongo Podcast",
+    wide: true,
+    videoUrl: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV260.mp4"
+  };
+
+  /* ---------- Bài 261: やっぱりあるんだよね — Riki Nihongo Podcast (Podcast tab) ----------
+     Video doc 720x1280, 0:08, host Cloudflare R2.
+     3 cau lay DUNG tu phu de chay san trong video (doi chieu tung dong qua frame);
+     Whisper base + small chi dung lay moc thoi gian. Khong watermark. */
+  var SV261_ID = "SV261";
+  var SV261_DUR = 8.06;
+  var SV261_SUBS = [
+    {t:0.08, e:1.8, ja:"やっぱりあるんだよね", fj:"やっぱりあるんだよね", furi:"やっぱりあるんだよね", romaji:"yappari aru n da yo ne", vi:"Quả nhiên là vậy nhỉ", wt:[0.08,1.06]},
+    {t:2.76, e:4.46, ja:"どんなに頑張っても", fj:"どんなに頑張っ[がんばっ]ても", furi:"どんなにがんばっても", romaji:"donnani ganbatte mo", vi:"dù có cố gắng như thế nào", wt:[2.88,3.58,4.0]},
+    {t:5.8, e:7.32, ja:"夢は叶わない夢って", fj:"夢[ゆめ]は叶わ[かなわ]ない夢[ゆめ]って", furi:"ゆめはかなわないゆめって", romaji:"yume wa kanawanai yume tte", vi:"giấc mơ cũng chẳng thể thành hiện thực", wt:[5.8,5.96,6.12,6.44,6.7,6.96]}
+  ];
+  var SV261_WIN = SV261_SUBS.map(function(s){ return {start: s.t, end: s.e}; });
+  SVU_DATA[SV261_ID] = {
+    id: SV261_ID, dur: SV261_DUR, subs: SV261_SUBS, win: SV261_WIN,
+    practice: SV261_SUBS.slice(),
+    fill: SV261_SUBS.filter(function(s){ return !!s.blank; }),
+    headTitle: "Shadowing · Hội thoại",
+    headSub: "やっぱりあるんだよね — Riki Nihongo Podcast - Học tiếng Nhật qua podcast (Vietsub + Romaji)",
+    srcNote: "Lời thoại và bản dịch tiếng Việt đã đối chiếu từng khung hình với phụ đề trong video · video gốc của kênh Riki Nihongo.",
+    facadeImg: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV261.jpg",
+    facadeAlt: "Ảnh xem trước video やっぱりあるんだよね của kênh Riki Nihongo",
+    facadeLabel: "Phát video やっぱりあるんだよね — Riki Nihongo Podcast",
+    wide: true,
+    videoUrl: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV261.mp4"
+  };
+
+  /* ---------- Bài 262: よく優しい人って言われるんだけど — Riki Nihongo Podcast (Podcast tab) ----------
+     Video doc 720x1280, 0:23, host Cloudflare R2.
+     10 cau lay DUNG tu phu de chay san trong video (doi chieu tung dong qua frame);
+     Whisper base + small chi dung lay moc thoi gian. Khong watermark. */
+  var SV262_ID = "SV262";
+  var SV262_DUR = 22.92;
+  var SV262_SUBS = [
+    {t:0.02, e:2.46, ja:"よく優しい人って言われるんだけど", fj:"よく優しい[やさしい]人[ひと]って言わ[いわ]れるんだけど", furi:"よくやさしいひとっていわれるんだけど", romaji:"yoku yasashii hito tte iwa reru n da kedo", vi:"Tôi hay bị nói là người hiền,", wt:[0.02,0.66,1.08,1.34,1.62,1.82,2.32]},
+    {t:3.6, e:5.12, ja:"私は優しいんじゃない", fj:"私[わたし]は優しい[やさしい]んじゃない", furi:"わたしはやさしいんじゃない", romaji:"watashi wa yasashii n janai", vi:"nhưng thực ra tôi không hề hiền", wt:[3.6,4.0,4.24,4.7]},
+    {t:6.86, e:7.72, ja:"怒ったり", fj:"怒っ[おこっ]たり", furi:"おこったり", romaji:"okottari", vi:"tức giận", wt:[6.86,7.41]},
+    {t:7.72, e:8.9, ja:"悲しんだり", fj:"悲し[かなし]んだり", furi:"かなしんだり", romaji:"kanashi ndari", vi:"buồn bã", wt:[7.72,8.54]},
+    {t:8.9, e:11.06, ja:"苦しんだり", fj:"苦し[くるし]んだり", furi:"くるしんだり", romaji:"kurushi ndari", vi:"đau khổ...", wt:[9.24,9.88]},
+    {t:11.06, e:13.3, ja:"そういう感情を表に出さないことが", fj:"そういう感情[かんじょう]を表[ひょう]に出さ[ださ]ないことが", furi:"そういうかんじょうをひょうにださないことが", romaji:"souiu kanjou wo hyou ni dasanai koto ga", vi:"tôi giỏi che giấu những cảm xúc đó", wt:[11.06,11.64,12.08,12.3,12.52,12.64,12.9,13.26]},
+    {t:13.3, e:15.08, ja:"人より上手なだけ", fj:"人[ひと]より上手[じょうず]なだけ", furi:"ひとよりじょうずなだけ", romaji:"hito yori jouzu na dake", vi:"hơn người khác thôi.", wt:[13.86,13.86,14.12,14.42]},
+    {t:16.52, e:18.48, ja:"相手が悪いって思うより", fj:"相手[あいて]が悪い[わるい]って思う[おもう]より", furi:"あいてがわるいっておもうより", romaji:"aite ga warui tte omou yori", vi:"So với việc nghĩ là người khác sai,", wt:[16.52,17.1,17.24,17.54,17.82,18.14]},
+    {t:18.48, e:20.64, ja:"自分が悪いって思う方が", fj:"自分[じぶん]が悪い[わるい]って思う[おもう]方[ほう]が", furi:"じぶんがわるいっておもうほうが", romaji:"jibun ga warui tte omou hou ga", vi:"thì nghĩ rằng bản thân mình sai...", wt:[18.48,19.48,19.6,19.9,20.14,20.48,20.56]},
+    {t:20.64, e:21.62, ja:"楽だから", fj:"楽[らく]だから", furi:"らくだから", romaji:"raku da kara", vi:"lại nhẹ lòng hơn", wt:[20.64,21.38,21.54]}
+  ];
+  var SV262_WIN = SV262_SUBS.map(function(s){ return {start: s.t, end: s.e}; });
+  SVU_DATA[SV262_ID] = {
+    id: SV262_ID, dur: SV262_DUR, subs: SV262_SUBS, win: SV262_WIN,
+    practice: SV262_SUBS.slice(),
+    fill: SV262_SUBS.filter(function(s){ return !!s.blank; }),
+    headTitle: "Shadowing · Hội thoại",
+    headSub: "よく優しい人って言われるんだけど — Riki Nihongo Podcast - Học tiếng Nhật qua podcast (Vietsub + Romaji)",
+    srcNote: "Lời thoại và bản dịch tiếng Việt đã đối chiếu từng khung hình với phụ đề trong video · video gốc của kênh Riki Nihongo.",
+    facadeImg: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV262.jpg",
+    facadeAlt: "Ảnh xem trước video よく優しい人って言われるんだけど của kênh Riki Nihongo",
+    facadeLabel: "Phát video よく優しい人って言われるんだけど — Riki Nihongo Podcast",
+    wide: true,
+    videoUrl: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV262.mp4"
+  };
+
+  /* ---------- Bài 263: それなら — Riki Nihongo Podcast (Podcast tab) ----------
+     Video doc 576x1024, 0:20, host Cloudflare R2.
+     8 cau lay DUNG tu phu de chay san trong video (doi chieu tung dong qua frame);
+     Whisper base + small chi dung lay moc thoi gian. Khong watermark. */
+  var SV263_ID = "SV263";
+  var SV263_DUR = 20.04;
+  var SV263_SUBS = [
+    {t:0, e:2, ja:"それなら", fj:"それなら", furi:"それなら", romaji:"sorenara", vi:"Nếu đã vậy thì", wt:[0.0]},
+    {t:2, e:3.5, ja:"なんで私を", fj:"なんで私[わたし]を", furi:"なんでわたしを", romaji:"nande watashi wo", vi:"tại sao lại đối xử với tôi như thế?", wt:[2.0,2.26,2.68]},
+    {t:3.5, e:5.5, ja:"何のために", fj:"何[なに]のために", furi:"なにのために", romaji:"nani no tame ni", vi:"Vì mục đích gì?", wt:[3.5,3.88]},
+    {t:5.5, e:7.5, ja:"どうしていつもそうなの", fj:"どうしていつもそうなの", furi:"どうしていつもそうなの", romaji:"doushite itsumo sou na no", vi:"Sao lúc nào cũng như vậy?", wt:[5.5,5.97,6.24]},
+    {t:7.5, e:9, ja:"私を嫌うなら", fj:"私[わたし]を嫌う[きらう]なら", furi:"わたしをきらうなら", romaji:"watashi wo kirau nara", vi:"Nếu ghét tôi", wt:[7.5,7.74,7.92,8.32]},
+    {t:9, e:11.5, ja:"その理由は私にしてよ", fj:"その理由[りゆう]は私[わたし]にしてよ", furi:"そのりゆうはわたしにしてよ", romaji:"sono riyuu wa watashi ni shite yo", vi:"thì hãy nói rõ lý do đó cho tôi đi.", wt:[9.08,9.56,9.82,9.96,10.14]},
+    {t:11.5, e:16, ja:"なんでいつも私が嫌われる理由は", fj:"なんでいつも私[わたし]が嫌われる[きらわれる]理由[りゆう]は", furi:"なんでいつもわたしがきらわれるりゆうは", romaji:"nan de itsumo watashi ga kirawareru riyuu wa", vi:"Tại sao lý do khiến tôi luôn bị ghét...", wt:[11.5,12.36,13.68,14.16,14.32,14.94,15.14]},
+    {t:16, e:19.5, ja:"私にはどうにもならないことなの", fj:"私[わたし]にはどうにもならないことなの", furi:"わたしにはどうにもならないことなの", romaji:"watashi ni wa dou ni mo naranai koto na no", vi:"lại là những điều mà tôi chẳng thể kiểm soát được", wt:[16.0,16.46,16.74,17.18,17.72,18.14]}
+  ];
+  var SV263_WIN = SV263_SUBS.map(function(s){ return {start: s.t, end: s.e}; });
+  SVU_DATA[SV263_ID] = {
+    id: SV263_ID, dur: SV263_DUR, subs: SV263_SUBS, win: SV263_WIN,
+    practice: SV263_SUBS.slice(),
+    fill: SV263_SUBS.filter(function(s){ return !!s.blank; }),
+    headTitle: "Shadowing · Hội thoại",
+    headSub: "それなら — Riki Nihongo Podcast - Học tiếng Nhật qua podcast (Vietsub + Romaji)",
+    srcNote: "Lời thoại và bản dịch tiếng Việt đã đối chiếu từng khung hình với phụ đề trong video · video gốc của kênh Riki Nihongo.",
+    facadeImg: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV263.jpg",
+    facadeAlt: "Ảnh xem trước video それなら của kênh Riki Nihongo",
+    facadeLabel: "Phát video それなら — Riki Nihongo Podcast",
+    wide: true,
+    videoUrl: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV263.mp4"
+  };
+
+  /* ---------- Bài 264: 泣くな — Riki Nihongo Podcast (Podcast tab) ----------
+     Video doc 720x1280, 0:35, host Cloudflare R2.
+     13 cau lay DUNG tu phu de chay san trong video (doi chieu tung dong qua frame);
+     Whisper base + small chi dung lay moc thoi gian. Khong watermark. */
+  var SV264_ID = "SV264";
+  var SV264_DUR = 35.04;
+  var SV264_SUBS = [
+    {t:0.75, e:1.63, ja:"泣くな", fj:"泣く[なく]な", furi:"なくな", romaji:"naku na", vi:"Đừng khóc.", wt:[0.75,1.29]},
+    {t:3.07, e:4.39, ja:"絶望するな", fj:"絶望[ぜつぼう]するな", furi:"ぜつぼうするな", romaji:"zetsubou suru na", vi:"Đừng tuyệt vọng.", wt:[3.07,3.77]},
+    {t:5.73, e:7.47, ja:"そんなのは今することじゃない", fj:"そんなのは今[いま]することじゃない", furi:"そんなのはいますることじゃない", romaji:"sonna no wa ima suru koto janai", vi:"Bây giờ không phải lúc để làm những chuyện đó", wt:[5.73,6.49,6.65,7.11]},
+    {t:8.73, e:11.05, ja:"お前が打ちめされてるのは分かってる", fj:"お前[おまえ]が打ち[うち]めされてるのは分かっ[わかっ]てる", furi:"おまえがうちめされてるのはわかってる", romaji:"omae ga uchi mesa re teru no wa wakatteru", vi:"T biết m đang bị đánh gục.", wt:[8.73,9.13,9.33,9.49,9.76,10.29,10.5,10.81]},
+    {t:12.53, e:14.21, ja:"辛いだろう", fj:"辛い[つらい]だろう", furi:"つらいだろう", romaji:"tsurai darou", vi:"Khổ lắm đúng không", wt:[12.55,13.11]},
+    {t:14.21, e:15.77, ja:"叫び出したいだろう", fj:"叫び[さけび]出し[だし]たいだろう", furi:"さけびだしたいだろう", romaji:"sakebi dashitai darou", vi:"Muốn hét lên đúng không", wt:[14.35,14.91,15.05]},
+    {t:17.11, e:18.51, ja:"わかるよ", fj:"わかるよ", furi:"わかるよ", romaji:"wakaru yo", vi:"Tao hiểu.", wt:[17.11,17.51]},
+    {t:19.37, e:20.47, ja:"しかし", fj:"しかし", furi:"しかし", romaji:"shikashi", vi:"Nhưng...", wt:[19.37,19.77]},
+    {t:20.47, e:22.65, ja:"時を巻いて戻す術はない", fj:"時[とき]を巻い[まい]て戻す[もどす]術[じゅつ]はない", furi:"ときをまいてもどすじゅつはない", romaji:"toki wo maite modosu jutsu wa nai", vi:"không có cách nào quay ngược thời gian cả.", wt:[20.57,20.97,21.12,21.43,21.53,21.98,22.25]},
+    {t:23.99, e:24.97, ja:"怒れ", fj:"怒れ[おこれ]", furi:"おこれ", romaji:"okore", vi:"Hãy nổi giận đi.", wt:[23.99]},
+    {t:25.93, e:28.45, ja:"許せないという強く純粋な怒りは", fj:"許せ[ゆるせ]ないという強く[つよく]純粋[じゅんすい]な怒り[いかり]は", furi:"ゆるせないというつよくじゅんすいないかりは", romaji:"yurusenai toiu tsuyoku junsui na ikari wa", vi:"cái cảm giác “không thể tha thứ” đó", wt:[25.93,26.57,26.78,26.91,27.38,27.73,27.92,28.21]},
+    {t:28.45, e:30.05, ja:"手足を動かすための", fj:"手足[てあし]を動かす[うごかす]ための", furi:"てあしをうごかすための", romaji:"teashi wo ugokasu tame no", vi:"sẽ trở thành động lực không thể lay chuyển", wt:[28.45,29.19,29.33,29.71]}
+  ];
+  var SV264_WIN = SV264_SUBS.map(function(s){ return {start: s.t, end: s.e}; }).concat([{"start":30.05,"end":31.73}]);
+  SVU_DATA[SV264_ID] = {
+    id: SV264_ID, dur: SV264_DUR, subs: SV264_SUBS, win: SV264_WIN,
+    practice: SV264_SUBS.slice(),
+    fill: SV264_SUBS.filter(function(s){ return !!s.blank; }),
+    enc: {"__skenc":1,"v":1,"kind":"sv/SV264","count":1,"iv":"R3SqeVax204/WxLn","data":"CFRTm8i6XMlrBCHL/QZJAEVf2pKgDVLdQsPbYfg11Icur6h9QfXEbBV/Ac9NYjs46FYFcJdltSMsa8mQ8Wih8QFKl55WeIAddkHFEvWJPtg3jdD9EmwBMmFx2BoKutH4JhUnTClQkpfYSGAV0l41GcSqiv+z0kFLR7FnOgzCyjE1XftKOdmlzA89Q/Duh4mKo0Ef+oIYVda1Eksw87La8pXiIt8t4pyS6uv18r1w+5wp5cyJU4OrlRgkfdN9aM9bz3MLLUogTgCdcD2DTlF/nCBImDkmQCXyZgu7a5ZkHKW/ymOsy/imxWsQXk+VV5rOYAVmFBLdU8OfBGatc1BjbV8sX/s7zIjT+sdlede0ZaV7416uGZnymkKiV3iKJjJqcos9NaW8BuaDU0XpsDyOJofZs6Ipr6TUmYX9OiatXCPg35Aq9MXfWsm3QWHZdC4Yr9QFyg=="},
+    headTitle: "Shadowing · Hội thoại",
+    headSub: "泣くな — Riki Nihongo Podcast - Học tiếng Nhật qua podcast (Vietsub + Romaji)",
+    srcNote: "Lời thoại và bản dịch tiếng Việt đã đối chiếu từng khung hình với phụ đề trong video · video gốc của kênh Riki Nihongo.",
+    facadeImg: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV264.jpg",
+    facadeAlt: "Ảnh xem trước video 泣くな của kênh Riki Nihongo",
+    facadeLabel: "Phát video 泣くな — Riki Nihongo Podcast",
+    wide: true,
+    videoUrl: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV264.mp4"
+  };
+
+  /* ---------- Bài 265: 違うそんなのって違う — Riki Nihongo Podcast (Podcast tab) ----------
+     Video doc 720x1280, 0:16, host Cloudflare R2.
+     5 cau lay DUNG tu phu de chay san trong video (doi chieu tung dong qua frame);
+     Whisper base + small chi dung lay moc thoi gian. Khong watermark. */
+  var SV265_ID = "SV265";
+  var SV265_DUR = 16.05;
+  var SV265_SUBS = [
+    {t:0, e:2.68, ja:"違うそんなのって違う", fj:"違う[ちがう]そんなのって違う[ちがう]", furi:"ちがうそんなのってちがう", romaji:"chigau sonna no tte chigau", vi:"Không đúng, chuyện đó không đúng", wt:[0.64,0.91,2.36,2.49]},
+    {t:3.48, e:6.02, ja:"私のこともう好きじゃなくなったんでしょ", fj:"私[わたし]のこともう好き[すき]じゃなくなったんでしょ", furi:"わたしのこともうすきじゃなくなったんでしょ", romaji:"watashi no koto mou suki janaku natta n desho", vi:"Anh hết thích em rồi đúng không", wt:[3.48,3.88,4.44,4.6,4.84,5.42,5.8]},
+    {t:7, e:8, ja:"うん", fj:"うん", furi:"うん", romaji:"un", vi:"Hả?", wt:[7.0]},
+    {t:8, e:11, ja:"最初から好きじゃなかったんでしょ", fj:"最初[さいしょ]から好き[すき]じゃなかったんでしょ", furi:"さいしょからすきじゃなかったんでしょ", romaji:"saisho kara suki janakatta n desho", vi:"Ngay từ đầu a đã không thích em đúng k?", wt:[8.0,8.4,8.6,8.88,9.37,9.8]},
+    {t:11, e:16, ja:"実は私ばっかり好きでもういいや", fj:"実は[じつは]私[わたし]ばっかり好き[すき]でもういいや", furi:"じつはわたしばっかりすきでもういいや", romaji:"jitsu wa watashi bakkari suki demo ui iya", vi:"Thật ra chỉ có mình em thích anh thôi", wt:[11.0,11.4,11.67,12.22,12.3,12.52,12.7]}
+  ];
+  var SV265_WIN = SV265_SUBS.map(function(s){ return {start: s.t, end: s.e}; });
+  SVU_DATA[SV265_ID] = {
+    id: SV265_ID, dur: SV265_DUR, subs: SV265_SUBS, win: SV265_WIN,
+    practice: SV265_SUBS.slice(),
+    fill: SV265_SUBS.filter(function(s){ return !!s.blank; }),
+    headTitle: "Shadowing · Hội thoại",
+    headSub: "違うそんなのって違う — Riki Nihongo Podcast - Học tiếng Nhật qua podcast (Vietsub + Romaji)",
+    srcNote: "Lời thoại và bản dịch tiếng Việt đã đối chiếu từng khung hình với phụ đề trong video · video gốc của kênh Riki Nihongo.",
+    facadeImg: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV265.jpg",
+    facadeAlt: "Ảnh xem trước video 違うそんなのって違う của kênh Riki Nihongo",
+    facadeLabel: "Phát video 違うそんなのって違う — Riki Nihongo Podcast",
+    wide: true,
+    videoUrl: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV265.mp4"
+  };
+
+  /* ---------- Bài 266: 泣いているんじゃない — Riki Nihongo Podcast (Podcast tab) ----------
+     Video doc 720x1280, 0:21, host Cloudflare R2.
+     6 cau lay DUNG tu phu de chay san trong video (doi chieu tung dong qua frame);
+     Whisper base + small chi dung lay moc thoi gian. Khong watermark. */
+  var SV266_ID = "SV266";
+  var SV266_DUR = 21.11;
+  var SV266_SUBS = [
+    {t:0, e:2.5, ja:"泣いているんじゃない", fj:"泣い[ない]ているんじゃない", furi:"ないているんじゃない", romaji:"naite iru n janai", vi:"Tôi không phải đang khóc", wt:[0.0,0.78,1.41]},
+    {t:2.5, e:5.6, ja:"ただ、少し期待しすぎただけ", fj:"ただ、少し[すこし]期待[きたい]しすぎただけ", furi:"ただ、すこしきたいしすぎただけ", romaji:"tada, sukoshi kitai shi sugita dake", vi:"Chỉ là tôi đã kỳ vọng hơi nhiều một chút thôi", wt:[2.5,2.94,4.14,4.48,5.41]},
+    {t:6.5, e:9.84, ja:"大切だったのは人じゃなくて", fj:"大切[たいせつ]だったのは人[ひと]じゃなくて", furi:"たいせつだったのはひとじゃなくて", romaji:"taisetsudatta no wa hito janaku te", vi:"Điều quan trọng không phải là con người đó", wt:[6.5,7.18,7.9,8.16]},
+    {t:9.84, e:11.44, ja:"信じていた気持ちの方", fj:"信じ[しんじ]ていた気持ち[きもち]の方[ほう]", furi:"しんじていたきもちのほう", romaji:"shinjite ita kimochi no hou", vi:"Mà là cảm xúc đã từng tin tưởng", wt:[9.84,10.08,10.48,11.18,11.31]},
+    {t:12.54, e:16.58, ja:"だからこれは悲しみじゃない", fj:"だからこれは悲しみ[かなしみ]じゃない", furi:"だからこれはかなしみじゃない", romaji:"dakara kore wa kanashimi janai", vi:"Vì vậy đây không phải là nỗi buồn", wt:[12.58,12.93,13.62,15.04]},
+    {t:16.58, e:19, ja:"ただの失望", fj:"ただの失望[しつぼう]", furi:"ただのしつぼう", romaji:"tada no shitsubou", vi:"Chỉ là sự thất vọng mà thôi", wt:[16.58,17.62]}
+  ];
+  var SV266_WIN = SV266_SUBS.map(function(s){ return {start: s.t, end: s.e}; });
+  SVU_DATA[SV266_ID] = {
+    id: SV266_ID, dur: SV266_DUR, subs: SV266_SUBS, win: SV266_WIN,
+    practice: SV266_SUBS.slice(),
+    fill: SV266_SUBS.filter(function(s){ return !!s.blank; }),
+    headTitle: "Shadowing · Hội thoại",
+    headSub: "泣いているんじゃない — Riki Nihongo Podcast - Học tiếng Nhật qua podcast (Vietsub + Romaji)",
+    srcNote: "Lời thoại và bản dịch tiếng Việt đã đối chiếu từng khung hình với phụ đề trong video · video gốc của kênh Riki Nihongo.",
+    facadeImg: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV266.jpg",
+    facadeAlt: "Ảnh xem trước video 泣いているんじゃない của kênh Riki Nihongo",
+    facadeLabel: "Phát video 泣いているんじゃない — Riki Nihongo Podcast",
+    wide: true,
+    videoUrl: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV266.mp4"
+  };
+
+  /* ---------- Bài 267: 人生は短すぎる — Riki Nihongo Podcast (Podcast tab) ----------
+     Video doc 720x1280, 0:16, host Cloudflare R2.
+     7 cau lay DUNG tu phu de chay san trong video (doi chieu tung dong qua frame);
+     Whisper base + small chi dung lay moc thoi gian. Khong watermark. */
+  var SV267_ID = "SV267";
+  var SV267_DUR = 16.33;
+  var SV267_SUBS = [
+    {t:0, e:3, ja:"人生は短すぎる", fj:"人生[じんせい]は短[みじか]すぎる", furi:"じんせいはみじかすぎる", romaji:"jinsei wa mijika sugiru", vi:"Cuộc đời quá ngắn.", wt:[0.0,0.64,1.4,2.16]},
+    {t:3.74, e:5.6, ja:"食べたいものがあったら", fj:"食べ[たべ]たいものがあったら", furi:"たべたいものがあったら", romaji:"tabetai mono ga attara", vi:"Nếu có thứ bạn muốn ăn", wt:[3.78,4.22,4.58,4.94]},
+    {t:5.6, e:6.88, ja:"買いに行って", fj:"買い[かい]に行っ[いっ]て", furi:"かいにいって", romaji:"kai ni itte", vi:"thì hãy đi mua", wt:[5.6,6.42,6.52,6.71]},
+    {t:7.58, e:9.44, ja:"会いたい人がいたら", fj:"会い[あい]たい人[ひと]がいたら", furi:"あいたいひとがいたら", romaji:"aitai hito ga itara", vi:"Nếu có người bạn muốn gặp", wt:[7.64,8.18,8.44,8.66]},
+    {t:9.44, e:11.14, ja:"会いに行って", fj:"会い[あい]に行っ[いっ]て", furi:"あいにいって", romaji:"ai ni itte", vi:"thì hãy đi gặp", wt:[9.44,10.32,10.38,10.82]},
+    {t:11.74, e:14.06, ja:"幸せになれるなら", fj:"幸せ[しあわせ]になれるなら", furi:"しあわせになれるなら", romaji:"shiawase ni nareru nara", vi:"Nếu có thể trở nên hạnh phúc", wt:[11.74,12.62,13.3]},
+    {t:14.06, e:14.98, ja:"待たないで", fj:"待た[また]ないで", furi:"またないで", romaji:"matanai de", vi:"thì đừng chờ đợi.", wt:[14.06,14.5]}
+  ];
+  var SV267_WIN = SV267_SUBS.map(function(s){ return {start: s.t, end: s.e}; });
+  SVU_DATA[SV267_ID] = {
+    id: SV267_ID, dur: SV267_DUR, subs: SV267_SUBS, win: SV267_WIN,
+    practice: SV267_SUBS.slice(),
+    fill: SV267_SUBS.filter(function(s){ return !!s.blank; }),
+    headTitle: "Shadowing · Hội thoại",
+    headSub: "人生は短すぎる — Riki Nihongo Podcast - Học tiếng Nhật qua podcast (Vietsub + Romaji)",
+    srcNote: "Lời thoại và bản dịch tiếng Việt đã đối chiếu từng khung hình với phụ đề trong video · video gốc của kênh Riki Nihongo.",
+    facadeImg: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV267.jpg",
+    facadeAlt: "Ảnh xem trước video 人生は短すぎる của kênh Riki Nihongo",
+    facadeLabel: "Phát video 人生は短すぎる — Riki Nihongo Podcast",
+    wide: true,
+    videoUrl: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV267.mp4"
+  };
+
+  /* ---------- Bài 268: あなたは一人じゃない — Riki Nihongo Podcast (Podcast tab) ----------
+     Video doc 1080x1920, 0:30, host Cloudflare R2.
+     10 cau lay DUNG tu phu de chay san trong video (doi chieu tung dong qua frame);
+     Whisper base + small chi dung lay moc thoi gian. Khong watermark. */
+  var SV268_ID = "SV268";
+  var SV268_DUR = 29.75;
+  var SV268_SUBS = [
+    {t:0, e:1.26, ja:"あなたは一人じゃない", fj:"あなたは一[いち]人[にん]じゃない", furi:"あなたはいちにんじゃない", romaji:"anata wa ichi-nin janai", vi:"Bạn không hề cô đơn", wt:[0.0,0.56,0.76,0.9]},
+    {t:2.12, e:5.14, ja:"正しい答えも正しい人間もいない", fj:"正しい[ただしい]答え[こたえ]も正しい[ただしい]人間[にんげん]もいない", furi:"ただしいこたえもただしいにんげんもいない", romaji:"tadashii kotae mo tadashii ningen mo inai", vi:"Không có đáp án nào hoàn toàn đúng, cũng không có con người nào hoàn toàn đúng", wt:[2.12,2.9,3.28,3.42,4.26,4.62]},
+    {t:5.94, e:7.92, ja:"誰もが間違いを持っている", fj:"誰[だれ]もが間違い[まちがい]を持っ[もっ]ている", furi:"だれもがまちがいをもっている", romaji:"dare mo ga machigai wo motte iru", vi:"Ai cũng mang trong mình những sai lầm", wt:[5.94,6.34,6.68,7.22,7.32,7.56]},
+    {t:9.06, e:12.34, ja:"あなたと同じ人がどこかにいる", fj:"あなたと同じ[おなじ]人[ひと]がどこかにいる", furi:"あなたとおなじひとがどこかにいる", romaji:"anata to onaji hito ga doko ka ni iru", vi:"Ở đâu đó luôn có người giống bạn", wt:[9.06,9.86,10.2,10.42,11.74]},
+    {t:13.6, e:15.38, ja:"苦労から抜け出したいなら", fj:"苦労[くろう]から抜け出し[ぬけだし]たいなら", furi:"くろうからぬけだしたいなら", romaji:"kurou kara nukedashitai nara", vi:"Nếu muốn thoát khỏi khổ cực,", wt:[13.6,14.14,14.72,14.93]},
+    {t:15.9, e:18.68, ja:"肩の力を抜くことを覚えなさい", fj:"肩[かた]の力[ちから]を抜く[ぬく]ことを覚え[おぼえ]なさい", furi:"かたのちからをぬくことをおぼえなさい", romaji:"kata no chikara wo nuku koto wo oboe nasai", vi:"hãy học cách thả lỏng, đừng gồng mình nữa.", wt:[15.9,16.3,16.46,16.72,16.96,17.26,17.46,17.6,17.92]},
+    {t:20.02, e:21.56, ja:"何より大事なのは", fj:"何より[なにより]大事[だいじ]なのは", furi:"なによりだいじなのは", romaji:"naniyori daiji na no wa", vi:"Điều quan trọng hơn bất cứ thứ gì đó là", wt:[20.02,20.8,21.14]},
+    {t:21.56, e:23.5, ja:"人生を楽しむこと", fj:"人生[じんせい]を楽しむ[たのしむ]こと", furi:"じんせいをたのしむこと", romaji:"jinsei wo tanoshimu koto", vi:"tận hưởng cuộc sống.", wt:[21.58,22.52,22.68,23.24]},
+    {t:24.1, e:25.74, ja:"幸せを感じること", fj:"幸せ[しあわせ]を感じる[かんじる]こと", furi:"しあわせをかんじること", romaji:"shiawase wo kanjiru koto", vi:"Cảm nhận những điều hạnh phúc", wt:[24.1,24.86,24.98,25.46]},
+    {t:26.52, e:27.48, ja:"それだけです", fj:"それだけです", furi:"それだけです", romaji:"soredake desu", vi:"Chỉ vậy thôi.", wt:[26.52,27.33]}
+  ];
+  var SV268_WIN = SV268_SUBS.map(function(s){ return {start: s.t, end: s.e}; });
+  SVU_DATA[SV268_ID] = {
+    id: SV268_ID, dur: SV268_DUR, subs: SV268_SUBS, win: SV268_WIN,
+    practice: SV268_SUBS.slice(),
+    fill: SV268_SUBS.filter(function(s){ return !!s.blank; }),
+    headTitle: "Shadowing · Hội thoại",
+    headSub: "あなたは一人じゃない — Riki Nihongo Podcast - Học tiếng Nhật qua podcast (Vietsub + Romaji)",
+    srcNote: "Lời thoại và bản dịch tiếng Việt đã đối chiếu từng khung hình với phụ đề trong video · video gốc của kênh Riki Nihongo.",
+    facadeImg: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV268.jpg",
+    facadeAlt: "Ảnh xem trước video あなたは一人じゃない của kênh Riki Nihongo",
+    facadeLabel: "Phát video あなたは一人じゃない — Riki Nihongo Podcast",
+    wide: true,
+    videoUrl: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV268.mp4"
+  };
+
+  /* ---------- Bài 269: あの時、本当に好きだった — Riki Nihongo Podcast (Podcast tab) ----------
+     Video doc 720x1280, 0:24, host Cloudflare R2.
+     6 cau lay DUNG tu phu de chay san trong video (doi chieu tung dong qua frame);
+     Whisper base + small chi dung lay moc thoi gian. Khong watermark. */
+  var SV269_ID = "SV269";
+  var SV269_DUR = 23.71;
+  var SV269_SUBS = [
+    {t:1.58, e:6.7, ja:"あの時、本当に好きだった", fj:"あの時[とき]、本当に[ほんとうに]好き[すき]だった", furi:"あのとき、ほんとうにすきだった", romaji:"ano toki, hontouni sukidatta", vi:"Khi đó, mình thật sự đã rất thích cậu", wt:[1.76,2.16,3.14,3.14,4.1,4.34]},
+    {t:6.7, e:9.87, ja:"今も好き", fj:"今[いま]も好き[すき]", furi:"いまもすき", romaji:"ima mo suki", vi:"Bây giờ vẫn còn thích", wt:[6.76,7.06,7.24]},
+    {t:9.87, e:11.77, ja:"好きだけど", fj:"好き[すき]だけど", furi:"すきだけど", romaji:"suki da kedo", vi:"Thích...", wt:[9.97,10.33]},
+    {t:11.77, e:15.93, ja:"もういずれの期待がない", fj:"もういずれの期待[きたい]がない", furi:"もういずれのきたいがない", romaji:"mou izure no kitai ga nai", vi:"nhưng không còn mong đợi điều gì nữa rồi", wt:[11.77,13.51,13.65,13.91]},
+    {t:15.93, e:18.25, ja:"ありがとう", fj:"ありがとう", furi:"ありがとう", romaji:"arigatou", vi:"Cảm ơn cậu...", wt:[16.17,16.41]},
+    {t:18.25, e:23.09, ja:"あの短くて美しい時に付き合ってくれて", fj:"あの短く[みじかく]て美しい[うつくしい]時[とき]に付き合っ[つきあっ]てくれて", furi:"あのみじかくてうつくしいときにつきあってくれて", romaji:"ano mijikakute utsukushii toki ni tsukiatte kurete", vi:"vì đã ở bên mình trong khoảng thời gian ngắn ngủi nhưng rất đẹp đó", wt:[18.27,18.64,19.03,20.05,20.65,20.81,22.5,22.66]}
+  ];
+  var SV269_WIN = SV269_SUBS.map(function(s){ return {start: s.t, end: s.e}; });
+  SVU_DATA[SV269_ID] = {
+    id: SV269_ID, dur: SV269_DUR, subs: SV269_SUBS, win: SV269_WIN,
+    practice: SV269_SUBS.slice(),
+    fill: SV269_SUBS.filter(function(s){ return !!s.blank; }),
+    headTitle: "Shadowing · Hội thoại",
+    headSub: "あの時、本当に好きだった — Riki Nihongo Podcast - Học tiếng Nhật qua podcast (Vietsub + Romaji)",
+    srcNote: "Lời thoại và bản dịch tiếng Việt đã đối chiếu từng khung hình với phụ đề trong video · video gốc của kênh Riki Nihongo.",
+    facadeImg: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV269.jpg",
+    facadeAlt: "Ảnh xem trước video あの時、本当に好きだった của kênh Riki Nihongo",
+    facadeLabel: "Phát video あの時、本当に好きだった — Riki Nihongo Podcast",
+    wide: true,
+    videoUrl: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV269.mp4"
+  };
+
+  /* ---------- Bài 270: 神様 — Riki Nihongo Podcast (Podcast tab) ----------
+     Video doc 720x1280, 0:39, host Cloudflare R2.
+     8 cau lay DUNG tu phu de chay san trong video (doi chieu tung dong qua frame);
+     Whisper base + small chi dung lay moc thoi gian. Khong watermark. */
+  var SV270_ID = "SV270";
+  var SV270_DUR = 38.71;
+  var SV270_SUBS = [
+    {t:0, e:4.22, ja:"神様", fj:"神様[かみさま]", furi:"かみさま", romaji:"kamisama", vi:"Thần linh ơi...", wt:[0.0]},
+    {t:4.22, e:10, ja:"私を聞こえていますか", fj:"私[わたし]を聞こえ[きこえ]ていますか", furi:"わたしをきこえていますか", romaji:"watashi wo kikoete imasu ka", vi:"người có nghe thấy con không?", wt:[4.22,4.98,5.4,6.26]},
+    {t:10, e:11.92, ja:"お願いします", fj:"お願い[おねがい]します", furi:"おねがいします", romaji:"onegai shimasu", vi:"Con xin người...", wt:[10.0,10.0,10.26]},
+    {t:11.92, e:13.84, ja:"よろしくお願いします", fj:"よろしくお願い[おねがい]します", furi:"よろしくおねがいします", romaji:"yoroshiku onegai shimasu", vi:"con thật sự cầu xin", wt:[11.92,12.51,12.86]},
+    {t:18.06, e:21.78, ja:"この痛みを終わりにしてください", fj:"この痛み[いたみ]を終わり[おわり]にしてください", furi:"このいたみをおわりにしてください", romaji:"kono itami wo owari ni shite kudasai", vi:"Xin hãy chấm dứt nỗi đau này.", wt:[18.06,18.62,19.22,19.22,20.66,21.48]},
+    {t:23.1, e:26.12, ja:"なぜなのか", fj:"なぜなのか", furi:"なぜなのか", romaji:"naze na no ka", vi:"Con không hiểu vì sao...", wt:[23.3]},
+    {t:26.12, e:27.42, ja:"重く感じる", fj:"重く[おもく]感じる[かんじる]", furi:"おもくかんじる", romaji:"omoku kanjiru", vi:"nhưng mọi thứ trở nên nặng nề quá..."}
+  ];
+  var SV270_WIN = SV270_SUBS.map(function(s){ return {start: s.t, end: s.e}; }).concat([{"start":32.42,"end":34.02}]);
+  SVU_DATA[SV270_ID] = {
+    id: SV270_ID, dur: SV270_DUR, subs: SV270_SUBS, win: SV270_WIN,
+    practice: SV270_SUBS.slice(),
+    fill: SV270_SUBS.filter(function(s){ return !!s.blank; }),
+    enc: {"__skenc":1,"v":1,"kind":"sv/SV270","count":1,"iv":"7nIfUTSHFBMWY1kF","data":"PpA/hNOkajIeUTkgESN8vbEM6FWY1pt1JQHHzigPIUyVoSLYQeJVjkv6mDshWeVVWMHokmNLNlck+6Cc2A6ElZK8U5dUCZLu0ZU2/+wqAGAX7QNgtgATvKCFq7lEknK7Mpn6QFZi7y1XkI7F0GR98Z/kbbo5INgAjIMvCaM2Z6x1rGCrj5Vq6PDYe7SBi5uGze9emEfbM/zS6A61qQLxZj4vmvkmwQiI64JDQUHVNT1KIxLhxxu2Xvh/8EWEB7NEPp6GmvCk2x6Edonhy/foNLIv1rG15FGfvI5/NwSBdsLiVUHyhXqUEImZGjRI0BXqzoPCAEmSc+jCAF+jLcmUwhVgMiqoQB+Jsy9Z4KKIsb1M3ftG"},
+    headTitle: "Shadowing · Hội thoại",
+    headSub: "神様 — Riki Nihongo Podcast - Học tiếng Nhật qua podcast (Vietsub + Romaji)",
+    srcNote: "Lời thoại và bản dịch tiếng Việt đã đối chiếu từng khung hình với phụ đề trong video · video gốc của kênh Riki Nihongo.",
+    facadeImg: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV270.jpg",
+    facadeAlt: "Ảnh xem trước video 神様 của kênh Riki Nihongo",
+    facadeLabel: "Phát video 神様 — Riki Nihongo Podcast",
+    wide: true,
+    videoUrl: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV270.mp4"
+  };
+
+  /* ---------- Bài 271: 私は大丈夫だと思うの？ — Riki Nihongo Podcast (Podcast tab) ----------
+     Video doc 720x1280, 0:31, host Cloudflare R2.
+     6 cau lay DUNG tu phu de chay san trong video (doi chieu tung dong qua frame);
+     Whisper base + small chi dung lay moc thoi gian. Khong watermark. */
+  var SV271_ID = "SV271";
+  var SV271_DUR = 31.37;
+  var SV271_SUBS = [
+    {t:0, e:4.4, ja:"私は大丈夫だと思うの？", fj:"私[わたし]は大丈夫[だいじょうぶ]だと思う[おもう]の？", furi:"わたしはだいじょうぶだとおもうの？", romaji:"watashi wa daijoubu da to omou no?", vi:"Bạn nghĩ tôi ổn à?", wt:[0.0,0.76,1.23,2.64,2.99,4.34]},
+    {t:8.76, e:11.24, ja:"ふざけんなよ", fj:"ふざけんなよ", furi:"ふざけんなよ", romaji:"fuzaken na yo", vi:"Đừng có đùa nữa", wt:[8.76,10.2]},
+    {t:11.66, e:15.72, ja:"君は私のこと何も知らないんだ", fj:"君[きみ]は私[わたし]のこと何[なに]も知ら[しら]ないんだ", furi:"きみはわたしのことなにもしらないんだ", romaji:"kimi wa watashi no koto-nani mo shiranai n da", vi:"Bạn chẳng biết gì về tôi cả.", wt:[11.84,12.4,12.72,14.0,14.41,14.54,14.68,15.2]},
+    {t:16.86, e:17.66, ja:"だから", fj:"だから", furi:"だから", romaji:"dakara", vi:"Vì vậy"},
+    {t:19.06, e:21.36, ja:"黙れよ", fj:"黙れ[だまれ]よ", furi:"だまれよ", romaji:"damare yo", vi:"đừng nói gì thêm nữa", wt:[19.14,20.02]},
+    {t:22.38, e:31.37, ja:"本当に疲れたんだよ", fj:"本当に[ほんとうに]疲れ[つかれ]たんだよ", furi:"ほんとうにつかれたんだよ", romaji:"hontouni tsukareta n da yo", vi:"Tôi thật sự rất mệt mỏi rồi", wt:[22.74,23.6,24.0]}
+  ];
+  var SV271_WIN = SV271_SUBS.map(function(s){ return {start: s.t, end: s.e}; });
+  SVU_DATA[SV271_ID] = {
+    id: SV271_ID, dur: SV271_DUR, subs: SV271_SUBS, win: SV271_WIN,
+    practice: SV271_SUBS.slice(),
+    fill: SV271_SUBS.filter(function(s){ return !!s.blank; }),
+    headTitle: "Shadowing · Hội thoại",
+    headSub: "私は大丈夫だと思うの？ — Riki Nihongo Podcast - Học tiếng Nhật qua podcast (Vietsub + Romaji)",
+    srcNote: "Lời thoại và bản dịch tiếng Việt đã đối chiếu từng khung hình với phụ đề trong video · video gốc của kênh Riki Nihongo.",
+    facadeImg: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV271.jpg",
+    facadeAlt: "Ảnh xem trước video 私は大丈夫だと思うの？ của kênh Riki Nihongo",
+    facadeLabel: "Phát video 私は大丈夫だと思うの？ — Riki Nihongo Podcast",
+    wide: true,
+    videoUrl: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV271.mp4"
+  };
+
+  /* ---------- Bài 272: 君が変わったなってよく言われる — Riki Nihongo Podcast (Podcast tab) ----------
+     Video doc 720x1280, 0:15, host Cloudflare R2.
+     3 cau lay DUNG tu phu de chay san trong video (doi chieu tung dong qua frame);
+     Whisper base + small chi dung lay moc thoi gian. Khong watermark. */
+  var SV272_ID = "SV272";
+  var SV272_DUR = 15.21;
+  var SV272_SUBS = [
+    {t:1.04, e:3.66, ja:"君が変わったなってよく言われる", fj:"君[きみ]が変わっ[かわっ]たなってよく言わ[いわ]れる", furi:"きみがかわったなってよくいわれる", romaji:"kimi ga kawatta natte yoku iwa reru", vi:"Mọi người thường nói rằng bạn đã thay đổi,", wt:[1.04,1.6,1.78,2.15,2.98,3.16,3.38]},
+    {t:5.9, e:8.56, ja:"でも君はどんな経験をしたのかは", fj:"でも君[きみ]はどんな経験[けいけん]をしたのかは", furi:"でもきみはどんなけいけんをしたのかは", romaji:"demo kimi wa donna keiken wo shita no ka wa", vi:"nhưng việc bạn đã phải trải qua những gì", wt:[6.0,6.36,6.72,7.24,7.64,8.32]},
+    {t:8.56, e:10, ja:"誰も聞かない", fj:"誰[だれ]も聞か[きか]ない", furi:"だれもきかない", romaji:"dare mo kikanai", vi:"thì chẳng ai bận tâm", wt:[8.96,9.24,9.42,9.76]}
+  ];
+  var SV272_WIN = SV272_SUBS.map(function(s){ return {start: s.t, end: s.e}; });
+  SVU_DATA[SV272_ID] = {
+    id: SV272_ID, dur: SV272_DUR, subs: SV272_SUBS, win: SV272_WIN,
+    practice: SV272_SUBS.slice(),
+    fill: SV272_SUBS.filter(function(s){ return !!s.blank; }),
+    headTitle: "Shadowing · Hội thoại",
+    headSub: "君が変わったなってよく言われる — Riki Nihongo Podcast - Học tiếng Nhật qua podcast (Vietsub + Romaji)",
+    srcNote: "Lời thoại và bản dịch tiếng Việt đã đối chiếu từng khung hình với phụ đề trong video · video gốc của kênh Riki Nihongo.",
+    facadeImg: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV272.jpg",
+    facadeAlt: "Ảnh xem trước video 君が変わったなってよく言われる của kênh Riki Nihongo",
+    facadeLabel: "Phát video 君が変わったなってよく言われる — Riki Nihongo Podcast",
+    wide: true,
+    videoUrl: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV272.mp4"
+  };
+
+  /* ---------- Bài 273: この世界は騒がしすぎるから — Riki Nihongo Podcast (Podcast tab) ----------
+     Video doc 720x1280, 0:12, host Cloudflare R2.
+     5 cau lay DUNG tu phu de chay san trong video (doi chieu tung dong qua frame);
+     Whisper base + small chi dung lay moc thoi gian. Khong watermark. */
+  var SV273_ID = "SV273";
+  var SV273_DUR = 12.15;
+  var SV273_SUBS = [
+    {t:0.59, e:2.91, ja:"この世界は騒がしすぎるから", fj:"この世界[せかい]は騒がし[さわがし]すぎるから", furi:"このせかいはさわがしすぎるから", romaji:"kono sekai wa sawagashi sugiru kara", vi:"Vì thế giới này quá ồn ào", wt:[0.59,1.09,1.41,1.67,2.15,2.74]},
+    {t:3.41, e:4.51, ja:"聞かないで", fj:"聞か[きか]ないで", furi:"きかないで", romaji:"kikanai de", vi:"Nên đừng nghe", wt:[3.41,4.09]},
+    {t:5.03, e:6.29, ja:"見ないで", fj:"見[み]ないで", furi:"みないで", romaji:"minai de", vi:"Đừng nhìn", wt:[5.03,5.51]},
+    {t:6.81, e:8.53, ja:"構わないで", fj:"構わ[かまわ]ないで", furi:"かまわないで", romaji:"kamawanai de", vi:"Đừng bận tâm", wt:[6.81,7.53]},
+    {t:8.53, e:10.57, ja:"そして前に進め", fj:"そして前[まえ]に進め[すすめ]", furi:"そしてまえにすすめ", romaji:"soshite mae ni susume", vi:"Và hãy tiếp tục tiến về phía trước", wt:[8.53,9.62,9.84,10.05]}
+  ];
+  var SV273_WIN = SV273_SUBS.map(function(s){ return {start: s.t, end: s.e}; });
+  SVU_DATA[SV273_ID] = {
+    id: SV273_ID, dur: SV273_DUR, subs: SV273_SUBS, win: SV273_WIN,
+    practice: SV273_SUBS.slice(),
+    fill: SV273_SUBS.filter(function(s){ return !!s.blank; }),
+    headTitle: "Shadowing · Hội thoại",
+    headSub: "この世界は騒がしすぎるから — Riki Nihongo Podcast - Học tiếng Nhật qua podcast (Vietsub + Romaji)",
+    srcNote: "Lời thoại và bản dịch tiếng Việt đã đối chiếu từng khung hình với phụ đề trong video · video gốc của kênh Riki Nihongo.",
+    facadeImg: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV273.jpg",
+    facadeAlt: "Ảnh xem trước video この世界は騒がしすぎるから của kênh Riki Nihongo",
+    facadeLabel: "Phát video この世界は騒がしすぎるから — Riki Nihongo Podcast",
+    wide: true,
+    videoUrl: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV273.mp4"
+  };
+
+  /* ---------- Bài 274: やめろやめろやめろ — Riki Nihongo Podcast (Podcast tab) ----------
+     Video doc 720x1280, 0:13, host Cloudflare R2.
+     5 cau lay DUNG tu phu de chay san trong video (doi chieu tung dong qua frame);
+     Whisper base + small chi dung lay moc thoi gian. Khong watermark. */
+  var SV274_ID = "SV274";
+  var SV274_DUR = 13.45;
+  var SV274_SUBS = [
+    {t:0.18, e:3.2, ja:"やめろやめろやめろ", fj:"やめろやめろやめろ", furi:"やめろやめろやめろ", romaji:"yamero yamero yamero", vi:"Thôi đi, thôi đi, thôi đi", wt:[0.49,1.48]},
+    {t:3.2, e:4.6, ja:"俺から取り立てるな", fj:"俺[おれ]から取り立てる[とりたてる]な", furi:"おれからとりたてるな", romaji:"ore kara toritateru na", vi:"Đừng có đòi hỏi gì từ t nữa", wt:[3.2,3.28,4.08,4.45]},
+    {t:5.26, e:6.9, ja:"何も与えなかったくせに", fj:"何[なに]も与え[あたえ]なかったくせに", furi:"なにもあたえなかったくせに", romaji:"nani mo ataenakatta kuse ni", vi:"Chẳng cho t được cái gì", wt:[5.26,5.58,5.76,6.12,6.31]},
+    {t:6.9, e:8.74, ja:"取り立てやがるのか", fj:"取り立て[とりたて]やがるのか", furi:"とりたてやがるのか", romaji:"toritate ya garu no ka", vi:"mà giờ lại đến đòi sao?", wt:[6.9,7.76,8.12,8.32]},
+    {t:9.6, e:12.36, ja:"許され", fj:"許さ[ゆるさ]れ", furi:"ゆるされ", romaji:"yurusa re", vi:"Tha cho t đi...", wt:[9.62,11.74]}
+  ];
+  var SV274_WIN = SV274_SUBS.map(function(s){ return {start: s.t, end: s.e}; });
+  SVU_DATA[SV274_ID] = {
+    id: SV274_ID, dur: SV274_DUR, subs: SV274_SUBS, win: SV274_WIN,
+    practice: SV274_SUBS.slice(),
+    fill: SV274_SUBS.filter(function(s){ return !!s.blank; }),
+    headTitle: "Shadowing · Hội thoại",
+    headSub: "やめろやめろやめろ — Riki Nihongo Podcast - Học tiếng Nhật qua podcast (Vietsub + Romaji)",
+    srcNote: "Lời thoại và bản dịch tiếng Việt đã đối chiếu từng khung hình với phụ đề trong video · video gốc của kênh Riki Nihongo.",
+    facadeImg: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV274.jpg",
+    facadeAlt: "Ảnh xem trước video やめろやめろやめろ của kênh Riki Nihongo",
+    facadeLabel: "Phát video やめろやめろやめろ — Riki Nihongo Podcast",
+    wide: true,
+    videoUrl: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV274.mp4"
+  };
+
+  /* ---------- Bài 275: 知ってる — Riki Nihongo Podcast (Podcast tab) ----------
+     Video doc 720x1280, 0:15, host Cloudflare R2.
+     7 cau lay DUNG tu phu de chay san trong video (doi chieu tung dong qua frame);
+     Whisper base + small chi dung lay moc thoi gian. Khong watermark. */
+  var SV275_ID = "SV275";
+  var SV275_DUR = 15.02;
+  var SV275_SUBS = [
+    {t:0.02, e:1.8, ja:"知ってる", fj:"知っ[しっ]てる", furi:"しってる", romaji:"shitteru", vi:"Bạn biết không", wt:[0.02,0.55]},
+    {t:1.8, e:3.8, ja:"世界中のすべての", fj:"世界中[せかいじゅう]のすべての", furi:"せかいじゅうのすべての", romaji:"sekaijuu no subete no", vi:"trên khắp thế giới này", wt:[2.24,2.54]},
+    {t:3.8, e:5.86, ja:"「何してる？」とか", fj:"「何[なに]してる？」とか", furi:"「なにしてる？」とか", romaji:"「nani shi teru?」 toka", vi:"tất cả những câu như “Đang làm gì vậy?”", wt:[3.8,3.8,4.06,4.94,4.94]},
+    {t:5.86, e:7.08, ja:"「忙しいの？」とか", fj:"「忙しい[いそがしい]の？」とか", furi:"「いそがしいの？」とか", romaji:"「isogashii no?」 toka", vi:"“Có bận không?”", wt:[5.86,5.86,6.46,6.62,6.62]},
+    {t:7.66, e:9.1, ja:"「食事した？」", fj:"「食事[しょくじ]した？」", furi:"「しょくじした？」", romaji:"「shokuji shita?」", vi:"“Ăn cơm chưa?”", wt:[7.8,7.8,8.34,8.68]},
+    {t:9.1, e:9.88, ja:"などは", fj:"などは", furi:"などは", romaji:"nado wa", vi:"Thực ra tất cả", wt:[9.1]},
+    {t:10.8, e:14.38, ja:"一言で「あなたに会いたい」です", fj:"一言[ひとこと]で「あなたに会い[あい]たい」です", furi:"ひとことで「あなたにあいたい」です", romaji:"hitokoto de 「anata ni aitai」 desu", vi:"chỉ để nói một điều: Anh nhớ em", wt:[10.8,11.68,12.66,12.9,13.1,13.34]}
+  ];
+  var SV275_WIN = SV275_SUBS.map(function(s){ return {start: s.t, end: s.e}; });
+  SVU_DATA[SV275_ID] = {
+    id: SV275_ID, dur: SV275_DUR, subs: SV275_SUBS, win: SV275_WIN,
+    practice: SV275_SUBS.slice(),
+    fill: SV275_SUBS.filter(function(s){ return !!s.blank; }),
+    headTitle: "Shadowing · Hội thoại",
+    headSub: "知ってる — Riki Nihongo Podcast - Học tiếng Nhật qua podcast (Vietsub + Romaji)",
+    srcNote: "Lời thoại và bản dịch tiếng Việt đã đối chiếu từng khung hình với phụ đề trong video · video gốc của kênh Riki Nihongo.",
+    facadeImg: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV275.jpg",
+    facadeAlt: "Ảnh xem trước video 知ってる của kênh Riki Nihongo",
+    facadeLabel: "Phát video 知ってる — Riki Nihongo Podcast",
+    wide: true,
+    videoUrl: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV275.mp4"
+  };
+
+  /* ---------- Bài 276: 誰もが花火に目を向ける — Riki Nihongo Podcast (Podcast tab) ----------
+     Video doc 720x1280, 0:19, host Cloudflare R2.
+     4 cau lay DUNG tu phu de chay san trong video (doi chieu tung dong qua frame);
+     Whisper base + small chi dung lay moc thoi gian. Khong watermark. */
+  var SV276_ID = "SV276";
+  var SV276_DUR = 18.74;
+  var SV276_SUBS = [
+    {t:0.11, e:3.25, ja:"誰もが花火に目を向ける", fj:"誰[だれ]もが花火[はなび]に目[め]を向ける[むける]", furi:"だれもがはなびにめをむける", romaji:"dare mo ga hanabi ni me wo mukeru", vi:"Ai cũng đều hướng ánh mắt về phía pháo hoa", wt:[0.11,0.61,0.99,1.41,1.57,1.73,1.84]},
+    {t:3.25, e:6.61, ja:"その横顔から目が離せない", fj:"その横顔[よこがお]から目[め]が離せ[はなせ]ない", furi:"そのよこがおからめがはなせない", romaji:"sono yokogao kara me ga hanasenai", vi:"Nhưng tôi lại k thể rời mắt khỏi gương mặt của cậu", wt:[3.25,3.69,4.27,4.59,5.45,5.57,6.03]},
+    {t:7.45, e:10.33, ja:"心臓の音がうるさくて", fj:"心臓[しんぞう]の音[おと]がうるさくて", furi:"しんぞうのおとがうるさくて", romaji:"shinzou no oto ga urusakute", vi:"Tiếng tim đập rộn ràng,", wt:[7.45,8.15,8.33,8.57,9.43]},
+    {t:10.33, e:14.15, ja:"もう花火の音は聞こえない", fj:"もう花火[はなび]の音[おと]は聞こえ[きこえ]ない", furi:"もうはなびのおとはきこえない", romaji:"mou hanabi no oto wa kikoenai", vi:"đến mức tôi không còn nghe thấy tiếng pháo hoa nữa", wt:[10.33,10.77,11.35,11.51,11.77,12.05,13.95]}
+  ];
+  var SV276_WIN = SV276_SUBS.map(function(s){ return {start: s.t, end: s.e}; });
+  SVU_DATA[SV276_ID] = {
+    id: SV276_ID, dur: SV276_DUR, subs: SV276_SUBS, win: SV276_WIN,
+    practice: SV276_SUBS.slice(),
+    fill: SV276_SUBS.filter(function(s){ return !!s.blank; }),
+    headTitle: "Shadowing · Hội thoại",
+    headSub: "誰もが花火に目を向ける — Riki Nihongo Podcast - Học tiếng Nhật qua podcast (Vietsub + Romaji)",
+    srcNote: "Lời thoại và bản dịch tiếng Việt đã đối chiếu từng khung hình với phụ đề trong video · video gốc của kênh Riki Nihongo.",
+    facadeImg: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV276.jpg",
+    facadeAlt: "Ảnh xem trước video 誰もが花火に目を向ける của kênh Riki Nihongo",
+    facadeLabel: "Phát video 誰もが花火に目を向ける — Riki Nihongo Podcast",
+    wide: true,
+    videoUrl: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV276.mp4"
+  };
+
+  /* ---------- Bài 277: これからは、 — Riki Nihongo Podcast (Podcast tab) ----------
+     Video doc 720x1280, 0:12, host Cloudflare R2.
+     5 cau lay DUNG tu phu de chay san trong video (doi chieu tung dong qua frame);
+     Whisper base + small chi dung lay moc thoi gian. Khong watermark. */
+  var SV277_ID = "SV277";
+  var SV277_DUR = 12.38;
+  var SV277_SUBS = [
+    {t:0, e:1.46, ja:"これからは、", fj:"これからは、", furi:"これからは、", romaji:"korekara wa,", vi:"Từ bây giờ", wt:[0.0,0.44,0.92]},
+    {t:1.46, e:4.36, ja:"自分のことをもっと優しくして、", fj:"自分[じぶん]のことをもっと優しく[やさしく]して、", furi:"じぶんのことをもっとやさしくして、", romaji:"jibun no koto wo motto yasashiku shite,", vi:"hãy dịu dàng với bản thân hơn một chút", wt:[1.46,1.94,2.28,2.58,2.9,3.36]},
+    {t:4.36, e:6.6, ja:"あまり遅くに泣かないで、", fj:"あまり遅く[おそく]に泣か[なか]ないで、", furi:"あまりおそくになかないで、", romaji:"amari osoku ni nakanai de,", vi:"đừng thức khuya mà khóc nữa", wt:[4.36,5.06,5.56,5.72,5.83,6.2]},
+    {t:6.6, e:8.62, ja:"物事を考えすぎないで、", fj:"物事[ものごと]を考え[かんがえ]すぎないで、", furi:"ものごとをかんがえすぎないで、", romaji:"monogoto wo kangae suginai de,", vi:"đừng suy nghĩ quá nhiều", wt:[6.6,7.14,7.28,7.88,8.62]},
+    {t:8.62, e:12.04, ja:"暗い気持ちにならないで。", fj:"暗い[くらい]気持ち[きもち]にならないで。", furi:"くらいきもちにならないで。", romaji:"kurai kimochi ni naranai de.", vi:"cũng đừng để lòng mình chìm trong u tối nhé!", wt:[8.62,9.74,10.24,11.52]}
+  ];
+  var SV277_WIN = SV277_SUBS.map(function(s){ return {start: s.t, end: s.e}; });
+  SVU_DATA[SV277_ID] = {
+    id: SV277_ID, dur: SV277_DUR, subs: SV277_SUBS, win: SV277_WIN,
+    practice: SV277_SUBS.slice(),
+    fill: SV277_SUBS.filter(function(s){ return !!s.blank; }),
+    headTitle: "Shadowing · Hội thoại",
+    headSub: "これからは、 — Riki Nihongo Podcast - Học tiếng Nhật qua podcast (Vietsub + Romaji)",
+    srcNote: "Lời thoại và bản dịch tiếng Việt đã đối chiếu từng khung hình với phụ đề trong video · video gốc của kênh Riki Nihongo.",
+    facadeImg: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV277.jpg",
+    facadeAlt: "Ảnh xem trước video これからは、 của kênh Riki Nihongo",
+    facadeLabel: "Phát video これからは、 — Riki Nihongo Podcast",
+    wide: true,
+    videoUrl: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV277.mp4"
+  };
+
+  /* ---------- Bài 278: 愛してるよ — Riki Nihongo Podcast (Podcast tab) ----------
+     Video doc 1080x1920, 0:13, host Cloudflare R2.
+     4 cau lay DUNG tu phu de chay san trong video (doi chieu tung dong qua frame);
+     Whisper base + small chi dung lay moc thoi gian. Khong watermark. */
+  var SV278_ID = "SV278";
+  var SV278_DUR = 13.45;
+  var SV278_SUBS = [
+    {t:0.11, e:1.85, ja:"愛してるよ", fj:"愛し[あいし]てるよ", furi:"あいしてるよ", romaji:"aishi teru yo", vi:"Em yêu anh", wt:[0.11,0.74]},
+    {t:1.85, e:5.07, ja:"ちゃんと私のことを覚えていてね", fj:"ちゃんと私[わたし]のことを覚え[おぼえ]ていてね", furi:"ちゃんとわたしのことをおぼえていてね", romaji:"chanto watashi no koto wo oboete ite ne", vi:"Anh cũng hãy nhớ đến e nhé", wt:[2.09,2.73,3.15,3.57,3.85,4.21]},
+    {t:5.75, e:7.83, ja:"どこに行っても", fj:"どこに行っ[いっ]ても", furi:"どこにいっても", romaji:"doko ni itte mo", vi:"Vì anh ở đâu", wt:[5.75,6.73,6.92]},
+    {t:7.83, e:12.23, ja:"あなたは私の一番恋しい人なんだから", fj:"あなたは私[わたし]の一番[いちばん]恋しい[こいしい]人[ひと]なんだから", furi:"あなたはわたしのいちばんこいしいひとなんだから", romaji:"anata wa watashi no ichiban koishii hito na n da kara", vi:"thì anh vẫn mãi mãi là người e yêu nhất", wt:[7.83,9.31,9.81,10.03,10.53,11.23,11.36,12.0]}
+  ];
+  var SV278_WIN = SV278_SUBS.map(function(s){ return {start: s.t, end: s.e}; });
+  SVU_DATA[SV278_ID] = {
+    id: SV278_ID, dur: SV278_DUR, subs: SV278_SUBS, win: SV278_WIN,
+    practice: SV278_SUBS.slice(),
+    fill: SV278_SUBS.filter(function(s){ return !!s.blank; }),
+    headTitle: "Shadowing · Hội thoại",
+    headSub: "愛してるよ — Riki Nihongo Podcast - Học tiếng Nhật qua podcast (Vietsub + Romaji)",
+    srcNote: "Lời thoại và bản dịch tiếng Việt đã đối chiếu từng khung hình với phụ đề trong video · video gốc của kênh Riki Nihongo.",
+    facadeImg: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV278.jpg",
+    facadeAlt: "Ảnh xem trước video 愛してるよ của kênh Riki Nihongo",
+    facadeLabel: "Phát video 愛してるよ — Riki Nihongo Podcast",
+    wide: true,
+    videoUrl: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV278.mp4"
+  };
+
+  /* ---------- Bài 279: 約束っていうのは — Riki Nihongo Podcast (Podcast tab) ----------
+     Video doc 1080x1920, 0:12, host Cloudflare R2.
+     3 cau lay DUNG tu phu de chay san trong video (doi chieu tung dong qua frame);
+     Whisper base + small chi dung lay moc thoi gian. Khong watermark. */
+  var SV279_ID = "SV279";
+  var SV279_DUR = 12.42;
+  var SV279_SUBS = [
+    {t:0.02, e:3.4, ja:"約束っていうのは", fj:"約束[やくそく]っていうのは", furi:"やくそくっていうのは", romaji:"yakusoku tteiu no wa", vi:"Lời hứa vốn là thứ", wt:[0.02,0.66,1.61]},
+    {t:3.4, e:5.58, ja:"聞いた人だけが覚えている", fj:"聞い[きい]た人[ひと]だけが覚え[おぼえ]ている", furi:"きいたひとだけがおぼえている", romaji:"kiita hito dake ga oboete iru", vi:"chỉ có người lắng nghe cất giữ", wt:[3.4,3.62,3.76,4.02,4.6,4.98]},
+    {t:6.66, e:11, ja:"言った人はとっくに忘れていたよ", fj:"言っ[いっ]た人[ひと]はとっくに忘れ[わすれ]ていたよ", furi:"いったひとはとっくにわすれていたよ", romaji:"itta hito wa tokkuni wasurete ita yo", vi:"Còn người nói... từ lâu đã quên mất rồi.", wt:[6.66,7.26,7.56,7.86,8.62,9.82,10.27]}
+  ];
+  var SV279_WIN = SV279_SUBS.map(function(s){ return {start: s.t, end: s.e}; });
+  SVU_DATA[SV279_ID] = {
+    id: SV279_ID, dur: SV279_DUR, subs: SV279_SUBS, win: SV279_WIN,
+    practice: SV279_SUBS.slice(),
+    fill: SV279_SUBS.filter(function(s){ return !!s.blank; }),
+    headTitle: "Shadowing · Hội thoại",
+    headSub: "約束っていうのは — Riki Nihongo Podcast - Học tiếng Nhật qua podcast (Vietsub + Romaji)",
+    srcNote: "Lời thoại và bản dịch tiếng Việt đã đối chiếu từng khung hình với phụ đề trong video · video gốc của kênh Riki Nihongo.",
+    facadeImg: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV279.jpg",
+    facadeAlt: "Ảnh xem trước video 約束っていうのは của kênh Riki Nihongo",
+    facadeLabel: "Phát video 約束っていうのは — Riki Nihongo Podcast",
+    wide: true,
+    videoUrl: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV279.mp4"
+  };
+
+  /* ---------- Bài 280: おい — Riki Nihongo Podcast (Podcast tab) ----------
+     Video doc 1080x1920, 0:31, host Cloudflare R2.
+     13 cau lay DUNG tu phu de chay san trong video (doi chieu tung dong qua frame);
+     Whisper base + small chi dung lay moc thoi gian. Khong watermark. */
+  var SV280_ID = "SV280";
+  var SV280_DUR = 30.63;
+  var SV280_SUBS = [
+    {t:0, e:1.5, ja:"おい", fj:"おい", furi:"おい", romaji:"oi", vi:"Này,", wt:[0.0]},
+    {t:1.5, e:3.62, ja:"簡単に諦めんじゃねえよ", fj:"簡単[かんたん]に諦めん[あきらめん]じゃねえよ", furi:"かんたんにあきらめんじゃねえよ", romaji:"kantan ni akiramen ja nee yo", vi:"đừng có dễ dàng bỏ cuộc như thế!", wt:[1.58,2.04,2.22,2.86]},
+    {t:4.72, e:6.66, ja:"日本に来られたまで", fj:"日本[にっぽん]に来ら[きたら]れたまで", furi:"にっぽんにきたられたまで", romaji:"nippon ni kitara reta made", vi:"Để có thể đặt chân đến Nhật Bản", wt:[4.72,5.12,5.42,5.68]},
+    {t:6.66, e:7.7, ja:"金", fj:"金[きむ]", furi:"きむ", romaji:"kimu", vi:"Tiền bạc", wt:[6.92]},
+    {t:7.7, e:8.46, ja:"力", fj:"力[ちから]", furi:"ちから", romaji:"chikara", vi:"Sức lực", wt:[7.7]},
+    {t:9.16, e:12.12, ja:"時間を出し切ったお前は", fj:"時間[じかん]を出し切っ[だしきっ]たお前[おまえ]は", furi:"じかんをだしきったおまえは", romaji:"jikan wo dashikitta omae wa", vi:"thời gian - m đã dốc hết tất cả", wt:[9.16,9.86,10.28,10.53,10.8,10.94]},
+    {t:12.12, e:14.42, ja:"そんな簡単に諦めるのかい？", fj:"そんな簡単[かんたん]に諦める[あきらめる]のかい？", furi:"そんなかんたんにあきらめるのかい？", romaji:"sonna kantan ni akirameru no kai?", vi:"Chẳng lẽ đến lúc này, mày lại dễ dàng từ bỏ như vậy sao?", wt:[12.12,12.52,13.06,13.22,13.82,14.12]},
+    {t:15.48, e:18.18, ja:"早速立ち上がれよ", fj:"早速[さっそく]立ち上がれ[たちあがれ]よ", furi:"さっそくたちあがれよ", romaji:"sassoku tachiagare yo", vi:"Đứng dậy ngay đi", wt:[15.48,16.24,16.68,17.08]},
+    {t:18.18, e:20.54, ja:"一人で乗り越えないといけなくても", fj:"一[いち]人[にん]で乗り越え[のりこえ]ないといけなくても", furi:"いちにんでのりこえないといけなくても", romaji:"ichi-nin de norikoenai to ikenaku te mo", vi:"Dù có phải tự mình vượt qua tất cả", wt:[18.18,18.58,18.76,19.2,19.38,19.68,20.28]},
+    {t:21.4, e:24.82, ja:"お前なら絶対行けるからさ", fj:"お前[おまえ]なら絶対[ぜったい]行ける[いける]からさ", furi:"おまえならぜったいいけるからさ", romaji:"omae nara zettai ikeru kara sa", vi:"tao tin mày nhất định làm được", wt:[21.4,21.71,22.02,22.31,22.7,23.12]},
+    {t:24.82, e:25.85, ja:"頑張ろうぜ", fj:"頑張ろ[がんばろ]うぜ", furi:"がんばろうぜ", romaji:"ganbarou ze", vi:"Cố lên nào", wt:[24.82,25.47]},
+    {t:25.85, e:28.1, ja:"わかった？", fj:"わかった？", furi:"わかった？", romaji:"wakatta?", vi:"Hiểu chưa?", wt:[25.85,26.96]},
+    {t:28.1, e:28.96, ja:"じゃあね", fj:"じゃあね", furi:"じゃあね", romaji:"jaa ne", vi:"Thôi nhé", wt:[28.1]}
+  ];
+  var SV280_WIN = SV280_SUBS.map(function(s){ return {start: s.t, end: s.e}; });
+  SVU_DATA[SV280_ID] = {
+    id: SV280_ID, dur: SV280_DUR, subs: SV280_SUBS, win: SV280_WIN,
+    practice: SV280_SUBS.slice(),
+    fill: SV280_SUBS.filter(function(s){ return !!s.blank; }),
+    headTitle: "Shadowing · Hội thoại",
+    headSub: "おい — Riki Nihongo Podcast - Học tiếng Nhật qua podcast (Vietsub + Romaji)",
+    srcNote: "Lời thoại và bản dịch tiếng Việt đã đối chiếu từng khung hình với phụ đề trong video · video gốc của kênh Riki Nihongo.",
+    facadeImg: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV280.jpg",
+    facadeAlt: "Ảnh xem trước video おい của kênh Riki Nihongo",
+    facadeLabel: "Phát video おい — Riki Nihongo Podcast",
+    wide: true,
+    videoUrl: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV280.mp4"
+  };
+
+  /* ---------- Bài 281: もういい加減にしろよ — Riki Nihongo Podcast (Podcast tab) ----------
+     Video doc 1080x1918, 0:16, host Cloudflare R2.
+     8 cau lay DUNG tu phu de chay san trong video (doi chieu tung dong qua frame);
+     Whisper base + small chi dung lay moc thoi gian. Khong watermark. */
+  var SV281_ID = "SV281";
+  var SV281_DUR = 15.95;
+  var SV281_SUBS = [
+    {t:0.21, e:2.25, ja:"もういい加減にしろよ", fj:"もういい加減[かげん]にしろよ", furi:"もういいかげんにしろよ", romaji:"mou ii kagen ni shiro yo", vi:"Quá đủ rồi đấy nhé!", wt:[0.21,1.16,1.5]},
+    {t:2.59, e:4.79, ja:"毎回毎回同じことを繰り返して", fj:"毎回[まいかい]毎回[まいかい]同じ[おなじ]ことを繰り返し[くりかえし]て", furi:"まいかいまいかいおなじことをくりかえして", romaji:"maikai-maikai onaji koto wo kurikaeshite", vi:"Lần nào cũng lặp đi lặp lại cùng một chuyện", wt:[2.59,3.1,3.36,3.8,3.96,4.42,4.65]},
+    {t:4.79, e:5.91, ja:"もううんざりだよ", fj:"もううんざりだよ", furi:"もううんざりだよ", romaji:"mou unzari da yo", vi:"tôi phát ngán rồi", wt:[4.79,5.44]},
+    {t:6.89, e:8.2, ja:"もう聞きたくない", fj:"もう聞き[きき]たくない", furi:"もうききたくない", romaji:"mou kikitakunai", vi:"Tôi không muốn nghe nữa", wt:[6.89,7.2,7.5]},
+    {t:8.5, e:10, ja:"こんなの嫌い", fj:"こんなの嫌い[きらい]", furi:"こんなのきらい", romaji:"konna no kirai", vi:"Tôi ghét điều này", wt:[8.68,9.35]},
+    {t:10.5, e:11.4, ja:"嫌い嫌い", fj:"嫌い[きらい]嫌い[ぎらい]", furi:"きらいぎらい", romaji:"kirai-girai", vi:"Rất ghét", wt:[10.5,10.84]},
+    {t:11.4, e:12.12, ja:"嫌い嫌い", fj:"嫌い[きらい]嫌い[ぎらい]", furi:"きらいぎらい", romaji:"kirai-girai", vi:"Rất rất ghét", wt:[11.4,11.69]},
+    {t:12.18, e:15.2, ja:"お前のことなんか大嫌い", fj:"お前[おまえ]のことなんか大嫌い[だいきらい]", furi:"おまえのことなんかだいきらい", romaji:"omae no koto nanka daikirai", vi:"Tôi cực kỳ ghét loại người như cậu", wt:[12.4,12.8,13.0,13.38,14.05]}
+  ];
+  var SV281_WIN = SV281_SUBS.map(function(s){ return {start: s.t, end: s.e}; });
+  SVU_DATA[SV281_ID] = {
+    id: SV281_ID, dur: SV281_DUR, subs: SV281_SUBS, win: SV281_WIN,
+    practice: SV281_SUBS.slice(),
+    fill: SV281_SUBS.filter(function(s){ return !!s.blank; }),
+    headTitle: "Shadowing · Hội thoại",
+    headSub: "もういい加減にしろよ — Riki Nihongo Podcast - Học tiếng Nhật qua podcast (Vietsub + Romaji)",
+    srcNote: "Lời thoại và bản dịch tiếng Việt đã đối chiếu từng khung hình với phụ đề trong video · video gốc của kênh Riki Nihongo.",
+    facadeImg: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV281.jpg",
+    facadeAlt: "Ảnh xem trước video もういい加減にしろよ của kênh Riki Nihongo",
+    facadeLabel: "Phát video もういい加減にしろよ — Riki Nihongo Podcast",
+    wide: true,
+    videoUrl: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV281.mp4"
+  };
+
+  /* ---------- Bài 282: 愛は風と共に — Riki Nihongo Podcast (Podcast tab) ----------
+     Video doc 1080x1920, 0:14, host Cloudflare R2.
+     4 cau lay DUNG tu phu de chay san trong video (doi chieu tung dong qua frame);
+     Whisper base + small chi dung lay moc thoi gian. Khong watermark. */
+  var SV282_ID = "SV282";
+  var SV282_DUR = 13.54;
+  var SV282_SUBS = [
+    {t:0.34, e:2.88, ja:"愛は風と共に", fj:"愛[あい]は風[かぜ]と共に[とともに]", furi:"あいはかぜとともに", romaji:"ai wa kaze totomoni", vi:"Tình yêu đi cùng với gió", wt:[0.34,0.86,1.16,1.56,1.82]},
+    {t:2.88, e:5.8, ja:"風が止めても愛は止まらん", fj:"風[かぜ]が止め[とめ]ても愛[あい]は止まら[とまら]ん", furi:"かぜがとめてもあいはとまらん", romaji:"kaze ga tomete mo ai wa tomaran", vi:"Dù gió có ngừng thổi, tình yêu cũng không dừng lại", wt:[2.9,3.08,3.26,3.56,4.44,4.56,4.74,5.2]},
+    {t:6.32, e:8.66, ja:"風に追うというより", fj:"風[かぜ]に追う[おう]というより", furi:"かぜにおうというより", romaji:"kaze ni ou to iu yori", vi:"Không phải là đuổi theo làn gió", wt:[6.4,6.8,6.96,7.22]},
+    {t:8.66, e:10.46, ja:"むしろ風が来るのを待つ", fj:"むしろ風[ふう]が来る[くる]のを待つ[まつ]", furi:"むしろふうがくるのをまつ", romaji:"mushiro-fuu ga kuru no wo matsu", vi:"Mà là lặng lẽ chờ đến khi gió tự tìm đến", wt:[8.72,9.0,9.3,9.48,9.8,10.06]}
+  ];
+  var SV282_WIN = SV282_SUBS.map(function(s){ return {start: s.t, end: s.e}; });
+  SVU_DATA[SV282_ID] = {
+    id: SV282_ID, dur: SV282_DUR, subs: SV282_SUBS, win: SV282_WIN,
+    practice: SV282_SUBS.slice(),
+    fill: SV282_SUBS.filter(function(s){ return !!s.blank; }),
+    headTitle: "Shadowing · Hội thoại",
+    headSub: "愛は風と共に — Riki Nihongo Podcast - Học tiếng Nhật qua podcast (Vietsub + Romaji)",
+    srcNote: "Lời thoại và bản dịch tiếng Việt đã đối chiếu từng khung hình với phụ đề trong video · video gốc của kênh Riki Nihongo.",
+    facadeImg: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV282.jpg",
+    facadeAlt: "Ảnh xem trước video 愛は風と共に của kênh Riki Nihongo",
+    facadeLabel: "Phát video 愛は風と共に — Riki Nihongo Podcast",
+    wide: true,
+    videoUrl: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV282.mp4"
+  };
+
+  /* ---------- Bài 284: 人生は短すぎる — Riki Nihongo Podcast (Podcast tab) ----------
+     Video doc 1080x1920, 0:16, host Cloudflare R2.
+     7 cau lay DUNG tu phu de chay san trong video (doi chieu tung dong qua frame);
+     Whisper base + small chi dung lay moc thoi gian. Khong watermark. */
+  var SV284_ID = "SV284";
+  var SV284_DUR = 16.33;
+  var SV284_SUBS = [
+    {t:0, e:2.96, ja:"人生は短すぎる", fj:"人生[じんせい]は短[みじか]すぎる", furi:"じんせいはみじかすぎる", romaji:"jinsei wa mijika sugiru", vi:"Cuộc đời quá ngắn.", wt:[0.0,0.66,1.38,2.1]},
+    {t:3.7, e:6.04, ja:"食べたいものがあったら", fj:"食べ[たべ]たいものがあったら", furi:"たべたいものがあったら", romaji:"tabetai mono ga attara", vi:"Nếu có thứ bạn muốn ăn", wt:[3.7,4.22,4.58,4.94]},
+    {t:6.04, e:6.88, ja:"買いに行って", fj:"買い[かい]に行っ[いっ]て", furi:"かいにいって", romaji:"kai ni itte", vi:"thì hãy đi mua", wt:[6.04,6.42,6.52,6.71]},
+    {t:7.56, e:9.92, ja:"会いたい人がいたら", fj:"会い[あい]たい人[ひと]がいたら", furi:"あいたいひとがいたら", romaji:"aitai hito ga itara", vi:"Nếu có người bạn muốn gặp", wt:[7.56,8.18,8.44,8.66]},
+    {t:9.92, e:11.14, ja:"会いに行って", fj:"会い[あい]に行っ[いっ]て", furi:"あいにいって", romaji:"ai ni itte", vi:"thì hãy đi gặp", wt:[9.92,10.32,10.38,10.82]},
+    {t:11.64, e:14.16, ja:"幸せになれるなら", fj:"幸せ[しあわせ]になれるなら", furi:"しあわせになれるなら", romaji:"shiawase ni nareru nara", vi:"Nếu có thể trở nên hạnh phúc", wt:[11.64,12.62,13.3]},
+    {t:14.16, e:14.98, ja:"待たないで", fj:"待た[また]ないで", furi:"またないで", romaji:"matanai de", vi:"thì đừng chờ đợi.", wt:[14.16,14.5]}
+  ];
+  var SV284_WIN = SV284_SUBS.map(function(s){ return {start: s.t, end: s.e}; });
+  SVU_DATA[SV284_ID] = {
+    id: SV284_ID, dur: SV284_DUR, subs: SV284_SUBS, win: SV284_WIN,
+    practice: SV284_SUBS.slice(),
+    fill: SV284_SUBS.filter(function(s){ return !!s.blank; }),
+    headTitle: "Shadowing · Hội thoại",
+    headSub: "人生は短すぎる — Riki Nihongo Podcast - Học tiếng Nhật qua podcast (Vietsub + Romaji)",
+    srcNote: "Lời thoại và bản dịch tiếng Việt đã đối chiếu từng khung hình với phụ đề trong video · video gốc của kênh Riki Nihongo.",
+    facadeImg: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV284.jpg",
+    facadeAlt: "Ảnh xem trước video 人生は短すぎる của kênh Riki Nihongo",
+    facadeLabel: "Phát video 人生は短すぎる — Riki Nihongo Podcast",
+    wide: true,
+    videoUrl: "https://pub-5edb2d442f6e4d9abccb5a5fa47df932.r2.dev/riki/SV284.mp4"
   };
