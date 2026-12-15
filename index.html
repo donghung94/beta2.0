@@ -1701,6 +1701,7 @@ html[data-theme="toi"] .pthl{background:#5a3a14; color:#ffb066}
 /* Lop phu trong suot tren khung video: bam vao video chi phat/dung qua nut cua app,
    iframe YouTube khong nhan click truc tiep nen khong bi keo ra ngoai YouTube */
 .sv-videowrap iframe, .sv-videowrap #svPlayer{position:absolute; inset:0; width:100%; height:100%; border:0; display:block; pointer-events:none;}
+.sv2-videowrap video{position:absolute; inset:0; width:100%; height:100%; display:block; background:#000; object-fit:contain; pointer-events:none;}
 .sv-shield{position:absolute; inset:0; z-index:2; cursor:pointer; background:transparent;}
 .sv-facade{position:absolute; inset:0; width:100%; height:100%; border:0; padding:0; margin:0; background:#14141c; cursor:pointer; display:block;}
 .sv-facade img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block;}
@@ -4376,7 +4377,7 @@ function renderHome(){
     aioCard("#/tuvung", "c-lav", "10.608 TỪ", "Từ vựng", "Minna no Nihongo · N5–N1, kèm hình minh họa", "🗂️") +
     aioCard("#/nguphap", "c-peach", "375 MẪU", "Ngữ pháp", "Học từng bước, đủ mọi cấp N5 → N1", "✅📝") +
     aioCard("#/doc", "c-mint", "200 BÀI", "Đọc hiểu", "Bài đọc JLPT · N5–N1 + Thư viện Đọc hiểu AI 50 bài", "📄📄") +
-    aioCard("#/shadowing", "c-pink", "191 BÀI", "Shadowing", "Một video, luyện nghe &amp; nói theo từng câu", "▶️🎞️") +
+    aioCard("#/shadowing", "c-pink", "278 BÀI", "Shadowing", "Một video, luyện nghe &amp; nói theo từng câu", "▶️🎞️") +
     aioCard("#/canhan", "c-cream", "30 NGÀY", "Lộ trình", "30 ngày tới " + planLv + ", theo từng ngày rõ ràng", "🗺️📍") +
     aioCard("#/thi", "c-sky", "46 ĐỀ", "Đề thi", "45 đề thi thử + Đề chuẩn N3 · chấm như thi thật", "📋✔️") +
     '</section>';
@@ -8942,6 +8943,7 @@ function svClearSweep(root){
 
 /* ----- sv2-state+player+dict+render (trich tu mobile, dong 10385-11280) ----- */
 var SV2_ID = "";
+var SV2_VIDEO_URL = "", SV2_FACADE_IMG = ""; /* Riki R2 mp4: nap trong svuActivate */
 var SV2_DUR = 0;
 var SV2_SUBS = [];
 var SV2_PRACTICE = [];
@@ -9052,8 +9054,49 @@ var sv2Rates = [1, 0.75, 0.5], sv2RateIdx = 0, sv2Loop = false;
 function sv2PlayBtn(playing){
   document.getElementById("sv2PlayPause").innerHTML = playing ? SV_ICO_PAUSE : SV_ICO_PLAY;
 }
+/* Riki R2 mp4 (2026-12-14): bai co videoUrl (mp4 truc tiep tren Cloudflare R2)
+   thi dung the <video> thay iframe YouTube, boc adapter cung interface YT API
+   de tick/karaoke/tua/lap/toc do/xem-thu-30s giu nguyen. videoUrl con
+   placeholder R2_URL_PENDING_* thi bao dang cap nhat, khong crash. */
+function sv2LoadMp4Player(autoplay, extraHtml){
+  var wrap = document.getElementById("sv2VideoWrap");
+  if(!/^(https?:|file:|blob:)/.test(SV2_VIDEO_URL)){
+    wrap.innerHTML = '<div class="sv-facade" style="display:flex;align-items:center;justify-content:center;color:#fff;font-size:15px;padding:16px;text-align:center">Video đang được cập nhật, bạn quay lại sau nhé.</div>' + (extraHtml || "");
+    if(typeof sv2Status === "function") sv2Status("Video đang được cập nhật, bạn quay lại sau nhé.");
+    return;
+  }
+  wrap.innerHTML = '<video id="sv2Player" playsinline preload="auto"' +
+    (SV2_FACADE_IMG && /^(https?:|file:|blob:)/.test(SV2_FACADE_IMG) ? ' poster="' + SV2_FACADE_IMG.replace(/"/g, "&quot;") + '"' : "") +
+    '></video><div class="sv-shield" id="sv2Shield" role="button" aria-label="Phát hoặc tạm dừng video"></div>' + (extraHtml || "");
+  document.getElementById("sv2Shield").addEventListener("click", sv2TogglePlay);
+  var v = document.getElementById("sv2Player");
+  var p = {
+    playVideo: function(){ var r = v.play(); if(r && r.catch) r.catch(function(){}); },
+    pauseVideo: function(){ v.pause(); },
+    getCurrentTime: function(){ return v.currentTime || 0; },
+    getDuration: function(){ return (v.duration && isFinite(v.duration)) ? v.duration : (SV2_DUR || 0); },
+    getPlayerState: function(){ return (!v.paused && !v.ended) ? 1 : 2; },
+    seekTo: function(t){ try{ v.currentTime = t; }catch(_){} },
+    setPlaybackRate: function(r){ v.playbackRate = r; },
+    destroy: function(){ try{ v.pause(); v.removeAttribute("src"); v.load(); }catch(_){} }
+  };
+  sv2Player = p;
+  v.addEventListener("loadedmetadata", function(){
+    sv2Ready = true;
+    try{ v.playbackRate = sv2Rates[sv2RateIdx]; }catch(_){}
+    if(autoplay) p.playVideo();
+  });
+  v.addEventListener("play", function(){ sv2PlayBtn(true); });
+  v.addEventListener("pause", function(){ sv2PlayBtn(false); });
+  v.addEventListener("ended", function(){ sv2PlayBtn(false); });
+  v.addEventListener("error", function(){
+    if(typeof sv2Status === "function") sv2Status("Không tải được video, kiểm tra mạng rồi bấm lại nhé.");
+  }, true);
+  v.src = SV2_VIDEO_URL;
+}
 function sv2LoadPlayer(autoplay){
   if(sv2Player){ if(autoplay && sv2Player.playVideo) sv2Player.playVideo(); return; }
+  if(SV2_VIDEO_URL){ sv2LoadMp4Player(autoplay, ""); return; }
   var wrap = document.getElementById("sv2VideoWrap");
   wrap.innerHTML = '<div id="sv2Player"></div><div class="sv-shield" id="sv2Shield" role="button" aria-label="Phát hoặc tạm dừng video"></div>';
   document.getElementById("sv2Shield").addEventListener("click", sv2TogglePlay);
@@ -10569,7 +10612,7 @@ function svuActivate(d){
   }
   /* Dem luot xem (mobile co; web: chi goi neu W1/W3 cung cap ham nay). */
   if(typeof svPlaysBump === "function"){ try{ svPlaysBump(d.id); }catch(_){} }
-  SV2_ID = d.id; SV2_DUR = d.dur || 0; SV2_SUBS = d.subs;
+  SV2_ID = d.id; SV2_DUR = d.dur || 0; SV2_SUBS = d.subs; SV2_VIDEO_URL = d.videoUrl || ""; SV2_FACADE_IMG = d.facadeImg || "";
   SV2_WIN = (d.win && d.win.length === d.subs.length) ? d.win : svuComputeWin(d.subs, SV2_DUR);
   SV2_PRACTICE = (d.practice && d.practice.length) ? d.practice : d.subs.slice();
   SV2_FILL = d.fill || [];
