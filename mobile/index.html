@@ -1529,6 +1529,7 @@
   /* Lớp phủ trong suốt trên khung video: bấm vào video chỉ phát/dừng qua nút của app,
      iframe YouTube không nhận click trực tiếp nên không bị kéo ra ngoài YouTube */
   .sv-videowrap iframe, .sv-videowrap #svPlayer{position:absolute; inset:0; width:100%; height:100%; border:0; display:block; pointer-events:none;}
+  .sv2-videowrap video{position:absolute; inset:0; width:100%; height:100%; display:block; background:#000; object-fit:contain; pointer-events:none;}
   .sv-shield{position:absolute; inset:0; z-index:2; cursor:pointer; background:transparent;}
   /* Gợi ý cử chỉ kéo-xuống-để-quay-lại: chip nhỏ đè cuối khung video, chỉ hiện
      khi #sv2Overlay có class .sv2-showhint (3 lần mở bài đầu, tự mờ sau 3s —
@@ -14005,6 +14006,7 @@ function skMatchRank(keys, qn, qk, qr){
      thai runtime cua player sv2*: svuActivate() nap bai vao truoc khi mo
      (giong sorakanji-app); xem SPEC-MIRROR.md muc "SV2". */
   var SV2_ID = "";
+  var SV2_VIDEO_URL = "", SV2_FACADE_IMG = ""; /* Riki R2 mp4: nap trong svuActivate */
   var SV2_DUR = 0;
   var SV2_SUBS = [];
   var SV2_PRACTICE = [];
@@ -14109,8 +14111,49 @@ function skMatchRank(keys, qn, qk, qr){
   function sv2PlayBtn(playing){
     document.getElementById("sv2PlayPause").innerHTML = playing ? SV_ICO_PAUSE : SV_ICO_PLAY;
   }
+  /* Riki R2 mp4 (2026-12-14): bai co videoUrl (mp4 truc tiep tren Cloudflare R2)
+     thi dung the <video> thay iframe YouTube, boc adapter cung interface YT API
+     de tick/karaoke/tua/lap/toc do/xem-thu-30s giu nguyen. videoUrl con
+     placeholder R2_URL_PENDING_* thi bao dang cap nhat, khong crash. */
+  function sv2LoadMp4Player(autoplay, extraHtml){
+    var wrap = document.getElementById("sv2VideoWrap");
+    if(!/^(https?:|file:|blob:)/.test(SV2_VIDEO_URL)){
+      wrap.innerHTML = '<div class="sv-facade" style="display:flex;align-items:center;justify-content:center;color:#fff;font-size:15px;padding:16px;text-align:center">Video đang được cập nhật, bạn quay lại sau nhé.</div>' + (extraHtml || "");
+      if(typeof sv2Status === "function") sv2Status("Video đang được cập nhật, bạn quay lại sau nhé.");
+      return;
+    }
+    wrap.innerHTML = '<video id="sv2Player" playsinline preload="auto"' +
+      (SV2_FACADE_IMG && /^(https?:|file:|blob:)/.test(SV2_FACADE_IMG) ? ' poster="' + SV2_FACADE_IMG.replace(/"/g, "&quot;") + '"' : "") +
+      '></video><div class="sv-shield" id="sv2Shield" role="button" aria-label="Phát hoặc tạm dừng video"></div>' + (extraHtml || "");
+    document.getElementById("sv2Shield").addEventListener("click", sv2TogglePlay);
+    var v = document.getElementById("sv2Player");
+    var p = {
+      playVideo: function(){ var r = v.play(); if(r && r.catch) r.catch(function(){}); },
+      pauseVideo: function(){ v.pause(); },
+      getCurrentTime: function(){ return v.currentTime || 0; },
+      getDuration: function(){ return (v.duration && isFinite(v.duration)) ? v.duration : (SV2_DUR || 0); },
+      getPlayerState: function(){ return (!v.paused && !v.ended) ? 1 : 2; },
+      seekTo: function(t){ try{ v.currentTime = t; }catch(_){} },
+      setPlaybackRate: function(r){ v.playbackRate = r; },
+      destroy: function(){ try{ v.pause(); v.removeAttribute("src"); v.load(); }catch(_){} }
+    };
+    sv2Player = p;
+    v.addEventListener("loadedmetadata", function(){
+      sv2Ready = true;
+      try{ v.playbackRate = sv2Rates[sv2RateIdx]; }catch(_){}
+      if(autoplay) p.playVideo();
+    });
+    v.addEventListener("play", function(){ sv2PlayBtn(true); });
+    v.addEventListener("pause", function(){ sv2PlayBtn(false); });
+    v.addEventListener("ended", function(){ sv2PlayBtn(false); });
+    v.addEventListener("error", function(){
+      if(typeof sv2Status === "function") sv2Status("Không tải được video, kiểm tra mạng rồi bấm lại nhé.");
+    }, true);
+    v.src = SV2_VIDEO_URL;
+  }
   function sv2LoadPlayer(autoplay){
     if(sv2Player){ if(autoplay && sv2Player.playVideo) sv2Player.playVideo(); return; }
+    if(SV2_VIDEO_URL){ sv2LoadMp4Player(autoplay, '<span class="sv2-draghint" aria-hidden="true">↓ Kéo video xuống để quay lại</span>'); return; }
     var wrap = document.getElementById("sv2VideoWrap");
     wrap.innerHTML = '<div id="sv2Player"></div><div class="sv-shield" id="sv2Shield" role="button" aria-label="Phát hoặc tạm dừng video"></div>' + '<span class="sv2-draghint" aria-hidden="true">↓ Kéo video xuống để quay lại</span>';
     document.getElementById("sv2Shield").addEventListener("click", sv2TogglePlay);
@@ -15265,7 +15308,7 @@ function skMatchRank(keys, qn, qk, qr){
     sv2RecGen++; /* A-09 (23/11): mo bai moi — getUserMedia dang cho cua bai cu (neu co) se dung track, khong ghi */
     sv2SeekGen++; /* A-10 (23/11): vong lap retry seek cua bai cu chet */
     svPlaysBump(d.id);
-    SV2_ID = d.id; SV2_DUR = d.dur; SV2_SUBS = d.subs; SV2_WIN = d.win;
+    SV2_ID = d.id; SV2_DUR = d.dur; SV2_SUBS = d.subs; SV2_WIN = d.win; SV2_VIDEO_URL = d.videoUrl || ""; SV2_FACADE_IMG = d.facadeImg || "";
     sv2Preview = svPreviewOnly(d.id); sv2PreviewDone = false; /* Xem thử 30s: tính lại mỗi lần mở bài (mở lại được 30s mới) */
     SV2_PRACTICE = d.practice; SV2_FILL = d.fill;
     sv2StopRecIfAny();
