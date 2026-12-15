@@ -1402,9 +1402,6 @@ html[data-theme="toi"] .pthl{background:#5a3a14; color:#ffb066}
 .rk-head{text-align:center; margin:2px 0 0}
 .rk-head h2{font-size:27px; font-weight:900; letter-spacing:-.015em; margin:0 0 4px}
 .rk-head p{color:var(--muted); margin:0; font-size:14.5px}
-.rk-tabs{display:flex; gap:4px; background:var(--card); border:1px solid var(--line); border-radius:12px; padding:3px; width:max-content; max-width:100%; margin:16px auto 10px; box-shadow:var(--shadow)}
-.rk-tab{border:0; background:transparent; font:inherit; font-weight:700; font-size:14.5px; color:var(--muted); padding:8px 18px; border-radius:9px; cursor:pointer; white-space:nowrap}
-.rk-tab.on{background:var(--red); color:#fff}
 .rk-cols{display:flex; justify-content:center; flex-wrap:wrap; gap:8px 22px; color:var(--muted); font-size:13.5px; margin:8px 0 24px}
 .rk-podium{display:flex; gap:14px; align-items:flex-end; margin-top:20px}
 .rk-card{position:relative; flex:1; min-width:0; min-height:212px; border:2px solid var(--line); border-radius:16px; padding:30px 10px 16px; text-align:center; box-shadow:var(--shadow); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px}
@@ -1419,11 +1416,14 @@ html[data-theme="toi"] .pthl{background:#5a3a14; color:#ffb066}
 .rk-avimg img{width:100%; height:100%; object-fit:cover}
 .rk-name{font-size:16.5px; font-weight:800; overflow-wrap:anywhere}
 .rk-prem{display:inline-flex; align-items:center; gap:3px; font-size:12px; font-weight:700; color:#b97a0e; background:#fdf3d7; border-radius:999px; padding:2px 8px; white-space:nowrap}
-/* Nhãn "Bot" cạnh tên bot (mọi tên trong WEEK_TOP đều là bot minh họa) +
-   pill trạng thái ở hàng "Bạn" (rk-demo: "Chưa đăng nhập" / "Đang tải
-   EXP…" / "Chưa tải được EXP") — chỉ hiện khi chưa có EXP thật; EXP thật
-   lấy từ ví đồng bộ, xem skFetchWalletExp. */
-.bot-tag{display:inline-block; font-size:11px; font-weight:800; line-height:1.4; padding:1px 7px; border-radius:999px; border:1px solid var(--line); color:var(--muted); vertical-align:2px; margin-left:6px; white-space:nowrap}
+/* Pill trạng thái ở hàng "Bạn" (rk-demo) + trạng thái bảng xếp hạng thật
+   (đang tải / trống / lỗi) + avatar ảnh thật đè lên chữ cái đầu. */
+.rk-av{position:relative}
+.rk-av img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; border-radius:50%}
+.rk-empty{text-align:center; color:var(--muted); background:var(--card); border:1px dashed var(--line); border-radius:16px; padding:34px 18px; margin:20px 0 14px}
+.rk-empty b{display:block; color:var(--ink); font-size:17px; margin-bottom:6px}
+.rk-note{text-align:center; color:var(--muted); margin:18px 0 14px}
+.rk-sub{display:block; font-size:12.5px; color:var(--muted); margin-top:2px}
 .rk-demo{display:inline-block; font-size:12px; font-weight:700; color:var(--muted); background:var(--card2); border:1px solid var(--line); border-radius:999px; padding:2px 9px; margin-top:3px; white-space:nowrap}
 .rk-stats{display:flex; flex-wrap:wrap; justify-content:center; gap:4px 14px; font-size:13.5px; color:var(--muted); margin-top:4px}
 .rk-xp{color:var(--gold); font-weight:800; font-size:16px; white-space:nowrap}
@@ -12065,84 +12065,233 @@ var OFFICE_LADDER = [ /* cao → thấp, tính bằng Điểm đóng góp */
   {n: "Thành viên tích cực", k: "2", tv: "300 điểm · Mở nhiệm vụ cộng đồng cấp cao"},
   {n: "Thành viên mới", k: "1", tv: "0 Điểm đóng góp · Hạng khởi đầu"}
 ];
-var WEEK_TOP = [ /* bảng tuần như bản mobile hiển thị */
-  {name: "Minh Anh", realm: "Trung sĩ", lv: "N3", tv: "7.420"},
-  {name: "Tuấn Kiệt", realm: "Hạ sĩ", lv: "N2", tv: "5.860"},
-  {name: "Hương Ly", realm: "Binh nhất", lv: "N4", tv: "3.210"},
-  {name: "Khánh Linh", realm: "Binh nhất", lv: "N4", tv: "2.980"},
-  {name: "Quốc Bảo", realm: "Binh nhất", lv: "N3", tv: "2.610"},
-  {name: "Thu Hằng", realm: "Binh nhất", lv: "N5", tv: "2.205"},
-  {name: "Văn Đức", realm: "Binh nhì", lv: "N4", tv: "1.890"},
-  {name: "Ngọc Mai", realm: "Binh nhì", lv: "N3", tv: "1.720"},
-  {name: "Hải Đăng", realm: "Binh nhì", lv: "N5", tv: "1.505"},
-  {name: "Thanh Tùng", realm: "Binh nhì", lv: "N4", tv: "1.330"}
-];
-/* ===== Bảng xếp hạng kiểu podium (top 3 + hạng 4–10) =====
-   Render nhận danh sách [{name, avatar, premium, exp, cards, days, duelWins}]
-   — sau này đổi nguồn dữ liệu thật chỉ cần thay rankBoardData().
-   TẠM THỜI nuôi bằng bot: WEEK_TOP là mảng bot tĩnh của web (không có seed
-   tuần như mobile); các trường cards/days/duelWins/premium suy ra xác định
-   (deterministic) từ tên bot qua rankHash, nên bảng ổn định giữa các lần tải.
-   Avatar web dùng chữ cái đầu (kiểu l-av cũ) — chưa map ảnh bot-avatars vì
-   tên bot web không khớp id bot-01..10 của mobile. */
-function rankHash(s){ var x = 0; for(var i = 0; i < s.length; i++){ x = (x * 31 + s.charCodeAt(i)) >>> 0; } return x; }
-function rankBoardData(){
-  return WEEK_TOP.map(function(r){
-    var a = rankHash(r.name), b = rankHash(r.name.split("").reverse().join(""));
-    return {
-      name: r.name,
-      avatar: r.name.charAt(0),
-      premium: (a % 3 === 0),
-      exp: parseInt(String(r.tv).replace(/\./g, ""), 10) || 0,
-      cards: 150 + (a % 5000),
-      days: 5 + (a % 80),
-      duelWins: 2 + (b % 55)
-    };
+/* ===== Bảng xếp hạng học viên thật theo GIỜ ONLINE (USER QUYẾT 15/12/2026) =====
+   Xóa bot khỏi bảng xếp hạng web (bot phòng chat/đấu trường giữ nguyên —
+   web không có 2 thứ đó, chỉ có trợ lý Sora). Xếp theo giờ online cộng dồn
+   KHÔNG reset, cùng collection/field/định dạng giờ với bản mobile:
+   sk_leaderboard/{uid} = {name, avatar, onlineSec, exp, premium, updatedAt}.
+   Tên + ảnh đại diện hiện công khai; TUYỆT ĐỐI không ghi/hiện email đầy đủ
+   (tên công khai = displayName, không có -> "Học viên SoraKanji", KHÔNG
+   lấy tiền tố email). Đếm giờ: chỉ khi đã đăng nhập + tab đang hiện
+   (visibilityState visible) + có tương tác (click/touch/keydown/scroll)
+   trong 5 phút gần nhất; guest không đếm. Heartbeat 15s cộng giây thực tế
+   (chặn tối đa 30s/nhịp chống ngủ máy/treo timer) vào pendingSec; flush
+   mỗi 2 phút + khi ẩn tab (visibilitychange hidden) + pagehide bằng
+   set merge + FieldValue.increment(pending). EXP chỉ ghi khi đã biết chắc
+   (skWebExp known), premium chỉ ghi khi SK_PREMIUM.loaded — tránh ghi đè
+   số thật từ mobile bằng 0/false lúc web chưa tải xong. */
+var SK_LB_TICK_MS = 15000, SK_LB_FLUSH_MS = 120000, SK_LB_IDLE_MS = 300000;
+var skLb = {pendingSec: 0, lastTick: 0, lastInteract: 0, uid: "", profile: null,
+  started: false, flushing: false, top: null, state: "idle", fetchedAt: 0,
+  fetchUid: null, mySec: null, myRank: null, myErr: false};
+function skLbUser(){ try{ return webCurrentUser(); }catch(e){ return null; } }
+function skLbPublicName(u){
+  var n = (u && u.displayName) ? String(u.displayName).trim() : "";
+  return n ? Array.from(n).slice(0, 60).join("") : "Học viên SoraKanji";
+}
+function skLbCaptureProfile(u){
+  if(!u) return;
+  skLb.uid = u.uid;
+  skLb.profile = {name: skLbPublicName(u), avatar: u.photoURL || ""};
+}
+/* Định dạng giờ online dùng chung web/mobile: >=1 giờ "12 giờ 30 phút"
+   (phút = 0 thì "12 giờ"), dưới 1 giờ "45 phút", dưới 1 phút "dưới 1 phút". */
+function skLbFmtOnline(sec){
+  var t = Math.max(0, Math.floor(Number(sec) || 0));
+  if(t < 60) return "dưới 1 phút";
+  var m = Math.floor(t / 60), h = Math.floor(m / 60), mm = m % 60;
+  if(h > 0) return mm > 0 ? (h + " giờ " + mm + " phút") : (h + " giờ");
+  return mm + " phút";
+}
+function skLbNoteInteract(now){ skLb.lastInteract = now || Date.now(); }
+function skLbTick(now, forceVisible){
+  now = now || Date.now();
+  var u = skLbUser();
+  if(!u){ skLb.lastTick = now; return 0; }
+  if(skLb.uid && skLb.uid !== u.uid){ skLbFlush(); skLb.pendingSec = 0; skLb.mySec = null; skLb.myRank = null; }
+  skLbCaptureProfile(u);
+  var added = 0;
+  var visible = forceVisible || (typeof document === "undefined" || document.visibilityState === "visible");
+  if(visible && skLb.lastTick > 0 && (now - skLb.lastInteract) <= SK_LB_IDLE_MS){
+    added = Math.min((now - skLb.lastTick) / 1000, SK_LB_TICK_MS / 1000 * 2);
+    if(added > 0) skLb.pendingSec += added;
+    else added = 0;
+  }
+  skLb.lastTick = now;
+  return added;
+}
+function skLbFlush(){
+  var amt = Math.min(Math.floor(skLb.pendingSec), 3600); /* rules: tang moi lan <= 3600s, du giu lai */
+  if(amt < 1 || !skLb.uid || skLb.flushing) return Promise.resolve(false);
+  var db = null;
+  try{ db = (typeof skDb === "function") ? skDb() : null; }catch(e){ db = null; }
+  if(!db || typeof firebase === "undefined" || !firebase.firestore || !firebase.firestore.FieldValue) return Promise.resolve(false);
+  var FV = firebase.firestore.FieldValue;
+  var prof = skLb.profile || {name: "Học viên SoraKanji", avatar: ""};
+  var payload = {name: prof.name, onlineSec: FV.increment(amt)};
+  if(prof.avatar && prof.avatar.length <= 500) payload.avatar = prof.avatar;
+  try{ var st = skWebExp(); if(st.status === "known") payload.exp = st.exp; }catch(e){}
+  try{ if(typeof SK_PREMIUM !== "undefined" && SK_PREMIUM.loaded) payload.premium = !!SK_PREMIUM.active; }catch(e){}
+  if(FV.serverTimestamp) payload.updatedAt = FV.serverTimestamp();
+  skLb.flushing = true;
+  var uid = skLb.uid;
+  return db.collection("sk_leaderboard").doc(uid).set(payload, {merge: true}).then(function(){
+    skLb.flushing = false;
+    skLb.pendingSec = Math.max(0, skLb.pendingSec - amt);
+    if(skLb.mySec !== null && skLb.uid === uid) skLb.mySec += amt;
+    return true;
+  }).catch(function(){ skLb.flushing = false; return false; });
+}
+function skLbStart(){
+  if(skLb.started || typeof document === "undefined") return;
+  skLb.started = true;
+  skLb.lastTick = Date.now();
+  ["click", "touchstart", "keydown"].forEach(function(ev){
+    document.addEventListener(ev, function(){ skLbNoteInteract(); }, {passive: true, capture: true});
+  });
+  document.addEventListener("scroll", function(){ skLbNoteInteract(); }, {passive: true, capture: true});
+  document.addEventListener("visibilitychange", function(){
+    if(document.visibilityState === "hidden"){ skLbTick(Date.now(), true); skLbFlush(); }
+    else skLb.lastTick = Date.now();
+  });
+  window.addEventListener("pagehide", function(){ skLbTick(Date.now(), true); skLbFlush(); });
+  setInterval(function(){ skLbTick(); }, SK_LB_TICK_MS);
+  setInterval(function(){ skLbFlush(); }, SK_LB_FLUSH_MS);
+}
+/* Auth đổi: flush pending của tài khoản cũ (còn kịp trước khi mất phiên ở
+   đường đăng xuất chủ động — xem logoutBtn), reset trạng thái, vẽ lại nếu
+   đang ở trang Xếp hạng. */
+function skLbOnAuth(){
+  var u = skLbUser();
+  if(skLb.uid && (!u || u.uid !== skLb.uid)){ skLbFlush(); skLb.pendingSec = 0; }
+  if(u) skLbCaptureProfile(u); else { skLb.uid = ""; skLb.profile = null; }
+  skLb.top = null; skLb.state = "idle"; skLb.fetchedAt = 0; skLb.fetchUid = null;
+  skLb.mySec = null; skLb.myRank = null; skLb.myErr = false;
+  skLb.lastTick = Date.now();
+  if((location.hash || "#/") === "#/xephang" && document.getElementById("rankBoard")){
+    try{ renderRankPage(); }catch(e){}
+  }
+}
+function skLbNorm(d, id){
+  d = d || {};
+  var name = (typeof d.name === "string" && d.name.trim()) ? d.name.trim().slice(0, 60) : "Học viên SoraKanji";
+  if(name.indexOf("@") >= 0) name = "Học viên SoraKanji"; /* phòng doc cũ/lỗi chứa email */
+  return {uid: id || "", name: name,
+    avatar: (typeof d.avatar === "string" && /^https?:\/\//.test(d.avatar)) ? d.avatar : "",
+    onlineSec: Math.max(0, Math.floor(Number(d.onlineSec) || 0)),
+    exp: Math.max(0, Math.floor(Number(d.exp) || 0)),
+    premium: d.premium === true};
+}
+function skLbFetch(force){
+  var u = skLbUser(), uid = u ? u.uid : "";
+  if(!force && skLb.state === "ok" && skLb.fetchUid === uid && (Date.now() - skLb.fetchedAt) < 30000){
+    return Promise.resolve(true);
+  }
+  var db = null;
+  try{ db = (typeof skDb === "function") ? skDb() : null; }catch(e){ db = null; }
+  if(!db){ skLb.state = "error"; skLb.top = null; return Promise.resolve(false); }
+  skLb.state = "loading"; skLb.fetchUid = uid;
+  var topP = db.collection("sk_leaderboard").orderBy("onlineSec", "desc").limit(10).get()
+    .then(function(snap){
+      var list = [];
+      snap.forEach(function(doc){ list.push(skLbNorm(doc.data(), doc.id)); });
+      list.sort(function(a, b){ return b.onlineSec - a.onlineSec; });
+      return list;
+    });
+  var myP = Promise.resolve(null);
+  if(u){
+    myP = db.collection("sk_leaderboard").doc(u.uid).get().then(function(snap){
+      return (snap && snap.exists) ? skLbNorm(snap.data(), snap.id).onlineSec : 0;
+    });
+  }
+  return Promise.all([
+    topP.then(function(v){ return {ok: true, v: v}; }, function(){ return {ok: false}; }),
+    myP.then(function(v){ return {ok: true, v: v}; }, function(){ return {ok: false}; })
+  ]).then(function(res){
+    if(skLb.fetchUid !== uid) return false; /* auth đã đổi giữa chừng */
+    skLb.fetchedAt = Date.now();
+    skLb.myErr = !res[1].ok;
+    if(res[1].ok && u) skLb.mySec = res[1].v;
+    if(!res[0].ok){ skLb.state = "error"; skLb.top = null; skLbPaint(); return false; }
+    skLb.top = res[0].v;
+    skLb.state = res[0].v.length ? "ok" : "empty";
+    if(!u){ skLbPaint(); return true; }
+    /* Hạng của mình = số user onlineSec lớn hơn mình + 1. Ưu tiên count
+       aggregate (compat 10.12.2 có Query.count); SDK không có/lỗi thì
+       fallback query where lấy doc — tốn 1 read/user xếp trên, chỉ dùng
+       khi count không dùng được. */
+    var mine = (skLb.mySec || 0) + Math.floor(skLb.pendingSec);
+    var q = db.collection("sk_leaderboard").where("onlineSec", ">", mine);
+    var rankP;
+    if(typeof q.count === "function"){
+      rankP = q.count().get().then(function(snap){
+        var d = (snap && typeof snap.data === "function") ? snap.data() : null;
+        return (d && typeof d.count === "number") ? d.count : null;
+      }).catch(function(){ return null; });
+    }else rankP = Promise.resolve(null);
+    return rankP.then(function(cnt){
+      if(cnt === null){
+        return q.get().then(function(snap){ return snap.size; }).catch(function(){ return null; });
+      }
+      return cnt;
+    }).then(function(cnt){
+      if(skLb.fetchUid !== uid) return false;
+      skLb.myRank = (typeof cnt === "number") ? cnt + 1 : null;
+      skLbPaint();
+      return true;
+    });
   });
 }
-function rankFmtK(n){ if(n >= 1000){ var v = Math.round(n / 100) / 10; return (v % 1 === 0 ? String(v | 0) : String(v)) + "k"; } return String(n); }
-var rankTabMode = "xp"; /* 'xp' = Tổng XP · 'duel' = Đấu trí thắng */
-function rankSorted(mode){
-  var list = rankBoardData();
-  if(mode === "duel") list.sort(function(x, y){ return (y.duelWins - x.duelWins) || (y.exp - x.exp); });
-  else list.sort(function(x, y){ return y.exp - x.exp; });
-  return list;
+function skLbPaint(){
+  var box = document.getElementById("rankBoard");
+  if(!box) return;
+  box.innerHTML = rankBoardHTML();
+  var retry = document.getElementById("rkLbRetry");
+  if(retry) retry.addEventListener("click", function(){ skLbFetch(true).then(skLbPaint); skLbPaint(); });
+  var login = document.getElementById("rkLbLogin");
+  if(login) login.addEventListener("click", function(){ openAuthModal(); });
 }
 function rankPremHTML(p){ return p ? '<span class="rk-prem">👑 Premium</span>' : ""; }
-/* Nhãn "Bot": mọi tên trong WEEK_TOP đều là bot minh họa (USER QUYẾT
-   2026-11-16 giữ dữ liệu bot, không dùng dữ liệu thật) — nhãn hiện cạnh
-   tên để bot không bị nhầm là học viên thật. */
-function botTagHtml(){ return '<span class="bot-tag">Bot</span>'; }
-function rankPrimaryHTML(r, mode){
-  return mode === "duel"
-    ? '<span class="rk-xp">⚔️ ' + r.duelWins + ' thắng</span>'
-    : '<span class="rk-xp">⚡ ' + rankFmtK(r.exp) + ' XP</span>';
+function rankAvatarHTML(r){
+  var letter = esc(String(r.name || "H").charAt(0).toUpperCase());
+  return r.avatar
+    ? '<span class="rk-av">' + letter + '<img src="' + esc(r.avatar) + '" alt="" loading="lazy" onerror="this.remove()"></span>'
+    : '<span class="rk-av">' + letter + '</span>';
 }
-function rankPodiumHTML(list, mode){
+function rankPrimaryHTML(r){
+  return '<span class="rk-xp">⏱ ' + skLbFmtOnline(r.onlineSec) + '</span>';
+}
+function rankSecondaryHTML(r){
+  var rk = skRankFromExp(r.exp);
+  return '<span>⚡ ' + skFmtExp(r.exp) + ' EXP</span><span>🎖️ ' + esc(rk.name) + '</span>';
+}
+function rankPodiumHTML(list){
   var top = list.slice(0, 3); /* [1,2,3] theo thứ tự xếp hạng */
   var order = [top[1], top[0], top[2]]; /* hiển thị: #2 trái, #1 giữa, #3 phải */
   var ranks = [2, 1, 3];
   return '<div class="rk-podium">' + order.map(function(r, k){
+    if(!r) return "";
     var rk = ranks[k];
-    return '<div class="rk-card r' + rk + '" data-rank="' + rk + '">' +
+    return '<div class="rk-card r' + rk + '" data-rank="' + rk + '" data-online-sec="' + r.onlineSec + '">' +
       '<span class="rk-medal" aria-hidden="true">' + rk + '</span>' +
-      '<span class="rk-av">' + esc(r.avatar) + '</span>' +
-      '<b class="rk-name">' + esc(r.name) + botTagHtml() + '</b>' + rankPremHTML(r.premium) +
-      '<div class="rk-stats">' + rankPrimaryHTML(r, mode) +
-      '<span>🗂 ' + r.cards + '</span><span>📖 ' + r.days + '</span></div></div>';
+      rankAvatarHTML(r) +
+      '<b class="rk-name">' + esc(r.name) + '</b>' + rankPremHTML(r.premium) +
+      '<div class="rk-stats">' + rankPrimaryHTML(r) + rankSecondaryHTML(r) + '</div></div>';
   }).join("") + "</div>";
 }
-function rankRowsHTML(list, mode){
+function rankRowsHTML(list){
+  if(list.length <= 3) return "";
   return '<div class="rk-rows">' + list.slice(3, 10).map(function(r, k){
     var rk = k + 4;
-    return '<div class="rk-row" data-rank="' + rk + '">' +
+    return '<div class="rk-row" data-rank="' + rk + '" data-online-sec="' + r.onlineSec + '">' +
       '<span class="rk-num">' + (rk < 10 ? "0" + rk : rk) + '</span>' +
-      '<span class="rk-av">' + esc(r.avatar) + '</span>' +
-      '<span class="rk-row-main"><b>' + esc(r.name) + botTagHtml() + '</b>' + rankPremHTML(r.premium) + '</span>' +
-      '<span class="rk-row-stats">' + rankPrimaryHTML(r, mode) +
-      '<span class="rk-cards">🗂 ' + r.cards + '</span></span></div>';
+      rankAvatarHTML(r) +
+      '<span class="rk-row-main"><b>' + esc(r.name) + '</b>' + rankPremHTML(r.premium) +
+      '<span class="rk-sub">' + rankSecondaryHTML(r) + '</span></span>' +
+      '<span class="rk-row-stats">' + rankPrimaryHTML(r) + '</span></div>';
   }).join("") + "</div>";
 }
+skLbStart();
 /* ================= CẤP BẬC THEO EXP (USER QUYẾT 2026-11-18) =================
    Cấp bậc hiển thị tính từ TỔNG EXP (field tuvi trong doc wallet), KHÔNG
    tính từ cấp đã khai (declaredLvW/appliedLv — chỉ dùng để khóa/mở nội
@@ -12305,72 +12454,65 @@ function skRankCardHTML(){
     '<div class="rk-bar" role="progressbar" aria-valuenow="' + pct + '" aria-valuemin="0" aria-valuemax="100"><span class="rk-bar-fill" style="width:' + pct + '%"></span></div>' +
     '<p class="rk-mynext">' + nextHtml + '</p></div>';
 }
-/* Hàng "Bạn": web không có dữ liệu hạng toàn cục nên cột hạng hiện "—";
-   EXP + số thắng lấy từ ví đồng bộ (skWebExp) kèm cấp theo EXP. Chưa
-   đăng nhập thì chỉ số hiện "—" + pill "Chưa đăng nhập"; đang tải / lỗi
-   thì pill nói rõ. M-01: tab đấu trí hiện số thắng, tab XP hiện EXP. */
+/* Hàng "Bạn": giờ online của mình (doc sk_leaderboard + pending chưa
+   flush) + hạng thật. rankMeData giữ name/photo/exp/rankName cho lời chào
+   Home + thẻ user sidebar (nguồn cũ); tên CÔNG KHAI ở hàng Bạn dùng
+   publicName (displayName hoặc "Học viên SoraKanji", không email). */
 function rankMeData(){
-  var u = null;
-  try{ u = webCurrentUser(); }catch(e){ u = null; }
+  var u = skLbUser();
   var st = skWebExp();
   var rk = st.status === "known" ? skRankFromExp(st.exp) : null;
   return {
     name: (u && (u.name || u.email)) ? (u.name || u.email) : "Bạn",
+    publicName: u ? skLbPublicName(u) : "Bạn",
     photo: (u && u.photoURL) ? u.photoURL : "",
-    rank: null, /* web không có bảng xếp hạng toàn cục */
+    rank: u ? skLb.myRank : null,
+    onlineSec: u ? ((skLb.mySec || 0) + Math.floor(skLb.pendingSec)) : null,
     exp: st.status === "known" ? st.exp : null,
-    wins: st.status === "known" ? st.wins : null,
     expStatus: st.status,
     rankName: rk ? rk.name : "",
     rankNum: rk ? rk.bac : 0
   };
 }
-function rankMeHTML(mode){
+function rankMeHTML(){
   var m = rankMeData();
-  var av = m.photo
-    ? '<span class="rk-av rk-avimg"><img src="' + esc(m.photo) + '" alt=""></span>'
-    : '<span class="rk-av">' + esc(m.name.charAt(0).toUpperCase()) + '</span>';
+  if(m.onlineSec === null){
+    return '<div class="rk-row rk-me" data-rank="me" data-guest="1">' +
+      '<span class="rk-num">—</span><span class="rk-av">?</span>' +
+      '<span class="rk-row-main"><b>Bạn</b><span class="rk-sub">Đăng nhập để tích giờ online và lên bảng xếp hạng.</span></span>' +
+      '<span class="rk-row-stats"><button type="button" class="btn" id="rkLbLogin">Đăng nhập</button></span></div>';
+  }
+  var av = rankAvatarHTML({name: m.publicName, avatar: /^https?:\/\//.test(m.photo) ? m.photo : ""});
   var rankChip = m.rankName ? '<span class="rk-rankchip">' + esc(m.rankName) + ' · Bậc ' + m.rankNum + '</span>' : "";
-  var pill = "";
-  if(m.expStatus === "loggedout") pill = '<span class="rk-demo">Chưa đăng nhập</span>';
-  else if(m.expStatus === "loading") pill = '<span class="rk-demo">Đang tải EXP…</span>';
-  else if(m.expStatus === "error") pill = '<span class="rk-demo">Chưa tải được EXP</span>';
-  /* M-01: chỉ số chính theo tab như hàng bot (rankPrimaryHTML) — tab đấu
-     trí hiện số trận thắng, tab Tổng XP hiện EXP. */
-  var statHtml = (mode === "duel")
-    ? (m.wins === null
-      ? '<span class="rk-xp">⚔️ —</span>'
-      : '<span class="rk-xp">⚔️ ' + m.wins + ' thắng</span>')
-    : (m.exp === null
-      ? '<span class="rk-xp">⚡ —</span>'
-      : '<span class="rk-xp">⚡ ' + rankFmtK(m.exp) + ' XP</span>');
-  return '<div class="rk-row rk-me" data-rank="me" data-rank-name="' + esc(m.rankName) + '" data-rank-num="' + (m.rankNum || "") + '" data-exp="' + (m.exp === null ? "" : m.exp) + '" data-wins="' + (m.wins === null ? "" : m.wins) + '">' +
-    '<span class="rk-num" title="Chưa có bảng xếp hạng toàn cục">—</span>' + av +
-    '<span class="rk-row-main"><b>' + esc(m.name) + '</b>' +
-    (m.name === "Bạn" ? "" : '<span class="rk-me-tag">Bạn</span>') + rankChip + pill + '</span>' +
-    '<span class="rk-row-stats">' + statHtml + '</span></div>';
+  var sub = (m.exp !== null) ? '<span class="rk-sub">⚡ ' + skFmtExp(m.exp) + ' EXP</span>' : "";
+  return '<div class="rk-row rk-me" data-rank="me" data-my-rank="' + (m.rank === null ? "" : m.rank) +
+    '" data-online-sec="' + m.onlineSec + '" data-exp="' + (m.exp === null ? "" : m.exp) + '">' +
+    '<span class="rk-num" title="Hạng của bạn">' + (m.rank === null ? "—" : m.rank) + '</span>' + av +
+    '<span class="rk-row-main"><b>' + esc(m.publicName) + '</b><span class="rk-me-tag">Bạn</span>' + rankChip + sub + '</span>' +
+    '<span class="rk-row-stats"><span class="rk-xp">⏱ ' + skLbFmtOnline(m.onlineSec) + '</span></span></div>';
 }
-function rankBoardHTML(mode){
-  var list = rankSorted(mode);
-  var firstLbl = mode === "duel" ? "⚔️ Đấu trí thắng" : "⚡ XP";
-  return '<div class="rk-head"><h2>Bảng xếp hạng</h2><p>Top 10 học viên chăm chỉ</p></div>' +
-    '<div class="rk-tabs" role="tablist" aria-label="Tiêu chí xếp hạng">' +
-    '<button type="button" class="rk-tab' + (mode === "xp" ? " on" : "") + '" data-mode="xp" role="tab" aria-selected="' + (mode === "xp") + '">⚡ Tổng XP</button>' +
-    '<button type="button" class="rk-tab' + (mode === "duel" ? " on" : "") + '" data-mode="duel" role="tab" aria-selected="' + (mode === "duel") + '">⚔️ Đấu trí thắng</button></div>' +
-    '<div class="rk-cols"><span>' + firstLbl + '</span><span>🗂 Thẻ ghi nhớ</span><span>📖 Ngày lộ trình</span></div>' +
-    rankPodiumHTML(list, mode) + rankRowsHTML(list, mode) + rankMeHTML(mode);
+function rankBoardHTML(){
+  var head = '<div class="rk-head"><h2>Bảng xếp hạng</h2><p>Top 10 học viên chăm chỉ nhất theo giờ online</p></div>';
+  if(skLb.state === "loading" || skLb.state === "idle"){
+    return head + '<p class="rk-note">Đang tải bảng xếp hạng…</p>' + rankMeHTML();
+  }
+  if(skLb.state === "error"){
+    return head + '<div class="rk-empty"><b>Chưa tải được bảng xếp hạng</b>' +
+      'Kiểm tra mạng rồi thử lại nhé.<br><button type="button" class="btn ghost" id="rkLbRetry" style="margin-top:12px">Thử lại</button></div>' +
+      rankMeHTML();
+  }
+  var list = skLb.top || [];
+  if(!list.length){
+    return head + '<div class="rk-empty"><b>Chưa có học viên nào trên bảng</b>' +
+      'Đăng nhập và học một lúc — giờ online của bạn sẽ được cộng dồn và hiện ở đây.</div>' + rankMeHTML();
+  }
+  return head +
+    '<div class="rk-cols"><span>⏱ Giờ online</span><span>⚡ EXP</span><span>🎖️ Cấp bậc quân đội</span></div>' +
+    rankPodiumHTML(list) + rankRowsHTML(list) + rankMeHTML();
 }
 function renderRankBoard(){
-  var box = document.getElementById("rankBoard");
-  if(!box) return;
-  box.innerHTML = rankBoardHTML(rankTabMode);
-  var tabs = box.querySelectorAll(".rk-tab");
-  for(var i = 0; i < tabs.length; i++){
-    tabs[i].addEventListener("click", function(){
-      rankTabMode = this.getAttribute("data-mode");
-      renderRankBoard();
-    });
-  }
+  skLbPaint();
+  skLbFetch(false);
 }
 function renderRankPage(){
   var rTok = skBeginRender();
@@ -12380,7 +12522,7 @@ function renderRankPage(){
   var rk = st.status === "known" ? skRankFromExp(st.exp) : null;
   var h = '<div class="page-head"><div class="crumb"><a href="#/">Trang chủ</a> / Xếp hạng</div>' +
     "<h1>Xếp hạng</h1>" +
-    "<p>Cấp bậc quân đội — tích EXP từ nhiệm vụ, quiz và đề thi để thăng cấp từ Tân binh lên Tướng.</p></div>" +
+    "<p>Xếp hạng theo giờ online cộng dồn của học viên thật — đăng nhập và học đều để leo bảng, tích EXP để thăng cấp từ Tân binh lên Tướng.</p></div>" +
     skRankCardHTML() +
     '<div id="rankBoard"></div>' +
     '<h2 class="secttl">Thang cấp bậc</h2>' +
@@ -14002,6 +14144,12 @@ function skDeleteAccountDo(){
       var del = [];
       ss.forEach(function(d){ del.push(d.ref.delete()); });
       del.push(docRef.collection("session").doc("active").delete().catch(function(){}));
+      /* Bảng xếp hạng giờ online: xóa doc công khai sk_leaderboard/{uid}
+         cùng đợt, trước fu.delete() còn quyền chủ doc (rules cho chủ doc
+         delete; doc không tồn tại delete vẫn OK). Xóa pending để heartbeat
+         không flush tạo lại doc sau khi xóa. */
+      try{ skLb.pendingSec = 0; skLb.uid = ""; skLb.profile = null; }catch(e){}
+      del.push(db.collection("sk_leaderboard").doc(u.uid).delete().catch(function(){}));
       return Promise.all(del);
     }).catch(function(){});
   }).then(function(){
@@ -16113,6 +16261,7 @@ function initWebAuth(){
       window.SK_USER = null;
       SK_PREMIUM = {loaded: true, active: false, until: null, pkg: null};
       skPremiumWatchStop();
+      skLbOnAuth(); /* flush pending giờ online của tài khoản cũ + reset */
       /* Xóa dữ liệu đồng bộ của tài khoản cũ khỏi máy để tài khoản khác
          đăng nhập sau không gộp nhầm (xem SYNC-DESIGN.md §8). */
       if(window.SKSync) SKSync.clearLocalForLogout();
@@ -16129,6 +16278,7 @@ function initWebAuth(){
       skPremiumWatchStart();
       skSyncStart();
       skFetchWalletExp(); /* lấy EXP ví đồng bộ cho thẻ cấp bậc */
+      skLbOnAuth(); /* bảng xếp hạng giờ online: nhận diện tài khoản + vẽ lại nếu đang xem */
       /* Đang ở trang Nâng cấp thì vẽ lại để nút mua đổi trạng thái. */
       if(/^\#\/(nangcap|trondoi)/.test(location.hash || "")) route();
     }
@@ -16345,6 +16495,7 @@ function renderHeaderUser(){
        phát sau signOut sẽ bị rules từ chối (unauthenticated). */
     var outUid = null;
     try{ var ou = webCurrentUser(); outUid = ou ? ou.uid : null; }catch(e){}
+    try{ skLbTick(Date.now(), true); skLbFlush(); }catch(e){} /* flush giờ online trước khi mất phiên */
     skSessionStop();
     var auth = skAuth();
     var doSignOut = function(){
