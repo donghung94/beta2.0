@@ -2275,6 +2275,9 @@
   .rankrow .rr-exp{display:block; font-size:13.5px; font-weight:900; color:#B97A0B; white-space:nowrap;}
   .rankrow .rr-sub{display:block; font-size:11.5px; color:var(--ink-2); white-space:nowrap;}
   .rankme-card{margin-top:0;}
+  .rankboard-msg{text-align:center; font-size:12.5px; color:var(--ink-2); margin:0 0 10px; line-height:1.5;}
+  .rankme-invite{display:flex; align-items:center; justify-content:space-between; gap:10px; padding:8px 2px 4px; font-size:13px; color:var(--ink-2); line-height:1.45;}
+  .rankme-invite button{flex:0 0 auto; border:none; background:var(--red); color:#fff; font-family:inherit; font-size:13px; font-weight:800; padding:9px 14px; border-radius:999px; cursor:pointer;}
   @media (prefers-color-scheme: dark){
     .rankpod-card.r1{background:linear-gradient(180deg,#2E2508,#3A2E0A);}
     .rankpod-card.r2{background:linear-gradient(180deg,#0E1E33,#12283F);}
@@ -3716,16 +3719,14 @@
 
         <div class="rankboard">
           <h2 class="rankboard-title">Bảng xếp hạng</h2>
-          <p class="rankboard-sub">Top 10 học viên chăm chỉ</p>
-          <div class="ranktabs" role="tablist" aria-label="Tiêu chí xếp hạng">
-            <button type="button" class="ranktab active" id="rankTabXp" role="tab" aria-selected="true">⚡ Tổng XP</button>
-            <button type="button" class="ranktab" id="rankTabDuel" role="tab" aria-selected="false">⚔️ Đấu trí thắng</button>
-          </div>
-          <p class="rankcols" id="rankCols"><span>⚡ XP</span><span>🗂 Thẻ ghi nhớ</span><span>📖 Ngày lộ trình</span></p>
+          <p class="rankboard-sub">Top 10 giờ online · cộng dồn, không reset</p>
+          <p class="rankcols" id="rankCols"><span>⏱ Giờ online</span><span>⚡ EXP</span><span>🎖 Cấp bậc</span></p>
+          <p class="rankboard-msg" id="rankBoardMsg" aria-live="polite">Đang tải bảng xếp hạng…</p>
           <div id="rankPodium" class="rankpodium" aria-live="polite"></div>
           <div id="rankRows410" class="rankrows"></div>
           <div class="card rankme-card" style="margin-top:0; padding-top:6px; padding-bottom:6px;">
-            <div class="leadrow"><span class="l-rank">18</span><span class="l-av" id="rankMyAv" style="background:var(--amber-soft); color:var(--amber);">B</span><span class="l-main"><b id="rankMyName">Bạn</b><span id="rankMyRealm"><svg class="ins" viewBox="0 0 24 24" aria-hidden="true"><use href="#rk1"></use></svg>Binh nhì · Bậc 2 · N4</span></span><span class="l-tv" id="rankTuvi2">1.240 EXP</span></div>
+            <div class="leadrow"><span class="l-rank" id="rankMyRank">—</span><span class="l-av" id="rankMyAv" style="background:var(--amber-soft); color:var(--amber);">B</span><span class="l-main"><b id="rankMyName">Bạn</b><span id="rankMyRealm"><svg class="ins" viewBox="0 0 24 24" aria-hidden="true"><use href="#rk1"></use></svg>Binh nhì · Bậc 2 · N4</span></span><span class="l-tv" id="rankTuvi2">—</span></div>
+            <div class="rankme-invite" id="rankMeInvite" hidden><span>Đăng nhập để lên bảng xếp hạng giờ online nhé!</span><button type="button" id="rankMeLoginBtn">Đăng nhập</button></div>
           </div>
         </div>
 
@@ -3734,7 +3735,7 @@
             <div class="avatar" style="background:#E3A008;">B</div>
             <div>
               <h2 id="rankMyTitle"><svg class="ins" viewBox="0 0 24 24" aria-hidden="true"><use href="#rk1"></use></svg>Binh nhì · Bậc 2</h2>
-              <p>Cấp độ hiện tại của bạn · Hạng 18 tuần này</p>
+              <p id="rankMyRankNote">Cấp độ hiện tại của bạn</p>
             </div>
           </div>
           <div class="realmprog" style="margin-top:12px;">
@@ -7744,6 +7745,8 @@ function skRefreshPwPlanPrices(){
     if(name === "jlpt" && typeof renderTests === "function") renderTests();
     /* Thẻ đếm ngược: vào tab Home thì đọc lại cờ (không cache vĩnh viễn). */
     if(name === "home" && typeof skLoadJlptCountdown === "function") skLoadJlptCountdown(true);
+    /* Bang xep hang gio online: vao tab thi tai lai top 10 + hang "Ban". */
+    if(name === "rank" && typeof lbLoadBoard === "function") lbLoadBoard(true);
   }
   document.querySelectorAll(".tabbtn").forEach(function(b){
     b.addEventListener("click", function(){
@@ -21233,7 +21236,7 @@ function cjAccepts(q, formIdx, val){
     setTxt("wTuvi", fmtN(state.tuvi) + " EXP");
     setTxt("meTuvi", fmtN(state.tuvi));
     setTxt("rankTuvi", fmtN(state.tuvi));
-    renderRankMeStat(); /* M-01: hang "Ban" hien theo tab dang chon (EXP / so thang) */
+    renderRankMeStat(); /* hang "Ban": gio online + hang tren bang (khong con tab XP/Dau tri) */
     setTxt("meLinh", fmtN(state.linh));
     setTxt("meCong", fmtN(state.cong));
     setTxt("dTuvi", fmtN(state.tuvi));
@@ -21605,28 +21608,14 @@ function cjAccepts(q, formIdx, val){
   document.getElementById("meDuelRow").addEventListener("click", openDuel);
   document.getElementById("meDuelBtn").addEventListener("click", openDuel);
   document.getElementById("rankDuelCard").addEventListener("click", openDuel);
-  /* Tab tiêu chí xếp hạng: "Tổng XP" / "Đấu trí thắng" — đổi thứ tự bảng.
-     (Nút "Xem thêm" cũ đã bỏ: top 10 hiện đủ luôn.) */
-  (function(){
-    var tx = document.getElementById("rankTabXp"), td = document.getElementById("rankTabDuel");
-    if(!tx || !td) return;
-    function setMode(mode){
-      rankSortMode = mode;
-      tx.classList.toggle("active", mode === "xp");
-      td.classList.toggle("active", mode === "duel");
-      tx.setAttribute("aria-selected", mode === "xp" ? "true" : "false");
-      td.setAttribute("aria-selected", mode === "duel" ? "true" : "false");
-      renderBotRank();
-      renderRankMeStat(); /* M-01: đổi tab cũng đổi chỉ số hàng "Bạn" */
-    }
-    tx.addEventListener("click", function(){ setMode("xp"); });
-    td.addEventListener("click", function(){ setMode("duel"); });
-  })();
+  /* (2 tab "Tong XP" / "Dau tri thang" da bo 15/12 — bang xep hang gio
+     online chi co 1 tieu chi, xem khoi lb* o duoi.) */
 
-  /* ----- Bot bạn học: đua top tuần + chat tuần (client-side, không backend) ----- */
-  /* BOT_BADGE: BẬT — hiện nhãn nhỏ "Bot" cạnh tên bot ở Xếp hạng và Phòng chat
+  /* ----- Bot bạn học: chat tuần (client-side, không backend) ----- */
+  /* BOT_BADGE: BẬT — hiện nhãn nhỏ "Bot" cạnh tên bot ở Phòng chat
      để bot không bị nhầm là học viên thật (dữ liệu bot vẫn giữ nguyên theo
-     quyết định của user 2026-11-16, chỉ thêm nhãn). */
+     quyết định của user 2026-11-16, chỉ thêm nhãn). Bot KHÔNG còn ở bảng
+     xếp hạng từ 15/12 — bảng dùng học viên thật theo giờ online. */
   var BOT_BADGE = true;
   var BOTS = [
     { id:"bot-01", name:"Mai Phương",  lv:"N3", realm:"Trung sĩ",  rk:4, base:7100, av:"assets/bot-avatars/bot-01.jpg" },
@@ -21693,67 +21682,165 @@ function cjAccepts(q, formIdx, val){
     return null;
   }
   function botTagHtml(){ return BOT_BADGE ? '<span class="bot-tag">Bot</span>' : ""; }
-  /* ----- Bảng xếp hạng podium: render nhận 1 danh sách, nguồn dữ liệu tách riêng -----
-     rankBoardData() nuôi bảng bằng bot hiện có (BOTS + seed tuần). USER QUYẾT
-     2026-11-16: GIỮ dữ liệu bot, không dùng dữ liệu thật, không làm backend.
-     Sau này đổi nguồn chỉ cần thay hàm này — renderRankBoard() nhận danh sách
-     [{name, avatar, premium, exp, cards, days, duelWins}] và không biết nguồn. */
-  function rankBoardData(){
-    var seed = botWeekSeed();
-    return BOTS.map(function(b, i){
-      var rnd = mulberry32(seed * 31 + i);
-      /* Lượt rút 1 = điểm EXP tuần (GIỮ NGUYÊN công thức cũ để thứ hạng EXP
-         không đổi); các lượt sau suy ra thêm chỉ số, cùng seed nên ổn định
-         cả tuần trên mọi máy. */
-      var pts = Math.round(b.base * (0.90 + rnd() * 0.20) / 10) * 10;
-      var wins = 8 + Math.floor(rnd() * 42);                 /* 8–49 trận thắng đấu trí */
-      var cards = Math.round(b.base * (0.25 + rnd() * 0.45)); /* thẻ ghi nhớ */
-      var days = 5 + Math.floor(rnd() * 26);                 /* 5–30 ngày lộ trình */
-      var premium = rnd() > 0.4;
-      return { name:b.name, avatar:b.av, premium:premium, exp:pts, cards:cards, days:days, duelWins:wins };
-    });
+  /* ----- Bảng xếp hạng học viên thật theo giờ online (USER QUYẾT 15/12) -----
+     Xóa bot khỏi bảng xếp hạng (bot phòng chat + đấu trường GIỮ NGUYÊN);
+     xếp theo giờ online cộng dồn, không reset. Dữ liệu: collection
+     sk_leaderboard/{uid} = {name, avatar, onlineSec, exp, premium, updatedAt}.
+     Đếm giờ: chỉ khi đã đăng nhập + trang đang hiện (visibilityState
+     "visible") + có tương tác (click/touch/keydown/scroll) trong 5 phút
+     gần nhất. Heartbeat 15s cộng giây thực vào lbPendingSec; flush lên
+     Firestore mỗi ~2 phút + khi ẩn trang (visibilitychange hidden) +
+     pagehide, bằng set merge + FieldValue.increment(pending).
+     Tên: displayName của hồ sơ đăng nhập (window.SK_USER.displayName) —
+     TUYỆT ĐỐI không hiện/ghi email đầy đủ; không có tên (hoặc tên dạng
+     email) -> "Học viên SoraKanji". Avatar: effectiveAvatarUrl() — cùng
+     nguồn ảnh đang dùng ở Cá nhân/Phòng chat, NHƯNG rules
+     sk_leaderboard chỉ cho avatar string <= 500 ký tự: chỉ ghi khi là
+     URL https:// <= 500 ký tự (ảnh Google); ảnh tự tải là data URL
+     dài hơn nhiều nên ghi chuỗi rỗng, UI vẽ chữ cái đầu — ghi data
+     URL sẽ bị rules từ chối TOÀN BỘ flush, giờ online không tăng.
+     Premium:
+     isPremium() (cache kanji_progress/{uid}.premium). EXP: state.tuvi.
+     Hạng của mình = count(onlineSec > giờ của mình) + 1 bằng aggregate
+     count() của SDK compat 10.12.2 (đã dùng ở bảng điều khiển Admin);
+     count() lỗi/không có thì dự phòng query where rồi đếm doc (đọc
+     nhiều doc hơn khi đông user — chỉ là đường dự phòng). */
+  var LB_COLL = "sk_leaderboard";
+  var LB_TICK_MS = 15000;        /* heartbeat 15s */
+  var LB_FLUSH_MS = 120000;      /* flush mỗi ~2 phút */
+  var LB_IDLE_MS = 5 * 60 * 1000; /* quá 5 phút không tương tác: ngừng đếm */
+  var LB_MAX_FLUSH_SEC = 3600;   /* rules: mỗi update onlineSec tăng tối đa 3600s */
+  var lbPendingSec = 0;          /* giây online chưa flush (số thực) */
+  var lbMyServerSec = null;      /* onlineSec trên server của mình; null = chưa đọc */
+  var lbMyRank = null;           /* hạng của mình; null = chưa biết */
+  var lbOwnerUid = "";           /* uid đang sở hữu lbPendingSec */
+  var lbLastTickMs = null;
+  var lbLastInteractMs = Date.now();
+  var lbLastFlushMs = 0;
+  var lbFlushing = false;
+  var lbProfileSynced = false;   /* đã ghi hồ sơ (tên/avatar/exp/premium) phiên này */
+  var lbBoardLoaded = false;
+  var lbLoadSeq = 0;
+  var lbLastLoadMs = 0;
+  var lbInited = false;
+  var lbStopped = false;         /* xóa tài khoản: ngừng đếm/flush để không hồi sinh doc */
+  function lbDb(){
+    try{
+      var app = premiumFbApp();
+      return (app && typeof firebase !== "undefined" && firebase.firestore) ? firebase.firestore() : null;
+    }catch(_){ return null; }
   }
-  var rankSortMode = "xp"; /* "xp" = Tổng XP · "duel" = Đấu trí thắng */
-  /* Chỉ số chính hiển thị = tiêu chí đang xếp hạng: EXP ở tab Tổng XP,
-     số trận thắng ở tab Đấu trí thắng. */
+  function lbUid(){
+    try{
+      var u = window.SK_USER;
+      if(u && u.uid) return u.uid;
+      if(typeof signedInUid === "string" && signedInUid) return signedInUid;
+      var auth = (typeof skAuth === "function") ? skAuth() : null;
+      var fu = auth && auth.currentUser;
+      if(fu && fu.uid) return fu.uid;
+    }catch(_){}
+    return "";
+  }
+  /* Tên công khai: chỉ displayName; dạng email hoặc rỗng -> tên mặc định.
+     Cắt 60 ký tự để doc gọn. Dùng cả khi ghi lẫn khi vẽ (phòng doc cũ/
+     client khác ghi nhầm email vào field name). */
+  function lbSafeName(n){
+    n = String(n == null ? "" : n).trim();
+    if(!n || n.indexOf("@") >= 0) return "Học viên SoraKanji";
+    return n.length > 60 ? n.slice(0, 60) : n;
+  }
+  function lbMyName(){
+    try{
+      var u = window.SK_USER;
+      if(u && u.displayName) return lbSafeName(u.displayName);
+      var auth = (typeof skAuth === "function") ? skAuth() : null;
+      var fu = auth && auth.currentUser;
+      if(fu && fu.displayName) return lbSafeName(fu.displayName);
+    }catch(_){}
+    return "Học viên SoraKanji";
+  }
+  /* Avatar ghi lên sk_leaderboard: rules giới hạn avatar <= 500 ký tự.
+     Chỉ ghi URL https:// <= 500 ký tự (ảnh Google). Ảnh tự tải là
+     data URL (thường hàng chục–trăm nghìn ký tự) -> ghi chuỗi rỗng,
+     UI vẽ chữ cái đầu; ghi nguyên data URL sẽ bị rules từ chối toàn
+     bộ flush nên giờ online không bao giờ tăng được. */
+  function lbMyAvatar(){
+    try{
+      var url = (typeof effectiveAvatarUrl === "function") ? effectiveAvatarUrl() : null;
+      if(typeof url !== "string" || !url) return "";
+      if(!/^https:\/\//.test(url)) return "";
+      if(url.length > 500) return "";
+      return url;
+    }catch(_){ return ""; }
+  }
+  /* Định dạng giờ online: 0 -> "0 phút"; 1–59s -> "dưới 1 phút";
+     dưới 1 giờ -> "45 phút"; từ 1 giờ -> "12 giờ 30 phút" (phút lẻ 0
+     thì "12 giờ"). */
+  function lbFmtOnline(sec){
+    var t = (typeof sec === "number" && isFinite(sec)) ? Math.max(0, Math.floor(sec)) : 0;
+    if(t === 0) return "0 phút";
+    if(t < 60) return "dưới 1 phút";
+    var h = Math.floor(t / 3600), m = Math.floor((t % 3600) / 60);
+    if(h === 0) return m + " phút";
+    return m === 0 ? (h + " giờ") : (h + " giờ " + m + " phút");
+  }
+  function lbEscAttr(v){
+    return esc(v).replace(/"/g, "&quot;");
+  }
+  function lbAvatarHtml(r, cls){
+    var name = lbSafeName(r && r.name);
+    var av = (r && typeof r.avatar === "string") ? r.avatar : "";
+    var okAv = av && (/^https:\/\//.test(av) || /^data:image\//.test(av));
+    return '<span class="' + cls + '">'
+      + (okAv ? '<img src="' + lbEscAttr(av) + '" alt="" onerror="this.remove()">' : "")
+      + esc(name.charAt(0).toUpperCase()) + '</span>';
+  }
+  function lbRealmName(exp){
+    try{ return rankFromExp(exp).name; }catch(_){ return "Tân binh"; }
+  }
   function rankMainStat(r){
-    return rankSortMode === "duel" ? ("⚔️ " + fmtN(r.duelWins) + " thắng") : ("⚡ " + fmtN(r.exp) + " XP");
-  }
-  /* Hàng "Bạn" ở bảng Xếp hạng: chỉ số chính theo tab đang chọn, như hàng
-     bot (rankMainStat) — M-01: tab "Đấu trí thắng" hiện số trận thắng
-     (state.wins), tab "Tổng XP" hiện EXP. */
-  function renderRankMeStat(){
-    setTxt("rankTuvi2", rankSortMode === "duel" ? ("⚔️ " + fmtN(state.wins) + " thắng") : (fmtN(state.tuvi) + " EXP"));
+    return "⏱ " + lbFmtOnline(r && r.onlineSec);
   }
   function rankSubStat(r){
-    return rankSortMode === "duel" ? ("⚡ " + fmtN(r.exp) + " XP") : ("🗂 " + fmtN(r.cards));
+    var exp = (r && typeof r.exp === "number" && isFinite(r.exp)) ? Math.max(0, Math.floor(r.exp)) : 0;
+    return "⚡ " + fmtN(exp) + " EXP · " + lbRealmName(exp);
   }
   function rankPodCardHtml(r, rank){
     var cls = rank === 1 ? "r1" : (rank === 2 ? "r2" : "r3");
-    var stats = rankSortMode === "duel"
-      ? ("<span>⚡ " + fmtN(r.exp) + " XP</span><span>🗂 " + fmtN(r.cards) + "</span>")
-      : ("<span>🗂 " + fmtN(r.cards) + "</span><span>📖 " + r.days + "</span>");
+    var exp = (r && typeof r.exp === "number" && isFinite(r.exp)) ? Math.max(0, Math.floor(r.exp)) : 0;
+    var stats = "<span>⚡ " + fmtN(exp) + " EXP</span><span>🎖 " + esc(lbRealmName(exp)) + "</span>";
     return '<div class="rankpod-card ' + cls + '" data-rank="' + rank + '">'
       + '<span class="rankmedal m' + rank + '">' + rank + '</span>'
-      + '<span class="rankpod-av"><img src="' + esc(r.avatar) + '" alt="" onerror="this.remove()">' + esc(r.name.charAt(0)) + '</span>'
-      + '<span class="rankpod-name">' + esc(r.name) + botTagHtml() + '</span>'
-      + (r.premium ? '<span class="rankprem">👑 Premium</span>' : '')
+      + lbAvatarHtml(r, "rankpod-av")
+      + '<span class="rankpod-name">' + esc(lbSafeName(r && r.name)) + '</span>'
+      + (r && r.premium ? '<span class="rankprem">👑 Premium</span>' : '')
       + '<span class="rankpod-exp">' + rankMainStat(r) + '</span>'
       + '<span class="rankpod-stats">' + stats + '</span></div>';
   }
   function rankRowHtml(r, rank){
     return '<div class="rankrow" data-rank="' + rank + '"><span class="rr-num">' + ("0" + rank).slice(-2) + '</span>'
-      + '<span class="rr-av"><img src="' + esc(r.avatar) + '" alt="" onerror="this.remove()">' + esc(r.name.charAt(0)) + '</span>'
-      + '<span class="rr-main"><b>' + esc(r.name) + botTagHtml() + '</b>'
-      + (r.premium ? '<span class="rankprem">👑 Premium</span>' : '') + '</span>'
+      + lbAvatarHtml(r, "rr-av")
+      + '<span class="rr-main"><b>' + esc(lbSafeName(r && r.name)) + '</b>'
+      + (r && r.premium ? '<span class="rankprem">👑 Premium</span>' : '') + '</span>'
       + '<span class="rr-side"><span class="rr-exp">' + rankMainStat(r) + '</span>'
       + '<span class="rr-sub">' + rankSubStat(r) + '</span></span></div>';
   }
-  function renderRankBoard(list){
+  /* mode: undefined = có dữ liệu; "empty" = bảng trống; "error" = lỗi tải. */
+  function renderRankBoard(list, mode){
     var podium = document.getElementById("rankPodium");
     var rows = document.getElementById("rankRows410");
-    var cols = document.getElementById("rankCols");
     if(!podium || !rows) return;
+    list = Array.isArray(list) ? list : [];
+    if(!list.length){
+      podium.innerHTML = "";
+      podium.style.display = "none";
+      rows.style.display = "";
+      rows.innerHTML = mode === "error"
+        ? '<div class="rankrow"><span class="rr-main"><b>Chưa tải được bảng xếp hạng</b><span style="font-size:12px;color:var(--ink-2);">Kiểm tra mạng rồi mở lại tab này nhé.</span></span></div>'
+        : '<div class="rankrow"><span class="rr-main"><b>Chưa có học viên nào trên bảng</b><span style="font-size:12px;color:var(--ink-2);">Đăng nhập và học một chút để là người đầu tiên nhé!</span></span></div>';
+      return;
+    }
+    podium.style.display = "";
     var top = list.slice(0, 3);
     /* DOM theo thứ tự hiển thị: #2 trái, #1 giữa, #3 phải. */
     podium.innerHTML = (top[1] ? rankPodCardHtml(top[1], 2) : "")
@@ -21762,16 +21849,264 @@ function cjAccepts(q, formIdx, val){
     var html = "";
     list.slice(3, 10).forEach(function(r, i){ html += rankRowHtml(r, i + 4); });
     rows.innerHTML = html;
-    if(cols) cols.innerHTML = rankSortMode === "duel"
-      ? "<span>⚔️ Đấu trí thắng</span><span>⚡ XP</span><span>🗂 Thẻ ghi nhớ</span>"
-      : "<span>⚡ XP</span><span>🗂 Thẻ ghi nhớ</span><span>📖 Ngày lộ trình</span>";
+    rows.style.display = list.length > 3 ? "" : "none";
   }
-  function renderBotRank(){
-    var list = rankBoardData();
-    list.sort(function(a, b){
-      return rankSortMode === "duel" ? (b.duelWins - a.duelWins) : (b.exp - a.exp);
+  function lbSetBoardMsg(t){
+    var el = document.getElementById("rankBoardMsg");
+    if(!el) return;
+    el.textContent = t || "";
+    el.style.display = t ? "" : "none";
+  }
+  function lbMyTotalSec(){
+    return (lbMyServerSec == null ? 0 : lbMyServerSec) + lbPendingSec;
+  }
+  /* Hàng "Bạn": giờ online của mình (server + pending chưa flush) + hạng.
+     Khách: lời mời đăng nhập. Không chạm rankMyName/rankMyAv (huy hiệu
+     shop + ảnh đại diện do renderShopEffects/renderAvatarPhoto quản). */
+  function renderRankMeStat(){
+    var invite = document.getElementById("rankMeInvite");
+    var note = document.getElementById("rankMyRankNote");
+    if(!lbUid()){
+      setTxt("rankMyRank", "—");
+      setTxt("rankTuvi2", "—");
+      if(invite) invite.hidden = false;
+      if(note) note.textContent = "Đăng nhập để lên bảng xếp hạng giờ online";
+      return;
+    }
+    if(invite) invite.hidden = true;
+    setTxt("rankMyRank", lbMyRank == null ? "—" : String(lbMyRank));
+    setTxt("rankTuvi2", "⏱ " + lbFmtOnline(lbMyTotalSec()));
+    if(note) note.textContent = "Cấp độ hiện tại của bạn"
+      + (lbMyRank == null ? "" : " · Hạng " + lbMyRank + " trên bảng giờ online");
+  }
+  /* Đọc doc của mình + tính hạng. Lỗi từng phần thì giữ giá trị cũ,
+     không vỡ trang. */
+  function lbLoadMe(db, uid, seq){
+    return db.collection(LB_COLL).doc(uid).get().then(function(snap){
+      if(seq !== lbLoadSeq) return null;
+      var d = (snap && snap.exists) ? (snap.data() || {}) : {};
+      lbMyServerSec = (typeof d.onlineSec === "number" && isFinite(d.onlineSec))
+        ? Math.max(0, d.onlineSec) : 0;
+      renderRankMeStat();
+      var mine = lbMyTotalSec();
+      var q = db.collection(LB_COLL).where("onlineSec", ">", mine);
+      var countP;
+      if(q && typeof q.count === "function"){
+        countP = q.count().get().then(function(cs){
+          var n = (cs && typeof cs.data === "function") ? cs.data().count : null;
+          if(typeof n !== "number") throw new Error("count-shape");
+          return n;
+        }).catch(function(){
+          /* Dự phòng: đếm doc trực tiếp (đọc nhiều doc khi đông user). */
+          return q.get().then(function(qs){ return qs.size; });
+        });
+      }else{
+        countP = q.get().then(function(qs){ return qs.size; });
+      }
+      return countP.then(function(n){
+        if(seq !== lbLoadSeq) return;
+        lbMyRank = n + 1;
+        renderRankMeStat();
+      }).catch(function(){ /* giữ hạng cũ */ });
+    }).catch(function(){ /* rules/mạng: giữ số cũ, hàng Bạn vẫn hiện pending */ });
+  }
+  function lbLoadBoard(force){
+    var now = Date.now();
+    if(!force && now - lbLastLoadMs < 10000) return Promise.resolve(false);
+    lbLastLoadMs = now;
+    var seq = ++lbLoadSeq;
+    renderRankMeStat();
+    var db = lbDb();
+    if(!db){
+      if(!lbBoardLoaded) renderRankBoard([], "error");
+      lbSetBoardMsg("Chưa kết nối được máy chủ — bảng xếp hạng sẽ hiện khi có mạng nhé.");
+      return Promise.resolve(false);
+    }
+    if(!lbBoardLoaded) lbSetBoardMsg("Đang tải bảng xếp hạng…");
+    var uid = lbUid();
+    var meP = uid ? lbLoadMe(db, uid, seq) : Promise.resolve(null);
+    var topP = db.collection(LB_COLL).orderBy("onlineSec", "desc").limit(10).get()
+      .then(function(qs){
+        if(seq !== lbLoadSeq) return;
+        var list = [];
+        qs.forEach(function(doc){
+          var d = doc.data() || {};
+          list.push({
+            uid: doc.id,
+            name: lbSafeName(d.name),
+            avatar: (typeof d.avatar === "string") ? d.avatar : "",
+            onlineSec: (typeof d.onlineSec === "number" && isFinite(d.onlineSec)) ? Math.max(0, d.onlineSec) : 0,
+            exp: (typeof d.exp === "number" && isFinite(d.exp)) ? Math.max(0, d.exp) : 0,
+            premium: !!d.premium
+          });
+        });
+        /* Query đã orderBy desc; sort lại phía client cho chắc (hòa nhau
+           thì EXP cao hơn đứng trước). */
+        list.sort(function(a, b){ return (b.onlineSec - a.onlineSec) || (b.exp - a.exp); });
+        lbBoardLoaded = true;
+        lbSetBoardMsg("");
+        renderRankBoard(list, list.length ? undefined : "empty");
+      }).catch(function(){
+        if(seq !== lbLoadSeq) return;
+        /* Vd rules chưa deploy: báo nhẹ, giữ bảng cũ nếu đã tải được. */
+        if(!lbBoardLoaded) renderRankBoard([], "error");
+        lbSetBoardMsg("Chưa tải được bảng xếp hạng — thử lại sau nhé.");
+      });
+    return Promise.all([topP, meP]).then(function(){ return true; });
+  }
+  /* Heartbeat: cộng giây thực của khoảng [lần tick trước, now] mà user
+     còn trong cửa sổ tương tác 5 phút. visibleOverride chỉ dùng khi
+     chốt sổ lúc ẩn trang (visibilityState đã là "hidden") + test hook.
+     Trần 45s/tick: máy ngủ/clock nhảy không cộng dồn oan. */
+  function lbTick(nowMs, visibleOverride){
+    var now = (typeof nowMs === "number") ? nowMs : Date.now();
+    if(lbLastTickMs == null){ lbLastTickMs = now; return 0; }
+    var start = lbLastTickMs;
+    lbLastTickMs = now;
+    if(lbStopped) return 0;
+    var uid = lbUid();
+    if(!uid) return 0; /* khách: không đếm */
+    if(lbOwnerUid && lbOwnerUid !== uid){
+      lbPendingSec = 0; lbMyServerSec = null; lbMyRank = null; lbProfileSynced = false;
+    }
+    lbOwnerUid = uid;
+    var visible = (typeof visibleOverride === "boolean")
+      ? visibleOverride : (document.visibilityState === "visible");
+    if(!visible) return 0;
+    var eligibleEnd = Math.min(now, lbLastInteractMs + LB_IDLE_MS);
+    var add = (eligibleEnd - start) / 1000;
+    if(!(add > 0)) return 0;
+    if(add > 45) add = 45;
+    lbPendingSec += add;
+    renderRankMeStat();
+    return add;
+  }
+  function lbFlushOnline(force){
+    if(lbStopped) return Promise.resolve(false);
+    var uid = lbUid();
+    if(!uid) return Promise.resolve(false);
+    if(lbFlushing) return Promise.resolve(false);
+    /* Rules: moi update onlineSec chi duoc tang toi da 3600s (create
+       cung toi da 3600). Pending don do flush loi nhieu lan co the
+       vuot 3600 -> chi flush 3600/lan; phan du GIU NGUYEN trong
+       lbPendingSec (handler thanh cong chi tru dung amt, handler loi
+       khong tru gi) de flush tiep o lan sau. */
+    var amt = Math.min(LB_MAX_FLUSH_SEC, Math.max(0, Math.floor(lbPendingSec) || 0));
+    /* Chi ghi khi co it nhat 1 giay pending (force chi danh cho test):
+       dang nhap roi thoat ngay khong tao doc 0 giay lam day bang. */
+    if(!force && amt < 1) return Promise.resolve(false);
+    var db = lbDb();
+    if(!db || typeof firebase === "undefined" || !firebase.firestore
+       || !firebase.firestore.FieldValue) return Promise.resolve(false);
+    lbFlushing = true;
+    var exp = 0;
+    /* Rules: exp number >= 0 — isFinite chan NaN/Infinity (typeof van
+       la "number" nhung exp >= 0 se false -> rules tu choi ca flush). */
+    try{ exp = (typeof state !== "undefined" && state && typeof state.tuvi === "number"
+      && isFinite(state.tuvi)) ? Math.max(0, Math.floor(state.tuvi)) : 0; }catch(_){}
+    var prem = false;
+    try{ prem = !!isPremium(); }catch(_){}
+    var data = {
+      name: lbMyName(),
+      avatar: lbMyAvatar(),
+      onlineSec: firebase.firestore.FieldValue.increment(amt),
+      exp: exp,
+      premium: prem,
+      updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+    };
+    return db.collection(LB_COLL).doc(uid).set(data, {merge: true}).then(function(){
+      /* Chi tru dung amt da ghi (toi da 3600): phan du pending > 3600
+         o lai cho lan flush sau, khong reset ve 0. */
+      lbPendingSec = Math.max(0, lbPendingSec - amt);
+      if(lbMyServerSec != null) lbMyServerSec += amt;
+      lbProfileSynced = true;
+      lbLastFlushMs = Date.now();
+      lbFlushing = false;
+      renderRankMeStat();
+      return true;
+    }).catch(function(){
+      /* Lỗi (mạng/rules): giữ nguyên pending, lần flush sau thử lại. */
+      lbFlushing = false;
+      return false;
     });
-    renderRankBoard(list);
+  }
+  /* Đăng nhập/đăng xuất (applyAuthUser gọi): đổi user thì reset số của
+     user cũ rồi tải bảng; doc sk_leaderboard chỉ được tạo ở lần flush
+     đầu tiên khi đã có giây online thật. Khách thì hiện lời mời. */
+  function lbOnAuthChanged(){
+    var uid = lbUid();
+    if(uid !== lbOwnerUid){
+      lbPendingSec = 0; lbMyServerSec = null; lbMyRank = null;
+      lbProfileSynced = false; lbOwnerUid = uid;
+    }
+    lbLastTickMs = Date.now();
+    lbLastInteractMs = Date.now();
+    renderRankMeStat();
+    lbLoadBoard(true);
+  }
+  function lbStopOnline(){
+    lbStopped = true;
+    lbPendingSec = 0;
+  }
+  function lbInitLeaderboard(){
+    if(lbInited) return;
+    lbInited = true;
+    lbLastTickMs = Date.now();
+    lbLastInteractMs = Date.now();
+    lbLastFlushMs = Date.now();
+    ["click", "touchstart", "keydown", "scroll"].forEach(function(ev){
+      document.addEventListener(ev, function(){
+        var now = Date.now();
+        /* Chốt sổ khoảng idle trước khi làm mới mốc tương tác, để
+           khoảng quá 5 phút không bị tính oan. */
+        if(now - lbLastInteractMs > 1000) lbTick(now);
+        lbLastInteractMs = now;
+      }, {capture: true, passive: true});
+    });
+    document.addEventListener("visibilitychange", function(){
+      if(document.visibilityState === "hidden"){
+        lbTick(Date.now(), true); /* chốt giây tới lúc ẩn */
+        lbFlushOnline(false);
+      }else if(document.visibilityState === "visible"){
+        lbLastTickMs = Date.now(); /* không tính thời gian ẩn */
+        lbLastInteractMs = Date.now();
+      }
+    });
+    window.addEventListener("pagehide", function(){
+      lbTick(Date.now(), true);
+      lbFlushOnline(false);
+    });
+    setInterval(function(){
+      lbTick(Date.now());
+      if(Date.now() - lbLastFlushMs >= LB_FLUSH_MS) lbFlushOnline(false);
+    }, LB_TICK_MS);
+    var loginBtn = document.getElementById("rankMeLoginBtn");
+    if(loginBtn) loginBtn.addEventListener("click", function(){
+      if(typeof openLogin === "function") openLogin();
+    });
+    renderRankMeStat();
+    lbLoadBoard(true);
+    /* Hook test tối thiểu, chỉ bật khi URL có ?lbtest=1 (harness). */
+    try{
+      if(/[?&]lbtest=1(&|$)/.test(window.location.search || "")){
+        window.__SK_LB_TEST__ = {
+          tick: function(nowMs, visible){ return lbTick(nowMs, visible); },
+          flush: function(force){ return lbFlushOnline(!!force); },
+          load: function(){ return lbLoadBoard(true); },
+          fmt: lbFmtOnline,
+          resetClock: function(){
+            lbPendingSec = 0; lbLastTickMs = Date.now(); lbLastInteractMs = Date.now();
+          },
+          setIdleAgoSec: function(sec){
+            lbLastInteractMs = Date.now() - sec * 1000; lbLastTickMs = Date.now();
+          },
+          state: function(){
+            return {pending: lbPendingSec, myServerSec: lbMyServerSec,
+              myRank: lbMyRank, uid: lbUid(), profileSynced: lbProfileSynced};
+          }
+        };
+      }
+    }catch(_){}
   }
   /* Chat tuần: xáo trộn 8 đoạn theo seed tuần, lấy 3 đoạn đầu (9 tin) */
   function renderBotChat(){
@@ -21798,8 +22133,8 @@ function cjAccepts(q, formIdx, val){
   renderPathHome();
   renderMissions();
   renderWallet();
-  renderBotRank();
   renderBotChat();
+  lbInitLeaderboard();
 
   /* ---------- Bảng điều khiển Admin: thống kê + đơn hàng + học viên (dữ liệu Firestore thật) ----------
      Đọc từ Firestore bằng SDK compat đã nạp cho paywall (dùng lại
@@ -23002,6 +23337,9 @@ function cjAccepts(q, formIdx, val){
     try{ if(typeof SKSync !== "undefined") SKSync.setEnabled(false); }catch(_){}
     /* Single-session: dừng heartbeat/listener để không ghi lại session vừa xóa. */
     try{ skSessionStop(); }catch(_){}
+    /* Bảng xếp hạng: ngừng đếm/flush giờ online để flush đang chờ không
+       hồi sinh doc sk_leaderboard sắp xóa ở dưới. */
+    try{ lbStopOnline(); }catch(_){}
     var db = skDelDb();
     var uid = user.uid;
     function skDelFail(msg){
@@ -23025,7 +23363,12 @@ function cjAccepts(q, formIdx, val){
         dels.push(db.collection("kanji_progress").doc(uid).collection("session").doc("active").delete());
         return Promise.all(dels);
       }).catch(function(){});
-      return Promise.all([sessDel, db.collection("kanji_progress").doc(uid).delete()]);
+      /* Bảng xếp hạng: xóa doc sk_leaderboard/{uid} (tên/avatar/giờ
+         online công khai) TRƯỚC user.delete() ở bước sau — rules cho
+         chủ doc delete; doc không tồn tại thì delete vẫn OK. Best-effort
+         như sessions: lỗi ở đây không chặn xóa tài khoản. */
+      var lbDel = db.collection("sk_leaderboard").doc(uid).delete().catch(function(){});
+      return Promise.all([sessDel, lbDel, db.collection("kanji_progress").doc(uid).delete()]);
     }).then(function(){
       /* Xóa Auth user CUỐI CÙNG. Listener onAuthStateChanged sẽ bắn null
          → applyAuthUser thấy cờ skDeletingAccount thì dọn sạch
@@ -23505,6 +23848,8 @@ function cjAccepts(q, formIdx, val){
       signedInName = user.displayName || em || "Tài khoản Google";
       setSignedInEmail(em);
       setGooglePhotoURL(user.photoURL || "");
+      /* Bang xep hang gio online: ghi ho so + tai bang theo phien moi. */
+      try{ lbOnAuthChanged(); }catch(_){}
       /* Badge chat học viên từ lúc đăng nhập (không cần mở chat trước):
          tải lười module rồi bắt đầu listener doc thread (1/0 theo người gửi). */
       if(window.SKAdminChat && SKAdminChat.startBadge){ try{ SKAdminChat.startBadge(); }catch(_){} }
@@ -23538,6 +23883,9 @@ function cjAccepts(q, formIdx, val){
       /* Single-session: dừng heartbeat + listener khi phiên kết thúc
          (đăng xuất/kick/block). Cờ kicked/blocked KHÔNG bị xóa ở đây —
          nhánh này còn cần đọc chúng (bỏ qua openLogin + reload). */
+      /* Bang xep hang: flush giay pending cua phien cu truoc khi xoa
+         phien (lbUid con doc duoc SK_USER cu o thoi diem nay). */
+      try{ lbTick(Date.now(), true); lbFlushOnline(false); }catch(_){}
       skSessionStop();
       var skHadSession = !!signedInUid;
       window.SK_USER = null;
@@ -23555,6 +23903,8 @@ function cjAccepts(q, formIdx, val){
       if(!skSessionKicked && !skSessionBlocked && (skPendingEmailLink || (skPendingGate && skAuth()) || (skPendingAdminChat && skAuth()))) openLogin();
       avatarGoogle = null; /* ảnh Google đi theo phiên đăng nhập; ảnh tự tải vẫn giữ trên máy */
       renderAvatarPhoto();
+      /* Bang xep hang: ve hang "Ban" dang khach (loi moi dang nhap). */
+      try{ lbOnAuthChanged(); }catch(_){}
       /* Dọn cache Premium + khóa lại ngay (listener của paywall cũng làm
          việc này, nhưng gọi thêm ở đây để chắc chắn cả khi listener đó
          chưa từng thấy phiên — ví dụ đổi tài khoản sau khi mở app). */
@@ -26941,11 +27291,11 @@ function cjAccepts(q, formIdx, val){
       actions:[{label:"Mở ví của tôi", action:"me"}] },
     { id:"rank", label:"Xếp hạng xem ở đâu?",
       keywords:["xep hang","bang xep hang","top tuan","hang cua toi"],
-      answer:"Bấm tab “Xếp hạng” ở thanh dưới cùng (icon cúp).\n\nTrang này có: bảng bạn học dẫn đầu tuần (mặc định hiện top 3 + vị trí của bạn, bấm “Xem thêm” để mở hạng 4–10), cấp độ hiện tại và EXP còn thiếu để thăng cấp, thang 10 cấp độ từ Tân binh lên Tướng, và thang chức vụ cộng đồng tính bằng điểm đóng góp.",
+      answer:"Bấm tab “Xếp hạng” ở thanh dưới cùng (icon cúp).\n\nTrang này có: bảng top 10 học viên theo giờ online cộng dồn (không reset) kèm vị trí của bạn, cấp độ hiện tại và EXP còn thiếu để thăng cấp, thang 10 cấp độ từ Tân binh lên Tướng, và thang chức vụ cộng đồng tính bằng điểm đóng góp.",
       actions:[{label:"Mở Xếp hạng", action:"rank"}] },
     { id:"fun", label:"Đấu trường, xếp hạng, Xu ở đâu?",
       keywords:["dau truong xep hang linh thach"],
-      answer:"Ba mục này đều có lối vào ở Home và thanh tab dưới:\n\n• Đấu trường: Mục học → “Đấu trường” — đấu lệch giờ 10 câu (15 giây/câu) với bạn học cùng cấp độ, thắng được EXP + đóng góp + Xu, 3 lượt/ngày.\n• Xếp hạng: tab “Xếp hạng” ở thanh dưới — bảng top tuần, thang cấp độ Tân binh → Tướng và thang chức vụ cộng đồng.\n• Xu & điểm đóng góp: số dư ở tab Cá nhân → “Ví của bạn”.\n\nHỏi riêng từng mục (vd: “Xu là gì”) mình sẽ giải thích kỹ hơn.",
+      answer:"Ba mục này đều có lối vào ở Home và thanh tab dưới:\n\n• Đấu trường: Mục học → “Đấu trường” — đấu lệch giờ 10 câu (15 giây/câu) với bạn học cùng cấp độ, thắng được EXP + đóng góp + Xu, 3 lượt/ngày.\n• Xếp hạng: tab “Xếp hạng” ở thanh dưới — bảng top 10 giờ online, thang cấp độ Tân binh → Tướng và thang chức vụ cộng đồng.\n• Xu & điểm đóng góp: số dư ở tab Cá nhân → “Ví của bạn”.\n\nHỏi riêng từng mục (vd: “Xu là gì”) mình sẽ giải thích kỹ hơn.",
       actions:[{label:"Mở Đấu trường", action:"duel"},{label:"Mở Xếp hạng", action:"rank"}] },
     { id:"chat", label:"Phòng chat dùng thế nào?",
       keywords:["phong chat","chat voi","hoi dap","nhan tin","cong dong"],
