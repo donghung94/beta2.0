@@ -1571,6 +1571,19 @@ html[data-theme="toi"] .pthl{background:#5a3a14; color:#ffb066}
 .opt.dk-no .no{background:var(--bad); border-color:var(--bad); color:#fff}
 .dk-quiz .opt:disabled{cursor:default}
 .dk-quiz .opt:disabled:hover{border-color:var(--line-strong)}
+/* Hop "Tao bai doc khac" (AI tao bai theo yeu cau) o thu vien Doc hieu AI */
+.dk-gen{background:var(--card); border:1.5px solid var(--line-strong); border-radius:14px; padding:16px 18px; margin:16px 0 2px; box-shadow:var(--shadow)}
+.dk-gen h2{margin:0 0 4px; font-size:19px}
+.dk-gen p{margin:0 0 12px; color:var(--muted); font-size:14.5px}
+.dk-gen-row{display:flex; gap:8px; flex-wrap:wrap; align-items:center}
+.dk-gen select,.dk-gen input{border:1.5px solid var(--line-strong); border-radius:11px; background:var(--card); color:var(--ink); font-family:inherit; font-size:15px; padding:10px 12px}
+.dk-gen select:focus,.dk-gen input:focus{outline:none; border-color:var(--red)}
+.dk-gen input{flex:1 1 220px; min-width:0}
+.dk-gen select:disabled,.dk-gen input:disabled{opacity:.55}
+.dk-gen-msg{display:none; margin:10px 0 0 !important; font-size:14px}
+.dk-gen-msg.show{display:block}
+.dk-gen-msg.err{color:var(--bad); font-weight:600}
+.dk-gen-quota{font-weight:700; color:var(--ink)}
 @media (max-width:760px){ .dk-pass{font-size:17px} }
 
 /* ----- Đọc hiểu AI v2: ảnh minh họa + 2 cột + thẻ từ lưu được ----- */
@@ -11303,6 +11316,241 @@ function renderListenItem(lv, idx){
 function ensureDokkai(){ return window.DOKKAI_PASSAGES ? Promise.resolve() : loadJS("mobile/assets/dokkai-data.js"); }
 function dkById(id){ return (window.DOKKAI_PASSAGES || []).filter(function(p){ return p.id === id; })[0] || null; }
 function dkByLevel(lv){ return (window.DOKKAI_PASSAGES || []).filter(function(p){ return p.level === lv; }); }
+
+/* ----- Tạo bài đọc khác (AI tạo bài theo yêu cầu, callable generateReading) -----
+   Contract backend: firebase.app().functions("asia-northeast1")
+   .httpsCallable("generateReading") — BẮT BUỘC dạng firebase.app().functions,
+   dạng firebase.functions("asia-northeast1") throw đồng bộ (bẫy đã biết).
+   Input {level, topic?}; output {passage, remaining, limit}; passage cùng
+   hình dạng bài có sẵn nhưng KHÔNG có img/audio/timings nên player tự rơi về
+   giọng đọc của máy (dkSpeakTTS) + sáng câu đang đọc, ẩn hàng tua MP3.
+   Giới hạn server đếm: free 3 bài/ngày, Premium 10 bài/ngày.
+   Bài đã tạo lưu localStorage "sk_dk_generated" dạng {uid: [bài mới nhất
+   trước]} — tách theo uid để không lẫn tài khoản trên cùng máy, giữ tối đa
+   50 bài gần nhất/tài khoản. Hệ đồng bộ hiện tại (SKSync) chỉ đồng bộ các
+   doc cố định (plan30, vocab-*, savedWords, videos, grammar), không có doc cho
+   bài đọc tự tạo nên bài CHỈ ở máy này: mất khi xóa dữ liệu trình duyệt,
+   không theo sang máy khác (chưa tự chế hệ sync mới). Id local luôn gắn
+   tiền tố "dk-gen-" để không trùng id 50 bài có sẵn, không bị gate Premium
+   theo tiền tố dk-n3-/dk-n2-/dk-n1- khóa lại bài mình vừa tốn lượt tạo, và
+   khớp nhánh dk- của Mục đã lưu/đồng bộ từ đã lưu. */
+var DK_GEN_KEY = "sk_dk_generated";
+var DK_GEN_MAX = 50;
+var dkGenBusy = false;
+var dkGenFlash = "", dkGenFlashId = "";
+var dkGenQuota = null; /* {uid, day, remaining, limit} — lượt còn lại server báo gần nhất trong phiên */
+function dkGenUid(){
+  try{ var u = (typeof skAuthUser === "function") ? skAuthUser() : webCurrentUser(); return (u && u.uid) ? u.uid : null; }catch(e){ return null; }
+}
+function dkGenLoadAll(){
+  try{ var m = JSON.parse(localStorage.getItem(DK_GEN_KEY) || "{}"); return (m && typeof m === "object" && !Array.isArray(m)) ? m : {}; }catch(e){ return {}; }
+}
+function dkGenList(uid){
+  if(uid === undefined) uid = dkGenUid();
+  if(!uid) return [];
+  var l = dkGenLoadAll()[uid];
+  return Array.isArray(l) ? l.filter(function(p){ return p && p.id; }) : [];
+}
+function dkGenById(id){
+  if(!id) return null;
+  var l = dkGenList();
+  for(var i = 0; i < l.length; i++){ if(l[i].id === id) return l[i]; }
+  return null;
+}
+function dkGenSave(p, uid){
+  if(!p || !uid) return false;
+  var all = dkGenLoadAll();
+  var list = (Array.isArray(all[uid]) ? all[uid] : []).filter(function(x){ return x && x.id !== p.id; });
+  list.unshift(p);
+  /* localStorage đầy: cắt dần danh sách của chính tài khoản này rồi thử lại. */
+  var caps = [DK_GEN_MAX, 10, 1];
+  for(var i = 0; i < caps.length; i++){
+    all[uid] = list.slice(0, caps[i]);
+    try{ localStorage.setItem(DK_GEN_KEY, JSON.stringify(all)); return true; }catch(e){}
+  }
+  return false;
+}
+function dkGenDate(ts){
+  try{ return new Date(ts).toLocaleDateString("vi-VN"); }catch(e){ return ""; }
+}
+function dkGenQuotaText(){
+  var uid = dkGenUid();
+  if(dkGenQuota && uid && dkGenQuota.uid === uid && dkGenQuota.day === new Date().toDateString() &&
+     typeof dkGenQuota.remaining === "number"){
+    return "Hôm nay bạn còn " + dkGenQuota.remaining + (dkGenQuota.limit ? "/" + dkGenQuota.limit : "") + " lượt tạo bài.";
+  }
+  return "Miễn phí tạo 3 bài/ngày · Premium tạo 10 bài/ngày.";
+}
+function dkGenBoxHTML(genLv){
+  return '<div class="dk-gen" id="dkGenBox">' +
+    "<h2>✨ Tạo bài đọc khác</h2>" +
+    "<p>AI viết một bài đọc mới theo cấp và chủ đề bạn chọn, kèm bản dịch, từ vựng, ngữ pháp và câu hỏi kiểm tra. " +
+    '<span class="dk-gen-quota" id="dkGenQuota">' + esc(dkGenQuotaText()) + "</span> " +
+    "Bài bạn tạo được lưu trên máy này để mở lại sau.</p>" +
+    '<div class="dk-gen-row">' +
+    '<select id="dkGenLevel" aria-label="Cấp độ bài tạo mới">' +
+    LEVELS.map(function(l){ return '<option value="' + l + '"' + (l === genLv ? " selected" : "") + ">" + l + "</option>"; }).join("") +
+    "</select>" +
+    '<input id="dkGenTopic" type="text" maxlength="80" autocomplete="off" placeholder="Chủ đề (không bắt buộc), vd: đi siêu thị" aria-label="Chủ đề bài đọc (không bắt buộc)">' +
+    '<button class="btn" id="dkGenBtn" type="button">✨ Tạo bài đọc khác</button>' +
+    "</div>" +
+    '<p class="dk-gen-msg" id="dkGenMsg" role="status" aria-live="polite"></p>' +
+    "</div>";
+}
+function dkGenMsg(txt, isErr){
+  var m = document.getElementById("dkGenMsg");
+  if(!m) return;
+  m.textContent = txt || "";
+  m.className = "dk-gen-msg" + (txt ? " show" : "") + (isErr ? " err" : "");
+}
+function dkGenNormalize(raw, reqLv){
+  if(!raw || typeof raw !== "object") return null;
+  var sents = (Array.isArray(raw.sentences) ? raw.sentences : []).filter(function(x){ return x && x.jp; }).map(function(x){
+    var furi = (Array.isArray(x.furi) ? x.furi : []).filter(function(seg){ return Array.isArray(seg) && seg[0]; })
+      .map(function(seg){ return [String(seg[0]), seg[1] ? String(seg[1]) : null]; });
+    return {jp: String(x.jp), furi: furi.length ? furi : [[String(x.jp), null]], vi: x.vi ? String(x.vi) : ""};
+  });
+  if(!sents.length) return null;
+  var sid = String(raw.id || ("bai-" + Date.now())).replace(/^dk-gen-/, "").replace(/[^A-Za-z0-9_-]+/g, "-");
+  return {
+    id: "dk-gen-" + sid,
+    serverId: raw.id ? String(raw.id) : "",
+    generated: true,
+    createdAt: Date.now(),
+    level: LEVELS.indexOf(raw.level) >= 0 ? raw.level : reqLv,
+    title: raw.title ? String(raw.title) : "Bài đọc AI tạo",
+    titleVi: raw.titleVi ? String(raw.titleVi) : "",
+    sentences: sents,
+    vocab: Array.isArray(raw.vocab) ? raw.vocab : [],
+    grammar: Array.isArray(raw.grammar) ? raw.grammar : [],
+    quiz: (Array.isArray(raw.quiz) ? raw.quiz : []).map(function(q){
+      q = q || {};
+      var opts = Array.isArray(q.options) ? q.options : [];
+      var ans = parseInt(q.answer, 10);
+      return {q: q.q ? String(q.q) : "", options: opts, answer: (ans >= 0 && ans < opts.length) ? ans : 0,
+        explain: q.explain || "", evidence: q.evidence || "", tip: q.tip || ""};
+    })
+    /* Không img/audio/timings: player dùng TTS + sáng câu, không hiện hero/tua. */
+  };
+}
+function dkGenCallable(){
+  /* skAuth() khởi tạo Firebase app nếu chưa có (cùng config đăng nhập). */
+  try{ if(typeof skAuth === "function") skAuth(); }catch(e){}
+  function make(){
+    return firebase.app().functions("asia-northeast1").httpsCallable("generateReading");
+  }
+  if(typeof firebase !== "undefined" && firebase.app){
+    try{
+      var app = firebase.app();
+      if(app && typeof app.functions === "function") return Promise.resolve(make());
+    }catch(e){}
+  }
+  if(typeof firebase === "undefined"){
+    return Promise.reject({code: "unavailable", message: "Chưa kết nối được máy chủ — kiểm tra mạng rồi thử lại nhé."});
+  }
+  /* Trang web chưa nạp firebase-functions-compat ở <head> (chỉ app/auth/
+     firestore) — nạp lười đúng bản 10.12.2 khi bấm tạo lần đầu. */
+  return loadJS("https://www.gstatic.com/firebasejs/10.12.2/firebase-functions-compat.js").then(make);
+}
+function dkGenErrText(err, fallback){
+  /* Message lỗi từ server đã là tiếng Việt — dùng nguyên văn, trừ khi chỉ là
+     mã lỗi trần (vd SDK trả "internal") thì dùng câu thân thiện. */
+  var m = err && err.message ? String(err.message).trim() : "";
+  if(!m || /^[a-z][a-z-]*$/i.test(m)) return fallback;
+  return m;
+}
+function dkGenSetBusy(on){
+  dkGenBusy = on;
+  var btn = document.getElementById("dkGenBtn");
+  var lv = document.getElementById("dkGenLevel");
+  var tp = document.getElementById("dkGenTopic");
+  if(btn){ btn.disabled = on; btn.textContent = on ? "⏳ Đang tạo bài…" : "✨ Tạo bài đọc khác"; }
+  if(lv) lv.disabled = on;
+  if(tp) tp.disabled = on;
+}
+function dkGenCreate(){
+  if(dkGenBusy) return; /* chống bấm đúp: 1 lượt tạo = 1 lần gọi server */
+  var uid = dkGenUid();
+  if(!uid){
+    dkGenMsg("Bạn đăng nhập để tạo bài đọc mới nhé — bài tạo ra sẽ lưu theo tài khoản của bạn trên máy này.", true);
+    if(typeof openAuthModalContinue === "function") openAuthModalContinue(function(){});
+    else if(typeof openAuthModal === "function") openAuthModal();
+    return;
+  }
+  var lvEl = document.getElementById("dkGenLevel");
+  var tpEl = document.getElementById("dkGenTopic");
+  var level = lvEl && LEVELS.indexOf(lvEl.value) >= 0 ? lvEl.value : "N5";
+  var topic = tpEl ? String(tpEl.value || "").trim().slice(0, 80) : "";
+  /* Luật gói: N5–N4 miễn phí, tạo bài N3–N1 cần Premium (khớp mobile).
+     Chặn phía client trước khi gọi server để không tốn lượt. */
+  if((level === "N3" || level === "N2" || level === "N1") &&
+     typeof skIsPremium === "function" && !skIsPremium()){
+    dkGenMsg("Tạo bài đọc " + level + " thuộc gói Premium — gói miễn phí tạo bài N5–N4 (3 bài/ngày).", true);
+    if(typeof showModal === "function"){
+      showModal("Bài đọc " + level + " cần Premium",
+        "Gói miễn phí gồm toàn bộ N5–N4 và tạo 3 bài đọc AI mỗi ngày ở cấp N5–N4. Nâng cấp Premium để tạo bài N3–N1 và tạo 10 bài/ngày.",
+        "Xem gói Premium", "Để sau", function(){ goHash("#/nangcap"); });
+    }
+    return;
+  }
+  var payload = {level: level};
+  if(topic) payload.topic = topic;
+  dkGenSetBusy(true);
+  dkGenMsg("AI đang viết bài đọc " + level + " cho bạn, chờ một chút nhé…", false);
+  dkGenCallable().then(function(fn){ return fn(payload); }).then(function(res){
+    var data = (res && res.data) || {};
+    var p = dkGenNormalize(data.passage, level);
+    if(!p) throw {code: "internal", message: "Bài đọc tạo ra chưa hoàn chỉnh — bạn thử tạo lại nhé."};
+    if(typeof data.remaining === "number"){
+      dkGenQuota = {uid: uid, day: new Date().toDateString(), remaining: data.remaining,
+        limit: typeof data.limit === "number" ? data.limit : null};
+    }
+    var saved = dkGenSave(p, uid);
+    dkGenFlashId = p.id;
+    dkGenFlash = "✨ Đã tạo bài đọc mới" +
+      (dkGenQuota && dkGenQuota.uid === uid ? " · Hôm nay bạn còn " + dkGenQuota.remaining +
+        (dkGenQuota.limit ? "/" + dkGenQuota.limit : "") + " lượt tạo bài." : ".") +
+      (saved ? "" : " Lưu ý: máy này hết chỗ lưu nên bài chưa lưu lại được sau khi tải lại trang.");
+    dkGenSetBusy(false);
+    /* Người học đã chuyển trang trong lúc chờ thì không kéo họ về; bài đã
+       lưu, mở từ danh sách Đọc hiểu AI là thấy thông báo trên. */
+    if((location.hash || "").indexOf("#/dokkai") === 0) goHash("#/dokkai/" + p.id);
+  }).catch(function(err){
+    dkGenSetBusy(false);
+    var code = String((err && err.code) || "").replace(/^functions\//, "");
+    if(code === "unauthenticated"){
+      dkGenMsg(dkGenErrText(err, "Phiên đăng nhập đã hết — bạn đăng nhập lại rồi tạo bài nhé."), true);
+      if(typeof openAuthModalContinue === "function") openAuthModalContinue(function(){});
+      return;
+    }
+    if(code === "resource-exhausted"){
+      var det = (err && err.details) || {};
+      if(typeof det.remaining === "number" || typeof det.limit === "number"){
+        dkGenQuota = {uid: uid, day: new Date().toDateString(),
+          remaining: typeof det.remaining === "number" ? det.remaining : 0,
+          limit: typeof det.limit === "number" ? det.limit : null};
+        var q = document.getElementById("dkGenQuota");
+        if(q) q.textContent = dkGenQuotaText();
+      }
+      var msg = dkGenErrText(err, "Bạn đã hết lượt tạo bài đọc hôm nay — mai quay lại tạo tiếp nhé.");
+      dkGenMsg(msg, true);
+      if(typeof skIsPremium === "function" && !skIsPremium() && typeof showModal === "function"){
+        showModal("Đã hết lượt tạo bài hôm nay",
+          msg + " Gói miễn phí tạo 3 bài/ngày — nâng cấp Premium để tạo 10 bài/ngày, kèm mở toàn bộ nội dung N3–N1.",
+          "Xem gói Premium", "Để sau", function(){ goHash("#/nangcap"); });
+      }
+      return;
+    }
+    dkGenMsg(dkGenErrText(err, "Chưa tạo được bài đọc lúc này — bạn thử lại sau ít phút nhé."), true);
+  });
+}
+function dkGenBind(){
+  var btn = document.getElementById("dkGenBtn");
+  if(btn) btn.addEventListener("click", dkGenCreate);
+  var tp = document.getElementById("dkGenTopic");
+  if(tp) tp.addEventListener("keydown", function(e){ if(e.key === "Enter"){ e.preventDefault(); dkGenCreate(); } });
+  if(dkGenBusy) dkGenSetBusy(true); /* vẽ lại danh sách lúc đang tạo: giữ khóa nút */
+}
 function renderDokkaiHome(lvFilter){
   var rTok = skBeginRender();
   document.title = "Đọc hiểu AI — Bài đọc theo cấp N5–N1 | SoraKanji";
@@ -11311,10 +11559,17 @@ function renderDokkaiHome(lvFilter){
     if(!skRenderAlive(rTok)) return;
     var all = window.DOKKAI_PASSAGES || [];
     var lv = (lvFilter && LEVELS.indexOf(lvFilter) >= 0) ? lvFilter : "";
-    var list = lv ? all.filter(function(p){ return p.level === lv; }) : all;
+    /* Bài tự tạo của tài khoản đang đăng nhập (lưu local) hiện trước bài có
+       sẵn, lọc theo cùng bộ lọc cấp. Cấp mặc định của ô tạo bài: cấp đang
+       lọc; đang "Tất cả" thì cấp theo trình độ đã khai (chưa khai -> N5),
+       vẫn đổi được trong ô chọn cấp của hộp tạo bài. */
+    var genList = dkGenList().filter(function(p){ return !lv || p.level === lv; });
+    var list = genList.concat(lv ? all.filter(function(p){ return p.level === lv; }) : all);
+    var genLv = lv || ["N5", "N4", "N3", "N2", "N1", "N1"][(typeof declaredLvW === "number" ? declaredLvW : 0)] || "N5";
     var h = '<div class="page-head"><div class="crumb"><a href="#/">Trang chủ</a> / <a href="#/nghe">Luyện nghe</a> / Đọc hiểu AI</div>' +
       "<h1>Đọc hiểu AI</h1>" +
       "<p>Bài đọc ngắn theo từng cấp, có audio đọc từng câu kèm chữ sáng theo câu, bản dịch tiếng Việt, từ vựng trọng điểm và câu hỏi kiểm tra. Bài N5–N4 mở miễn phí, bài N3–N1 cần Premium.</p></div>" +
+      dkGenBoxHTML(genLv) +
       '<div class="dk-filter">' +
       '<a class="dk-pill' + (lv === "" ? " on" : "") + '" href="#/dokkai">Tất cả</a>' +
       LEVELS.map(function(l){ return '<a class="dk-pill' + (lv === l ? " on" : "") + '" href="#/dokkai?lv=' + l + '">' + l + (skLevelLocked(l) ? " 🔒" : "") + "</a>"; }).join("") +
@@ -11322,18 +11577,21 @@ function renderDokkaiHome(lvFilter){
       '<div class="lesson-grid" style="padding:14px 0 36px">';
     if(!list.length) h += '<div class="empty-note">Chưa có bài đọc nào ở cấp này.</div>';
     list.forEach(function(p){
-      var lk = skLevelLocked(p.level);
-      var thumb = p.img ? '<span class="dk-thumb dk-lv-' + esc(p.level) + '">' +
+      var lk = p.generated ? false : skLevelLocked(p.level);
+      var thumb = p.generated ? '<span class="dk-top dk-lv-' + esc(p.level) + '">✨ Bài bạn tạo · ' + esc(p.level) + "</span>"
+        : p.img ? '<span class="dk-thumb dk-lv-' + esc(p.level) + '">' +
         '<img src="https://pub-0607caf5edbd46e886725b0de2195f0f.r2.dev/sora/mobile/assets/dokkai/' + esc(p.img) + '" alt="" loading="lazy" onerror="this.style.display=\'none\'">' +
         '<span class="dk-badge dk-lv-' + esc(p.level) + '">' + esc(p.level) + (lk ? " · 🔒 Premium" : "") + "</span></span>"
         : '<span class="dk-top dk-lv-' + esc(p.level) + '">' + esc(p.level) + (lk ? " · 🔒 Premium" : "") + "</span>";
       h += '<a class="lesson-card dk-card" href="#/dokkai/' + esc(p.id) + '">' + thumb +
         '<b class="jp">' + esc(p.title) + "</b>" +
         "<span>" + esc(p.titleVi || "") + "</span>" +
-        '<span class="dk-meta">' + (p.sentences || []).length + " câu · " + (p.quiz || []).length + " câu hỏi</span></a>";
+        '<span class="dk-meta">' + (p.sentences || []).length + " câu · " + (p.quiz || []).length + " câu hỏi" +
+        (p.generated && p.createdAt ? " · tạo ngày " + dkGenDate(p.createdAt) : "") + "</span></a>";
     });
     h += "</div>";
     $app.innerHTML = h;
+    dkGenBind();
   }).catch(function(){ if(!skRenderAlive(rTok)) return; $app.innerHTML = '<div class="empty-note" style="margin:30px 0">Không tải được dữ liệu đọc hiểu.</div>'; });
 }
 /* ----- Trình phát Đọc hiểu AI: file MP3 thật (karaoke theo timings) ----- */
@@ -11440,7 +11698,7 @@ function dkSpeakTTS(i){
   var s = sents[i];
   if(!s){ dkStop(); return; }
   if(!SET_SOUND){ dkNote("Âm thanh đang tắt — bật lại ở Cài đặt → Âm thanh & giọng đọc."); return; }
-  if(!("speechSynthesis" in window)){ dkNote("Trình duyệt này không có giọng đọc."); return; }
+  if(!(window.speechSynthesis && typeof speechSynthesis.speak === "function")){ dkNote("Trình duyệt này không có giọng đọc tiếng Nhật — bạn vẫn đọc bài, xem bản dịch và làm câu hỏi được nhé."); return; }
   try{ speechSynthesis.cancel(); }catch(e){}
   dkIdx = i;
   dkMarkPlaying(i);
@@ -11585,6 +11843,15 @@ function dkSetupBar(){
     dkUpdateTime();
   } else {
     if(row) row.style.display = "none";
+    /* Bài không audio (bài AI tạo) đọc bằng TTS; trình duyệt không có TTS
+       thì khóa cụm nút phát và nói rõ, phần đọc/dịch/quiz vẫn dùng được. */
+    if(!(window.speechSynthesis && typeof speechSynthesis.speak === "function")){
+      ["dkPlayBtn", "dkPrevBtn", "dkNextBtn"].forEach(function(id){
+        var b = document.getElementById(id);
+        if(b) b.disabled = true;
+      });
+      dkNote("Trình duyệt này không có giọng đọc tiếng Nhật — bạn vẫn đọc bài, xem bản dịch và làm câu hỏi được nhé.");
+    }
   }
 }
 function dkTogglePlay(){
@@ -11792,29 +12059,34 @@ function renderDokkaiItem(id){
   $app.innerHTML = loadingHTML("Đang tải bài đọc…");
   ensureDokkai().then(function(){
     if(!skRenderAlive(rTok)) return;
-    var p = dkById(id);
+    var p = dkGenById(id) || dkById(id);
     if(!p){ $app.innerHTML = '<div class="empty-note" style="margin:30px 0">Không tìm thấy bài đọc này.</div>'; return; }
     document.title = p.title + " — Đọc hiểu AI " + p.level + " | SoraKanji";
     if(dkAudio){ try{ dkAudio.pause(); }catch(e){} }
     dkCur = p; dkIdx = -1; dkPlaying = false; dkRepeat = false; dkRate = 1; dkFuri = false; dkVi = false; dkUtter = null; dkAnswered = {};
     dkAudio = null; dkTtsFallback = false; dkPlayTo = null; dkMp3Want = -1; dkSeeking = false;
-    var same = dkByLevel(p.level), pos = 0;
+    /* Bài tự tạo: trước/sau đi trong nhóm bài tự tạo cùng cấp, không nhảy
+       sang bài có sẵn. Bài có sẵn giữ nguyên thứ tự cũ. */
+    var same = p.generated ? dkGenList().filter(function(x){ return x.level === p.level; }) : dkByLevel(p.level), pos = 0;
     for(var k = 0; k < same.length; k++){ if(same[k].id === p.id) pos = k; }
     var prev = pos > 0 ? same[pos - 1] : null, next = pos < same.length - 1 ? same[pos + 1] : null;
-    var all = window.DOKKAI_PASSAGES || [], ai = 0;
+    var all = p.generated ? [] : (window.DOKKAI_PASSAGES || []), ai = 0;
     for(var j = 0; j < all.length; j++){ if(all[j].id === p.id) ai = j; }
-    var nextAll = ai < all.length - 1 ? all[ai + 1] : null;
+    var nextAll = (!p.generated && ai < all.length - 1) ? all[ai + 1] : null;
     var nextLk = nextAll ? skLevelLocked(nextAll.level) : false;
     var hero = p.img ? '<div class="dk-hero dk-lv-' + esc(p.level) + '"><img src="https://pub-0607caf5edbd46e886725b0de2195f0f.r2.dev/sora/mobile/assets/dokkai/' + esc(p.img) + '" alt="Minh họa bài ' + esc(p.title) + '" onerror="this.parentNode.style.display=\'none\'"></div>' : "";
+    var dkFlash = (dkGenFlash && dkGenFlashId === p.id) ? dkGenFlash : "";
+    if(dkFlash){ dkGenFlash = ""; dkGenFlashId = ""; }
     var h = '<div class="page-head"><div class="crumb"><a href="#/">Trang chủ</a> / <a href="#/nghe">Luyện nghe</a> / ' +
       '<a href="#/dokkai">Đọc hiểu AI</a> / ' + esc(p.level) + "</div>" +
       '<div class="dk-headrow"><div>' +
       '<h1 class="jp" style="font-size:26px">' + esc(p.title) + "</h1>" +
-      "<p>" + esc(p.titleVi || "") + " · " + esc(p.level) + " · " + (p.sentences || []).length + " câu · " + (p.quiz || []).length + " câu hỏi</p></div>" +
+      "<p>" + esc(p.titleVi || "") + " · " + esc(p.level) + " · " + (p.sentences || []).length + " câu · " + (p.quiz || []).length + " câu hỏi" + (p.generated ? " · ✨ Bài bạn tạo" : "") + "</p></div>" +
       (nextAll ? '<a class="dk-next" href="#/dokkai/' + esc(nextAll.id) + '">' + (nextLk ? "🔒 " : "") + 'Bài tiếp<br><b class="jp">' + esc(nextAll.title) + "</b> →</a>" : "") +
       "</div></div>" +
       '<div class="dk-wrap">' +
       '<p style="margin:0 0 4px"><a class="btn ghost sm" href="#/dokkai">← Về danh sách</a></p>' +
+      (dkFlash ? '<div class="note-box" style="margin:10px 0 0;border-color:var(--ok);background:var(--ok-bg)">' + esc(dkFlash) + "</div>" : "") +
       '<div class="dk-bar" id="dkBar">' +
       '<div class="dk-prow" id="dkPRow"><span class="dk-time" id="dkTimeCur">0:00</span>' +
       '<input type="range" class="dk-seek" id="dkSeek" min="0" max="1000" value="0" step="1" aria-label="Tua audio">' +
@@ -15629,7 +15901,7 @@ function renderSavedPage(){
         /* Từ Đọc hiểu AI: khóa sk_vocab_prog_dk-<id bài>, từ lấy từ
            p.vocab (đổi sang dạng {word, reading, hanViet, meaning} để
            dùng chung mẫu hàng đã lưu). */
-        var p = dkById(e.rest);
+        var p = dkGenById(e.rest) || dkById(e.rest);
         if(!p) return;
         words = (p.vocab || []).map(function(v){ return {word: v.w, reading: v.r, hanViet: v.hv, meaning: v.vi}; });
         label = "Đọc hiểu AI · " + p.level + " · " + (p.titleVi || p.title);
@@ -16800,8 +17072,11 @@ function skSyncResolveLesson(rest){
     return {kind: "cn", lv: null, from: "Chuyên ngành · " + (f ? f.name : fk), words: window.VOCAB_SPEC[fk] || []};
   }
   if(rest.indexOf("dk-") === 0){
-    if(!window.DOKKAI_PASSAGES) return null;
-    var p = dkById(rest);
+    var p = dkGenById(rest);
+    if(!p){
+      if(!window.DOKKAI_PASSAGES) return null;
+      p = dkById(rest);
+    }
     if(!p) return null;
     return {kind: "dk", lv: p.level, from: (p.level || "") + " · Đọc hiểu AI",
       words: (p.vocab || []).map(function(v){ return {word: v.w, reading: v.r, hanViet: v.hv, meaning: v.vi}; })};
