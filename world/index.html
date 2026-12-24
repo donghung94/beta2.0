@@ -1938,6 +1938,7 @@ function finishQuest(q){
 
 /* ================= THREE SCENE ================= */
 var renderer, scene, camera, player, npcs={}, petals, clouds=[];
+var TEX_ANISO=8; /* anisotropic: mặt đất/biển hiệu nhìn xiên vẫn nét */
 var goldLeaves=null, waterSparkles=[], interiorGroups={}, interiorProps={};
 var riverTex=null, floatPetalMesh=null, floatPetals=[];
 var fallPetals=null, fallGold=null, petalHomes=[], goldHomes=[];
@@ -1958,7 +1959,7 @@ function canvasTex(w,h,draw,rx,ry){
   draw(c.getContext('2d'),w,h);
   var t=new THREE.CanvasTexture(c);
   t.wrapS=t.wrapT=THREE.RepeatWrapping; t.repeat.set(rx||1,ry||1);
-  t.colorSpace=THREE.SRGBColorSpace; t.anisotropy=2;
+  t.colorSpace=THREE.SRGBColorSpace; t.anisotropy=TEX_ANISO;
   return t;
 }
 function seeded(seed){ var x=seed; return function(){ x=(x*1103515245+12345)%2147483648; return x/2147483648; }; }
@@ -2065,7 +2066,7 @@ function petalTexture(){
     g.beginPath(); g.moveTo(64,116);
     g.quadraticCurveTo(64+off*0.7,72,64+off,26+Math.abs(off)*0.5); g.stroke();
   });
-  var t=new THREE.CanvasTexture(c); t.colorSpace=THREE.SRGBColorSpace; t.anisotropy=2;
+  var t=new THREE.CanvasTexture(c); t.colorSpace=THREE.SRGBColorSpace; t.anisotropy=TEX_ANISO;
   petalTexCache=t; return t;
 }
 function fanTexture(){
@@ -2083,7 +2084,7 @@ function fanTexture(){
     g.beginPath(); g.moveTo(64,108);
     g.quadraticCurveTo(64+i*9,64,64+i*13,20+Math.abs(i)*7); g.stroke();
   }
-  var t=new THREE.CanvasTexture(c); t.colorSpace=THREE.SRGBColorSpace; t.anisotropy=2;
+  var t=new THREE.CanvasTexture(c); t.colorSpace=THREE.SRGBColorSpace; t.anisotropy=TEX_ANISO;
   fanTexCache=t; return t;
 }
 function barkMat(){ return cachedMat('barkMat',function(){ return new THREE.MeshLambertMaterial({map:canvasTex(256,256,function(g,w,h){
@@ -2152,7 +2153,7 @@ function carpetMat(gold){ return cachedMat(gold?'goldCarpet':'petalCarpet',funct
     else drawPetalShape(g,x,y,size,rnd()*6.3,col);
   }
   g.globalAlpha=1;
-  var t=new THREE.CanvasTexture(c); t.colorSpace=THREE.SRGBColorSpace; t.anisotropy=2;
+  var t=new THREE.CanvasTexture(c); t.colorSpace=THREE.SRGBColorSpace; t.anisotropy=TEX_ANISO;
   return new THREE.MeshLambertMaterial({map:t,transparent:true,depthWrite:false});
 }); }
 function hedgeMat(){ return cachedMat('hedgeMat',function(){ return new THREE.MeshLambertMaterial({map:canvasTex(256,128,function(g,w,h){
@@ -2204,7 +2205,7 @@ function blossomClusterTexture(){
       7+rnd()*6,3.5+rnd()*3,rnd()*3,0,7);
     g.fill();
   }
-  var t=new THREE.CanvasTexture(c); t.colorSpace=THREE.SRGBColorSpace; t.anisotropy=2;
+  var t=new THREE.CanvasTexture(c); t.colorSpace=THREE.SRGBColorSpace; t.anisotropy=TEX_ANISO;
   blossomClusterCache=t; return t;
 }
 function fanClusterTexture(){
@@ -2229,7 +2230,7 @@ function fanClusterTexture(){
     drawFanShape(g,fx,fy,fs,a+Math.PI/2+(rnd()-0.5)*0.9,
       cols[(rnd()*cols.length)|0]);
   }
-  var t=new THREE.CanvasTexture(c); t.colorSpace=THREE.SRGBColorSpace; t.anisotropy=2;
+  var t=new THREE.CanvasTexture(c); t.colorSpace=THREE.SRGBColorSpace; t.anisotropy=TEX_ANISO;
   fanClusterCache=t; return t;
 }
 /* hình chùm nhỏ méo mạnh, mặt phẳng hoá (flatShading) cho dáng răng cưa */
@@ -2269,7 +2270,7 @@ function bannerTex(text,bg,fg){
   g.font='800 92px "M PLUS Rounded 1c", sans-serif';
   var chars=text.split(''), step=Math.min(118,560/Math.max(1,chars.length));
   chars.forEach(function(ch,i){ g.fillText(ch,80,80+i*step); });
-  var t=new THREE.CanvasTexture(c); t.colorSpace=THREE.SRGBColorSpace; t.anisotropy=2;
+  var t=new THREE.CanvasTexture(c); t.colorSpace=THREE.SRGBColorSpace; t.anisotropy=TEX_ANISO;
   return t;
 }
 function tubeBetween(a,b,r,color,parent){
@@ -2465,7 +2466,7 @@ function pumpModelQueue(){
         obj.traverse(function(o){
           if(o.isMesh&&o.material&&o.material.isMeshStandardMaterial){
             var m=o.material;
-            if(m.map) m.map.anisotropy=2;
+            if(m.map) m.map.anisotropy=TEX_ANISO;
             o.material=new THREE.MeshLambertMaterial({
               map:m.map||null,color:m.color,emissive:m.emissive,
               emissiveMap:m.emissiveMap||null,alphaTest:m.alphaTest||0,
@@ -2615,15 +2616,15 @@ function flushDetailBoxes(){
     },{receive:true});
 }
 function signTexture(text, sub, bg, fg){
-  var c=document.createElement('canvas'); c.width=512; c.height=128;
+  var c=document.createElement('canvas'); c.width=1024; c.height=256;
   var g=c.getContext('2d');
   g.fillStyle=bg; g.fillRect(0,0,1024,256);
-  g.strokeStyle=fg; g.lineWidth=5; g.strokeRect(7,7,498,114);
+  g.strokeStyle=fg; g.lineWidth=10; g.strokeRect(14,14,996,228);
   g.fillStyle=fg; g.textAlign='center'; g.textBaseline='middle';
-  g.font='800 59px "M PLUS Rounded 1c", sans-serif';
-  g.fillText(text, 256, sub?51:65);
-  if(sub){ g.font='700 26px "Be Vietnam Pro", sans-serif'; g.fillText(sub,256,98); }
-  var tex=new THREE.CanvasTexture(c); tex.anisotropy=2;
+  g.font='800 118px "M PLUS Rounded 1c", sans-serif';
+  g.fillText(text, 512, sub?102:130);
+  if(sub){ g.font='700 52px "Be Vietnam Pro", sans-serif'; g.fillText(sub,512,196); }
+  var tex=new THREE.CanvasTexture(c); tex.anisotropy=TEX_ANISO;
   return tex;
 }
 function signPlane(text, sub, bg, fg, w, h, x, y, z, parent){
@@ -4339,8 +4340,8 @@ function updateFallInstanced(f,dt,t){
 var sakuraCardTexCache=[], sakuraCardGeoCache=null;
 function sakuraCardTexture(variant){
   if(sakuraCardTexCache[variant]) return sakuraCardTexCache[variant];
-  var c=document.createElement('canvas'); c.width=c.height=384;
-  var g=c.getContext('2d'); g.scale(0.75,0.75);
+  var c=document.createElement('canvas'); c.width=c.height=512;
+  var g=c.getContext('2d');
   var rnd=seeded(90210+variant*7331);
   /* các tâm cụm hoa lệch nhau -> silhouette lởm chởm, góc thẻ trống */
   var centers=[], ci;
@@ -4448,7 +4449,7 @@ function sakuraCardTexture(variant){
       ['#ffd9e6','#fff0f5','#ffb7cd'][(rnd()*3)|0]);
   }
   var t=new THREE.CanvasTexture(c);
-  t.colorSpace=THREE.SRGBColorSpace; t.anisotropy=2;
+  t.colorSpace=THREE.SRGBColorSpace; t.anisotropy=TEX_ANISO;
   sakuraCardTexCache[variant]=t; return t;
 }
 function sakuraCardGeo(){
@@ -4475,8 +4476,8 @@ function trunkMat(){
 var ginkgoCardTexCache=[];
 function ginkgoCardTexture(variant){
   if(ginkgoCardTexCache[variant]) return ginkgoCardTexCache[variant];
-  var c=document.createElement('canvas'); c.width=c.height=384;
-  var g=c.getContext('2d'); g.scale(0.75,0.75);
+  var c=document.createElement('canvas'); c.width=c.height=512;
+  var g=c.getContext('2d');
   var rnd=seeded(60606+variant*8191);
   var centers=[], ci;
   for(ci=0;ci<8;ci++){
@@ -4542,7 +4543,7 @@ function ginkgoCardTexture(variant){
       ['#ff9a3d','#f28c28','#ffb84d'][(rnd()*3)|0]);
   }
   var t=new THREE.CanvasTexture(c);
-  t.colorSpace=THREE.SRGBColorSpace; t.anisotropy=2;
+  t.colorSpace=THREE.SRGBColorSpace; t.anisotropy=TEX_ANISO;
   ginkgoCardTexCache[variant]=t; return t;
 }
 /* gom dữ liệu mọi cây rồi dựng một lần bằng InstancedMesh toàn cục */
@@ -5064,12 +5065,25 @@ function initThree(){
     weakGPU=window.__softwareGPU ||
       (navigator.deviceMemory && navigator.deviceMemory<=2);
   }catch(e){}
-  /* trần pixel ratio thấp kiểu game mobile thương mại (1.0 điện
-     thoại): DPR 3 vẽ gấp 9 lần pixel mà mắt gần như không phân
-     biệt được ở cảnh chibi; vòng lặp còn tự hạ thêm nếu chậm */
-  var prCap=weakGPU?0.6:Math.min(devicePixelRatio,innerWidth<760?1.0:1.35);
-  renderer.setPixelRatio(prCap);
-  window.__prCap=prCap;
+  /* thang pixel ratio tuyệt đối, ưu tiên nét: điện thoại bắt đầu
+     1.5, chỉ hạ từng nấc khi FPS thấp kéo dài (xem vòng lặp),
+     sàn 1.15 — bản trần 1.0/sàn 0.6 trước bị phán mờ quá.
+     Máy rất yếu (RAM <=2GB) bắt đầu 1.15, sàn 0.85; render phần
+     mềm (kiểm tra tự động) giữ 0.6 cho nhẹ. Antialias vẫn bật. */
+  TEX_ANISO=Math.max(1,Math.min(weakGPU?4:8,
+    renderer.capabilities.getMaxAnisotropy()||1));
+  window.__aniso=TEX_ANISO;
+  var dpr=window.devicePixelRatio||1;
+  var prSteps=window.__softwareGPU?[0.6]
+    :weakGPU?[1.15,1.0,0.85]
+    :innerWidth<760?[1.5,1.38,1.26,1.15]
+    :[1.75,1.6,1.42,1.25];
+  prSteps=prSteps.map(function(v){ return Math.min(v,dpr); })
+    .filter(function(v,i,a){ return i===0||v<a[i-1]-0.001; });
+  renderer.setPixelRatio(prSteps[0]);
+  window.__prSteps=prSteps;
+  window.__prCap=prSteps[0];
+  window.__prCurrent=prSteps[0];
   window.__weakGPU=weakGPU;
   renderer.setSize(innerWidth,innerHeight);
   renderer.shadowMap.enabled=!window.__softwareGPU;
@@ -5236,6 +5250,9 @@ function initThree(){
     setPos:function(x,z,yaw){ playerPos.x=x; playerPos.z=z;
       if(yaw!=null){ camYaw=camYawT=yaw; } started=true; },
     models:function(){ return modelsLoaded+'/'+modelsTotal; },
+    pr:function(){ return {steps:window.__prSteps,level:prLevel,
+      current:window.__prCurrent,frameMs:Math.round(prFrameMs*10)/10,
+      aniso:window.__aniso}; },
     frame:function(now){ loop(now); }};
   requestAnimationFrame(loop);
 }
@@ -5256,7 +5273,7 @@ function blinkChar(c,t){
 }
 
 var lastT=performance.now(), shadowTick=0, frameCount=0;
-var prLevel=0, prFrameMs=16, prCooldown=0, lastNeedle=1e9, lastTalkKey='';
+var prLevel=0, prFrameMs=16.7, prCooldown=0, prSlowT=0, prFastT=0, lastNeedle=1e9, lastTalkKey='';
 var _camFwd=null, _labelV=null;
 function loop(now){
   requestAnimationFrame(loop);
@@ -5266,16 +5283,30 @@ function loop(now){
     var t=(now-clockStart)/1000;
     frameCount++;
     if(!_camFwd){ _camFwd=new THREE.Vector3(); _labelV=new THREE.Vector3(); }
-    /* độ phân giải động: khung hình chậm bền vững thì hạ pixel
-       ratio từng nấc, nhanh trở lại thì nâng lên (có hồi chiêu) */
-    if(!window.__softwareGPU&&window.__prCap&&rawDt<250){
-      prFrameMs=prFrameMs*0.94+rawDt*0.06;
-      if(now>prCooldown&&t>4){
-        var prSteps=[1,0.85,0.72,0.6];
-        if(prFrameMs>25&&prLevel<3){ prLevel++; prCooldown=now+2600;
-          renderer.setPixelRatio(window.__prCap*prSteps[prLevel]); }
-        else if(prFrameMs<12.5&&prLevel>0){ prLevel--; prCooldown=now+4000;
-          renderer.setPixelRatio(window.__prCap*prSteps[prLevel]); }
+    /* độ phân giải động thông minh, ưu tiên nét:
+       - chỉ hạ nấc khi khung hình >26ms (<38 FPS) kéo dài đủ 2,5s
+         và model đã tải xong (khựng lúc tải không tính), sàn theo
+         thang __prSteps (điện thoại 1.15, không tụt xuống mờ nữa);
+       - nâng lại khi <17,4ms (>57 FPS) kéo dài 4s — ngưỡng cũ
+         12,5ms máy 60Hz không bao giờ đạt nên kẹt ở nấc mờ;
+       - hồi chiêu sau mỗi lần đổi để không dao động lên/xuống. */
+    if(!window.__softwareGPU&&window.__prSteps&&window.__prSteps.length>1
+       &&rawDt>0&&rawDt<250){
+      prFrameMs=prFrameMs*0.92+Math.min(rawDt,50)*0.08;
+      var modelsDone=(modelsLoaded+modelsFailed>=modelsTotal);
+      if(now>prCooldown&&t>6){
+        if(prFrameMs>26&&prLevel<window.__prSteps.length-1
+           &&(modelsDone||t>25)){
+          prSlowT+=rawDt/1000; prFastT=0;
+          if(prSlowT>=2.5){ prLevel++; prSlowT=0; prCooldown=now+3000;
+            window.__prCurrent=window.__prSteps[prLevel];
+            renderer.setPixelRatio(window.__prCurrent); }
+        } else if(prFrameMs<17.4&&prLevel>0){
+          prFastT+=rawDt/1000; prSlowT=0;
+          if(prFastT>=4){ prLevel--; prFastT=0; prCooldown=now+3500;
+            window.__prCurrent=window.__prSteps[prLevel];
+            renderer.setPixelRatio(window.__prCurrent); }
+        } else { prSlowT=0; prFastT=0; }
       }
     }
     cullTimer-=dt;
