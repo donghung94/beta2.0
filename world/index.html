@@ -299,11 +299,22 @@
   @keyframes shake { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-6px)} 75%{transform:translateX(6px)} }
   #dlgFeedback { font-size:14px; font-weight:700; margin-top:10px; min-height:1.25em; }
   #dlgFeedback.bad { color:#c0392b; } #dlgFeedback.good { color:#1e7d4f; }
+  #voiceNote { display:none; font-size:13px; font-weight:700; color:#9a5b00; background:#fff3d6;
+    border:2px solid #e8a04c; border-radius:12px; padding:8px 12px; margin-top:10px; line-height:1.55; }
+  #voiceNote.show { display:block; }
   #speakBox { background:#eef6ff; border:2px dashed #7db3d9; border-radius:16px; padding:11px 14px; margin-top:4px; }
   #speakBox .lbl { font-size:12px; font-weight:800; letter-spacing:.05em; text-transform:uppercase; color:#4a7ba6; }
   #speakLine { font-size:21px; font-weight:700; line-height:1.85; }
   #speakLine ruby rt { font-size:.42em; color:#c2507a; font-weight:700; }
   #micState { font-size:13.5px; font-weight:600; color:#47606f; margin-top:6px; min-height:1.2em; }
+  #scoreBox { display:none; margin-top:10px; background:#fff; border:2px solid #22303c; border-radius:14px;
+    padding:10px 14px; box-shadow:0 3px 0 rgba(34,48,60,.9); }
+  #scoreBox.show { display:block; }
+  #scoreBox .scoreTop { display:flex; align-items:baseline; gap:12px; flex-wrap:wrap; }
+  #scoreBox .pct { font-size:34px; font-weight:800; line-height:1; color:#1e7d4f; }
+  #scoreBox .stars { font-size:22px; letter-spacing:2px; color:#f2a007; }
+  #scoreBox .scoreMsg { font-size:14px; font-weight:700; color:#22303c; margin-top:5px; line-height:1.55; }
+  #scoreBox .scoreSub { font-size:13px; font-weight:600; color:#47606f; margin-top:3px; line-height:1.55; }
 
   /* ---------- overlays ---------- */
   .overlay { position:fixed; inset:0; z-index:60; display:grid; place-items:center; padding:18px; background:rgba(24,38,50,.38); }
@@ -483,6 +494,7 @@
     </div>
     <div id="dlgBody"></div>
     <div id="dlgFeedback"></div>
+    <div id="voiceNote" role="status"></div>
   </div>
 </div>
 
@@ -515,6 +527,7 @@
     <p style="font-size:12.5px">Game cấp sẵn <b>tên, địa chỉ và số điện thoại giả</b> cho nhân vật — bạn không cần nhập thông tin thật ở bất kỳ bước nào.</p>
     <button class="bigbtn" id="startBtn" type="button" disabled>Chọn vai của bạn trước nhé</button>
     <button class="skipbtn" id="skipBtn" type="button">Đã quen phố Sakura? Bỏ qua mở đầu, vào phố luôn →</button>
+    <p id="voiceStatus" style="font-size:12.5px;font-weight:700;color:#47606f;margin:8px 0 0"></p>
     <p style="font-size:12.5px;margin-bottom:0">Khu phố Sakura có nhiều đường cắt nhau, công viên anh đào và sông ở giữa, khu bạch quả lá vàng phía đông bắc, đền thờ cổng torii đỏ góc đông nam. Kéo màn hình để <b>xoay camera nhìn quanh</b>, chụm hai ngón để phóng to / thu nhỏ. Kéo cần tròn góc trái để đi, bấm <b>Bản đồ</b> để xem phố, hoặc bấm nút <b>Địa điểm</b> để nhân vật tự chạy qua các ngã tư tới nơi mình muốn. Tới nơi, bấm <b>Vào trong</b> để bước vào địa điểm — chủ địa điểm ở bên trong chờ bạn, <b>vào trong rồi mới hội thoại</b>: ăn ramen, hát karaoke, khám bệnh… xong ra ngoài lúc nào cũng được.</p>
   </div>
 </div>
@@ -828,12 +841,26 @@ function choiceStep(options, hint, extra){
 }
 /* Một lượt hỏi–đáp (sân bay, nhà trọ): câu của NPC hiện cùng 3 câu đáp
    đã xáo trộn; chọn sai thì NPC nhắc lại kèm giải thích tiếng Việt,
-   đáp án xáo trộn lại, không qua câu tiếp theo. */
+   đáp án xáo trộn lại, không qua câu tiếp theo. Chọn đúng thì nối ngay
+   bước nói lại câu đáp đúng với NPC (mic chấm giọng nếu máy hỗ trợ,
+   nút "Đã nói xong" dự phòng) rồi mới sang câu tiếp — như các nhiệm
+   vụ phố. Từ khoá chấm mic suy từ chính đáp án đúng (cả mặt chữ lẫn
+   kana), bỏ trợ từ/đuôi lịch sự ngắn. */
 function airportExchange(npcStr, npcVi, options, reaskLabel){
-  return choiceStep(options, '', {
-    npcTokens:tk(npcStr), npcVi:npcVi, shuffle:true, advanceOnCorrect:true,
-    reaskLabel:reaskLabel||'Nhân viên sẽ hỏi lại nhé.'
+  var correct=options.filter(function(o){ return o.correct; })[0];
+  var kw=[];
+  correct.tokens.forEach(function(t){
+    var kana=t[1]||t[0];
+    if(kana.length<2 || kana==='です' || kana==='ます' || kana==='でした') return;
+    kw.push(kana!==t[0] ? [t[0],kana] : [t[0]]);
   });
+  return [
+    choiceStep(options, '', {
+      npcTokens:tk(npcStr), npcVi:npcVi, shuffle:true,
+      reaskLabel:reaskLabel||'Nhân viên sẽ hỏi lại nhé.'
+    }),
+    {type:'speak', keywordGroups:kw, need:Math.min(2,kw.length)}
+  ];
 }
 
 /* 6 địa điểm mở đầu rải quanh khu phố, đi vòng qua các ngã tư.
@@ -991,7 +1018,7 @@ function buildPrologueData(roleId){
      Câu 2 đổi đáp án theo vai (R.airportPurpose), câu hỏi giữ nguyên. --- */
   data.airport = {
     steps:[
-      airportExchange(
+      ...airportExchange(
         'パスポート||hộ chiếu;を||(tân ngữ);見せて|みせて|cho xem;ください||xin hãy;。||',
         'Cho tôi xem hộ chiếu của bạn nhé.',
         [
@@ -1004,11 +1031,11 @@ function buildPrologueData(roleId){
             'Không, không cần đâu ạ.', false,
             '「けっこうです」là cách từ chối lịch sự “không cần đâu”. Nhân viên đang yêu cầu xem hộ chiếu nên mình cần đưa ra: 「はい、どうぞ」.')
         ]),
-      airportExchange(
+      ...airportExchange(
         '日本|にほん|Nhật Bản;に||đến;来た|きた|đã đến;目的|もくてき|mục đích;は||(chủ đề);何|なん|cái gì;です||(lịch sự);か||(trợ từ hỏi);。||',
         'Mục đích bạn đến Nhật Bản là gì?',
         R.airportPurpose),
-      airportExchange(
+      ...airportExchange(
         '指紋|しもん|dấu vân tay;と||và;写真|しゃしん|ảnh;を||(tân ngữ);お願いします|おねがいします|xin vui lòng / nhờ bạn;。||',
         'Xin bạn cho lấy dấu vân tay và chụp ảnh nhé.',
         [
@@ -1021,7 +1048,7 @@ function buildPrologueData(roleId){
             'Không, không có gì đâu.', false,
             '「どういたしまして」dùng để đáp lại lời cảm ơn (“không có gì”). Nhân viên yêu cầu lấy vân tay, chụp ảnh thì đáp 「はい、わかりました」.')
         ]),
-      airportExchange(
+      ...airportExchange(
         'こちら||đây;が||(chủ ngữ);在留カード|ざいりゅうカード|thẻ lưu trú;です||(lịch sự);。||;なくさないで||đừng làm mất;ください||xin hãy;。||',
         'Đây là thẻ lưu trú của bạn. Đừng làm mất nhé.',
         [
@@ -1045,7 +1072,7 @@ function buildPrologueData(roleId){
   var TANAKA_REASK='Chủ nhà Tanaka sẽ nhắc lại nhé.';
   data.dorm = {
     steps:[
-      airportExchange(
+      ...airportExchange(
         'はじめまして||rất vui được gặp lần đầu;。||;大家|おおや|chủ nhà;の||của / là;田中|たなか|Tanaka (họ);です||là (lịch sự);。||',
         'Rất vui được gặp bạn lần đầu. Tôi là Tanaka, chủ nhà.',
         [
@@ -1058,7 +1085,7 @@ function buildPrologueData(roleId){
             'Chúc ngủ ngon.', false,
             '「おやすみなさい」là câu chúc ngủ ngon, nói trước khi đi ngủ. Lần đầu gặp chủ nhà, mình chào 「はじめまして。よろしくお願いします。」')
         ], TANAKA_REASK),
-      airportExchange(
+      ...airportExchange(
         'これ||cái này;は||(chủ đề);部屋|へや|phòng;の||của;鍵|かぎ|chìa khóa;です||là (lịch sự);。||;どうぞ||đây ạ / xin mời nhận;。||',
         'Đây là chìa khóa phòng. Xin mời nhận.',
         [
@@ -1071,7 +1098,7 @@ function buildPrologueData(roleId){
             'Cảm ơn vì bữa ăn.', false,
             '「ごちそうさまでした」là câu cảm ơn sau bữa ăn. Nhận chìa khóa phòng thì nói 「ありがとうございます。」')
         ], TANAKA_REASK),
-      airportExchange(
+      ...airportExchange(
         '燃える|もえる|cháy được;ごみ||rác;は||(chủ đề);月曜日|げつようび|thứ Hai;と||và;木曜日|もくようび|thứ Năm;に||vào;出して|だして|đem ra / đổ;ください||xin hãy;。||',
         'Rác cháy được hãy đem ra vào thứ Hai và thứ Năm.',
         [
@@ -1084,7 +1111,7 @@ function buildPrologueData(roleId){
             'Chủ nhật phải không ạ.', false,
             '「日曜日」là Chủ nhật. Ngày đổ rác cháy được là 「月曜日と木曜日」(thứ Hai và thứ Năm) nhé.')
         ], TANAKA_REASK),
-      airportExchange(
+      ...airportExchange(
         '夜|よる|ban đêm;は||(chủ đề);静かに|しずかに|yên lặng;して||làm / giữ;ください||xin hãy;。||',
         'Ban đêm hãy giữ yên lặng.',
         [
@@ -1097,7 +1124,7 @@ function buildPrologueData(roleId){
             'Không, yên lặng ạ.', false,
             '「静かです」chỉ miêu tả “yên lặng”, chưa phải câu xác nhận sẽ làm theo. Hãy đáp 「はい、気をつけます」(vâng, tôi sẽ chú ý).')
         ], TANAKA_REASK),
-      airportExchange(
+      ...airportExchange(
         '十四日|じゅうよっか|14 ngày;以内|いない|trong vòng;に||trong / vào;区役所|くやくしょ|uỷ ban quận;で||tại;住所|じゅうしょ|địa chỉ;の||của;手続き|てつづき|thủ tục;を||(tân ngữ);して||làm;ください||xin hãy;。||',
         'Trong vòng 14 ngày, hãy làm thủ tục địa chỉ tại uỷ ban quận.',
         [
@@ -1264,6 +1291,7 @@ function refreshNpcLabels(){
 /* ================= STATE ================= */
 var done = {}; allQuests().forEach(function(q){ done[q.id]=false; });
 var started=false, dlgQuest=null, dlgStep=0, chosenLine=null, showVi=false, placesOpen=false;
+var dlgScores=[]; /* điểm % từng câu nói lại trong lượt hội thoại này */
 var role=null, prologueDone=false;
 var inventory=[]; /* túi đồ: nhận thẻ lưu trú sau nhiệm vụ sân bay */
 var playerPos = {x:START_POS.x, z:START_POS.z}, facing = -0.7, moving=false, walkPhase=0;
@@ -1299,19 +1327,71 @@ function tokensHTML(tokens, tappable){
     return '<span class="jp">'+inner+'</span>';
   }).join('');
 }
-var jaVoice=null;
+/* Giọng đọc NPC (TTS): điện thoại, nhất là iOS Safari / trình duyệt
+   trong app, chỉ cho speechSynthesis phát khi được mở khoá ngay trong
+   cú chạm của người chơi; danh sách giọng nạp bất đồng bộ nên phải
+   nghe voiceschanged; utterance phải giữ tham chiếu kẻo iOS thu hồi
+   giữa chừng làm mất tiếng. */
+var jaVoice=null, speechUnlocked=false, currentUtt=null, voicesKnown=false;
 function pickVoice(){
-  if(!('speechSynthesis' in window)) return;
-  var vs = speechSynthesis.getVoices();
-  jaVoice = vs.filter(function(v){ return v.lang && v.lang.toLowerCase().indexOf('ja')===0; })[0] || null;
+  if(!('speechSynthesis' in window)){ updateVoiceNote(); return; }
+  var vs=speechSynthesis.getVoices()||[];
+  if(vs.length) voicesKnown=true;
+  var ja=vs.filter(function(v){ return v.lang && v.lang.toLowerCase().replace('_','-').indexOf('ja')===0; });
+  jaVoice=ja.filter(function(v){ return v.lang.toLowerCase().replace('_','-')==='ja-jp'; })[0]||ja[0]||null;
+  updateVoiceNote();
 }
-if('speechSynthesis' in window){ pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
+function updateVoiceNote(){
+  var note=$('voiceNote'), status=$('voiceStatus'), msg='';
+  if(!('speechSynthesis' in window))
+    msg='🔇 Máy / trình duyệt này không hỗ trợ đọc giọng — NPC không phát tiếng được. Bạn vẫn đọc chữ và furigana như thường nhé.';
+  else if(voicesKnown && !jaVoice)
+    msg='🔇 Máy chưa có giọng tiếng Nhật (ja-JP) nên NPC có thể không phát tiếng, hoặc đọc sai giọng. Hãy cài giọng tiếng Nhật trong cài đặt máy, rồi bấm nút 🔊 nghe lại nhé.';
+  if(note){ note.textContent=msg; note.classList.toggle('show',!!msg); }
+  if(status) status.textContent=msg||(jaVoice?'🔊 Giọng Nhật sẵn sàng: '+jaVoice.name+' — chạm Bắt đầu là nghe được NPC nói.':'');
+}
+if('speechSynthesis' in window){
+  pickVoice();
+  if(speechSynthesis.addEventListener) speechSynthesis.addEventListener('voiceschanged',pickVoice);
+  else speechSynthesis.onvoiceschanged=pickVoice;
+}
+function unlockSpeech(){
+  if(!('speechSynthesis' in window)){ updateVoiceNote(); return; }
+  pickVoice();
+  try{ speechSynthesis.resume(); }catch(e){}
+  if(speechUnlocked) return;
+  speechUnlocked=true;
+  /* utterance mở khoá ngay trong cú chạm đầu tiên (gần như im lặng) */
+  var u=new SpeechSynthesisUtterance('あ');
+  u.lang='ja-JP'; u.volume=0.01; u.rate=1;
+  if(jaVoice) u.voice=jaVoice;
+  currentUtt=u;
+  try{ speechSynthesis.speak(u); }catch(e){}
+  /* giọng có thể nạp muộn trên iOS: hỏi lại vài lần sau cú chạm */
+  var tries=0, iv=setInterval(function(){
+    pickVoice();
+    if(jaVoice || ++tries>=10) clearInterval(iv);
+  },400);
+}
 function speak(kana){
-  if(!('speechSynthesis' in window)) return;
-  speechSynthesis.cancel();
-  var u = new SpeechSynthesisUtterance(kana);
-  u.lang='ja-JP'; u.rate=0.85; if(jaVoice) u.voice=jaVoice;
-  speechSynthesis.speak(u);
+  if(!('speechSynthesis' in window)){ updateVoiceNote(); return; }
+  try{
+    if(!jaVoice) pickVoice();
+    try{ speechSynthesis.resume(); }catch(e){}
+    if(speechSynthesis.speaking || speechSynthesis.pending) speechSynthesis.cancel();
+    var u=new SpeechSynthesisUtterance(kana);
+    u.lang='ja-JP'; u.rate=0.85; u.volume=1;
+    if(jaVoice) u.voice=jaVoice;
+    currentUtt=u; /* giữ tham chiếu tới khi đọc xong (lỗi iOS) */
+    u.onend=u.onerror=function(){ if(currentUtt===u) currentUtt=null; };
+    speechSynthesis.speak(u); /* gọi thẳng trong chuỗi chạm, không setTimeout */
+  }catch(e){
+    /* trình duyệt trong app có thể ném lỗi khi phát giọng:
+       báo rõ trên giao diện, hội thoại vẫn chạy tiếp */
+    var note=$('voiceNote');
+    if(note){ note.textContent='🔇 Máy / trình duyệt này không phát được giọng NPC. Bạn thử mở bằng Safari/Chrome, kiểm tra nút gạt im lặng và âm lượng, rồi bấm 🔊 nghe lại nhé.';
+      note.classList.add('show'); }
+  }
 }
 function petalBurst(){
   for(var i=0;i<26;i++){
@@ -1699,7 +1779,8 @@ function openDlg(q){
   if(!interior || interior.quest.id!==q.id){ enterInterior(q); return; }
   if(!q.steps || !q.steps.length) return;
   dlgQuest=q; dlgStep=0; chosenLine=null;
-  q.steps.forEach(function(s){ delete s.reask; });
+  dlgScores=[];
+  q.steps.forEach(function(s){ delete s.reask; delete s.bestScore; delete s.counted; });
   setBagOpen(false);
   syncViToggle();
   $('dlgAvatar').textContent=q.avatar;
@@ -1769,6 +1850,7 @@ function shuffledOptions(options){
 }
 var REASK_TOKENS=tk('もう一度|もういちど|một lần nữa;聞きます|ききます|hỏi;ね||(nhấn mạnh thân mật);。||');
 function renderStep(autoSpeak, keepFeedback){
+  updateVoiceNote();
   var q=dlgQuest, step=q.steps[dlgStep];
   feedback(keepFeedback||'', keepFeedback?'bad':'');
   var body=$('dlgBody');
@@ -1778,7 +1860,7 @@ function renderStep(autoSpeak, keepFeedback){
       '<div id="dlgVi" class="vi-translation">'+esc(step.vi)+'</div>'+
       wordCardHTML()+
       '<div id="dlgActions">'+
-        '<button type="button" class="btn" id="listenBtn">🔊 Nghe</button>'+
+        '<button type="button" class="btn" id="listenBtn">🔊 Nghe lại câu NPC</button>'+
         '<button type="button" class="btn primary" id="nextBtn" style="margin-left:auto">'+(step.last?'Hoàn thành ✓':'Tiếp →')+'</button>'+
       '</div>'+
       '<p style="font-size:12.5px;color:#8aa0b1;margin:10px 0 0;font-weight:600">Chạm vào từ gạch chấm để xem nghĩa từng từ. Muốn xem dịch cả câu thì bấm nút “Dịch” ở trên.</p>';
@@ -1809,7 +1891,7 @@ function renderStep(autoSpeak, keepFeedback){
           '<span class="cv vi-translation">'+esc(o.vi)+'</span></button>';
       }).join('') +'</div>'+
       (step.npcTokens
-        ? '<div id="dlgActions" style="margin-top:11px"><button type="button" class="btn" id="listenBtn">🔊 Nghe câu hỏi</button></div>'
+        ? '<div id="dlgActions" style="margin-top:11px"><button type="button" class="btn" id="listenBtn">🔊 Nghe lại câu NPC</button></div>'
         : '');
     if(step.npcTokens){
       bindTokens(step.npcTokens);
@@ -1827,10 +1909,10 @@ function renderStep(autoSpeak, keepFeedback){
           btn.classList.add('right'); chosenLine=o;
           Array.prototype.forEach.call(body.querySelectorAll('.choice'), function(b){ b.disabled=true; });
           delete step.reask;
-          feedback(step.advanceOnCorrect ? 'Đúng rồi! ✅' : 'Đúng rồi! Giờ bạn nói theo câu này nhé.','good');
+          feedback('Đúng rồi! Giờ bạn nói lại câu này với NPC nhé.','good');
           setTimeout(function(){
             if(dlgQuest!==q || q.steps[dlgStep]!==step) return;
-            dlgStep++; renderStep(!!step.advanceOnCorrect);
+            dlgStep++; renderStep(false); /* bước kế là nói lại câu vừa chọn đúng */
           }, 950);
         } else if(step.npcTokens){
           /* chọn sai: giải thích ngắn bằng tiếng Việt, rồi nhân viên hỏi lại
@@ -1930,23 +2012,86 @@ function renderStep(autoSpeak, keepFeedback){
   else if(step.type==='speak'){
     var hasMic = !!(window.SpeechRecognition || window.webkitSpeechRecognition);
     body.innerHTML =
-      '<div id="speakBox"><div class="lbl">🎙 Nói theo câu của bạn</div>'+
+      '<div id="speakBox"><div class="lbl">🎙 Nói lại câu của bạn với NPC</div>'+
       '<div id="speakLine">'+tokensHTML(chosenLine.tokens,true)+'</div>'+
       '<div class="vi-translation" style="font-size:13.5px;color:#47606f;font-weight:500">'+esc(chosenLine.vi)+'</div>'+
-      '<div id="micState">'+(hasMic?'Bấm “Bắt đầu nói”, đọc to câu trên.':'Máy này chưa hỗ trợ chấm giọng — bạn đọc to rồi bấm “Đã nói xong”.')+'</div></div>'+
+      '<div id="micState">'+(hasMic?'Bấm “Bắt đầu nói”, đọc to câu trên — nói xong chấm điểm luôn.':'Máy này không chấm điểm được (trình duyệt không hỗ trợ nhận diện giọng) — bạn đọc to rồi bấm “Đã nói xong”, câu này không tính điểm.')+'</div>'+
+      '<div id="scoreBox" aria-live="polite"></div></div>'+
       wordCardHTML()+
       '<div id="dlgActions" style="margin-top:11px">'+
-        '<button type="button" class="btn" id="listenBtn2">🔊 Nghe mẫu</button>'+
+        '<button type="button" class="btn" id="listenBtn2">🔊 Nghe lại mẫu</button>'+
         (hasMic?'<button type="button" class="btn green" id="micBtn">🎙 Bắt đầu nói</button>':'')+
         '<button type="button" class="btn primary" id="saidBtn" style="margin-left:auto">Đã nói xong ✓</button>'+
       '</div>';
     bindTokens(chosenLine.tokens);
     $('listenBtn2').addEventListener('click', function(){ speak(tokensToKana(chosenLine.tokens)); });
-    $('saidBtn').addEventListener('click', function(){ dlgStep++; renderStep(true); });
+    $('saidBtn').addEventListener('click', function(){
+      if(step.bestScore!=null && !step.counted){ step.counted=true; dlgScores.push(step.bestScore); }
+      dlgStep++; renderStep(true);
+    });
     if(hasMic){
       $('micBtn').addEventListener('click', function(){ startMic(step); });
     }
   }
+}
+/* Chấm điểm câu nói lại: chuẩn hoá transcript nhận diện (bỏ dấu câu/
+   khoảng trắng, katakana->hiragana, mặt chữ kanji của từng từ trong câu
+   đáp quy về kana đọc) rồi so khớp ký tự với câu đáp đúng -> điểm %.
+   Máy không hỗ trợ nhận diện thì không chấm, không điểm giả. */
+function normJa(t){
+  return String(t||'').replace(/[\s、。！？!?・「」『』,.…ー]/g,'')
+    .replace(/[\u30a1-\u30f6]/g,function(c){ return String.fromCharCode(c.charCodeAt(0)-0x60); });
+}
+function heardToKana(text,tokens){
+  var t=normJa(text);
+  tokens.slice().sort(function(a,b){ return b[0].length-a[0].length; }).forEach(function(tok){
+    if(tok[1]) t=t.split(normJa(tok[0])).join(normJa(tok[1]));
+  });
+  return t;
+}
+function editDist(a,b){
+  var m=a.length,n=b.length,d=[],i,j;
+  for(i=0;i<=m;i++) d.push([i]);
+  for(j=1;j<=n;j++) d[0][j]=j;
+  for(i=1;i<=m;i++) for(j=1;j<=n;j++)
+    d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));
+  return d[m][n];
+}
+function scoreSpeech(text,tokens){
+  var target=normJa(tokensToKana(tokens)), heard=heardToKana(text,tokens);
+  if(!target || !heard) return {pct:0,missing:[]};
+  var pct=Math.max(0,Math.round(100*(1-editDist(target,heard)/Math.max(target.length,heard.length))));
+  var missing=[];
+  tokens.forEach(function(t){
+    var kana=t[1]||t[0];
+    if(kana.length<2 || kana==='です' || kana==='ます' || kana==='でした') return;
+    if(heard.indexOf(normJa(kana))<0 && missing.indexOf(t[0])<0) missing.push(t[0]);
+  });
+  return {pct:pct,missing:missing};
+}
+function starsFor(pct){ return pct>=90?3:pct>=70?2:pct>=45?1:0; }
+function starText(pct){
+  var n=starsFor(pct), out='';
+  for(var i=0;i<3;i++) out+=i<n?'★':'☆';
+  return out;
+}
+function showScore(step,text,result){
+  var box=$('scoreBox'); if(!box) return;
+  var pct=result.pct;
+  var msg=pct>=90?'Chuẩn luôn! 🎉':pct>=70?'Tốt lắm, gần chuẩn rồi.':
+          pct>=45?'Nghe được phần lớn — nói lại thử để cải điểm nhé.':
+                  'Chưa khớp lắm — nghe mẫu rồi nói lại nhé.';
+  var sub='Em nghe thành: <b class="jp">'+esc(text)+'</b>';
+  if(result.missing.length && pct<100)
+    sub+='<br>Thiếu / chưa rõ: <b class="jp">'+result.missing.map(esc).join('、')+'</b>';
+  if(step.bestScore!=null && step.bestScore>pct)
+    sub+='<br>Điểm cao nhất của câu này vẫn là '+step.bestScore+'% — điểm đó được tính.';
+  box.innerHTML='<div class="scoreTop"><span class="pct">'+pct+'%</span>'+
+    '<span class="stars">'+starText(pct)+'</span></div>'+
+    '<div class="scoreMsg">'+msg+'</div><div class="scoreSub">'+sub+'</div>';
+  box.classList.add('show');
+  feedback('Điểm câu này: '+pct+'% '+starText(pct), pct>=45?'good':'bad');
+  var said=$('saidBtn'); if(said) said.textContent='Qua câu tiếp →';
 }
 function startMic(step){
   var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
@@ -1956,27 +2101,30 @@ function startMic(step){
   btn.disabled=true; btn.textContent='🎙 Đang nghe…';
   state.textContent='Bạn đọc to câu trên nhé…';
   rec.onresult=function(ev){
-    var texts=[];
-    for(var i=0;i<ev.results[0].length;i++) texts.push(ev.results[0][i].transcript);
-    var joined=texts.join(' ');
-    var ok=step.keywords.some(function(k){ return joined.indexOf(k)>=0; });
-    if(ok){
-      state.innerHTML='Nghe được: <b class="jp">'+esc(texts[0])+'</b> — chuẩn luôn! 🎉';
-      feedback('Phát âm đạt!','good');
-      setTimeout(function(){ dlgStep++; renderStep(true); }, 1100);
-    } else {
-      state.innerHTML='Em nghe thành: <b class="jp">'+esc(texts[0])+'</b>. Thử lại, hoặc bấm “Đã nói xong”.';
-      btn.disabled=false; btn.textContent='🎙 Nói lại';
+    var best=null;
+    for(var i=0;i<ev.results[0].length;i++){
+      var text=ev.results[0][i].transcript;
+      var r=scoreSpeech(text,chosenLine.tokens);
+      if(!best || r.pct>best.result.pct) best={text:text,result:r};
     }
+    if(step.bestScore==null || best.result.pct>step.bestScore) step.bestScore=best.result.pct;
+    state.textContent='Chấm xong rồi. Nói lại để cải điểm, hoặc bấm “Qua câu tiếp”.';
+    showScore(step,best.text,best.result);
+    btn.disabled=false; btn.textContent='🎙 Nói lại để cải điểm';
   };
   rec.onerror=function(){
-    state.textContent='Chưa nghe được (mic bị chặn hoặc ồn). Bạn đọc to rồi bấm “Đã nói xong” nhé.';
+    state.textContent='Chưa nghe được (mic bị chặn hoặc ồn) nên câu này chưa chấm được. Thử nói lại, hoặc đọc to rồi bấm “Đã nói xong” — không tính điểm.';
     btn.disabled=false; btn.textContent='🎙 Bắt đầu nói';
   };
   rec.onend=function(){ if(btn.disabled && btn.textContent.indexOf('Đang nghe')>=0){ btn.disabled=false; btn.textContent='🎙 Bắt đầu nói'; } };
   try{ rec.start(); }catch(e){ rec.onerror(); }
 }
 function finishQuest(q){
+  var scoreNote='';
+  if(dlgScores.length){
+    var avg=Math.round(dlgScores.reduce(function(a,b){return a+b;},0)/dlgScores.length);
+    scoreNote=' 🎙 Điểm nói lại: '+avg+'% '+starText(avg)+' ('+dlgScores.length+' câu).';
+  }
   var first=!done[q.id];
   done[q.id]=true;
   if(q.id==='airport') addToBag(residenceCardItem());
@@ -1997,18 +2145,19 @@ function finishQuest(q){
         /* chỉ mở khoá + gợi ý: người chơi tự đi tìm bước sau,
            nhân vật KHÔNG tự chạy theo nhiệm vụ */
         toast(q.id==='airport'
-          ? '🪪 Đã nhận thẻ lưu trú vào túi đồ! Xong bước 1/6. Bước 2 đã mở: '+next.mission+' — bạn tự đi tìm nhà trọ Sakura nhé.'
+          ? '🪪 Đã nhận thẻ lưu trú vào túi đồ! Xong bước 1/6. Bước 2 đã mở: '+next.mission+' — bạn tự đi tìm nhà trọ Sakura nhé.'+scoreNote
           : q.id==='dorm'
-          ? '🔑 Đã nhận chìa khóa và địa chỉ vào túi đồ! Xong bước 2/6. Bước 3 uỷ ban quận đã mở — bạn tự đi tìm uỷ ban quận nhé.'
-          : '✅ Xong bước '+q.stepNo+'/6! Bước '+next.stepNo+' đã mở: '+next.mission+' — bạn tự đi tìm nhé.');
+          ? '🔑 Đã nhận chìa khóa và địa chỉ vào túi đồ! Xong bước 2/6. Bước 3 uỷ ban quận đã mở — bạn tự đi tìm uỷ ban quận nhé.'+scoreNote
+          : '✅ Xong bước '+q.stepNo+'/6! Bước '+next.stepNo+' đã mở: '+next.mission+' — bạn tự đi tìm nhé.'+scoreNote);
       } else if(next){
-        toast('✅ Đã xong “'+q.mission+'”.');
+        toast('✅ Đã xong “'+q.mission+'”.'+scoreNote);
       }
     } else {
-      toast('✅ Đã xong “'+q.mission+'”.');
+      toast('✅ Đã xong “'+q.mission+'”.'+scoreNote);
     }
     return;
   }
+  if(scoreNote) toast('✅ Đã xong “'+q.mission+'”.'+scoreNote);
   var n=QUESTS.filter(function(x){return done[x.id];}).length;
   if(n===QUESTS.length && first){
     $('vocabList').innerHTML = QUESTS.reduce(function(acc,x){ return acc.concat(x.vocab); },[]).map(function(v){
@@ -5950,8 +6099,10 @@ document.addEventListener('contextmenu',function(e){
 $('camReset').addEventListener('click',function(){ resetCamera(); });
 
 /* ===== chọn vai + bắt đầu ngày đầu tiên ===== */
+document.addEventListener('pointerdown',function(){ unlockSpeech(); },{once:true});
 Array.prototype.forEach.call(document.querySelectorAll('.roleCard'), function(card){
   card.addEventListener('click', function(){
+    unlockSpeech();
     role=card.getAttribute('data-role');
     Array.prototype.forEach.call(document.querySelectorAll('.roleCard'), function(c){
       var sel=c===card;
@@ -5966,18 +6117,19 @@ Array.prototype.forEach.call(document.querySelectorAll('.roleCard'), function(ca
   });
 });
 $('startBtn').addEventListener('click',function(){
+  unlockSpeech();
   if(!role) return;
   started=true; document.body.classList.add('started');
   $('intro').classList.add('hidden');
   /* camera quay về phía tây để thấy sân bay ở góc phố trước mặt */
   camYawT=Math.round((camYawT-Math.PI/2)/(Math.PI*2))*Math.PI*2+Math.PI/2;
   camPitchT=0.40; camDistT=defaultCamDist();
-  if('speechSynthesis' in window){ pickVoice(); }
   renderHUD();
   toast('✈️ Bước 1/6: Đến sân bay Tokyo, vào trong làm thủ tục nhập cảnh nhé!');
   setTimeout(function(){ if(!dlgQuest) goToQuest('airport',true); }, 550);
 });
 $('skipBtn').addEventListener('click',function(){
+  unlockSpeech();
   if(!role) applyPrologueRole('student'); /* để NPC mở đầu vẫn nói lại được khi ghé thăm */
   PROLOGUE.forEach(function(q){ done[q.id]=true; });
   addToBag(residenceCardItem()); /* bỏ qua mở đầu coi như đã nhận thẻ ở sân bay */
@@ -5985,7 +6137,6 @@ $('skipBtn').addEventListener('click',function(){
   prologueDone=true; started=true; document.body.classList.add('started');
   $('intro').classList.add('hidden');
   resetCamera();
-  if('speechSynthesis' in window){ pickVoice(); }
   renderHUD();
   toast('🗺 Cả khu phố Sakura mở hết: 8 nhiệm vụ rải khắp các góc phố. Mở Bản đồ để xem đường nhé!');
   setTimeout(function(){ if(!dlgQuest) goToNearestQuest(QUESTS); }, 450);
