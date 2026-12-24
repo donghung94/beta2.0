@@ -69,10 +69,12 @@
   #bagPanel h3 { margin:0; font-size:15px; }
   #bagClose { width:32px; height:32px; min-height:32px; border-radius:50%; border:2px solid #22303c; background:#fff; font-weight:800; box-shadow:0 2px 0 rgba(34,48,60,.9); }
   #bagEmpty { margin:4px 2px; font-size:13.5px; line-height:1.55; color:#5a7184; font-weight:600; }
+  #bagItems { display:flex; flex-direction:column; gap:9px; }
   .bagItem { display:flex; gap:11px; align-items:flex-start; background:#eef6ff; border:2px solid #7db3d9; border-radius:15px; padding:10px 12px; }
-  .bagItem .bic { font-size:28px; line-height:1.15; }
-  .bagItem .bname { font-weight:800; font-size:15px; line-height:1.35; }
-  .bagItem .bname .jp { color:#2c5f8a; white-space:nowrap; }
+  .bagItem .bic { font-size:28px; line-height:1.15; flex:0 0 auto; }
+  .bagItem > div:last-child { min-width:0; }
+  .bagItem .bname { font-weight:800; font-size:15px; line-height:1.4; overflow-wrap:anywhere; }
+  .bagItem .bname .jp { color:#2c5f8a; }
   .bagItem .bdesc { font-size:12.5px; color:#47606f; font-weight:600; line-height:1.5; margin-top:2px; }
   #camBox { position:fixed; top:158px; right:12px; z-index:20; display:flex; flex-direction:column; align-items:flex-end; gap:7px; }
   #compass {
@@ -824,11 +826,13 @@ function choiceStep(options, hint, extra){
   if(extra) for(var k in extra) step[k]=extra[k];
   return step;
 }
-/* Một lượt hỏi–đáp ở sân bay: câu hỏi của nhân viên hiện cùng 3 câu đáp
-   đã xáo trộn; chọn sai thì nhân viên hỏi lại kèm giải thích tiếng Việt. */
-function airportExchange(npcStr, npcVi, options){
+/* Một lượt hỏi–đáp (sân bay, nhà trọ): câu của NPC hiện cùng 3 câu đáp
+   đã xáo trộn; chọn sai thì NPC nhắc lại kèm giải thích tiếng Việt,
+   đáp án xáo trộn lại, không qua câu tiếp theo. */
+function airportExchange(npcStr, npcVi, options, reaskLabel){
   return choiceStep(options, '', {
-    npcTokens:tk(npcStr), npcVi:npcVi, shuffle:true, advanceOnCorrect:true
+    npcTokens:tk(npcStr), npcVi:npcVi, shuffle:true, advanceOnCorrect:true,
+    reaskLabel:reaskLabel||'Nhân viên sẽ hỏi lại nhé.'
   });
 }
 
@@ -839,7 +843,7 @@ var PROLOGUE = [
    npc:'佐々木さん', npcVi:'Chị Sasaki · quầy nhập cảnh', avatar:'佐', color:'#2c7a8c',
    mission:'Đến sân bay', steps:[], vocab:[]},
   {id:'dorm', chapter:'prologue', stepNo:2, place:'Nhà trọ Sakura', placeJp:'さくら寮', icon:'🏠',
-   npc:'中村さん', npcVi:'Bà Nakamura · quản lý nhà trọ', avatar:'中', color:'#a05a2c',
+   npc:'田中さん', npcVi:'Chủ nhà Tanaka · nhà trọ Sakura', avatar:'田', color:'#a05a2c',
    mission:'Nhận phòng trọ', steps:[], vocab:[]},
   {id:'ward', chapter:'prologue', stepNo:3, place:'Uỷ ban quận', placeJp:'区役所', icon:'🏛️',
    npc:'高木さん', npcVi:'Anh Takagi · quầy đăng ký địa chỉ', avatar:'高', color:'#3a5a8c',
@@ -915,10 +919,6 @@ function buildPrologueData(roleId){
           'Hai năm.', false,
           '「二年です」là khoảng thời gian hai năm, dùng để trả lời “bao lâu”. Câu hỏi là mục đích đến Nhật, đáp đúng là 留学です (đến để du học).')
       ],
-      dormNear:'学校|がっこう|trường học;から||từ;近い|ちかい|gần;です||(lịch sự);よ||(nhấn mạnh thân mật)',
-      dormNearVi:'Nhà trọ gần trường học đấy.',
-      dormAns:opt('ありがとうございます||cảm ơn;。||;101号室|ひゃくいちごうしつ|phòng 101;です||(lịch sự);ね||(nhấn mạnh thân mật);。||;明日|あした|ngày mai;から||từ;学校|がっこう|trường học;です||(lịch sự);。||',
-        'Cảm ơn bà. Phòng 101 phải không ạ. Ngày mai tôi bắt đầu đi học.', true),
       wardRole:'留学生|りゅうがくせい|du học sinh;です||(lịch sự);ね||(nhấn mạnh thân mật)',
       wardRoleVi:'Bạn là du học sinh nhỉ.',
       wardAns:opt('書きました|かきました|đã viết;。||;学校|がっこう|trường học;の||(sở hữu);近く|ちかく|gần;に||ở;住んでいます|すんでいます|đang sống;。||',
@@ -944,10 +944,6 @@ function buildPrologueData(roleId){
           'Ba năm.', false,
           '「三年です」là khoảng thời gian ba năm, dùng để trả lời “bao lâu”. Câu hỏi là mục đích đến Nhật, đáp đúng là 技能実習です (đến để thực tập kỹ năng).')
       ],
-      dormNear:'会社|かいしゃ|công ty;から||từ;近い|ちかい|gần;です||(lịch sự);よ||(nhấn mạnh thân mật)',
-      dormNearVi:'Nhà trọ gần công ty đấy.',
-      dormAns:opt('ありがとうございます||cảm ơn;。||;101号室|ひゃくいちごうしつ|phòng 101;です||(lịch sự);ね||(nhấn mạnh thân mật);。||;明日|あした|ngày mai;から||từ;実習|じっしゅう|thực tập;です||(lịch sự);。||',
-        'Cảm ơn bà. Phòng 101 phải không ạ. Ngày mai tôi bắt đầu thực tập.', true),
       wardRole:'技能実習生|ぎのうじっしゅうせい|thực tập sinh kỹ năng;です||(lịch sự);ね||(nhấn mạnh thân mật)',
       wardRoleVi:'Bạn là thực tập sinh nhỉ.',
       wardAns:opt('書きました|かきました|đã viết;。||;会社|かいしゃ|công ty;の||(sở hữu);近く|ちかく|gần;に||ở;住んでいます|すんでいます|đang sống;。||',
@@ -973,10 +969,6 @@ function buildPrologueData(roleId){
           'Ba năm.', false,
           '「三年です」là khoảng thời gian ba năm, dùng để trả lời “bao lâu”. Câu hỏi là mục đích đến Nhật, đáp đúng là 仕事です (đến để làm việc).')
       ],
-      dormNear:'駅|えき|nhà ga;から||từ;近い|ちかい|gần;です||(lịch sự);よ||(nhấn mạnh thân mật)',
-      dormNearVi:'Nhà trọ gần nhà ga đấy.',
-      dormAns:opt('ありがとうございます||cảm ơn;。||;101号室|ひゃくいちごうしつ|phòng 101;です||(lịch sự);ね||(nhấn mạnh thân mật);。||;明日|あした|ngày mai;から||từ;仕事|しごと|công việc;です||(lịch sự);。||',
-        'Cảm ơn bà. Phòng 101 phải không ạ. Ngày mai tôi bắt đầu đi làm.', true),
       wardRole:'エンジニア||kỹ sư;です||(lịch sự);ね||(nhấn mạnh thân mật)',
       wardRoleVi:'Bạn là kỹ sư nhỉ.',
       wardAns:opt('書きました|かきました|đã viết;。||;駅|えき|nhà ga;の||(sở hữu);近く|ちかく|gần;に||ở;住んでいます|すんでいます|đang sống;。||',
@@ -1047,23 +1039,82 @@ function buildPrologueData(roleId){
     vocab:[['パスポート',null,'hộ chiếu'],['目的','もくてき','mục đích'],
            ['指紋','しもん','dấu vân tay'],['在留カード','ざいりゅうカード','thẻ lưu trú']]
   };
-  /* --- Bước 2: Nhà trọ --- */
+  /* --- Bước 2: Nhà trọ — chủ nhà Tanaka, 5 lượt hỏi–đáp.
+     Kịch bản nguyên văn; đáp án đầu trong mỗi nhóm là đúng,
+     khi hiển thị sẽ xáo trộn (xáo lại khi hỏi lại sau chọn sai). --- */
+  var TANAKA_REASK='Chủ nhà Tanaka sẽ nhắc lại nhé.';
   data.dorm = {
     steps:[
-      npcStep('こんにちは||xin chào;。||;さくら寮|さくらりょう|nhà trọ Sakura;へ||đến;ようこそ||chào mừng đến;。||;'+R.dormNear+'。||',
-        'Xin chào. Chào mừng bạn đến nhà trọ Sakura. '+R.dormNearVi),
-      npcStep('部屋|へや|phòng;は||(chủ đề);101号室|ひゃくいちごうしつ|phòng 101;です||(lịch sự);。||;鍵|かぎ|chìa khóa;は||(chủ đề);これ||cái này;です||(lịch sự);。||;夜|よる|ban đêm;は||(chủ đề);静かに|しずかに|yên lặng;して||làm;ください||xin hãy;ね||(nhấn mạnh thân mật);。||',
-        'Phòng của bạn là phòng 101. Chìa khóa đây. Ban đêm nhớ giữ yên lặng nhé.'),
-      choiceStep([
-        opt('猫|ねこ|con mèo;が||(chủ ngữ);好き|すき|thích;です||(lịch sự);。||','Tôi thích mèo.'),
-        opt('カラオケ||karaoke;を||(tân ngữ);二時間|にじかん|hai tiếng;お願いします|おねがいします|nhờ anh/chị giúp;。||','Cho tôi hát karaoke hai tiếng.'),
-        R.dormAns
-      ], 'Bà quản lý vừa giao phòng 101 và chìa khóa — cảm ơn và xác nhận số phòng nhé.'),
-      {type:'speak', keywords:['ひゃくいち','101','あした','明日']},
-      npcStep('これ||cái này;は||(chủ đề);住所|じゅうしょ|địa chỉ;の||(sở hữu);カード||thẻ;です||(lịch sự);。||;区役所|くやくしょ|uỷ ban quận;で||ở / tại;使って|つかって|dùng;ください||xin hãy;。||',
-        'Đây là thẻ địa chỉ của bạn (địa chỉ giả do game cấp). Hãy mang theo khi đến uỷ ban quận nhé.', true)
+      airportExchange(
+        'はじめまして||rất vui được gặp lần đầu;。||;大家|おおや|chủ nhà;の||của / là;田中|たなか|Tanaka (họ);です||là (lịch sự);。||',
+        'Rất vui được gặp bạn lần đầu. Tôi là Tanaka, chủ nhà.',
+        [
+          opt('はじめまして||rất vui được gặp lần đầu;。||;よろしく||mong được giúp đỡ;お願いします|おねがいします|xin nhờ / mong được giúp đỡ;。||',
+            'Rất vui được gặp lần đầu. Mong được giúp đỡ ạ.', true),
+          opt('おかえりなさい||mừng bạn đã về nhà;。||',
+            'Mừng bạn đã về nhà.', false,
+            '「おかえりなさい」là câu chào người vừa về đến nhà. Lần đầu gặp chủ nhà, mình chào 「はじめまして。よろしくお願いします。」'),
+          opt('おやすみなさい||chúc ngủ ngon;。||',
+            'Chúc ngủ ngon.', false,
+            '「おやすみなさい」là câu chúc ngủ ngon, nói trước khi đi ngủ. Lần đầu gặp chủ nhà, mình chào 「はじめまして。よろしくお願いします。」')
+        ], TANAKA_REASK),
+      airportExchange(
+        'これ||cái này;は||(chủ đề);部屋|へや|phòng;の||của;鍵|かぎ|chìa khóa;です||là (lịch sự);。||;どうぞ||đây ạ / xin mời nhận;。||',
+        'Đây là chìa khóa phòng. Xin mời nhận.',
+        [
+          opt('ありがとうございます||cảm ơn;。||',
+            'Cảm ơn ạ.', true),
+          opt('いってきます||tôi đi đây;。||',
+            'Tôi đi đây.', false,
+            '「いってきます」là câu nói khi rời nhà đi đâu đó. Nhận chìa khóa từ chủ nhà thì cảm ơn: 「ありがとうございます。」'),
+          opt('ごちそうさまでした||cảm ơn vì bữa ăn;。||',
+            'Cảm ơn vì bữa ăn.', false,
+            '「ごちそうさまでした」là câu cảm ơn sau bữa ăn. Nhận chìa khóa phòng thì nói 「ありがとうございます。」')
+        ], TANAKA_REASK),
+      airportExchange(
+        '燃える|もえる|cháy được;ごみ||rác;は||(chủ đề);月曜日|げつようび|thứ Hai;と||và;木曜日|もくようび|thứ Năm;に||vào;出して|だして|đem ra / đổ;ください||xin hãy;。||',
+        'Rác cháy được hãy đem ra vào thứ Hai và thứ Năm.',
+        [
+          opt('月曜日|げつようび|thứ Hai;と||và;木曜日|もくようび|thứ Năm;です||là (lịch sự);ね||(nhấn mạnh thân mật);。||',
+            'Thứ Hai và thứ Năm phải không ạ.', true),
+          opt('毎日|まいにち|mỗi ngày;です||là (lịch sự);ね||(nhấn mạnh thân mật);。||',
+            'Mỗi ngày phải không ạ.', false,
+            'Chủ nhà nói 「月曜日と木曜日」(thứ Hai và thứ Năm), không phải 「毎日」(mỗi ngày). Mình nhắc lại đúng hai ngày đó nhé.'),
+          opt('日曜日|にちようび|Chủ nhật;です||là (lịch sự);ね||(nhấn mạnh thân mật);。||',
+            'Chủ nhật phải không ạ.', false,
+            '「日曜日」là Chủ nhật. Ngày đổ rác cháy được là 「月曜日と木曜日」(thứ Hai và thứ Năm) nhé.')
+        ], TANAKA_REASK),
+      airportExchange(
+        '夜|よる|ban đêm;は||(chủ đề);静かに|しずかに|yên lặng;して||làm / giữ;ください||xin hãy;。||',
+        'Ban đêm hãy giữ yên lặng.',
+        [
+          opt('はい||vâng;、||;気をつけます|きをつけます|tôi sẽ chú ý / cẩn thận;。||',
+            'Vâng, tôi sẽ chú ý ạ.', true),
+          opt('はい||vâng;、||;にぎやかに||náo nhiệt / ồn ào;します||làm / sẽ làm;。||',
+            'Vâng, tôi sẽ làm cho náo nhiệt.', false,
+            '「にぎやかにします」nghĩa là “tôi sẽ làm cho náo nhiệt” — ngược hẳn lời dặn giữ yên lặng. Đáp đúng là 「はい、気をつけます。」'),
+          opt('いいえ||không;、||;静か|しずか|yên lặng;です||là (lịch sự);。||',
+            'Không, yên lặng ạ.', false,
+            '「静かです」chỉ miêu tả “yên lặng”, chưa phải câu xác nhận sẽ làm theo. Hãy đáp 「はい、気をつけます」(vâng, tôi sẽ chú ý).')
+        ], TANAKA_REASK),
+      airportExchange(
+        '十四日|じゅうよっか|14 ngày;以内|いない|trong vòng;に||trong / vào;区役所|くやくしょ|uỷ ban quận;で||tại;住所|じゅうしょ|địa chỉ;の||của;手続き|てつづき|thủ tục;を||(tân ngữ);して||làm;ください||xin hãy;。||',
+        'Trong vòng 14 ngày, hãy làm thủ tục địa chỉ tại uỷ ban quận.',
+        [
+          opt('はい||vâng;、||;区役所|くやくしょ|uỷ ban quận;に||đến;行きます|いきます|đi;。||',
+            'Vâng, tôi sẽ đến uỷ ban quận.', true),
+          opt('はい||vâng;、||;銀行|ぎんこう|ngân hàng;に||đến;行きます|いきます|đi;。||',
+            'Vâng, tôi sẽ đến ngân hàng.', false,
+            '「銀行」là ngân hàng. Thủ tục địa chỉ làm ở 「区役所」(uỷ ban quận) nên đáp 「はい、区役所に行きます。」'),
+          opt('いいえ||không;、||;国|くに|nước / quê hương;に||về;帰ります|かえります|trở về;。||',
+            'Không, tôi sẽ về nước.', false,
+            '「国に帰ります」nghĩa là “tôi sẽ về nước”. Chủ nhà dặn đi làm thủ tục địa chỉ, mình xác nhận 「はい、区役所に行きます。」')
+        ], TANAKA_REASK),
+      {type:'reward'}
     ],
-    vocab:[['寮','りょう','ký túc xá / nhà trọ'],['鍵','かぎ','chìa khóa'],['住所','じゅうしょ','địa chỉ'],['区役所','くやくしょ','uỷ ban quận']]
+    vocab:[['大家','おおや','chủ nhà'],['部屋の鍵','へやのかぎ','chìa khóa phòng'],
+           ['燃えるごみ','もえるごみ','rác cháy được'],['手続き','てつづき','thủ tục'],
+           ['区役所','くやくしょ','uỷ ban quận']]
   };
   /* --- Bước 3: Uỷ ban quận (điền tờ khai địa chỉ giả) --- */
   data.ward = {
@@ -1314,6 +1365,16 @@ function residenceCardItem(){
   return {id:'zairyu-card', icon:'🪪', nameVi:'Thẻ lưu trú',
     nameJp:'在留カード', reading:'ざいりゅうカード',
     desc:'Tên trên thẻ: '+FAKE_ID.name+' (tên giả trong game). Mang theo khi đến uỷ ban quận, mua SIM và mở tài khoản ngân hàng.'};
+}
+function dormKeyItem(){
+  return {id:'room-key', icon:'🔑', nameVi:'Chìa khóa phòng',
+    nameJp:'部屋の鍵', reading:'へやのかぎ',
+    desc:'Chìa khóa phòng 101, nhà trọ Sakura. Chủ nhà Tanaka trao khi nhận phòng.'};
+}
+function addressCardItem(){
+  return {id:'address-card', icon:'🏠', nameVi:'Thẻ địa chỉ',
+    nameJp:FAKE_ID.address, reading:FAKE_ID.addressKana,
+    desc:'Địa chỉ giả do game cấp — mang theo khi đến uỷ ban quận đăng ký địa chỉ. Không phải địa chỉ thật của bạn.'};
 }
 function renderBag(){
   $('bagCount').textContent=inventory.length;
@@ -1777,7 +1838,7 @@ function renderStep(autoSpeak, keepFeedback){
           btn.classList.remove('wrong'); void btn.offsetWidth; btn.classList.add('wrong');
           Array.prototype.forEach.call(body.querySelectorAll('.choice'), function(b){ b.disabled=true; });
           var explain='Chưa đúng. '+(o.explain||step.hint);
-          feedback(explain+' Nhân viên sẽ hỏi lại nhé.','bad');
+          feedback(explain+' '+(step.reaskLabel||'Nhân viên sẽ hỏi lại nhé.'),'bad');
           setTimeout(function(){
             if(dlgQuest!==q || q.steps[dlgStep]!==step) return;
             step.reask=true;
@@ -1792,18 +1853,33 @@ function renderStep(autoSpeak, keepFeedback){
     });
   }
   else if(step.type==='reward'){
-    body.innerHTML =
-      '<p style="font-weight:800;font-size:17px;margin:4px 0 2px">🎉 Hoàn thành thủ tục nhập cảnh!</p>'+
-      '<p style="font-size:14px;color:#47606f;font-weight:600;line-height:1.6;margin:4px 0 0">Nhân viên trao cho bạn thẻ lưu trú. Nhận thẻ cất vào <b>túi đồ</b>, rồi nhiệm vụ <b>nhà trọ</b> sẽ mở.</p>'+
-      '<div class="rewardCard">'+
-        '<div class="rcTop"><div>'+
-          '<div class="rcJp jp"><ruby>在留<rt>ざいりゅう</rt></ruby>カード</div>'+
-          '<div class="rcEn">RESIDENCE CARD · THẺ LƯU TRÚ</div>'+
-        '</div><div class="rcChip"></div></div>'+
-        '<div class="rcName">'+esc(FAKE_ID.name)+' <span style="color:#8aa0b1;font-weight:600">(tên giả trong game)</span></div>'+
-        '<div class="rcSub jp">'+esc(FAKE_ID.address)+'</div>'+
-      '</div>'+
-      '<div id="dlgActions"><button type="button" class="btn green" id="receiveBtn" style="width:100%;padding:13px 19px;font-size:16px">🪪 Nhận thẻ vào túi đồ ✓</button></div>';
+    if(q.id==='dorm'){
+      body.innerHTML =
+        '<p style="font-weight:800;font-size:17px;margin:4px 0 2px">🎉 Nhận phòng xong!</p>'+
+        '<p style="font-size:14px;color:#47606f;font-weight:600;line-height:1.6;margin:4px 0 0">Chủ nhà Tanaka trao cho bạn <b>chìa khóa phòng</b> và <b>thẻ địa chỉ</b> (địa chỉ giả do game cấp). Nhận cất vào <b>túi đồ</b> nhé. Xong bước <b>2/6</b> — nhiệm vụ <b>uỷ ban quận</b> sẽ mở, bạn tự đi tìm uỷ ban quận để đăng ký địa chỉ trong vòng 14 ngày.</p>'+
+        '<div class="rewardCard">'+
+          '<div class="rcTop"><div>'+
+            '<div class="rcJp jp">🔑 <ruby>部屋<rt>へや</rt></ruby>の<ruby>鍵<rt>かぎ</rt></ruby></div>'+
+            '<div class="rcEn">ROOM KEY · CHÌA KHÓA PHÒNG 101</div>'+
+          '</div><div class="rcChip"></div></div>'+
+          '<div class="rcSub jp"><ruby>東京<rt>とうきょう</rt></ruby><ruby>都<rt>と</rt></ruby>さくら<ruby>区<rt>く</rt></ruby>さくら<ruby>町<rt>まち</rt></ruby>1-2-3 さくら<ruby>寮<rt>りょう</rt></ruby>101<ruby>号室<rt>ごうしつ</rt></ruby></div>'+
+          '<div class="rcSub">Địa chỉ giả của game — dùng khi đến uỷ ban quận, không nhập địa chỉ thật.</div>'+
+        '</div>'+
+        '<div id="dlgActions"><button type="button" class="btn green" id="receiveBtn" style="width:100%;padding:13px 19px;font-size:16px">🔑 Nhận chìa khóa và địa chỉ vào túi đồ ✓</button></div>';
+    } else {
+      body.innerHTML =
+        '<p style="font-weight:800;font-size:17px;margin:4px 0 2px">🎉 Hoàn thành thủ tục nhập cảnh!</p>'+
+        '<p style="font-size:14px;color:#47606f;font-weight:600;line-height:1.6;margin:4px 0 0">Nhân viên trao cho bạn thẻ lưu trú. Nhận thẻ cất vào <b>túi đồ</b>, rồi nhiệm vụ <b>nhà trọ</b> sẽ mở — bạn tự đi tìm nhà trọ Sakura nhé.</p>'+
+        '<div class="rewardCard">'+
+          '<div class="rcTop"><div>'+
+            '<div class="rcJp jp"><ruby>在留<rt>ざいりゅう</rt></ruby>カード</div>'+
+            '<div class="rcEn">RESIDENCE CARD · THẺ LƯU TRÚ</div>'+
+          '</div><div class="rcChip"></div></div>'+
+          '<div class="rcName">'+esc(FAKE_ID.name)+' <span style="color:#8aa0b1;font-weight:600">(tên giả trong game)</span></div>'+
+          '<div class="rcSub jp">'+esc(FAKE_ID.address)+'</div>'+
+        '</div>'+
+        '<div id="dlgActions"><button type="button" class="btn green" id="receiveBtn" style="width:100%;padding:13px 19px;font-size:16px">🪪 Nhận thẻ vào túi đồ ✓</button></div>';
+    }
     $('receiveBtn').addEventListener('click', function(){ finishQuest(q); });
   }
   else if(step.type==='form'){
@@ -1904,6 +1980,7 @@ function finishQuest(q){
   var first=!done[q.id];
   done[q.id]=true;
   if(q.id==='airport') addToBag(residenceCardItem());
+  if(q.id==='dorm'){ addToBag(dormKeyItem()); addToBag(addressCardItem()); }
   closeDlg(); renderHUD();
   if(first) petalBurst();
   if(q.chapter==='prologue'){
@@ -1916,11 +1993,16 @@ function finishQuest(q){
       setTimeout(function(){ $('prologueFinish').classList.remove('hidden'); petalBurst(); }, 650);
     } else if(!prologueDone){
       var next=currentPrologueQuest();
-      if(next){
+      if(next && first){
+        /* chỉ mở khoá + gợi ý: người chơi tự đi tìm bước sau,
+           nhân vật KHÔNG tự chạy theo nhiệm vụ */
         toast(q.id==='airport'
-          ? '🪪 Đã nhận thẻ lưu trú vào túi đồ! Bước 2 đã mở: '+next.mission+' — đi theo cột sáng vàng nhé.'
-          : '✅ Xong bước '+q.stepNo+'! Bước '+next.stepNo+': '+next.mission+' — đi theo cột sáng vàng nhé.');
-        setTimeout(function(){ if(started && !dlgQuest && !placesOpen) goToQuest(next.id,true); }, 1100);
+          ? '🪪 Đã nhận thẻ lưu trú vào túi đồ! Xong bước 1/6. Bước 2 đã mở: '+next.mission+' — bạn tự đi tìm nhà trọ Sakura nhé.'
+          : q.id==='dorm'
+          ? '🔑 Đã nhận chìa khóa và địa chỉ vào túi đồ! Xong bước 2/6. Bước 3 uỷ ban quận đã mở — bạn tự đi tìm uỷ ban quận nhé.'
+          : '✅ Xong bước '+q.stepNo+'/6! Bước '+next.stepNo+' đã mở: '+next.mission+' — bạn tự đi tìm nhé.');
+      } else if(next){
+        toast('✅ Đã xong “'+q.mission+'”.');
       }
     } else {
       toast('✅ Đã xong “'+q.mission+'”.');
@@ -5174,8 +5256,8 @@ function initThree(){
   var npcStyles={
     airport:{shirt:0x2c7a8c,pants:0x2a3a4c,hair:0x2b2b33,hat:'cap',hatColor:0x1e5a6b,
       tie:true,badge:true,chestWhite:true,shoes:0x33424f,shoeAccent:0xffcf3f},
-    dorm:{shirt:0xa05a2c,pants:0x6a5138,hair:0x8a8a8a,apron:0xfff3d6,bun:true,bow:0xe8a04c,
-      skirt:0x7a5a3a,sideLocks:true,shoes:0x8a5a3a,shoeAccent:0xffffff},
+    dorm:{shirt:0xa05a2c,pants:0x4a3a2c,hair:0x4a4a4a,mustache:true,bushyBrows:true,
+      badge:true,shoes:0x5a3a2a,shoeAccent:0xffffff},
     ward:{shirt:0x3a5a8c,pants:0x2a3a4c,hair:0x2b2b33,chestWhite:true,tie:true,badge:true,
       shoes:0x33424f,shoeAccent:0xffffff},
     sim:{shirt:0xff8fab,pants:0x3a4a5a,hair:0x6b4226,apron:0xffffff,bun:true,bow:0xc2507a,
@@ -5899,6 +5981,7 @@ $('skipBtn').addEventListener('click',function(){
   if(!role) applyPrologueRole('student'); /* để NPC mở đầu vẫn nói lại được khi ghé thăm */
   PROLOGUE.forEach(function(q){ done[q.id]=true; });
   addToBag(residenceCardItem()); /* bỏ qua mở đầu coi như đã nhận thẻ ở sân bay */
+  addToBag(dormKeyItem()); addToBag(addressCardItem()); /* và chìa khóa + địa chỉ ở nhà trọ */
   prologueDone=true; started=true; document.body.classList.add('started');
   $('intro').classList.add('hidden');
   resetCamera();
