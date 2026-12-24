@@ -1327,54 +1327,539 @@ function tokensHTML(tokens, tappable){
     return '<span class="jp">'+inner+'</span>';
   }).join('');
 }
-/* Giọng đọc NPC (TTS): điện thoại, nhất là iOS Safari / trình duyệt
-   trong app, chỉ cho speechSynthesis phát khi được mở khoá ngay trong
-   cú chạm của người chơi; danh sách giọng nạp bất đồng bộ nên phải
-   nghe voiceschanged; utterance phải giữ tham chiếu kẻo iOS thu hồi
-   giữa chừng làm mất tiếng. */
-var jaVoice=null, speechUnlocked=false, currentUtt=null, voicesKnown=false;
+var AUDIO_MAP={
+"f|あげます":[0,5487],
+"f|あさごはん":[5487,5487],
+"f|あした":[10974,5967],
+"f|あたためて":[16941,5775],
+"f|あたためます":[22716,5967],
+"f|あたま":[28683,5487],
+"f|あたらしい":[34170,5775],
+"f|あちら":[39945,6159],
+"f|あめ":[46104,3855],
+"f|ありがとうございます":[49959,7215],
+"f|あります":[57174,4911],
+"f|あんぜんに":[62085,5967],
+"f|いい":[68052,5487],
+"f|いいえ":[73539,4047],
+"f|いきたい":[77586,4527],
+"f|いきます":[82113,4719],
+"f|いくら":[86832,4911],
+"f|いたい":[91743,4527],
+"f|いちじかん":[96270,5295],
+"f|いっかい":[101565,5103],
+"f|いっしょに":[106668,4911],
+"f|いっしょにいいものをつくりましょう。":[111579,11631],
+"f|いって":[123210,5583],
+"f|いってきます":[128793,5487],
+"f|いない":[134280,5103],
+"f|いらっしゃい":[139383,4719],
+"f|いらっしゃいませ":[144102,5583],
+"f|いらっしゃいませ。こうざをつくりますか。":[149685,13647],
+"f|いらっしゃいませ。ごよやくはありますか。":[163332,13455],
+"f|いらっしゃいませ！":[176787,6543],
+"f|いらっしゃいませ！なにをおさがしですか。":[183330,14127],
+"f|いらっしゃいませ！なんめいさまですか。":[197457,13263],
+"f|いらっしゃいませ！シムカードですか。":[210720,12015],
+"f|うしろ":[222735,4719],
+"f|えいが":[227454,4527],
+"f|えき":[231981,5103],
+"f|おおい":[237084,6159],
+"f|おおや":[243243,5103],
+"f|おかえりなさい":[248346,5967],
+"f|おさがし":[254313,5775],
+"f|おなか":[260088,4911],
+"f|おねがいしました":[264999,7983],
+"f|おねがいします":[272982,6351],
+"f|おべんとう":[279333,5583],
+"f|おべんとうをあたためますか。":[284916,11151],
+"f|おぼえます":[296067,5583],
+"f|おまち":[301650,4527],
+"f|おやすみなさい":[306177,6159],
+"f|か":[312336,3855],
+"f|かいぎ":[316191,4719],
+"f|かいしゃ":[320910,4431],
+"f|かいて":[325341,5583],
+"f|かいはつ":[330924,5967],
+"f|かえります":[336891,5967],
+"f|かきました":[342858,5487],
+"f|かぎ":[348345,4047],
+"f|かしこまりました":[352392,5967],
+"f|かしこまりました。さんばんのへやへどうぞ。たのしんでくださいね！":[358359,19503],
+"f|かしこまりました。しょうしょうおまちください。":[377862,13455],
+"f|かしこまりました。チェックアウトはじゅうじです。ゆっくりどうぞ。":[391317,18831],
+"f|かぞく":[410148,4719],
+"f|かぞくにでんわしますか。このプランがいいですよざいりゅうカードをみせてください。":[414867,23247],
+"f|かみ":[438114,4431],
+"f|から":[442545,4719],
+"f|が":[447264,4911],
+"f|がくせい":[452175,5487],
+"f|がくせいさんはこのプランがやすいですよざいりゅうカードをみせてください。":[457662,20943],
+"f|がくせいプラン":[478605,7215],
+"f|がくひ":[485820,5103],
+"f|がくひにつかいますかざいりゅうカードとでんわばんごうをおねがいします。":[490923,21615],
+"f|がっこう":[512538,5775],
+"f|がんばりましょう":[518313,5967],
+"f|がんばります":[524280,5487],
+"f|きいて":[529767,4239],
+"f|きた":[534006,3855],
+"f|きのう":[537861,5775],
+"f|きゅうりょう":[543636,4719],
+"f|きゅうりょうのこうざですね。カードもつくりますかざいりゅうカードとでんわばんごうをおねがいします。":[548355,28239],
+"f|きゅうりょうのこうざですねざいりゅうカードとでんわばんごうをおねがいします。":[576594,23055],
+"f|きょう":[599649,4431],
+"f|きょうかしょ":[604080,5487],
+"f|きょうはやさいがやすいですよ。":[609567,11343],
+"f|きをつけて":[620910,5583],
+"f|きをつけます":[626493,6543],
+"f|ぎのうじっしゅう":[633036,8079],
+"f|ぎのうじっしゅうせい":[641115,9903],
+"f|ぎゅうにゅう":[651018,5583],
+"f|ぎゅうにゅうはあちらです。さんびゃくえんです。レジもあちらですよ。":[656601,21807],
+"f|ぎんこう":[678408,6159],
+"f|くじ":[684567,4047],
+"f|くすり":[688614,5103],
+"f|ください":[693717,4719],
+"f|くに":[698436,4527],
+"f|くやくしょ":[702963,5487],
+"f|けっこうです":[708450,5583],
+"f|げつようび":[714033,5487],
+"f|こうざ":[719520,4431],
+"f|こうじょう":[723951,5967],
+"f|こちら":[729918,4527],
+"f|こちらがざいりゅうカードです。なくさないでください。":[734445,15759],
+"f|こと":[750204,4047],
+"f|この":[754251,6351],
+"f|これ":[760602,5487],
+"f|こんにちは":[766089,4719],
+"f|ごちそうさまでした":[770808,7215],
+"f|ごみ":[778023,4431],
+"f|ごよやく":[782454,5583],
+"f|さん":[788037,4527],
+"f|さんねん":[792564,5103],
+"f|さんばん":[797667,5103],
+"f|さんびゃくえん":[802770,5775],
+"f|ざいりゅうカード":[808545,6735],
+"f|しごと":[815280,5295],
+"f|しずか":[820575,5295],
+"f|しずかに":[825870,5583],
+"f|しちじ":[831453,4911],
+"f|して":[836364,3663],
+"f|しました":[840027,5103],
+"f|します":[845130,4911],
+"f|しもん":[850041,4431],
+"f|しもんとしゃしんをおねがいします。":[854472,12879],
+"f|しゃしん":[867351,5103],
+"f|しょうしょう":[872454,7023],
+"f|じゅうしょ":[879477,5103],
+"f|じゅうじ":[884580,5103],
+"f|じゅうよっか":[889683,5967],
+"f|じゅぎょう":[895650,5487],
+"f|すき":[901137,4239],
+"f|すきました":[905376,6159],
+"f|すぐに":[911535,5103],
+"f|すみません":[916638,6543],
+"f|すわって":[923181,5967],
+"f|すんでいます":[929148,6735],
+"f|せんえん":[935883,6159],
+"f|ぜろきゅうぜろ ぜろぜろぜろぜろ ぜろぜろぜろぜろ":[942042,18831],
+"f|たいせつに":[960873,5295],
+"f|たなか":[966168,4431],
+"f|たのしんで":[970599,5103],
+"f|だして":[975702,5103],
+"f|だします":[980805,5775],
+"f|ちかく":[986580,5967],
+"f|つうちょう":[992547,6159],
+"f|つかいます":[998706,5583],
+"f|つかえます":[1004289,9327],
+"f|つくりたい":[1013616,5487],
+"f|つくりましょう":[1019103,5967],
+"f|つくります":[1025070,5775],
+"f|てつづき":[1030845,4911],
+"f|で":[1035756,6735],
+"f|できました":[1042491,5487],
+"f|できました。つうちょうとカードです。たいせつにしてくださいね。":[1047978,20175],
+"f|です":[1068153,4527],
+"f|ですね":[1072680,5487],
+"f|でんわします":[1078167,6543],
+"f|でんわできる":[1084710,6351],
+"f|でんわばんごう":[1091061,6831],
+"f|と":[1097892,5583],
+"f|とうきょう":[1103475,5295],
+"f|とうろく":[1108770,5583],
+"f|とうろくできました":[1114353,7215],
+"f|とれる":[1121568,4047],
+"f|どう":[1125615,4047],
+"f|どういたしまして":[1129662,7215],
+"f|どうぞ":[1136877,4719],
+"f|どこ":[1141596,4431],
+"f|なくさないで":[1146027,6159],
+"f|なくします":[1152186,5775],
+"f|なさいます":[1157961,6543],
+"f|なに":[1164504,4719],
+"f|なん":[1169223,4431],
+"f|なんじかん":[1173654,5583],
+"f|なんじかんにしますか。ドリンクもどうですか。":[1179237,14895],
+"f|なんぱく":[1194132,5775],
+"f|なんぱくなさいますか。あさごはんはしちじからです。":[1199907,16815],
+"f|なんめいさま":[1216722,6159],
+"f|に":[1222881,4239],
+"f|にぎやかに":[1227120,6543],
+"f|にじかん":[1233663,5583],
+"f|にちようび":[1239246,5775],
+"f|にねん":[1245021,5487],
+"f|にはく":[1250508,6543],
+"f|にほん":[1257051,4431],
+"f|にほんご":[1261482,5103],
+"f|にほんにきたもくてきはなんですか。":[1266585,12783],
+"f|ぬいぐるみ":[1279368,5967],
+"f|ね":[1285335,3663],
+"f|ねこ":[1288998,5103],
+"f|ねつ":[1294101,5103],
+"f|の":[1299204,5295],
+"f|のんで":[1304499,7215],
+"f|は":[1311714,5583],
+"f|はい":[1317297,3663],
+"f|はい、でんわばんごうはぜろきゅうぜろ ぜろぜろぜろぜろ ぜろぜろぜろぜろです。すぐにつかえますよ。":[1320960,31023],
+"f|はじめまして":[1351983,5775],
+"f|はちじ":[1357758,4719],
+"f|はやく":[1362477,4719],
+"f|ひとつ":[1367196,5583],
+"f|ひゃくえん":[1372779,4719],
+"f|ひゃくえんだま":[1377498,6735],
+"f|びょういん":[1384233,5487],
+"f|ふたり":[1389720,4239],
+"f|へ":[1393959,5967],
+"f|へや":[1399926,3663],
+"f|ほん":[1403589,4047],
+"f|まいにち":[1407636,5295],
+"f|まっすぐ":[1412931,5775],
+"f|みぎがわ":[1418706,5487],
+"f|みず":[1424193,4527],
+"f|みせて":[1428720,4719],
+"f|みたい":[1433439,4431],
+"f|みました":[1437870,4911],
+"f|も":[1442781,4911],
+"f|もういちどききますね。こちらがざいりゅうカードです。なくさないでください。":[1447692,22671],
+"f|もういちどききますね。しもんとしゃしんをおねがいします。":[1470363,20367],
+"f|もういちどききますね。にほんにきたもくてきはなんですか。":[1490730,20175],
+"f|もういちどききますね。パスポートをみせてください。":[1510905,15183],
+"f|もえる":[1526088,5103],
+"f|もくてき":[1531191,6735],
+"f|もくようび":[1537926,5487],
+"f|もの":[1543413,4527],
+"f|やさい":[1547940,4911],
+"f|やすい":[1552851,4911],
+"f|やすんで":[1557762,5775],
+"f|ゆっくり":[1563537,6543],
+"f|よ":[1570080,5295],
+"f|ようこそ":[1575375,5103],
+"f|ようこそ。あたらしいエンジニアのアンさんですね。":[1580478,15759],
+"f|よみます":[1596237,5967],
+"f|よる":[1602204,4239],
+"f|よろしく":[1606443,4719],
+"f|りゅうがく":[1611162,5487],
+"f|りゅうがくせい":[1616649,6543],
+"f|りょうがえして":[1623192,6351],
+"f|わからない":[1629543,5775],
+"f|わかりました":[1635318,5295],
+"f|わかりません":[1640613,5775],
+"f|を":[1646388,4719],
+"f|アン":[1651107,3663],
+"f|エヌゴ":[1654770,5583],
+"f|エンジニア":[1660353,5583],
+"f|オレンジジュース":[1665936,6543],
+"f|カラオケ":[1672479,5295],
+"f|カード":[1677774,4527],
+"f|クラス":[1682301,5103],
+"f|クレーンゲーム":[1687404,6735],
+"f|ゲームセンター":[1694139,6543],
+"f|コンビニ":[1700682,5583],
+"f|シム":[1706265,4527],
+"f|シムカード":[1710792,6159],
+"f|チェックアウト":[1716951,6159],
+"f|チーム":[1723110,5103],
+"f|チームはかいはつチームです。かいぎはあしたのじゅうじからです。":[1728213,21135],
+"f|データ":[1749348,4719],
+"f|データがおおいプランがいいですよざいりゅうカードをみせてください。":[1754067,19887],
+"f|ドリンク":[1773954,4911],
+"f|パスポート":[1778865,5487],
+"f|パスポートをみせてください。":[1784352,9903],
+"f|プラン":[1794255,3663],
+"f|ラーメン":[1797918,5103],
+"f|レジ":[1803021,4431],
+"m|いっしょにがんばりましょう！":[1807452,8847],
+"m|いらっしゃい！すわってください。":[1816299,10287],
+"m|いらっしゃい！ゲームセンターへようこそ。":[1826586,14031],
+"m|ぎのうじっしゅうせいですねじゅうしょのとうろくですね。このかみにじゅうしょをかいてください。":[1840617,26799],
+"m|くすりをだしますね。みずをのんで、ゆっくりやすんでください。":[1867416,22383],
+"m|こうじょうのしごとはあしたのはちじからです。あんぜんにきをつけてください。":[1889799,23247],
+"m|これはへやのかぎです。どうぞ。":[1913046,12591],
+"m|こんにちは。きょうはどうしましたか。":[1925637,12015],
+"m|こんにちは！えきへようこそ。":[1937652,11343],
+"m|じゅうよっかいないにくやくしょでじゅうしょのてつづきをしてください。":[1948995,19983],
+"m|とうろくできました。ざいりゅうカードのうしろにじゅうしょがありますよ。":[1968978,21615],
+"m|どこがいたいですか。ねつはありますか。":[1990593,15759],
+"m|どこへいきますか。":[2006352,8463],
+"m|なににしますか。":[2014815,7791],
+"m|はい、どうぞ。ぬいぐるみ、とれるといいですね！":[2022606,16815],
+"m|はい、ラーメンひとつですね。":[2039421,10575],
+"m|はじめまして。おおやのたなかです。":[2049996,13839],
+"m|まっすぐいって、みぎがわにありますよ。":[2063835,14511],
+"m|もういちどききますね。これはへやのかぎです。どうぞ。":[2078346,19311],
+"m|もういちどききますね。じゅうよっかいないにくやくしょでじゅうしょのてつづきをしてください。":[2097657,25935],
+"m|もういちどききますね。はじめまして。おおやのたなかです。":[2123592,20943],
+"m|もういちどききますね。もえるごみはげつようびともくようびにだしてください。":[2144535,23727],
+"m|もういちどききますね。よるはしずかにしてください。":[2168262,19983],
+"m|もえるごみはげつようびともくようびにだしてください。":[2188245,17871],
+"m|ようこそ。ぎのうじっしゅうせいのアンさんですね。":[2206116,15087],
+"m|ようこそ！りゅうがくせいのアンさんですね。":[2221203,14031],
+"m|よるはしずかにしてください。":[2235234,12015],
+"m|りゅうがくせいですねじゅうしょのとうろくですね。このかみにじゅうしょをかいてください。":[2247249,25935],
+"m|わからないことはきいてくださいね。":[2273184,13455],
+"m|エンジニアですねじゅうしょのとうろくですね。このかみにじゅうしょをかいてください。":[2286639,25743],
+"m|クラスはエヌゴです。じゅぎょうはあしたのくじからです。きょうかしょはこれです。":[2312382,25743],
+"m|クレーンゲームはいっかいひゃくえんですよ。":[2338125,13455],
+"p|あさごはんはしちじからです。":[2351580,11535],
+"p|あした、びょういんへいきます。":[2363115,11343],
+"p|あしたいきます。":[2374458,7215],
+"p|あしたびょういんへいきます。":[2381673,10575],
+"p|あたまがいたいです。":[2392248,9327],
+"p|あたまがいたいです。ねつもあります。":[2401575,13839],
+"p|ありがとうございます。":[2415414,7599],
+"p|いいえ、あめです。":[2423013,8847],
+"p|いいえ、くににかえります。":[2431860,11535],
+"p|いいえ、けっこうです。":[2443395,9039],
+"p|いいえ、しずかです。":[2452434,9903],
+"p|いいえ、どういたしまして。":[2462337,10383],
+"p|いただきます":[2472720,5967],
+"p|いちじかんカラオケをおねがいします。":[2478687,12591],
+"p|いってきます。":[2491278,5775],
+"p|うたいましょう":[2497053,6351],
+"p|えいがをみたいです。":[2503404,7983],
+"p|えきはどこですか。":[2511387,8271],
+"p|おかえりなさい。":[2519658,6159],
+"p|おなかがすきました。":[2525817,8271],
+"p|おべんとうをあたためてください":[2534088,11823],
+"p|おべんとうをあたためてください。":[2545911,11151],
+"p|おやすみなさい。":[2557062,6543],
+"p|かきました。えきのちかくにすんでいます。":[2563605,15183],
+"p|かきました。かいしゃのちかくにすんでいます。":[2578788,15183],
+"p|かきました。がっこうのちかくにすんでいます。":[2593971,15567],
+"p|かぞくにでんわできるシムをください。":[2609538,12591],
+"p|がくせいプランのシムをください。いくらですか。":[2622129,16815],
+"p|きのうえいがをみました。":[2638944,10095],
+"p|ぎのうじっしゅうです。":[2649039,8271],
+"p|ぎゅうにゅうはどこですか。":[2657310,9519],
+"p|ぎゅうにゅうはどこですか。いくらですか。":[2666829,15183],
+"p|ぎゅうにゅうをかいます":[2682012,8847],
+"p|ぎゅうにゅうをください。":[2690859,8463],
+"p|げつようびともくようびですね。":[2699322,11151],
+"p|こうざをつくりました":[2710473,8463],
+"p|このほんをください。":[2718936,7791],
+"p|これがわたしのへやです":[2726727,10383],
+"p|ごちそうさまでした。":[2737110,7215],
+"p|さんねんです。":[2744325,6543],
+"p|しごとです。":[2750868,6351],
+"p|じゅうしょはわかりません。":[2757219,9231],
+"p|じゅうしょをとうろくしました":[2766450,9903],
+"p|すみません、せんえんをひゃくえんだまにりょうがえしてください。":[2776353,19983],
+"p|せんせい、ありがとうございます":[2796336,10959],
+"p|でんしゃをまっています":[2807295,8847],
+"p|とうきょうです。":[2816142,6159],
+"p|とうきょうと さくらく さくらまち 1-2-3 さくらりょう 101ごうしつ":[2822301,24783],
+"p|にちようびですね。":[2847084,7791],
+"p|にねんです。":[2854875,6351],
+"p|にはくおねがいします。あさごはんもください。":[2861226,16431],
+"p|にゅうこくしんさ、おわりました":[2877657,11151],
+"p|ねこがすきです。":[2888808,8271],
+"p|はい、あげます。":[2897079,7983],
+"p|はい、おねがいしました。":[2905062,9231],
+"p|はい、おねがいします。":[2914293,9039],
+"p|はい、きゅうりょうのこうざとカードをつくりたいです。":[2923332,16335],
+"p|はい、きゅうりょうのこうざをつくりたいです。":[2939667,14127],
+"p|はい、きをつけます。":[2953794,9039],
+"p|はい、ぎんこうにいきます。":[2962833,10767],
+"p|はい、くやくしょにいきます。":[2973600,10767],
+"p|はい、こうざをつくりたいです。がくひにつかいます。":[2984367,17199],
+"p|はい、どうぞ。":[3001566,6735],
+"p|はい、なくします。":[3008301,8847],
+"p|はい、にぎやかにします。":[3017148,10575],
+"p|はい、わかりました。":[3027723,7983],
+"p|はじめまして。よろしくおねがいします。":[3035706,14031],
+"p|ふたりでにじかんおねがいします。オレンジジュースをください。":[3049737,19503],
+"p|ほんをよみます。":[3069240,8079],
+"p|まいにちですね。":[3077319,7215],
+"p|ゆっくりやすみます":[3084534,9231],
+"p|よろしくおねがいします":[3093765,9231],
+"p|よろしくおねがいします。あんぜんにがんばります。":[3102996,15951],
+"p|よろしくおねがいします。にほんごをがんばります。":[3118947,16431],
+"p|よろしくおねがいします。はやくしごとをおぼえます。":[3135378,17199],
+"p|りゅうがくです。":[3152577,6351],
+"p|カラオケにいきたいです。":[3158928,10383],
+"p|ゲームをたのしみます":[3169311,9231],
+"p|コンビニへいきたいです。":[3178542,9519],
+"p|シムをかいました":[3188061,7983],
+"p|データがおおいシムをください。いくらですか。":[3196044,15951],
+"p|ラーメンをください。":[3211995,8079],
+"p|ラーメンをひとつください。":[3220074,9711]
+};
+/* Giọng NPC: FILE ÂM THANH thu sẵn, đóng gói trong MỘT file
+   assets/audio.pack (375 câu mp3 nối liền nhau). AUDIO_MAP tra theo
+   "giọng|câu kana" -> [offset, length] trong pack: f = NPC nữ / từ
+   điển, m = NPC nam, p = người chơi. speechSynthesis của trình duyệt
+   điện thoại (iOS / trong app) không đáng tin nên chỉ còn là dự phòng
+   cho câu không có file hoặc khi pack chưa tải được.
+   Pack tải LƯỜI: chỉ fetch khi người chơi chạm đầu tiên / chọn vai
+   (unlockSpeech) hoặc khi câu đầu tiên cần phát — không chặn màn
+   chào; trình duyệt cache pack cho các lần sau. Khi phát, cắt đúng
+   đoạn mp3 của câu bằng Blob.slice, phát qua một HTMLAudioElement
+   dùng chung với object URL, thu hồi URL cũ. */
+var jaVoice=null, currentUtt=null, voicesKnown=false;
+var audioEl=null, audioUnlocked=false, audioKey=null, audioFallbackKana=null;
+var audioPackBlob=null, audioPackPromise=null, audioPackState='idle';
+var audioObjUrl=null, audioSeq=0, voiceNoteLoading=false;
+/* wav câm 0,05 giây: phát trong cú chạm đầu để mở khoá phần tử audio
+   trên điện thoại, sau đó game tự phát câu NPC ngoài cú chạm vẫn nghe */
+var SILENT_WAV='data:audio/wav;base64,UklGRrQBAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YZABAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICA';
+var NPC_VOICE={airport:'f',dorm:'m',ward:'m',sim:'f',bank:'f',inn:'f',
+  hospital:'m',station:'m',konbini:'f',ramen:'m',supermarket:'f',karaoke:'f',game:'m'};
+function npcVoiceKey(q){
+  if(q && q.id==='final') return role==='engineer' ? 'f' : 'm';
+  return (q && NPC_VOICE[q.id]) || 'f';
+}
+function getAudioEl(){
+  if(!audioEl){
+    audioEl=new Audio();
+    audioEl.preload='auto';
+    audioEl.addEventListener('error',function(){
+      /* đoạn cắt lỗi / không phát được: rơi xuống giọng máy cho câu này */
+      if(audioKey && audioFallbackKana){ var k=audioFallbackKana; audioKey=null; speakSynth(k); }
+    });
+    audioEl.addEventListener('ended',function(){
+      audioKey=null;
+      if(audioObjUrl){ URL.revokeObjectURL(audioObjUrl); audioObjUrl=null; }
+    });
+  }
+  return audioEl;
+}
 function pickVoice(){
-  if(!('speechSynthesis' in window)){ updateVoiceNote(); return; }
+  if(!('speechSynthesis' in window)) return;
   var vs=speechSynthesis.getVoices()||[];
   if(vs.length) voicesKnown=true;
   var ja=vs.filter(function(v){ return v.lang && v.lang.toLowerCase().replace('_','-').indexOf('ja')===0; });
   jaVoice=ja.filter(function(v){ return v.lang.toLowerCase().replace('_','-')==='ja-jp'; })[0]||ja[0]||null;
-  updateVoiceNote();
+}
+function showVoiceNote(msg){
+  var note=$('voiceNote');
+  if(note){ note.textContent=msg||''; note.classList.toggle('show',!!msg); }
 }
 function updateVoiceNote(){
-  var note=$('voiceNote'), status=$('voiceStatus'), msg='';
-  if(!('speechSynthesis' in window))
-    msg='🔇 Máy / trình duyệt này không hỗ trợ đọc giọng — NPC không phát tiếng được. Bạn vẫn đọc chữ và furigana như thường nhé.';
-  else if(voicesKnown && !jaVoice)
-    msg='🔇 Máy chưa có giọng tiếng Nhật (ja-JP) nên NPC có thể không phát tiếng, hoặc đọc sai giọng. Hãy cài giọng tiếng Nhật trong cài đặt máy, rồi bấm nút 🔊 nghe lại nhé.';
-  if(note){ note.textContent=msg; note.classList.toggle('show',!!msg); }
-  if(status) status.textContent=msg||(jaVoice?'🔊 Giọng Nhật sẵn sàng: '+jaVoice.name+' — chạm Bắt đầu là nghe được NPC nói.':'');
+  var status=$('voiceStatus');
+  var msg='🔊 Giọng NPC đã thu sẵn trong game — chạm chọn vai là game tải tiếng (khoảng 3,2 MB, chỉ một lần), không cần cài giọng Nhật trên máy. Nhớ mở âm lượng, tắt gạt im lặng nhé.';
+  if(audioPackState==='loading') msg='⏳ Đang tải giọng NPC… (khoảng 3,2 MB, chỉ tải một lần)';
+  else if(audioPackState==='ready') msg='🔊 Giọng NPC sẵn sàng — vào game là nghe được. Nhớ mở âm lượng, tắt gạt im lặng nhé.';
+  else if(audioPackState==='error') msg='🔇 Chưa tải được giọng NPC — kiểm tra mạng rồi chạm lại nhé, game sẽ thử tải lại.';
+  if(status) status.textContent=msg;
+}
+function loadAudioPack(){
+  if(audioPackBlob) return Promise.resolve(audioPackBlob);
+  if(audioPackPromise) return audioPackPromise;
+  audioPackState='loading'; updateVoiceNote();
+  audioPackPromise=fetch('assets/audio.pack').then(function(r){
+    if(!r.ok) throw new Error('HTTP '+r.status);
+    return r.blob();
+  }).then(function(blob){
+    audioPackBlob=blob; audioPackState='ready'; updateVoiceNote();
+    if(voiceNoteLoading){ voiceNoteLoading=false; showVoiceNote(''); }
+    return blob;
+  }).catch(function(err){
+    audioPackPromise=null; audioPackState='error'; updateVoiceNote();
+    throw err;
+  });
+  return audioPackPromise;
 }
 if('speechSynthesis' in window){
   pickVoice();
   if(speechSynthesis.addEventListener) speechSynthesis.addEventListener('voiceschanged',pickVoice);
   else speechSynthesis.onvoiceschanged=pickVoice;
 }
+updateVoiceNote();
 function unlockSpeech(){
-  if(!('speechSynthesis' in window)){ updateVoiceNote(); return; }
   pickVoice();
-  try{ speechSynthesis.resume(); }catch(e){}
-  if(speechUnlocked) return;
-  speechUnlocked=true;
-  /* utterance mở khoá ngay trong cú chạm đầu tiên (gần như im lặng) */
-  var u=new SpeechSynthesisUtterance('あ');
-  u.lang='ja-JP'; u.volume=0.01; u.rate=1;
-  if(jaVoice) u.voice=jaVoice;
-  currentUtt=u;
-  try{ speechSynthesis.speak(u); }catch(e){}
-  /* giọng có thể nạp muộn trên iOS: hỏi lại vài lần sau cú chạm */
-  var tries=0, iv=setInterval(function(){
-    pickVoice();
-    if(jaVoice || ++tries>=10) clearInterval(iv);
-  },400);
+  if('speechSynthesis' in window){ try{ speechSynthesis.resume(); }catch(e){} }
+  /* chạm đầu tiên / chọn vai: bắt đầu tải pack ngay, không chờ tới câu đầu */
+  loadAudioPack().catch(function(){});
+  if(audioUnlocked) return;
+  if(audioKey){ audioUnlocked=true; return; } /* đang phát câu thật trong cú chạm */
+  var el=getAudioEl();
+  el.muted=false;
+  el.src=SILENT_WAV;
+  var p;
+  try{ p=el.play(); }catch(e){ return; }
+  if(p && p.then){
+    p.then(function(){
+      audioUnlocked=true;
+      if(!audioKey){ try{ el.pause(); }catch(e){} }
+    }).catch(function(){});
+  } else { audioUnlocked=true; }
 }
-function speak(kana){
-  if(!('speechSynthesis' in window)){ updateVoiceNote(); return; }
+function stopVoice(){
+  audioSeq++; /* huỷ câu đang chờ pack tải xong */
+  audioKey=null; audioFallbackKana=null;
+  if(audioEl){ try{ audioEl.pause(); }catch(e){} }
+  if(audioObjUrl){ URL.revokeObjectURL(audioObjUrl); audioObjUrl=null; }
+  if(voiceNoteLoading){ voiceNoteLoading=false; showVoiceNote(''); }
+  if('speechSynthesis' in window){ try{ speechSynthesis.cancel(); }catch(e){} }
+}
+function playPackSlice(entry, kana, seq){
+  var el=getAudioEl();
+  var slice=audioPackBlob.slice(entry[0], entry[0]+entry[1], 'audio/mpeg');
+  var url=URL.createObjectURL(slice);
+  var oldUrl=audioObjUrl; audioObjUrl=url;
+  el.muted=false;
+  el.src=url;
+  if(oldUrl) URL.revokeObjectURL(oldUrl);
+  try{ el.currentTime=0; }catch(e){}
+  var p;
+  try{ p=el.play(); }catch(e){
+    if(seq===audioSeq){ audioKey=null; speakSynth(kana); }
+    return;
+  }
+  if(p && p.catch) p.catch(function(){
+    /* trình duyệt chặn phát (chưa mở khoá): thử giọng máy, vẫn không
+       được thì báo rõ để người chơi bấm 🔊 trong cú chạm của mình */
+    if(seq===audioSeq && audioKey){ audioKey=null; speakSynth(kana); }
+  });
+}
+function speak(kana, voice){
+  var key=(voice||'f')+'|'+kana;
+  var entry=AUDIO_MAP[key];
+  if(!entry){ speakSynth(kana); return; }
+  if('speechSynthesis' in window){ try{ speechSynthesis.cancel(); }catch(e){} }
+  var seq=++audioSeq;
+  audioKey=key; audioFallbackKana=kana;
+  if(audioPackBlob){ playPackSlice(entry, kana, seq); return; }
+  /* pack chưa tải xong: báo đang tải thay vì im lặng, tải xong phát ngay
+     (trừ khi người chơi đã chuyển câu / đóng hội thoại) */
+  voiceNoteLoading=true;
+  showVoiceNote('⏳ Đang tải giọng NPC (chỉ tải một lần)… chờ một chút, câu này sẽ phát ngay khi tải xong nhé.');
+  loadAudioPack().then(function(){
+    if(seq!==audioSeq) return;
+    voiceNoteLoading=false; showVoiceNote('');
+    playPackSlice(entry, kana, seq);
+  }).catch(function(){
+    if(seq!==audioSeq) return;
+    voiceNoteLoading=false; audioKey=null;
+    showVoiceNote('🔇 Chưa tải được giọng thu sẵn (mạng yếu?) — game thử giọng máy, bạn bấm 🔊 để thử tải lại nhé.');
+    speakSynth(kana);
+  });
+}
+function speakSynth(kana){
+  if(!('speechSynthesis' in window)){
+    showVoiceNote('🔇 Câu này chưa có file giọng thu sẵn và máy không hỗ trợ đọc giọng. Bạn vẫn đọc chữ và furigana như thường nhé.');
+    return;
+  }
   try{
     if(!jaVoice) pickVoice();
     try{ speechSynthesis.resume(); }catch(e){}
@@ -1384,13 +1869,9 @@ function speak(kana){
     if(jaVoice) u.voice=jaVoice;
     currentUtt=u; /* giữ tham chiếu tới khi đọc xong (lỗi iOS) */
     u.onend=u.onerror=function(){ if(currentUtt===u) currentUtt=null; };
-    speechSynthesis.speak(u); /* gọi thẳng trong chuỗi chạm, không setTimeout */
+    speechSynthesis.speak(u);
   }catch(e){
-    /* trình duyệt trong app có thể ném lỗi khi phát giọng:
-       báo rõ trên giao diện, hội thoại vẫn chạy tiếp */
-    var note=$('voiceNote');
-    if(note){ note.textContent='🔇 Máy / trình duyệt này không phát được giọng NPC. Bạn thử mở bằng Safari/Chrome, kiểm tra nút gạt im lặng và âm lượng, rồi bấm 🔊 nghe lại nhé.';
-      note.classList.add('show'); }
+    showVoiceNote('🔇 Máy / trình duyệt này không phát được giọng cho câu này. Bạn thử mở bằng Safari/Chrome, kiểm tra nút gạt im lặng và âm lượng, rồi bấm 🔊 nghe lại nhé.');
   }
 }
 function petalBurst(){
@@ -1762,7 +2243,7 @@ function doInteriorAction(){
   camYawT=baseYaw+(theme.seat[2]===Math.PI?0.62:0.38);
   camPitchT=0.48; camDistT=Math.min(camDistT,6.7);
   $('insideCaption').innerHTML=theme.done;
-  speak(theme.say);
+  speak(theme.say,'p');
   petalBurst();
 }
 $('insideTalkBtn').addEventListener('click', function(){
@@ -1806,7 +2287,7 @@ function closeDlg(){
   $('dlgWrap').classList.remove('open');
   dlgQuest=null;
   if(camDistBeforeDlg!=null){ camDistT=camDistBeforeDlg; camDistBeforeDlg=null; camPitchT=0.40; }
-  if('speechSynthesis' in window) speechSynthesis.cancel();
+  stopVoice();
 }
 /* nút Dịch: mặc định tắt, bật lên mới hiện nghĩa tiếng Việt của câu / câu đáp */
 function syncViToggle(){
@@ -1834,7 +2315,7 @@ function bindTokens(tokens){
         '<span>'+esc(t[2])+'</span>'+
         '<button type="button" id="wordSpeak">🔊 Nghe</button>';
       card.classList.add('show');
-      $('wordSpeak').addEventListener('click', function(){ speak(t[1]||t[0]); });
+      $('wordSpeak').addEventListener('click', function(){ speak(t[1]||t[0],'f'); });
     });
   });
 }
@@ -1865,12 +2346,12 @@ function renderStep(autoSpeak, keepFeedback){
       '</div>'+
       '<p style="font-size:12.5px;color:#8aa0b1;margin:10px 0 0;font-weight:600">Chạm vào từ gạch chấm để xem nghĩa từng từ. Muốn xem dịch cả câu thì bấm nút “Dịch” ở trên.</p>';
     bindTokens(step.tokens);
-    $('listenBtn').addEventListener('click', function(){ speak(tokensToKana(step.tokens)); });
+    $('listenBtn').addEventListener('click', function(){ speak(tokensToKana(step.tokens),npcVoiceKey(q)); });
     $('nextBtn').addEventListener('click', function(){
       if(step.last){ finishQuest(q); }
       else { dlgStep++; renderStep(true); }
     });
-    if(autoSpeak) speak(tokensToKana(step.tokens));
+    if(autoSpeak) speak(tokensToKana(step.tokens),npcVoiceKey(q));
   }
   else if(step.type==='choice'){
     var shown=step.shuffle ? shuffledOptions(step.options) : step.options;
@@ -1896,15 +2377,15 @@ function renderStep(autoSpeak, keepFeedback){
     if(step.npcTokens){
       bindTokens(step.npcTokens);
       $('listenBtn').addEventListener('click', function(){
-        speak((step.reask?tokensToKana(REASK_TOKENS):'')+tokensToKana(step.npcTokens));
+        speak((step.reask?tokensToKana(REASK_TOKENS):'')+tokensToKana(step.npcTokens),npcVoiceKey(q));
       });
-      if(autoSpeak) speak(tokensToKana(step.npcTokens));
+      if(autoSpeak) speak(tokensToKana(step.npcTokens),npcVoiceKey(q));
     }
     Array.prototype.forEach.call(body.querySelectorAll('.choice'), function(btn){
       btn.addEventListener('click', function(){
         if(btn.disabled) return;
         var o=step.options[+btn.getAttribute('data-i')];
-        speak(tokensToKana(o.tokens));
+        speak(tokensToKana(o.tokens),'p');
         if(o.correct){
           btn.classList.add('right'); chosenLine=o;
           Array.prototype.forEach.call(body.querySelectorAll('.choice'), function(b){ b.disabled=true; });
@@ -1925,7 +2406,7 @@ function renderStep(autoSpeak, keepFeedback){
             if(dlgQuest!==q || q.steps[dlgStep]!==step) return;
             step.reask=true;
             renderStep(false, explain);
-            speak(tokensToKana(REASK_TOKENS)+tokensToKana(step.npcTokens));
+            speak(tokensToKana(REASK_TOKENS)+tokensToKana(step.npcTokens),npcVoiceKey(q));
           }, 1900);
         } else {
           btn.classList.remove('wrong'); void btn.offsetWidth; btn.classList.add('wrong');
@@ -1989,7 +2470,7 @@ function renderStep(autoSpeak, keepFeedback){
         return '<button type="button" class="addrOpt" data-i="'+i+'">'+
           '<span class="aj jp">'+esc(o.jp)+'</span><span class="ak jp">'+esc(o.kana)+'</span></button>';
       }).join('') +'</div>';
-    $('addrListen').addEventListener('click', function(){ speak(FAKE_ID.addressKana); });
+    $('addrListen').addEventListener('click', function(){ speak(FAKE_ID.addressKana,'p'); });
     Array.prototype.forEach.call(body.querySelectorAll('.addrOpt'), function(btn){
       btn.addEventListener('click', function(){
         var o=addrOptions[+btn.getAttribute('data-i')];
@@ -1999,7 +2480,7 @@ function renderStep(autoSpeak, keepFeedback){
           var fa=$('formAddr');
           fa.textContent=FAKE_ID.address;
           fa.classList.remove('blank'); fa.classList.add('filled');
-          speak(FAKE_ID.addressKana);
+          speak(FAKE_ID.addressKana,'p');
           feedback('Đúng rồi! Tờ khai đã điền xong bằng địa chỉ giả của game.','good');
           setTimeout(function(){ dlgStep++; renderStep(true); }, 1300);
         } else {
@@ -2024,7 +2505,7 @@ function renderStep(autoSpeak, keepFeedback){
         '<button type="button" class="btn primary" id="saidBtn" style="margin-left:auto">Đã nói xong ✓</button>'+
       '</div>';
     bindTokens(chosenLine.tokens);
-    $('listenBtn2').addEventListener('click', function(){ speak(tokensToKana(chosenLine.tokens)); });
+    $('listenBtn2').addEventListener('click', function(){ speak(tokensToKana(chosenLine.tokens),'p'); });
     $('saidBtn').addEventListener('click', function(){
       if(step.bestScore!=null && !step.counted){ step.counted=true; dlgScores.push(step.bestScore); }
       dlgStep++; renderStep(true);
@@ -5484,7 +5965,13 @@ function initThree(){
     pr:function(){ return {steps:window.__prSteps,level:prLevel,
       current:window.__prCurrent,frameMs:Math.round(prFrameMs*10)/10,
       aniso:window.__aniso}; },
-    frame:function(now){ loop(now); }};
+    frame:function(now){ loop(now); },
+    audio:{ speak:speak, stop:stopVoice,
+      state:function(){ return audioPackState; },
+      entry:function(k){ return AUDIO_MAP[k]||null; },
+      el:function(){ return audioEl ? {duration:audioEl.duration,
+        currentTime:audioEl.currentTime, paused:audioEl.paused,
+        key:audioKey, src:(audioEl.src||'').slice(0,5)} : null; } }};
   requestAnimationFrame(loop);
 }
 function distTo(q){
