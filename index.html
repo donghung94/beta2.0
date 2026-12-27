@@ -13294,8 +13294,15 @@ function renderChuyenAmPage(){
    (VietQR động). SePay chỉ thấy giao dịch VietinBank khi nội dung bắt đầu
    bằng SEVQR — xem skTransferMemo.
    Đơn hàng lưu ở Firestore sk_orders/{code} (xem skCreateOrder) với
-   package "lifetime_ads"|"lifetime_noads"; kích hoạt do webhook SePay phía
-   backend thực hiện, KHÔNG phải nút "Tôi đã chuyển khoản".
+   package "lifetime_ads"|"lifetime_noads"|"upgrade_noads"; kích hoạt do
+   webhook SePay phía backend thực hiện, KHÔNG phải nút "Tôi đã chuyển
+   khoản". Riêng "upgrade_noads" (50.000đ) là đơn nâng cấp chênh lệch
+   120k -> 170k: CHỈ tài khoản đang lifetime_ads mới tạo được và KHÔNG ghi
+   thẳng Firestore (rules deny package này) — phải gọi callable
+   createUpgradeNoadsOrder (xem skCreateUpgradeNoadsOrder) để server kiểm
+   plan rồi tự tạo đơn; client chặn thêm ở skCanBuyPackage. Kích hoạt xong
+   plan thành lifetime_noads + tặng thêm 500 Xu vĩnh viễn (tổng tặng
+   1.000 Xu như mua thẳng gói 170.000đ).
    Premium đọc từ kanji_progress/{uid}.premium {plan, since, until}:
    plan mới until == null (vĩnh viễn); Premium cũ until còn trong tương lai
    thì còn hạn. Cache trong phiên ở SK_PREMIUM. */
@@ -13303,7 +13310,13 @@ var SK_PACKAGES = {
   lifetime_ads: {label: "Gói Vĩnh viễn — có quảng cáo", short: "Vĩnh viễn · có quảng cáo",
     dur: "Mở khóa vĩnh viễn · có quảng cáo", price: 120000, dailyXu: 120, bonusXu: 500, ads: true},
   lifetime_noads: {label: "Gói Vĩnh viễn — không quảng cáo", short: "Vĩnh viễn · không quảng cáo",
-    dur: "Mở khóa vĩnh viễn · không quảng cáo", price: 170000, dailyXu: 200, bonusXu: 1000, ads: false}
+    dur: "Mở khóa vĩnh viễn · không quảng cáo", price: 170000, dailyXu: 200, bonusXu: 1000, ads: false},
+  /* Đơn nâng cấp chênh lệch — KHÔNG phải gói bán cho free/guest: chỉ hiện +
+     mua được khi đang lifetime_ads (skCanBuyPackage). bonusXu 500 = tặng
+     THÊM khi kích hoạt (đã nhận 500 lúc mua gói 120.000đ). */
+  upgrade_noads: {label: "Nâng cấp không quảng cáo", short: "Nâng cấp · không quảng cáo",
+    dur: "Trả thêm 50.000đ (chênh lệch gói 120.000đ → 170.000đ) — bỏ quảng cáo vĩnh viễn, Xu mỗi ngày 120 → 200, tặng thêm 500 Xu vĩnh viễn",
+    price: 50000, dailyXu: 200, bonusXu: 500, ads: false}
 };
 /* Nhãn gói CŨ — chỉ để hiển thị trạng thái/đơn đã tạo trước 27/12/2026,
    không bán nữa. */
@@ -13368,19 +13381,31 @@ function skAuthUser(){
 var SK_PREMIUM = {loaded: false, active: false, until: null, pkg: null};
 var skLockedTarget = null; /* hash trang bị khóa — về đó sau khi Premium kích hoạt */
 function skIsPremium(){ return !!SK_PREMIUM.active; }
-/* Mua được gói nào: chưa Premium mua cả 2; đang lifetime_ads chỉ nâng lên
-   lifetime_noads; Premium cũ còn hạn (có thời hạn) mua được gói vĩnh viễn;
-   đã lifetime_noads / Trọn đời cũ / premium===true thì không mua nữa. */
+/* Mua được gói nào: chưa Premium mua 2 gói Vĩnh viễn (KHÔNG mua được đơn
+   nâng cấp chênh lệch); đang lifetime_ads chỉ nâng cấp chênh lệch
+   upgrade_noads +50.000đ (không còn trả đủ 170.000đ); Premium cũ còn hạn
+   (có thời hạn) mua được gói vĩnh viễn; đã lifetime_noads / Trọn đời cũ /
+   premium===true thì không mua nữa. */
 function skCanBuyPackage(pkg){
   if(!SK_PACKAGES[pkg]) return false;
+  if(pkg === "upgrade_noads"){
+    return !!(SK_PREMIUM.active && SK_PREMIUM.pkg === "lifetime_ads");
+  }
   if(!SK_PREMIUM.active) return true;
   if(!SK_PREMIUM.pkg) return false;
   if(SK_PREMIUM.pkg === "lifetime_noads" || SK_PREMIUM.pkg === "lifetime") return false;
-  if(SK_PREMIUM.pkg === "lifetime_ads") return pkg === "lifetime_noads";
+  if(SK_PREMIUM.pkg === "lifetime_ads") return false; /* chỉ upgrade_noads ở trên */
   return true; /* Premium cũ còn hạn: nâng lên gói vĩnh viễn */
 }
 function skUpgradePackages(){
-  return ["lifetime_ads", "lifetime_noads"].filter(function(p){ return skCanBuyPackage(p); });
+  return ["upgrade_noads", "lifetime_ads", "lifetime_noads"].filter(function(p){ return skCanBuyPackage(p); });
+}
+/* Đơn đã kích hoạt chưa: đơn thường kích hoạt khi plan khớp package; đơn
+   upgrade_noads kích hoạt khi plan thành lifetime_noads. Dùng cho poll /
+   nút Kiểm tra lại / vẽ lại trang thanh toán — thiếu helper này thì đơn
+   nâng cấp không bao giờ được nhận diện là đã kích hoạt. */
+function skOrderPkgActivated(orderPkg, planPkg){
+  return orderPkg === "upgrade_noads" ? planPkg === "lifetime_noads" : orderPkg === planPkg;
 }
 
 /* ================= VÍ XU (tiền AI) + SLOT QUẢNG CÁO =================
@@ -13533,7 +13558,7 @@ function skShowXuUpgradeModal(details, context){
     return;
   }
   var up = SK_PREMIUM.active && SK_PREMIUM.pkg === "lifetime_ads"
-    ? " Nâng lên gói Vĩnh viễn không quảng cáo 170.000đ để được cấp 200 Xu/ngày và tặng thêm 1.000 Xu vĩnh viễn."
+    ? " Nâng cấp không quảng cáo chỉ trả thêm 50.000đ (chênh lệch gói 120.000đ → 170.000đ) để được cấp 200 Xu/ngày và tặng thêm 500 Xu vĩnh viễn."
     : " Nâng cấp gói Vĩnh viễn để được cấp nhiều Xu mỗi ngày hơn (120 Xu/ngày với gói 120.000đ có quảng cáo, 200 Xu/ngày với gói 170.000đ không quảng cáo) và tặng Xu vĩnh viễn.";
   showModal("Không đủ Xu", msg + up, "Xem gói Vĩnh viễn", "Để sau", function(){ goHash("#/nangcap"); });
 }
@@ -13693,7 +13718,7 @@ function skApplyPremiumState(next){
        thái gói mới (trừ khi đang chờ thanh toán một gói khác). */
     if(next.active && prevPkg !== next.pkg && /^#\/(nangcap|trondoi)/.test(location.hash || "")){
       var pend0 = skPendingOrderLoad();
-      if(!pend0 || pend0.pkg === next.pkg){
+      if(!pend0 || skOrderPkgActivated(pend0.pkg, next.pkg)){
         skPendingOrderClear();
         renderPremiumStatusView("🎉 Gói của bạn đã được cập nhật — chúc bạn học tốt!");
       }
@@ -13720,7 +13745,7 @@ function skRefreshPremiumUI(){
     var h0 = location.hash || "#/";
     if(/^\#\/(nangcap|trondoi)/.test(h0)){
       var pend1 = skPendingOrderLoad();
-      if(pend1 && pend1.pkg !== SK_PREMIUM.pkg) return; /* đang chờ gói khác: giữ trang thanh toán */
+      if(pend1 && !skOrderPkgActivated(pend1.pkg, SK_PREMIUM.pkg)) return; /* đang chờ gói khác: giữ trang thanh toán */
       skPendingOrderClear();
       renderPremiumStatusView("🎉 Premium đã được kích hoạt — chúc bạn học tốt!");
       return;
@@ -13824,7 +13849,7 @@ function skCheckoutPollStart(){
   if(skCheckoutPoll) return;
   skCheckoutPoll = setInterval(function(){
     var pend2 = skPendingOrderLoad();
-    if(!document.getElementById("recheckBtn") || (SK_PREMIUM.active && (!pend2 || pend2.pkg === SK_PREMIUM.pkg))){
+    if(!document.getElementById("recheckBtn") || (SK_PREMIUM.active && (!pend2 || skOrderPkgActivated(pend2.pkg, SK_PREMIUM.pkg)))){
       skCheckoutPollStop(); return;
     }
     skLoadPremium(true);
@@ -13948,6 +13973,9 @@ function skGenOrderCode(){
 }
 /* Tạo doc sk_orders/{code} theo hợp đồng backend:
    {uid, email, displayName, package: "lifetime_ads"|"lifetime_noads", amount, status: "pending", createdAt}.
+   CHỈ gói thường ghi thẳng kiểu này. Đơn upgrade_noads (50.000đ) rules deny
+   ghi thẳng — tạo bằng callable createUpgradeNoadsOrder, xem
+   skCreateUpgradeNoadsOrder ngay dưới.
    displayName để admin đối soát khi tài khoản chưa có email. Tài khoản chưa có
    email thì không tạo đơn được (lỗi "no-email") — phải đăng nhập lại Google để
    bổ sung email trước khi mua.
@@ -13968,6 +13996,61 @@ function skCreateOrder(pkg, amount, attempt){
     if(attempt < 3 && err && err.code === "permission-denied") return skCreateOrder(pkg, amount, attempt + 1);
     throw err;
   });
+}
+/* ----- Đơn nâng cấp chênh lệch: tạo bằng CALLABLE, KHÔNG ghi thẳng -----
+   Rules deny client ghi thẳng sk_orders package "upgrade_noads" (server
+   phải kiểm plan trước khi tạo đơn, tránh free/Premium cũ dựng đơn 50k
+   chuyển tiền oan). Contract: gọi
+   firebase.app().functions("asia-northeast1")
+     .httpsCallable("createUpgradeNoadsOrder")({})
+   (qua skCallable — dạng compat đúng, KHÔNG firebase.functions(region)).
+   Thành công trả {ok:true, code:"SK"+8 ký tự, package:"upgrade_noads",
+   amount:50000, status:"pending", createdAtMs} -> client dựng VietQR
+   50.000đ nội dung "SEVQR "+code như đơn thường, lưu đơn chờ local và theo
+   dõi kích hoạt như luồng cũ (listener/poll). Plan khác lifetime_ads:
+   lỗi failed-precondition + details{plan, rawPlan,
+   requiredPlan:"lifetime_ads", package, amount} — không đơn nào được tạo,
+   client hiện lỗi rõ ràng và KHÔNG dựng QR. Gói 120k/170k giữ nguyên
+   ghi thẳng skCreateOrder. */
+var skCheckoutCreating = false; /* đang tạo đơn (mọi gói): chống bấm đúp tạo 2 đơn */
+function skCreateUpgradeNoadsOrder(){
+  var u = skAuthUser();
+  if(!u) return Promise.reject({code: "functions/unauthenticated",
+    message: "Chưa đăng nhập nên chưa tạo được đơn nâng cấp."});
+  if(!u.email) return Promise.reject(new Error("no-email"));
+  return skCallable("createUpgradeNoadsOrder").then(function(fn){ return fn({}); }).then(function(res){
+    var d = (res && res.data) || {};
+    /* Chỉ dựng QR khi server trả đúng contract — code/số tiền lạ thì dừng,
+       không để user chuyển khoản vào đơn không khớp. */
+    if(d.ok !== true || !/^SK[A-Z0-9]{8}$/.test(d.code || "") ||
+       d.package !== "upgrade_noads" || Number(d.amount) !== 50000 ||
+       (d.status && d.status !== "pending")){
+      throw {code: "sk/invalid-upgrade-order",
+        message: "Máy chủ trả về đơn nâng cấp không hợp lệ nên chưa tạo mã thanh toán — bạn thử lại sau ít phút nhé."};
+    }
+    return {code: d.code, amount: 50000};
+  });
+}
+/* Thông báo lỗi tạo đơn nâng cấp cho user — failed-precondition nói rõ gói
+   hiện tại không đủ điều kiện (theo details.plan của server). */
+function skUpgradeOrderErrText(err){
+  var code = String((err && err.code) || "");
+  var details = (err && err.details) || {};
+  if(code.indexOf("failed-precondition") >= 0){
+    if(details.plan === "lifetime_noads")
+      return "Bạn đã dùng gói Vĩnh viễn không quảng cáo rồi nên không cần nâng cấp nữa — không có đơn thanh toán nào được tạo.";
+    if(details.plan === "premium_legacy")
+      return "Gói Premium hiện tại của bạn không đủ điều kiện nâng cấp chênh lệch 50.000đ — nâng cấp này chỉ dành cho gói Vĩnh viễn có quảng cáo 120.000đ. Không có đơn thanh toán nào được tạo.";
+    if(details.plan === "free")
+      return "Tài khoản của bạn chưa có gói Vĩnh viễn có quảng cáo 120.000đ nên không nâng cấp chênh lệch 50.000đ được. Không có đơn thanh toán nào được tạo.";
+    return (err && err.message) ? String(err.message)
+      : "Gói hiện tại của bạn không đủ điều kiện nâng cấp chênh lệch 50.000đ — chỉ gói Vĩnh viễn có quảng cáo 120.000đ mới nâng cấp được. Không có đơn thanh toán nào được tạo.";
+  }
+  if(code.indexOf("unauthenticated") >= 0)
+    return "Phiên đăng nhập đã hết hạn nên chưa tạo được đơn nâng cấp — bạn đăng nhập lại rồi thử nhé.";
+  if(code === "sk/invalid-upgrade-order" && err && err.message) return String(err.message);
+  return "Chưa tạo được đơn nâng cấp — kiểm tra kết nối rồi thử lại sau ít phút." +
+    (code ? " (" + code + ")" : "");
 }
 /* Đơn đang chờ thanh toán — lưu local để tải lại trang vẫn thấy lại mã đơn. */
 function skPendingOrderLoad(){
@@ -14020,7 +14103,7 @@ function freeStatusHTML(){
     "<li>Video Shadowing: 1 video đầu tiên mỗi mục xem full (5 video), các video còn lại xem thử 30 giây</li>" +
     "<li>Tự tạo bài từ link YouTube: video có phụ đề gốc miễn Xu, video không phụ đề 20 Xu/phút; tạo bài đọc AI 20 Xu/bài</li></ul></div>" +
     '<div class="card" style="margin:16px 0"><h3 style="margin-top:0">Gói Vĩnh viễn mở toàn bộ tính năng</h3>' +
-    "<p style=\"margin:0\">Cả hai gói đều mở toàn bộ N3–N1 ở mọi mục — lưới kanji theo cấp, từ vựng, ngữ pháp, đề thi, luyện nghe, đọc hiểu — xem full mọi video Shadowing, ôn thi Tokutei xây dựng 730 câu, trên cả web và app điện thoại, đồng bộ theo tài khoản, <b>mua 1 lần dùng mãi mãi</b>. Khác nhau chỉ ở quảng cáo và Xu: gói 120.000đ có quảng cáo, cấp 120 Xu/ngày, tặng 500 Xu vĩnh viễn; gói 170.000đ không quảng cáo, cấp 200 Xu/ngày, tặng 1.000 Xu vĩnh viễn. Thanh toán bằng chuyển khoản ngân hàng, kích hoạt tự động thường vài phút, tối đa 24h.</p></div>";
+    "<p style=\"margin:0\">Cả hai gói đều mở toàn bộ N3–N1 ở mọi mục — lưới kanji theo cấp, từ vựng, ngữ pháp, đề thi, luyện nghe, đọc hiểu — xem full mọi video Shadowing, ôn thi Tokutei xây dựng 730 câu, trên cả web và app điện thoại, đồng bộ theo tài khoản, <b>mua 1 lần dùng mãi mãi</b>. Khác nhau chỉ ở quảng cáo và Xu: gói 120.000đ có quảng cáo, cấp 120 Xu/ngày, tặng 500 Xu vĩnh viễn; gói 170.000đ không quảng cáo, cấp 200 Xu/ngày, tặng 1.000 Xu vĩnh viễn. Đã mua gói 120.000đ rồi thì sau này nâng lên gói không quảng cáo chỉ trả thêm <b>50.000đ</b> (Xu mỗi ngày tăng 120 → 200, tặng thêm 500 Xu vĩnh viễn). Thanh toán bằng chuyển khoản ngân hàng, kích hoạt tự động thường vài phút, tối đa 24h.</p></div>";
 }
 function renderTrondoiPage(){
   var rTok = skBeginRender();
@@ -14064,11 +14147,15 @@ function renderPremiumStatusView(notice){
     '<div class="card"><h3 style="margin-top:0">Gói của bạn</h3>' +
     "<p style=\"margin:0\">" + esc(skPlanLabel(SK_PREMIUM.pkg)) + " · " + untilTxt + ". " + adsTxt + "</p>" +
     skXuWalletHTML() + "</div>";
+  if(skCheckoutErr) h += '<div class="note-box" style="border-color:var(--bad);color:var(--bad)">' + esc(skCheckoutErr) + "</div>";
   if(upPkgs.length){
-    h += '<h2 class="secttl">' + (SK_PREMIUM.pkg === "lifetime_ads"
-      ? "Nâng lên gói không quảng cáo"
+    var isAds = SK_PREMIUM.pkg === "lifetime_ads";
+    h += '<h2 class="secttl">' + (isAds
+      ? "Nâng cấp không quảng cáo +50.000đ"
       : "Nâng lên gói Vĩnh viễn") + "</h2>" +
-      '<p style="color:var(--muted);margin:0">Mua 1 lần, dùng mãi mãi, mở toàn bộ tính năng gồm Tokutei xây dựng. Xu vĩnh viễn tặng kèm cộng ngay khi kích hoạt.</p>' +
+      '<p style="color:var(--muted);margin:0">' + (isAds
+        ? "Bạn đã mua gói Vĩnh viễn có quảng cáo 120.000đ — nâng lên gói không quảng cáo chỉ trả thêm phần chênh lệch <b>50.000đ</b>: bỏ quảng cáo vĩnh viễn, Xu mỗi ngày tăng 120 → 200, tặng thêm 500 Xu vĩnh viễn."
+        : "Mua 1 lần, dùng mãi mãi, mở toàn bộ tính năng gồm Tokutei xây dựng. Xu vĩnh viễn tặng kèm cộng ngay khi kích hoạt.") + "</p>" +
       '<div class="pkg-grid">' + upPkgs.map(function(p){ return pkgCardHTML(p); }).join("") + "</div>";
   }
   h += '<p style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px"><a class="btn" href="#/tuvung/N4">Học từ vựng N4</a>' +
@@ -14078,6 +14165,22 @@ function renderPremiumStatusView(notice){
 }
 function pkgCardHTML(pkg){
   var p = SK_PACKAGES[pkg];
+  if(pkg === "upgrade_noads"){
+    /* Thẻ nâng cấp chênh lệch — chỉ render khi đang lifetime_ads
+       (skUpgradePackages đã lọc; free/guest/lifetime_noads không thấy). */
+    return '<div class="pkg-card hot">' +
+      '<span class="pkg-badge">Không quảng cáo</span>' +
+      "<h3>Nâng cấp không quảng cáo</h3>" +
+      '<div class="pkg-sub">Dành cho gói Vĩnh viễn có quảng cáo 120.000đ — chỉ trả thêm phần chênh lệch</div>' +
+      '<div class="pkg-price">+' + skFmtVND(p.price) + "<small> (trả thêm 1 lần)</small></div>" +
+      "<ul>" +
+      "<li>Bỏ quảng cáo vĩnh viễn</li>" +
+      "<li>Xu mỗi ngày tăng 120 → 200 Xu/ngày (reset mỗi ngày)</li>" +
+      "<li>Tặng thêm 500 Xu vĩnh viễn khi kích hoạt (tổng tặng 1.000 Xu như mua thẳng gói 170.000đ)</li>" +
+      "<li>Giữ nguyên toàn bộ tính năng đã mở: N3–N1, Tokutei xây dựng 730 câu, xem full Shadowing</li>" +
+      "<li>Đồng bộ web và app điện thoại</li></ul>" +
+      '<button class="btn" id="buyUpgradeNoads" type="button">Nâng cấp không quảng cáo +50.000đ</button></div>';
+  }
   var hot = pkg === "lifetime_noads";
   var h = '<div class="pkg-card' + (hot ? " hot" : "") + '">' +
     (hot ? '<span class="pkg-badge">Không quảng cáo</span>' : "") +
@@ -14150,6 +14253,8 @@ function skBindPkgButtons(){
   var bn = document.getElementById("buyLifetimeNoads");
   if(ba) ba.addEventListener("click", function(){ skStartCheckout("lifetime_ads"); });
   if(bn) bn.addEventListener("click", function(){ skStartCheckout("lifetime_noads"); });
+  var bu = document.getElementById("buyUpgradeNoads");
+  if(bu) bu.addEventListener("click", function(){ skStartCheckout("upgrade_noads"); });
   /* Nút chọn gói ở bảng so sánh bấm hộ nút mua trên thẻ gói — dùng đúng 1
      luồng skStartCheckout; nút thẻ bị khóa ("Đang tạo đơn…") thì .click()
      không có tác dụng nên không tạo trùng đơn. */
@@ -14169,7 +14274,8 @@ function renderPackagesView(){
     '<div class="pkg-grid">' +
     pkgCardHTML("lifetime_ads") +
     pkgCardHTML("lifetime_noads") +
-    "</div>";
+    "</div>" +
+    '<p class="cmp-note">Đã mua gói 120.000đ thì nâng cấp lên gói không quảng cáo chỉ trả thêm <b>50.000đ</b> (Xu mỗi ngày 120 → 200, tặng thêm 500 Xu vĩnh viễn) — nút nâng cấp hiện trong trang này sau khi đăng nhập tài khoản gói 120.000đ.</p>';
   if(skCheckoutErr) h += '<div class="note-box" style="border-color:var(--bad);color:var(--bad)">' + esc(skCheckoutErr) + "</div>";
   h += upgradeCompareHTML();
   h += freeStatusHTML();
@@ -14181,9 +14287,11 @@ function renderPackagesView(){
 function skStartCheckout(pkg){
   if(!skCanBuyPackage(pkg)){
     /* Đã có gói này / gói cao hơn rồi thì không tạo đơn mới (tránh đơn trùng
-       khi bấm mua lúc trang gói vừa tải). Nâng cấp 120k -> 170k và Premium
-       cũ còn hạn mua gói Vĩnh viễn vẫn được (xem skCanBuyPackage). */
-    renderPremiumStatusView("Bạn đang dùng Premium rồi — toàn bộ nội dung N3–N1 đã mở cho tài khoản của bạn.");
+       khi bấm mua lúc trang gói vừa tải). Nâng cấp chênh lệch 120k -> 170k
+       (upgrade_noads, chỉ lifetime_ads) và Premium cũ còn hạn mua gói
+       Vĩnh viễn vẫn được (xem skCanBuyPackage). */
+    if(SK_PREMIUM.active) renderPremiumStatusView("Bạn đang dùng Premium rồi — toàn bộ nội dung N3–N1 đã mở cho tài khoản của bạn.");
+    else renderPackagesView(); /* vd gọi upgrade_noads khi chưa có gói 120.000đ */
     return;
   }
   var u = skAuthUser();
@@ -14196,19 +14304,33 @@ function skStartCheckout(pkg){
     renderNangcapPage();
     return;
   }
-  var btn = document.getElementById(pkg === "lifetime_ads" ? "buyLifetimeAds" : "buyLifetimeNoads");
+  if(skCheckoutCreating) return; /* đang tạo đơn: bấm đúp không tạo đơn thứ 2 */
+  var btn = document.getElementById(pkg === "lifetime_ads" ? "buyLifetimeAds" : pkg === "upgrade_noads" ? "buyUpgradeNoads" : "buyLifetimeNoads");
   if(btn){ btn.disabled = true; btn.textContent = "Đang tạo đơn…"; }
   var amount = skPrice(pkg);
-  skCreateOrder(pkg, amount).then(function(code){
-    var order = {code: code, pkg: pkg, amount: amount, uid: u.uid, ack: false};
+  skCheckoutCreating = true;
+  /* upgrade_noads: callable createUpgradeNoadsOrder để server kiểm plan +
+     tự tạo đơn (rules deny ghi thẳng). Gói 120k/170k: ghi thẳng sk_orders
+     như cũ. Cả hai trả {code, amount} rồi dùng chung trang thanh toán
+     VietQR (memo "SEVQR "+code) + theo dõi đơn chờ như luồng hiện có. */
+  var creating = Promise.resolve().then(function(){
+    return pkg === "upgrade_noads"
+      ? skCreateUpgradeNoadsOrder()
+      : skCreateOrder(pkg, amount).then(function(code){ return {code: code, amount: amount}; });
+  });
+  creating.then(function(created){
+    skCheckoutCreating = false;
+    var order = {code: created.code, pkg: pkg, amount: created.amount, uid: u.uid, ack: false};
     skPendingOrderSave(order);
     skCheckoutErr = "";
     renderCheckoutView(order);
   }).catch(function(err){
+    skCheckoutCreating = false;
     skCheckoutErr = (err && err.message === "no-email") ? SK_NO_EMAIL_MSG :
+      pkg === "upgrade_noads" ? skUpgradeOrderErrText(err) :
       "Chưa tạo được đơn thanh toán — kiểm tra kết nối rồi thử lại." +
       (err && err.code ? " (" + err.code + ")" : "");
-    renderNangcapPage();
+    renderNangcapPage(); /* vẽ lại: nút bật lại, lỗi hiện rõ, không dựng QR */
   });
 }
 /* Dẫn link Messenger (m.me) từ URL fanpage Facebook: facebook.com/<tên trang>
@@ -14321,7 +14443,7 @@ function renderCheckoutView(o){
     var m = document.getElementById("ckMsg");
     if(m) m.textContent = "Đang kiểm tra…";
     skLoadPremium(true).then(function(){
-      if(SK_PREMIUM.active && SK_PREMIUM.pkg === o.pkg){
+      if(SK_PREMIUM.active && skOrderPkgActivated(o.pkg, SK_PREMIUM.pkg)){
         skPendingOrderClear();
         renderPremiumStatusView("🎉 Premium đã được kích hoạt — chúc bạn học tốt!");
       } else {
@@ -14841,9 +14963,10 @@ function renderTermsPage(){
     "<li><b>Miễn phí:</b> toàn bộ nội dung cấp độ N5–N4 ở mọi mục, cùng các ngoại lệ miễn phí hiện có (chi tiết kanji N3–N1 tra cứu miễn phí; đề thi N3/N2/N1 mở Test 1–2; 1 video Shadowing đầu tiên mỗi mục xem full, các video còn lại xem thử 30 giây). Gói miễn phí có quảng cáo của bên thứ ba và được cấp 40 Xu mỗi ngày cho tính năng AI (xem mục 4).</li>" +
     "<li><b>Gói Vĩnh viễn — có quảng cáo (120.000đ):</b> mở toàn bộ nội dung N3–N1 và Tokutei xây dựng không giới hạn thời gian, có quảng cáo của bên thứ ba, được cấp 120 Xu mỗi ngày và tặng 500 Xu vĩnh viễn khi kích hoạt.</li>" +
     "<li><b>Gói Vĩnh viễn — không quảng cáo (170.000đ):</b> mở toàn bộ nội dung N3–N1 và Tokutei xây dựng không giới hạn thời gian, không quảng cáo, được cấp 200 Xu mỗi ngày và tặng 1.000 Xu vĩnh viễn khi kích hoạt.</li>" +
+    "<li><b>Nâng cấp không quảng cáo (+50.000đ):</b> tài khoản đang dùng Gói Vĩnh viễn có quảng cáo (120.000đ) có thể nâng lên Gói Vĩnh viễn không quảng cáo bằng cách trả thêm phần chênh lệch 50.000đ. Sau khi kích hoạt: không còn quảng cáo, Xu cấp mỗi ngày tăng từ 120 lên 200 và được tặng thêm 500 Xu vĩnh viễn.</li>" +
     "<li><b>Premium mua trước 27/12/2026</b> (gói Tháng, 3 tháng, 6 tháng, Năm, Trọn đời): còn hạn thì vẫn mở toàn bộ tính năng và không có quảng cáo cho tới khi hết hạn (gói Trọn đời không hết hạn).</li>" +
     "</ul>" +
-    "<p>Giá gói theo bảng giá tại thời điểm mua (giá hiện tại: Gói Vĩnh viễn có quảng cáo 120.000đ, Gói Vĩnh viễn không quảng cáo 170.000đ — mua 1 lần, không gia hạn). SoraKanji có thể điều chỉnh bảng giá; giá đã thanh toán không thay đổi.</p>" +
+    "<p>Giá gói theo bảng giá tại thời điểm mua (giá hiện tại: Gói Vĩnh viễn có quảng cáo 120.000đ, Gói Vĩnh viễn không quảng cáo 170.000đ — mua 1 lần, không gia hạn; nâng cấp từ gói có quảng cáo lên gói không quảng cáo trả thêm chênh lệch 50.000đ). SoraKanji có thể điều chỉnh bảng giá; giá đã thanh toán không thay đổi.</p>" +
     "<h2>4. Quảng cáo và Xu</h2>" +
     "<ul>" +
     "<li><b>Quảng cáo:</b> gói miễn phí và Gói Vĩnh viễn có quảng cáo hiển thị quảng cáo của bên thứ ba (Google AdSense). Gói Vĩnh viễn không quảng cáo và Premium cũ còn hạn không hiển thị quảng cáo. Quảng cáo không hiển thị trong lúc làm bài thi hoặc đang phát video Shadowing.</li>" +
@@ -15222,6 +15345,7 @@ function skAdminFmtDate(v){
 function skAdminPkgLabel(pkg){
   if(pkg === "lifetime_ads") return "Vĩnh viễn · có quảng cáo";
   if(pkg === "lifetime_noads") return "Vĩnh viễn · không quảng cáo";
+  if(pkg === "upgrade_noads") return "Nâng cấp không quảng cáo (+50.000đ)";
   if(pkg === "month") return "Gói Tháng (cũ)";
   if(pkg === "3months") return "Gói 3 tháng (cũ)";
   if(pkg === "6months") return "Gói 6 tháng (cũ)";
@@ -16022,7 +16146,7 @@ var SORA_TOPICS = [
     actions:[{label:"Khai trình độ ngay", action:"path"},{label:"Về trang chủ", action:"home"}] },
   { id:"premium", label:"Gói miễn phí mở những gì, Premium khác gì?",
     keywords:["mien phi","goi free","premium","nang cap","mua goi","gia goi","tra phi","120","170","quang cao","vinh vien"],
-    answer:"Gói miễn phí mở toàn bộ nội dung N5–N4 ở mọi mục, có quảng cáo và được cấp 40 Xu/ngày cho tính năng AI. Riêng chi tiết kanji N3–N1 tra cứu miễn phí, đề thi N3/N2/N1 mở Test 1–2, video Shadowing 1 video đầu mỗi mục xem full (5 video) và các video còn lại xem thử 30 giây.\n\nChỉ có 2 gói Vĩnh viễn, mua 1 lần dùng mãi mãi, đều mở toàn bộ N3–N1, xem full mọi video Shadowing và Tokutei xây dựng, trên cả web và app điện thoại:\n• 120.000đ — có quảng cáo, cấp 120 Xu/ngày, tặng 500 Xu vĩnh viễn.\n• 170.000đ — không quảng cáo, cấp 200 Xu/ngày, tặng 1.000 Xu vĩnh viễn.\nXu dùng cho AI: tạo bài đọc 20 Xu/bài, video không phụ đề 20 Xu/phút, video có phụ đề miễn Xu; Xu cấp ngày reset nếu không dùng hết. Thanh toán bằng chuyển khoản ngân hàng, kích hoạt tự động thường vài phút, tối đa 24 giờ.",
+    answer:"Gói miễn phí mở toàn bộ nội dung N5–N4 ở mọi mục, có quảng cáo và được cấp 40 Xu/ngày cho tính năng AI. Riêng chi tiết kanji N3–N1 tra cứu miễn phí, đề thi N3/N2/N1 mở Test 1–2, video Shadowing 1 video đầu mỗi mục xem full (5 video) và các video còn lại xem thử 30 giây.\n\nChỉ có 2 gói Vĩnh viễn, mua 1 lần dùng mãi mãi, đều mở toàn bộ N3–N1, xem full mọi video Shadowing và Tokutei xây dựng, trên cả web và app điện thoại:\n• 120.000đ — có quảng cáo, cấp 120 Xu/ngày, tặng 500 Xu vĩnh viễn.\n• 170.000đ — không quảng cáo, cấp 200 Xu/ngày, tặng 1.000 Xu vĩnh viễn.\nĐã mua gói 120.000đ thì nâng lên gói không quảng cáo chỉ trả thêm 50.000đ (Xu mỗi ngày 120 → 200, tặng thêm 500 Xu vĩnh viễn) — nút nâng cấp ở trang Nâng cấp sau khi đăng nhập.\nXu dùng cho AI: tạo bài đọc 20 Xu/bài, video không phụ đề 20 Xu/phút, video có phụ đề miễn Xu; Xu cấp ngày reset nếu không dùng hết. Thanh toán bằng chuyển khoản ngân hàng, kích hoạt tự động thường vài phút, tối đa 24 giờ.",
     actions:[{label:"Xem gói Vĩnh viễn", action:"nangcap"}] }
 ];
 var SORA_FALLBACK = {
