@@ -6863,5 +6863,156 @@ window.__soraDance={
 };
 })();
 </script>
+
+<!-- SK nhac dang nhap 5 phut (game web): module doc lap, thuan cong them. Guest du 300 giay visible hien bang moi dang nhap; da dang nhap/chua xac dinh auth thi khong hien. -->
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script>
+(function(){
+  "use strict";
+  var NEED_MS = 300000; /* 5 phut */
+  var LOGIN_URL = "https://sorakanji.com/#/canhan";
+  var MODAL_SELECTORS = ["#songSheet.open", "#modeSheet.open", "#shopSheet.open", "#buyScrim.on"];
+  var authState = "unknown"; /* unknown | guest | user — unknown: khong dem, khong hien */
+  var accMs = 0, pending = false, isOpen = false, lastTs = Date.now();
+
+  function lpSetAuth(user){
+    authState = (user && !user.isAnonymous) ? "user" : "guest";
+    if(authState === "user"){
+      if(isOpen) lpClose();
+      accMs = 0; pending = false;
+    }
+  }
+
+  var LP_FB_CONFIG = {
+    apiKey: "AIzaSyALblbqW_VrZh2r7sPJ8Q6XT2fGbk0dsFg",
+    authDomain: "donghung-3208d.firebaseapp.com",
+    projectId: "donghung-3208d",
+    storageBucket: "donghung-3208d.firebasestorage.app",
+    messagingSenderId: "753379492663",
+    appId: "1:753379492663:web:baff34f2c0bac00e02d0b2"
+  };
+  var lpListener = false;
+  function lpAuthInit(){ lpAuthPoll(); }
+  function lpAuthPoll(){
+    if(lpListener) return;
+    try{
+      if(!(window.firebase && window.firebase.auth && window.firebase.initializeApp)) return;
+      if(!(window.firebase.apps && window.firebase.apps.length)){
+        window.firebase.initializeApp(LP_FB_CONFIG);
+      }
+      lpListener = true;
+      window.firebase.auth().onAuthStateChanged(function(u){ lpSetAuth(u || null); });
+    }catch(e){ lpListener = false; }
+  }
+
+  function lpElVisible(el){
+    try{
+      if(!el || !el.getClientRects || !el.getClientRects().length) return false;
+      var cs = window.getComputedStyle(el);
+      return cs.display !== "none" && cs.visibility !== "hidden" && cs.opacity !== "0";
+    }catch(e){ return false; }
+  }
+  function lpBlocked(){
+    /* Hoan neu modal/panel cua game dang mo (selector rieng tung trang +
+       role=dialog hien thi bat ky, tru bang cua chinh module nay). */
+    try{
+      for(var i = 0; i < MODAL_SELECTORS.length; i++){
+        var els = document.querySelectorAll(MODAL_SELECTORS[i]);
+        for(var j = 0; j < els.length; j++) if(lpElVisible(els[j])) return true;
+      }
+      var dlgs = document.querySelectorAll('[role="dialog"]');
+      for(var k = 0; k < dlgs.length; k++){
+        var d = dlgs[k];
+        if(d.id === "skLpCard") continue;
+        var r = document.getElementById("skLoginPromptRoot");
+        if(r && r.contains(d)) continue;
+        if(lpElVisible(d)) return true;
+      }
+    }catch(e){}
+    return false;
+  }
+  function lpClose(){
+    isOpen = false;
+    var root = document.getElementById("skLoginPromptRoot");
+    if(root) root.innerHTML = "";
+  }
+  function lpDismiss(){
+    lpClose();
+    accMs = 0; pending = false; lastTs = Date.now();
+  }
+  function lpShow(){
+    if(isOpen || authState !== "guest") return;
+    var root = document.getElementById("skLoginPromptRoot");
+    if(!root){
+      root = document.createElement("div");
+      root.id = "skLoginPromptRoot";
+      document.body.appendChild(root);
+    }
+    root.innerHTML =
+      '<div id="skLpBg" style="position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(8,12,28,.62);box-sizing:border-box">' +
+      '<div id="skLpCard" role="dialog" aria-modal="true" aria-labelledby="skLpTitle" style="width:100%;max-width:420px;max-height:calc(100vh - 32px);overflow:auto;background:#ffffff;color:#17203a;border-radius:18px;padding:22px 22px 18px;box-shadow:0 18px 50px rgba(0,0,0,.35);box-sizing:border-box;font-family:\'Be Vietnam Pro\',system-ui,-apple-system,\'Segoe UI\',Roboto,sans-serif;text-align:left">' +
+      '<h3 id="skLpTitle" style="margin:0 0 10px;font-size:20px;line-height:1.35;font-weight:800">Đăng nhập để học tiếp hiệu quả hơn</h3>' +
+      '<p style="margin:0 0 10px;font-size:14.5px;line-height:1.6">Bạn đang chơi với tư cách khách. Đăng nhập miễn phí để:</p>' +
+      '<ul style="margin:0 0 14px;padding-left:20px;color:#4a5878;font-size:14.5px;line-height:1.7">' +
+      '<li>Lưu tiến độ học và đồng bộ giữa các máy</li>' +
+      '<li>Nhận 40 Xu AI mỗi ngày để dùng các tính năng AI</li>' +
+      '<li>Lên bảng xếp hạng giờ online cùng các học viên khác</li>' +
+      '<li>Đấu với người thật trong Đấu trường</li>' +
+      '</ul>' +
+      '<p style="margin:0 0 16px;font-size:13px;line-height:1.6;color:#4a5878">Không đăng nhập vẫn chơi tiếp miễn phí như bình thường.</p>' +
+      '<div style="display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap">' +
+      '<button id="skLpLater" type="button" style="appearance:none;border:1.5px solid #c9d2e8;background:transparent;color:#17203a;border-radius:12px;padding:11px 18px;font:700 14.5px \'Be Vietnam Pro\',system-ui,sans-serif;cursor:pointer">Để sau</button>' +
+      '<button id="skLpLogin" type="button" style="appearance:none;border:1.5px solid #1d4ed8;background:#1d4ed8;color:#ffffff;border-radius:12px;padding:11px 18px;font:800 14.5px \'Be Vietnam Pro\',system-ui,sans-serif;cursor:pointer">Đăng nhập</button>' +
+      '</div></div></div>';
+    isOpen = true;
+    document.getElementById("skLpLater").addEventListener("click", lpDismiss);
+    document.getElementById("skLpLogin").addEventListener("click", function(){
+      lpDismiss();
+      window.location.href = LOGIN_URL;
+    });
+    document.getElementById("skLpBg").addEventListener("click", function(e){
+      if(e.target === this) lpDismiss();
+    });
+  }
+  function lpTick(){
+    lpAuthPoll();
+    var now = Date.now();
+    var delta = now - lastTs;
+    lastTs = now;
+    if(delta < 0) delta = 0;
+    if(delta > 2000) delta = 2000; /* ngu may/treo tab: khong tinh lo */
+    if(authState !== "guest"){
+      /* Chua xac dinh duoc auth hoac da dang nhap: khong dem, khong hien. */
+      if(authState === "user"){ if(isOpen) lpClose(); accMs = 0; pending = false; }
+      return;
+    }
+    if(isOpen){
+      if(!document.getElementById("skLpBg")){ isOpen = false; accMs = 0; pending = false; }
+      return;
+    }
+    if(document.visibilityState !== "visible") return;
+    if(pending){
+      if(!lpBlocked()){ pending = false; lpShow(); }
+      return;
+    }
+    accMs += delta;
+    if(accMs >= NEED_MS){
+      if(lpBlocked()) pending = true;
+      else lpShow();
+    }
+  }
+  document.addEventListener("visibilitychange", function(){ lastTs = Date.now(); });
+  /* Bang dang mo: chan phim xuong game (vd phim 1-4 tra loi o battle),
+     Esc = De sau. Bang chua mo thi khong dong gi vao phim/chuot cua game. */
+  document.addEventListener("keydown", function(e){
+    if(!isOpen) return;
+    if(e.key === "Escape" || e.key === "Esc") lpDismiss();
+    e.stopPropagation();
+  }, true);
+  try{ lpAuthInit(); }catch(e){}
+  setInterval(lpTick, 1000);
+})();
+</script>
 </body>
 </html>
