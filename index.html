@@ -15107,14 +15107,21 @@ function skAdminPremiumInfo(p){
    progDocs: [{uid, premium}], orderDocs: [{id, package, amount, status,
    createdAt, createdAtMs}]. totalCount: số đếm chính xác từ count()
    (null → dùng số doc đã fetch). nowMs: mốc thời gian (mặc định Date.now()).
-   Trả về {total, year, monthPlan, months3, months6, lifetime, active, revenue, pending,
-   today, week, month} — monthPlan là số Premium Tháng đang hoạt động;
-   months3/months6 là số Premium 3 tháng / 6 tháng đang hoạt động;
-   today/week/month là {count, revenue} của đơn paid theo mốc JST
-   (xem skAdminJstBounds). Key month (kỳ) giữ nguyên để khỏi vỡ skAdminFill. */
+   Trả về {total, year, monthPlan, months3, months6, lifetime, lifetimeAds,
+   lifetimeNoAds, legacyActive, otherActive, active, revenue, pending,
+   pkgOrders, today, week, month} — year/monthPlan/months3/months6/lifetime
+   là số Premium GÓI CŨ còn hạn (legacyActive = tổng của chúng);
+   lifetimeAds/lifetimeNoAds là 2 gói Vĩnh viễn hiện bán; otherActive là
+   plan lạ còn hạn (backend coi là Premium cũ). pkgOrders: đơn paid +
+   doanh thu theo gói {lifetime_ads, lifetime_noads, upgrade_noads,
+   legacy:{count, revenue, byPkg:{month,3months,6months,year,lifetime}},
+   other} — doanh thu tổng vẫn cộng MỌI đơn paid (kể cả gói cũ/lạ) để
+   không mất số liệu lịch sử. today/week/month là {count, revenue} của
+   đơn paid theo mốc JST (xem skAdminJstBounds). Key month (kỳ) giữ
+   nguyên để khỏi vỡ skAdminFill. */
 function skAdminStats(progDocs, orderDocs, totalCount, nowMs){
   var year = 0, monthPlan = 0, months3 = 0, months6 = 0, lifetime = 0;
-  var lifetimeAds = 0, lifetimeNoAds = 0, revenue = 0, pending = 0;
+  var lifetimeAds = 0, lifetimeNoAds = 0, otherActive = 0, revenue = 0, pending = 0;
   (progDocs || []).forEach(function(d){
     var info = skAdminPremiumInfo(d.premium);
     if(!info.active) return;
@@ -15124,18 +15131,36 @@ function skAdminStats(progDocs, orderDocs, totalCount, nowMs){
     else if(info.plan === "month") monthPlan++;
     else if(info.plan === "3months") months3++;
     else if(info.plan === "6months") months6++;
-    else lifetime++;
+    else if(info.plan === "lifetime") lifetime++;
+    else otherActive++;
   });
+  function pkgBucket(){ return {count: 0, revenue: 0}; }
+  var pkgOrders = {lifetime_ads: pkgBucket(), lifetime_noads: pkgBucket(),
+    upgrade_noads: pkgBucket(), other: pkgBucket(),
+    legacy: {count: 0, revenue: 0, byPkg: {month: pkgBucket(), "3months": pkgBucket(),
+      "6months": pkgBucket(), year: pkgBucket(), lifetime: pkgBucket()}}};
   (orderDocs || []).forEach(function(o){
-    if(o.status === "paid" && typeof o.amount === "number") revenue += o.amount;
     if(o.status === "pending") pending++;
+    if(o.status !== "paid") return;
+    var amt = (typeof o.amount === "number") ? o.amount : 0;
+    revenue += amt;
+    var b = null;
+    if(o.package === "lifetime_ads" || o.package === "lifetime_noads" || o.package === "upgrade_noads")
+      b = pkgOrders[o.package];
+    else if(pkgOrders.legacy.byPkg[o.package]){
+      b = pkgOrders.legacy.byPkg[o.package];
+      pkgOrders.legacy.count++; pkgOrders.legacy.revenue += amt;
+    } else b = pkgOrders.other;
+    b.count++; b.revenue += amt;
   });
   var periods = skAdminPeriodStats(orderDocs, nowMs);
+  var legacyActive = year + monthPlan + months3 + months6 + lifetime;
   return {total: (totalCount != null ? totalCount : (progDocs || []).length),
     year: year, monthPlan: monthPlan, months3: months3, months6: months6, lifetime: lifetime,
     lifetimeAds: lifetimeAds, lifetimeNoAds: lifetimeNoAds,
-    active: year + monthPlan + months3 + months6 + lifetime + lifetimeAds + lifetimeNoAds,
-    revenue: revenue, pending: pending,
+    legacyActive: legacyActive, otherActive: otherActive,
+    active: legacyActive + otherActive + lifetimeAds + lifetimeNoAds,
+    revenue: revenue, pending: pending, pkgOrders: pkgOrders,
     today: periods.today, week: periods.week, month: periods.month};
 }
 /* Mốc giờ JST (UTC+9, Nhật không có giờ mùa hè): mọi kỳ thống kê
@@ -15346,42 +15371,38 @@ function skAdminPkgLabel(pkg){
   if(pkg === "lifetime_ads") return "Vĩnh viễn · có quảng cáo";
   if(pkg === "lifetime_noads") return "Vĩnh viễn · không quảng cáo";
   if(pkg === "upgrade_noads") return "Nâng cấp không quảng cáo (+50.000đ)";
-  if(pkg === "month") return "Gói Tháng (cũ)";
-  if(pkg === "3months") return "Gói 3 tháng (cũ)";
-  if(pkg === "6months") return "Gói 6 tháng (cũ)";
-  if(pkg === "year") return "Gói Năm (cũ)";
-  if(pkg === "lifetime") return "Gói Trọn đời (cũ)";
+  if(pkg === "month") return "Tháng (gói cũ)";
+  if(pkg === "3months") return "3 tháng (gói cũ)";
+  if(pkg === "6months") return "6 tháng (gói cũ)";
+  if(pkg === "year") return "Năm (gói cũ)";
+  if(pkg === "lifetime") return "Trọn đời (gói cũ)";
   return pkg || "—";
 }
-/* Cấp Premium tay — ghi đúng dạng backend (activateOrder): premium =
-   {plan, since, until}; year: until = now + 12 tháng; 3months: +3 tháng;
-   6months: +6 tháng; lifetime: until null.
-   Dùng set merge nên cấp cho UID chưa có doc cũng được (rules cho admin
-   tạo doc chỉ có field premium). */
+/* Cấp Premium tay — CHỈ 2 gói Vĩnh viễn hiện bán (lifetime_ads /
+   lifetime_noads), ghi đúng dạng backend (activateOrder): premium =
+   {plan, since, until: null}. Gói cũ (month/3months/6months/year/
+   lifetime) và upgrade_noads không cấp tay ở đây — nâng cấp chỉ qua đơn
+   createUpgradeNoadsOrder. Plan lạ/gói cũ → reject "invalid-package"
+   (không ghi gì). Dùng set merge nên cấp cho UID chưa có doc cũng được
+   (rules cho admin tạo doc chỉ có field premium). Lưu ý: cấp tay không
+   tự cộng Xu tặng kèm (backend chỉ tặng khi kích hoạt đơn). */
 function skAdminGrant(uid, pkg){
+  if(pkg !== "lifetime_ads" && pkg !== "lifetime_noads")
+    return Promise.reject(new Error("invalid-package"));
   var db = skDb();
   if(!db) return Promise.reject(new Error("not-ready"));
   var now = firebase.firestore.Timestamp.now();
-  var until = null;
-  if(pkg === "month"){
-    var d = now.toDate();
-    d.setMonth(d.getMonth() + 1);
-    until = firebase.firestore.Timestamp.fromDate(d);
-  } else if(pkg === "3months"){
-    var d = now.toDate();
-    d.setMonth(d.getMonth() + 3);
-    until = firebase.firestore.Timestamp.fromDate(d);
-  } else if(pkg === "6months"){
-    var d = now.toDate();
-    d.setMonth(d.getMonth() + 6);
-    until = firebase.firestore.Timestamp.fromDate(d);
-  } else if(pkg === "year"){
-    var d = now.toDate();
-    d.setMonth(d.getMonth() + 12);
-    until = firebase.firestore.Timestamp.fromDate(d);
-  }
   return db.collection("kanji_progress").doc(uid).set(
-    {premium: {plan: pkg, since: now, until: until}}, {merge: true});
+    {premium: {plan: pkg, since: now, until: null}}, {merge: true});
+}
+/* Thu hồi Premium tay: ghi premium = null (set merge, chỉ field premium).
+   Client (skParsePremium) và backend (planInfo) đều đọc premium null là
+   Miễn phí. Không xóa doc/tiến độ học của học viên. */
+function skAdminRevoke(uid){
+  var db = skDb();
+  if(!db) return Promise.reject(new Error("not-ready"));
+  return db.collection("kanji_progress").doc(uid).set(
+    {premium: null}, {merge: true});
 }
 function skAdminOrderRowHtml(o){
   var paid = o.status === "paid";
@@ -15394,13 +15415,14 @@ function skAdminOrderRowHtml(o){
 function skAdminStudentRowHtml(s){
   var info = skAdminPremiumInfo(s.premium);
   var badge = !info.active ? "<span class=\"adm-badge adm-free\">Miễn phí</span>"
-    : info.plan === "year" ? "<span class=\"adm-badge adm-year\">Năm" + (info.untilMs ? " đến " + esc(skAdminFmtDate(info.untilMs)) : "") + "</span>"
-    : info.plan === "month" ? "<span class=\"adm-badge adm-year\">Tháng" + (info.untilMs ? " đến " + esc(skAdminFmtDate(info.untilMs)) : "") + "</span>"
-    : info.plan === "3months" ? "<span class=\"adm-badge adm-year\">3 tháng" + (info.untilMs ? " đến " + esc(skAdminFmtDate(info.untilMs)) : "") + "</span>"
-    : info.plan === "6months" ? "<span class=\"adm-badge adm-year\">6 tháng" + (info.untilMs ? " đến " + esc(skAdminFmtDate(info.untilMs)) : "") + "</span>"
+    : info.plan === "year" ? "<span class=\"adm-badge adm-year\">Năm (gói cũ)" + (info.untilMs ? " đến " + esc(skAdminFmtDate(info.untilMs)) : "") + "</span>"
+    : info.plan === "month" ? "<span class=\"adm-badge adm-year\">Tháng (gói cũ)" + (info.untilMs ? " đến " + esc(skAdminFmtDate(info.untilMs)) : "") + "</span>"
+    : info.plan === "3months" ? "<span class=\"adm-badge adm-year\">3 tháng (gói cũ)" + (info.untilMs ? " đến " + esc(skAdminFmtDate(info.untilMs)) : "") + "</span>"
+    : info.plan === "6months" ? "<span class=\"adm-badge adm-year\">6 tháng (gói cũ)" + (info.untilMs ? " đến " + esc(skAdminFmtDate(info.untilMs)) : "") + "</span>"
     : info.plan === "lifetime_ads" ? "<span class=\"adm-badge adm-life\">Vĩnh viễn · quảng cáo</span>"
     : info.plan === "lifetime_noads" ? "<span class=\"adm-badge adm-life\">Vĩnh viễn · không quảng cáo</span>"
-    : "<span class=\"adm-badge adm-life\">Trọn đời (cũ)</span>";
+    : info.plan === "lifetime" ? "<span class=\"adm-badge adm-life\">Trọn đời (gói cũ)</span>"
+    : "<span class=\"adm-badge adm-year\">" + esc(skAdminPkgLabel(info.plan)) + " (gói cũ)" + (info.untilMs ? " đến " + esc(skAdminFmtDate(info.untilMs)) : "") + "</span>";
   /* Chi tiết mở rộng khi bấm vào dòng: email đầy đủ (lấy từ đơn hàng gần
      nhất của UID — doc kanji_progress không lưu email) + UID + gói/hạn.
      Tài khoản chưa từng đặt hàng thì ghi rõ "chưa có email", không bịa. */
@@ -15409,7 +15431,7 @@ function skAdminStudentRowHtml(s){
     (s.email ? esc(s.email) : "Chưa có email — tài khoản này chưa từng đặt hàng.") + "</b></div>" +
     "<div>UID: " + esc(s.uid) + "</div>" +
     "<div>Gói: " + esc(pkgTxt) +
-    (info.active && info.plan !== "lifetime" && info.untilMs ? " · Hết hạn: " + esc(skAdminFmtDate(info.untilMs)) : "") + "</div>" +
+    (info.active && info.plan !== "lifetime" && info.plan !== "lifetime_ads" && info.plan !== "lifetime_noads" && info.untilMs ? " · Hết hạn: " + esc(skAdminFmtDate(info.untilMs)) : "") + "</div>" +
     "<div>Ngày tạo: " + esc(skAdminFmtDate(s.createdAt)) + "</div></div>";
   return "<div class=\"adm-student\"><div class=\"adm-row\" data-adm-uid=\"" + esc(s.uid) + "\" role=\"button\" tabindex=\"0\" title=\"Bấm để xem email và chi tiết\"><div><b>" + esc(s.name || "—") + "</b> " + badge +
     "<div class=\"adm-uid\">" + (s.email ? esc(s.email) + "<br>" : "") + esc(s.uid) + "<br>Ngày tạo: " + esc(skAdminFmtDate(s.createdAt)) + "</div></div>" +
@@ -15564,11 +15586,13 @@ function skAdminRenderPager(totalRows, totalPages){
 function skAdminFill(){
   var st = SK_ADM.stats || {total: 0, year: 0, monthPlan: 0, months3: 0, months6: 0, lifetime: 0, active: 0, revenue: 0, pending: 0,
     today: {count: 0, revenue: 0}, week: {count: 0, revenue: 0}, month: {count: 0, revenue: 0}};
+  var legacyActive = (typeof st.legacyActive === "number") ? st.legacyActive
+    : (st.year || 0) + (st.monthPlan || 0) + (st.months3 || 0) + (st.months6 || 0) + (st.lifetime || 0);
   var statsEl = document.getElementById("admStats");
   if(statsEl){
     statsEl.innerHTML =
       '<div class="stat stat-click" data-adm-stat="total" role="button" tabindex="0" title="Bấm để xem danh sách học viên"><b>' + st.total.toLocaleString("vi-VN") + '</b><span>Tổng thành viên</span><small>Bấm để xem danh sách</small></div>' +
-      '<div class="stat" data-adm-stat="active"><b>' + st.active.toLocaleString("vi-VN") + '</b><span>Premium đang hoạt động</span><small>Vĩnh viễn có quảng cáo: ' + (st.lifetimeAds || 0).toLocaleString("vi-VN") + ' · Vĩnh viễn không quảng cáo: ' + (st.lifetimeNoAds || 0).toLocaleString("vi-VN") + ' · Cũ còn hạn — Năm: ' + st.year.toLocaleString("vi-VN") + ' · Tháng: ' + (st.monthPlan || 0).toLocaleString("vi-VN") + ' · 3 tháng: ' + (st.months3 || 0).toLocaleString("vi-VN") + ' · 6 tháng: ' + (st.months6 || 0).toLocaleString("vi-VN") + ' · Trọn đời cũ: ' + st.lifetime.toLocaleString("vi-VN") + '</small></div>' +
+      '<div class="stat" data-adm-stat="active"><b>' + st.active.toLocaleString("vi-VN") + '</b><span>Premium đang hoạt động</span><small>Vĩnh viễn có quảng cáo: ' + (st.lifetimeAds || 0).toLocaleString("vi-VN") + ' · Vĩnh viễn không quảng cáo: ' + (st.lifetimeNoAds || 0).toLocaleString("vi-VN") + ' · Gói cũ còn hạn: ' + legacyActive.toLocaleString("vi-VN") + ' (Năm (gói cũ): ' + (st.year || 0).toLocaleString("vi-VN") + ' · Tháng (gói cũ): ' + (st.monthPlan || 0).toLocaleString("vi-VN") + ' · 3 tháng (gói cũ): ' + (st.months3 || 0).toLocaleString("vi-VN") + ' · 6 tháng (gói cũ): ' + (st.months6 || 0).toLocaleString("vi-VN") + ' · Trọn đời (gói cũ): ' + (st.lifetime || 0).toLocaleString("vi-VN") + ')' + ((st.otherActive || 0) > 0 ? ' · Plan khác còn hạn: ' + st.otherActive.toLocaleString("vi-VN") : '') + '</small></div>' +
       '<div class="stat" data-adm-stat="revenue"><b>' + skFmtVND(st.revenue) + '</b><span>Doanh thu (đơn đã thanh toán)</span></div>' +
       '<div class="stat" data-adm-stat="pending"><b>' + st.pending.toLocaleString("vi-VN") + '</b><span>Đơn chờ xử lý</span></div>';
     var totalCard = statsEl.querySelector('[data-adm-stat="total"]');
@@ -15578,6 +15602,31 @@ function skAdminFill(){
         if(e.key === "Enter" || e.key === " "){ e.preventDefault(); skAdminOpenStudents(); }
       });
     }
+  }
+  var pkgEl = document.getElementById("admPkgStats");
+  if(pkgEl){
+    var po = st.pkgOrders || {};
+    function pkgCard(key, label, b, small){
+      b = b || {count: 0, revenue: 0};
+      return '<div class="stat" data-adm-pkg="' + key + '" data-adm-count="' + b.count + '" data-adm-revenue="' + b.revenue + '"><b>' +
+        b.count.toLocaleString("vi-VN") + ' đơn</b><span>' + label + ': ' + skFmtVND(b.revenue) + '</span>' +
+        (small ? '<small>' + small + '</small>' : '') + '</div>';
+    }
+    var legacy = po.legacy || {count: 0, revenue: 0, byPkg: {}};
+    var legacyParts = ["month", "3months", "6months", "year", "lifetime"].filter(function(k){
+      return legacy.byPkg && legacy.byPkg[k] && legacy.byPkg[k].count > 0;
+    }).map(function(k){
+      return skAdminPkgLabel(k) + ": " + legacy.byPkg[k].count.toLocaleString("vi-VN") +
+        " đơn · " + skFmtVND(legacy.byPkg[k].revenue);
+    });
+    if(po.other && po.other.count > 0)
+      legacyParts.push("Gói khác: " + po.other.count.toLocaleString("vi-VN") + " đơn · " + skFmtVND(po.other.revenue));
+    pkgEl.innerHTML =
+      pkgCard("lifetime_ads", "Vĩnh viễn · có quảng cáo (120.000đ)", po.lifetime_ads) +
+      pkgCard("lifetime_noads", "Vĩnh viễn · không quảng cáo (170.000đ)", po.lifetime_noads) +
+      pkgCard("upgrade_noads", "Nâng cấp không quảng cáo (+50.000đ)", po.upgrade_noads) +
+      pkgCard("legacy", "Gói cũ (lịch sử)", legacy,
+        legacyParts.length ? legacyParts.join(" · ") : "Chưa có đơn gói cũ đã thanh toán.");
   }
   var perEl = document.getElementById("admPeriodStats");
   if(perEl){
@@ -15619,6 +15668,9 @@ function skAdminRenderShell(){
     '<div style="max-width:960px;padding-bottom:36px">' +
     '<div id="admStats" class="stat-grid"></div>' +
     '<p class="adm-note" style="margin:10px 0 0">Tổng thành viên chỉ đếm tài khoản đã có dữ liệu học tập (doc kanji_progress) — tài khoản mới đăng ký chưa mở app học chưa được đếm.</p>' +
+    '<h2 class="secttl">Doanh thu theo gói</h2>' +
+    '<div id="admPkgStats" class="stat-grid"></div>' +
+    '<p class="adm-note" style="margin:10px 0 0">Chỉ tính đơn đã thanh toán (status paid), trên tối đa 1000 đơn mới nhất đã tải. Các gói cũ đã ngừng bán — số liệu ở thẻ "Gói cũ (lịch sử)" chỉ để tra cứu, vẫn cộng vào doanh thu tổng ở trên.</p>' +
     '<h2 class="secttl">Đăng ký Premium theo kỳ</h2>' +
     '<div id="admPeriodStats" class="stat-grid adm-grid-3"></div>' +
     '<p class="adm-note" style="margin:10px 0 0">Chỉ tính đơn đã thanh toán (status paid). Mốc kỳ theo giờ Nhật (JST): hôm nay từ 00:00 JST, tuần này từ Thứ 2, tháng này từ ngày 1.</p>' +
@@ -15632,11 +15684,11 @@ function skAdminRenderShell(){
     '<p id="admVisitDetail" class="adm-note" style="margin:10px 0 0">Bấm vào một cột để xem số lượt của ngày/tháng đó.</p>' +
     '<p class="adm-note" style="margin:6px 0 0">Số liệu truy cập chỉ có từ ngày bật ghi log — không có dữ liệu trước đó.</p></div>' +
     '<h2 class="secttl">Cấp Premium tay</h2>' +
-    '<div class="card" id="admGrantCard"><p class="adm-note" style="margin:0">Nhập UID học viên (lấy từ danh sách bên dưới — bấm "Cấp Premium" ở từng dòng để điền sẵn), chọn gói rồi bấm Cấp. Cả hai gói Vĩnh viễn đều không hết hạn (lưu ý: cấp tay tại đây chỉ ghi Premium, Xu tặng kèm do backend cấp khi kích hoạt đơn — cấp tay không tự cộng Xu). Cấp cho UID chưa từng mở app cũng được.</p>' +
+    '<div class="card" id="admGrantCard"><p class="adm-note" style="margin:0">Nhập UID học viên (lấy từ danh sách bên dưới — bấm "Cấp Premium" ở từng dòng để điền sẵn), chọn gói rồi bấm Cấp. Cả hai gói Vĩnh viễn đều không hết hạn (lưu ý: cấp tay tại đây chỉ ghi Premium, Xu tặng kèm do backend cấp khi kích hoạt đơn — cấp tay không tự cộng Xu). Cấp cho UID chưa từng mở app cũng được. Bấm "Thu hồi Premium" để gỡ Premium của UID đã nhập (học viên về Miễn phí, tiến độ học giữ nguyên).</p>' +
     '<label class="auth-field">UID học viên<input id="admGrantUid" type="text" autocomplete="off" placeholder="VD: xSqrzV8AKHdi8yNs0mlcw885N492"></label>' +
     '<label class="auth-field">Gói<select id="admGrantPkg"><option value="lifetime_ads">Vĩnh viễn — có quảng cáo (120.000đ)</option><option value="lifetime_noads">Vĩnh viễn — không quảng cáo (170.000đ)</option></select></label>' +
     '<p id="admGrantMsg" style="font-size:13.5px;font-weight:700;min-height:20px;margin:12px 0 0"></p>' +
-    '<button class="btn" id="admGrantBtn" type="button" style="margin-top:10px">Cấp Premium</button></div>' +
+    '<button class="btn" id="admGrantBtn" type="button" style="margin-top:10px">Cấp Premium</button> <button class="btn ghost" id="admRevokeBtn" type="button" style="margin-top:10px">Thu hồi Premium</button></div>' +
     '<h2 class="secttl">Liên kết liên hệ</h2>' +
     '<div class="card" id="admSocialCard"><p class="adm-note" style="margin:0">Link Facebook, TikTok, Zalo và email hỗ trợ hiện ở cột Liên hệ dưới chân trang web (kênh nào để trống thì ẩn). Facebook và TikTok còn hiện nút ở header và dùng cho khung chat nhắn fanpage ở trang thanh toán.</p>' +
     '<label class="auth-field">URL Fanpage Facebook<input id="skAdmFbUrl" type="url" inputmode="url" autocomplete="off" placeholder="https://www.facebook.com/ten-trang"></label>' +
@@ -15704,6 +15756,29 @@ function skAdminRenderShell(){
           : "Chưa cấp được" + (code ? " (" + code + ")" : "") + " — bạn thử lại nhé.";
         grantMsg.style.color = "var(--bad)";
       }).then(function(){ grantBtn.disabled = false; });
+    });
+  });
+  var revokeBtn = document.getElementById("admRevokeBtn");
+  if(revokeBtn) revokeBtn.addEventListener("click", function(){
+    var uid = (document.getElementById("admGrantUid").value || "").trim();
+    if(!uid){ grantMsg.textContent = "Bạn chưa nhập UID học viên."; grantMsg.style.color = "var(--bad)"; return; }
+    showModal("Thu hồi Premium", "Thu hồi Premium của UID " + uid + "? Học viên sẽ về gói Miễn phí (tiến độ học giữ nguyên).", "Thu hồi Premium", "Hủy", function(){
+      revokeBtn.disabled = true;
+      grantMsg.textContent = "Đang thu hồi…";
+      grantMsg.style.color = "var(--ink)";
+      skAdminRevoke(uid).then(function(){
+        grantMsg.textContent = "Đã thu hồi Premium của " + uid + ".";
+        grantMsg.style.color = "var(--ok)";
+        skAdminLoad().catch(function(){
+          grantMsg.textContent += " (Đã thu hồi xong nhưng chưa tải lại được dữ liệu — mở lại trang để xem.)";
+        });
+      }).catch(function(err){
+        var code = (err && err.code) || "";
+        grantMsg.textContent = code === "permission-denied"
+          ? "Không có quyền thu hồi — tài khoản này chưa được cấp quyền admin trong rules Firestore."
+          : "Chưa thu hồi được" + (code ? " (" + code + ")" : "") + " — bạn thử lại nhé.";
+        grantMsg.style.color = "var(--bad)";
+      }).then(function(){ revokeBtn.disabled = false; });
     });
   });
   /* --- Liên kết liên hệ (chỉ admin mới tới được trang này) --- */
