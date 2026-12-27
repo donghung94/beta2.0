@@ -58,19 +58,22 @@
     color:#fff;font-weight:700;padding:24px;background:#141b38;z-index:9;
   }
 
+  /* Chữ hạng Nhảy thường: nhỏ gọn trên đầu sân khấu (combo đã ở
+     cạnh điểm trên header), không đè nhân vật hay đáp án bên dưới */
   #judge{
-    position:absolute;left:0;right:0;top:13%;z-index:6;text-align:center;pointer-events:none;
-    font-size:46px;font-weight:900;font-style:italic;letter-spacing:.01em;opacity:0;line-height:1;
+    position:absolute;left:104px;right:76px;top:8px;z-index:6;pointer-events:none;
+    display:flex;flex-wrap:wrap;align-items:baseline;justify-content:center;column-gap:8px;
+    font-size:30px;font-weight:900;font-style:italic;letter-spacing:.01em;opacity:0;line-height:1.05;
     text-shadow:0 3px 0 rgba(10,16,40,.65),2px 0 0 rgba(10,16,40,.45),-2px 0 0 rgba(10,16,40,.45),
       0 0 26px rgba(10,16,40,.5);
   }
-  #judge small{display:block;font-size:16px;font-style:normal;letter-spacing:.16em;margin-top:4px;color:#fff;}
+  #judge small{font-size:13px;font-style:normal;letter-spacing:.08em;color:#fff;white-space:nowrap;}
   #judge.perfect{color:var(--gold);}
   #judge.great{color:#37c8ff;}
   #judge.cool{color:#4ade80;}
   #judge.bad{color:#fb923c;}
   #judge.miss{color:#ff3355;}
-  #judge.finish{color:var(--gold);font-size:38px;}
+  #judge.finish{color:var(--gold);font-size:30px;}
   /* Chuỗi mở màn: Chuẩn bị -> 3-2-1 -> Let's go! phủ trên sân khấu,
      không chặn chạm (nút tạm dừng/tắt tiếng vẫn bấm được) */
   #introOverlay{position:absolute;inset:0;z-index:8;display:none;
@@ -913,7 +916,7 @@
      4 line phối cảnh sâu hồng/xanh dương/vàng/xanh lá tràn hết
      hai mép đáy, đĩa kana 3D lướt đúng tâm line to dần tới vòng
      đích elip phát sáng sát đáy nằm gọn trong bề rộng line, nhãn
-     D F J K dưới vòng, PERFECT/combo giữa màn bấm. Cả màn bấm vẽ
+     D F J K dưới vòng, PERFECT/combo nhỏ trên đầu màn bấm. Cả màn bấm vẽ
      trên MỘT canvas (nền line vẽ sẵn một lần, mỗi khung chỉ vẽ
      vòng/nốt/đuôi) — không hoa rơi, không hàng trăm phần tử
      DOM/box-shadow gây lag. */
@@ -1038,16 +1041,20 @@
     background:linear-gradient(90deg,transparent,#ff4d9d 28%,#c792ff 50%,#37c8ff 72%,transparent);
     pointer-events:none;}
   #lyricCanvas{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;display:block;}
-  /* PERFECT / combo giữa màn bấm như mock */
-  #lyricJudge{position:absolute;left:0;right:0;top:49%;z-index:6;text-align:center;
-    pointer-events:none;opacity:0;}
+  /* PERFECT/GREAT/COOL/BAD/MISS nhỏ trên đầu màn bấm, ngay dưới
+     thẻ từ vựng, combo nằm cạnh bên (chừa góc phải cho nút Về
+     sảnh) — line và vòng bấm thoáng hẳn như ảnh mẫu anh duyệt */
+  #lyricJudge{position:absolute;left:0;right:104px;top:5px;z-index:6;
+    display:flex;flex-wrap:wrap;align-items:baseline;justify-content:center;
+    column-gap:9px;pointer-events:none;opacity:0;
+    text-shadow:0 2px 0 rgba(5,8,28,.7),0 0 14px rgba(5,8,28,.65);}
   #lyricJudge.show{opacity:1;}
   #lyricJudge.pop{animation:lyricJudgePop .38s ease-out;}
   @keyframes lyricJudgePop{0%{transform:scale(.72);}55%{transform:scale(1.12);}
     100%{transform:scale(1);}}
-  #lyricGrade{font-size:clamp(34px,9.5vw,46px);font-weight:900;font-style:italic;line-height:1;
+  #lyricGrade{order:1;font-size:clamp(21px,6vw,27px);font-weight:900;font-style:italic;line-height:1;
     letter-spacing:.01em;
-    filter:drop-shadow(0 3px 0 rgba(5,8,28,.65));}
+    filter:drop-shadow(0 2px 0 rgba(5,8,28,.65));}
   #lyricGrade.grade-perfect{background:linear-gradient(92deg,#ff5fa8,#ffb84d 30%,#fff36b 48%,#5ff2c8 68%,#4dc9ff 86%,#c792ff);
     -webkit-background-clip:text;background-clip:text;color:transparent;}
   #lyricGrade.grade-finish{background:linear-gradient(92deg,#ffb400,#fff36b 55%,#ffb400);
@@ -1056,11 +1063,13 @@
   #lyricGrade.grade-cool{color:#4ade80;}
   #lyricGrade.grade-bad{color:#fb923c;}
   #lyricGrade.grade-miss{color:#ff3355;}
-  #lyricComboNum{font-size:clamp(40px,11vw,54px);font-weight:900;font-style:italic;line-height:.95;
-    color:#fff;text-shadow:0 0 22px rgba(255,95,168,.85),0 3px 0 rgba(5,8,28,.6);}
-  #lyricComboLab{font-size:13px;font-weight:900;letter-spacing:.42em;color:#ffd3e6;
+  #lyricComboNum{order:3;font-size:clamp(21px,6vw,27px);font-weight:900;font-style:italic;line-height:1;
+    color:#fff;text-shadow:0 0 14px rgba(255,95,168,.85),0 2px 0 rgba(5,8,28,.6);}
+  #lyricComboLab{order:2;font-size:10.5px;font-weight:900;letter-spacing:.22em;color:#ffd3e6;
     text-shadow:0 2px 8px #000;}
-  #lyricTiming{font-size:11px;font-weight:900;letter-spacing:.3em;margin-top:3px;min-height:14px;}
+  /* SỚM/MUỘN hoặc TRỌN TỪ +500: dòng nhỏ ngay dưới hàng hạng/combo */
+  #lyricTiming{order:4;flex-basis:100%;text-align:center;
+    font-size:10.5px;font-weight:900;letter-spacing:.18em;margin-top:1px;min-height:13px;}
   #lyricGrade,#lyricTiming{transition:opacity .35s;}
   #lyricJudge.stale #lyricGrade,#lyricJudge.stale #lyricTiming{opacity:0;}
   #lyricTiming.early{color:#7ddcff;}
@@ -5599,7 +5608,7 @@ function teardownLyric(){
   if(logoSub) logoSub.textContent="TRẮC NGHIỆM · 8 PHÁCH";
   $("lyricResult").classList.remove("show");
 }
-/* Chữ hạng + combo giữa màn bấm như mock, kèm SỚM/MUỘN theo
+/* Chữ hạng + combo nhỏ trên đầu màn bấm, kèm SỚM/MUỘN theo
    dấu lệch chạm; vòng đích chớp sáng + tia sáng bắn ra. */
 function showLyricJudge(grade,label,dt){
   var judge=$("lyricJudge"), g=$("lyricGrade");
