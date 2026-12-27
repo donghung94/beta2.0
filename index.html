@@ -459,7 +459,7 @@ table.kv tr:last-child td{border-bottom:none}
 .lesson-card span{display:block; color:var(--muted); font-size:13px; margin-top:2px}
 .lesson-card .ldone{color:#14713c; font-weight:800; font-size:12.5px; margin-top:5px}
 /* ----- Nâng cấp Premium / thanh toán ----- */
-.pkg-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin:18px 0}
+.pkg-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:16px; margin:18px 0}
 @media (max-width:900px){ .pkg-grid{grid-template-columns:1fr} }
 .pkg-card{position:relative; background:var(--card); border:2px solid var(--line); border-radius:16px; padding:22px 20px; box-shadow:var(--shadow)}
 .pkg-card.hot{border-color:var(--red)}
@@ -470,8 +470,6 @@ table.kv tr:last-child td{border-bottom:none}
 .pkg-save{display:inline-block; background:var(--ok-bg); color:var(--ok); font-weight:800; font-size:13px; padding:3px 10px; border-radius:99px; margin:6px 0}
 .pkg-card ul{margin:12px 0 16px; padding-left:20px; line-height:1.8; font-size:14.5px; color:var(--muted)}
 .pkg-card .btn{width:100%}
-.sale-bar{background:var(--red-soft); border:1px solid var(--red); border-radius:12px; padding:12px 16px; margin:16px 0; font-weight:700; color:var(--red-dark); text-align:center}
-.sale-bar .cd{font-variant-numeric:tabular-nums}
 .qr-box{text-align:center; background:#fff; border:1px solid var(--line); border-radius:14px; padding:18px 14px; margin:16px 0}
 .qr-box img{width:230px; height:230px; max-width:100%}
 .code-box{display:flex; gap:10px; align-items:center; justify-content:center; flex-wrap:wrap; background:var(--card2); border:1.5px dashed var(--line-strong); border-radius:12px; padding:14px; margin:14px 0}
@@ -503,6 +501,18 @@ table.kv tr:last-child td{border-bottom:none}
 .cmp-val{font-weight:800; color:var(--ink)}
 .cmp-table .btn{width:100%}
 .cmp-note{font-size:13.5px; color:var(--muted); margin:10px 0 0; line-height:1.6}
+.cmp-table th.cmp-ads{background:var(--card2)}
+.cmp-table th.cmp-noads{background:var(--red-soft); color:var(--red-dark)}
+/* Ví Xu (tiền AI): Xu hôm nay reset mỗi ngày + Xu vĩnh viễn tách rõ */
+.sk-xu-wallet{background:var(--card2); border:1.5px dashed var(--line-strong); border-radius:12px; padding:10px 14px; margin:10px 0; font-size:14px; line-height:1.65; color:var(--ink)}
+.sk-xu-wallet b{color:var(--ink)}
+.sk-xu-wallet .xu-sub{display:block; color:var(--muted); font-size:12.5px}
+.sk-xu-wallet .btn{margin-top:6px}
+.sk-xu-compact{margin:0; padding:8px 10px; font-size:12.5px; text-align:left}
+/* Slot quảng cáo: trong luồng trang, dưới nội dung, không che nút/nội dung */
+.sk-ad-slot{max-width:860px; margin:18px auto 6px; padding:0 16px; text-align:center}
+.sk-ad-slot .sk-ad-label{display:block; font-size:11px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--faint); margin-bottom:4px}
+.sk-ad-slot ins.adsbygoogle{display:block; min-height:90px}
 /* Nút nhắn Messenger (trang thanh toán) */
 .btn-msg{background:#0084ff; border-color:#0084ff; color:#fff}
 .btn-msg:hover{background:#006fd6; border-color:#006fd6; color:#fff}
@@ -2799,7 +2809,7 @@ body.sk-is-home{ background-color:var(--aio-bg, var(--bg)); }
     <a href="#/xephang" data-nav="xephang"><span class="vi">🏆</span><span class="lbl">Xếp hạng</span></a>
     <a href="#/congdong" data-nav="congdong"><span class="vi">👥</span><span class="lbl">Cộng đồng</span></a>
     <div class="sk-grp">Khác</div>
-    <a href="#/trondoi" data-nav="trondoi" class="hot"><span class="vi">💎</span><span class="lbl">Nâng Premium</span><span class="sk-tag" id="skSaleTag" hidden></span></a>
+    <a href="#/trondoi" data-nav="trondoi" class="hot"><span class="vi">💎</span><span class="lbl">Nâng Premium</span></a>
     <a href="#/caidat" data-nav="caidat"><span class="vi">⚙️</span><span class="lbl">Cài đặt</span></a>
   </nav>
   <div class="sk-foot">
@@ -2839,6 +2849,7 @@ body.sk-is-home{ background-color:var(--aio-bg, var(--bg)); }
   <div id="skNotifSlot"></div>
 </div>
 <main id="app"></main>
+<div id="skAdSlot" class="sk-ad-slot" hidden aria-label="Quảng cáo"></div>
 <div id="modalRoot"></div>
 <div id="skSessionRoot"></div>
 </div>
@@ -2942,6 +2953,17 @@ window.SKCrypto = window.SKCrypto || {isEnvelope:function(){return false;}, skAr
    ĐỐI không tự bịa URL). Chưa có link thật thì nút tương ứng ở header bị ẨN. */
 var SOCIAL_TIKTOK_URL = "#"; /* fallback khi Firestore chưa có link TikTok */
 var SOCIAL_FACEBOOK_URL = "#"; /* fallback khi Firestore chưa có link Facebook */
+/* ===== CẤU HÌNH QUẢNG CÁO (Google AdSense) — ĐIỀN ID VÀO ĐÂY =====
+   publisherId: mã nhà xuất bản AdSense dạng "ca-pub-XXXXXXXXXXXXXXXX"
+   slotId: mã đơn vị quảng cáo (ad unit) tạo trong AdSense.
+   Để trống (mặc định) = KHÔNG hiện quảng cáo, không nạp script AdSense,
+   layout không đổi. Chỉ hiện cho gói miễn phí + gói Vĩnh viễn có quảng cáo
+   (lifetime_ads); ẩn với gói không quảng cáo (lifetime_noads) và Premium cũ
+   còn hạn. Không hiện trong lúc làm bài thi / trang phát Shadowing. */
+var SK_ADS_CONFIG = {
+  publisherId: "",
+  slotId: ""
+};
 /* Video hướng dẫn cách nhớ từng chữ Kanji (YouTube).
    N5: N5-VIDEO-MANIFEST.csv (126 chữ). N4: N4-VIDEO-MANIFEST.csv (139/235 chữ đã up;
    còn 96 chữ chưa up — nhúng sau khi có video). */
@@ -4214,7 +4236,7 @@ function skpRenderMissions(payload, status){
   } else {
     countEl.textContent = n + "/5";
     if(noteEl) noteEl.textContent = fresh
-      ? "Hoàn thành trên app di động để nhận EXP."
+      ? "Hoàn thành trên app di động để nhận EXP. Xong hết 5 nhiệm vụ hôm nay: +5 Xu vĩnh viễn."
       : "Chưa có nhiệm vụ hôm nay — mở app di động để bắt đầu ngày mới.";
   }
   var rotKind = skpRotKindFor(new Date());
@@ -4233,6 +4255,11 @@ function skpRenderMissions(payload, status){
       '<span class="skp-mstate' + (isDone ? " done" : (state === "Đang làm" ? " doing" : "")) + '">' + state + '</span></div>';
   }).join("");
   rowsEl.innerHTML = rows;
+  /* Xong hết nhiệm vụ hôm nay (5/5) -> nhận +5 Xu vĩnh viễn (server kiểm tra
+     lại + chống nhận trùng; lỗi đã nhận thì bỏ qua lặng — xem module Xu). */
+  if(status === "ok" && fresh && n >= 5 && typeof skClaimDailyMissionXu === "function"){
+    try{ skClaimDailyMissionXu(); }catch(e){}
+  }
   /* Chip nhiệm vụ ở hero AIO (cùng số thật n/5; không có thì giữ "…"). */
   var chip = document.getElementById("aioMissionChip");
   if(chip){
@@ -4292,7 +4319,7 @@ function aioRankHTML(){
   var wins = (st && st.status === "known" && typeof st.wins === "number") ? st.wins : null;
   var side = '<div class="aio-rank-side">' +
     '<div class="aio-xu"><b>' + (wins === null ? "—" : "⚔️ " + wins + " thắng") + '</b><small>Đấu trường</small></div>' +
-    '<div class="aio-xu"><b>Xu</b><small>Số dư xem trên <a href="#/caidat">app di động</a></small></div>' +
+    '<div class="aio-xu">' + (typeof skXuWalletHTML === "function" ? skXuWalletHTML("compact") : "<b>Xu</b>") + '</div>' +
     '</div>';
   return '<div><h3>🎖️ Cấp bậc quân đội</h3><div class="aio-ranks">' + chips + '</div></div>' +
     '<div>' + mid + '</div>' + side;
@@ -8626,7 +8653,7 @@ function svuFetchFn(payload){
       if(j && j.result) return {data: j.result};
       var e = (j && j.error) || {};
       var st = String(e.status || "INTERNAL").toLowerCase().replace(/_/g, "-");
-      throw {code: "functions/" + st, message: e.message || ""};
+      throw {code: "functions/" + st, message: e.message || "", details: e.details || null};
     });
   });
 }
@@ -8665,6 +8692,8 @@ function svuFriendlyErr(msg){
 function svuBoxHTML(){
   return '<div class="svu-box">' +
     '<label class="svu-label" for="svuInput">Dán link YouTube — tự tạo bài shadowing từ video bạn chọn</label>' +
+    '<p style="margin:6px 0 0;font-size:13.5px;color:var(--muted)">Video có phụ đề gốc: <b>miễn Xu</b>. Video không có phụ đề: <b>20 Xu/phút</b> (AI nghe và chép lời).</p>' +
+    (typeof skXuWalletHTML === "function" ? skXuWalletHTML("compact") : "") +
     '<div class="svu-row">' +
     '<input class="svu-input" id="svuInput" type="url" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Dán link YouTube vào đây…">' +
     '<button class="svu-btn" id="svuBtn" type="button">Tạo bài học</button>' +
@@ -8756,17 +8785,13 @@ function svuBuildData(lesson){
       (noVi ? " · chưa có bản dịch tiếng Việt." : " · kèm dịch máy tiếng Việt.")
   };
 }
-/* Gioi han tao video: chua Premium chi tao duoc 1 video TRON DOI (quyet
-   17/11/2026; server M-17 dem tu counter sk_video_quotas — xoa video KHONG
-   mo lai slot). Client ghi nho danh sach videoId da tao theo uid (khoa
-   sk_sv_created_ids) de cong khop server; dan lai link video da tao thi
-   van mo duoc (server cache hit khong ton quota). */
-var SV_MINE_LIMIT_BODY = "Gói miễn phí chỉ tạo được 1 video trọn đời — xóa video cũng không tạo video mới được. Nâng cấp Premium để tạo không giới hạn.";
-/* A-11 (23/11): danh sach videoId da tao theo uid — co ben vung de cong
-   client khop luat tron doi cua server (M-17). Chi ghi khi tao thanh cong
-   luc chua Premium VA khong phai cache hit (2 truong hop do server khong
-   tru quota). KHONG xoa khi xoa video, KHONG xoa khi dang xuat (dinh danh
-   theo uid nen tai khoan khac tren cung trinh duyet khong bi anh huong). */
+/* Tao video tu link (27/12/2026): khong con cong "1 video tron doi" phia
+   client. Server (makeLessonFromVideo) quyet dinh theo Xu: video co phu de
+   goc mien Xu, video khong phu de 20 Xu/phut; het Xu / cham tran video ngay
+   thi tra resource-exhausted kem details {xuNeeded, dailyRemaining,
+   permanent} — client hien thong bao het Xu + duong nang cap (xem catch o
+   svuCreate). Danh sach videoId da tao (sk_sv_created_ids) chi con la du
+   lieu cu, khong dung de chan nua. */
 var SV_CREATED_KEY = "sk_sv_created_ids";
 function svCurrentUid(){ try{ var u = (typeof webCurrentUser === "function") ? webCurrentUser() : null; return (u && u.uid) ? u.uid : null; }catch(_){ return null; } }
 function svCreatedLoad(){ try{ var m = JSON.parse(localStorage.getItem(SV_CREATED_KEY) || "{}"); return (m && typeof m === "object") ? m : {}; }catch(_){ return {}; } }
@@ -8784,20 +8809,14 @@ function svuCreate(){
   /* Link trung bai da co san trong danh sach thi mo luon bai do */
   if(svuData()[parsed.id]){ svuShowMsg("", false); svuOpenVideo(parsed.id); return; }
   /* Link trung video da tao (phien moi, bai chua nap vao SVU_DATA): mo luon
-     bai do thay vi chan. Sau do moi ap gioi han tao video (xem SV_MINE_LIMIT_BODY). */
+     bai do thay vi chan. */
   var mineNow = (typeof svMineLoad === "function") ? svMineLoad() : [];
   if(mineNow.filter(function(x){ return x.id === parsed.id; }).length){
     svuShowMsg("", false); svuOpenVideo(parsed.id); return;
   }
-  /* A-11: cong tron doi — da tung tao video (ke ca da xoa) thi chan video
-     MOI; dan lai link video da tao thi cho qua (server cache hit). Chua
-     dang nhap (khong co uid) thi chi dung danh sach hien tai — server se
-     chan sau khi dang nhap. */
-  var _svCreated = svCurrentUid() ? svCreatedList(svCurrentUid()) : [];
-  if(!skIsPremium() && (mineNow.length >= 1 || (_svCreated.length >= 1 && _svCreated.indexOf(parsed.id) === -1))){
-    if(typeof skLockedPrompt === "function") skLockedPrompt("Video tự tạo thứ 2", SV_MINE_LIMIT_BODY);
-    return;
-  }
+  /* Khong chan phia client theo so video da tao: server tinh Xu (co phu de
+     mien Xu, khong phu de 20 Xu/phut) va tran video ngay. Chua dang nhap thi
+     svuFetchFn mo bang dang nhap (guest khong tao duoc bai AI). */
   var fn = svuGetFn();
   if(!fn){ svuShowMsg(SVU_NOT_READY, true); return; }
   svuBusy = true;
@@ -8820,7 +8839,8 @@ function svuCreate(){
     }
     /* A-11: ghi nho videoId da tao (chi khi tao luc chua Premium va khong
        phai cache hit — 2 truong hop do server khong tru quota). */
-    if(!skIsPremium() && !(lesson.meta && lesson.meta.fromCache)) svCreatedAdd(svCurrentUid(), d.id);
+    svCreatedAdd(svCurrentUid(), d.id);
+    if(typeof skXuFetch === "function") skXuFetch(true); /* cap nhat vi Xu sau khi tao */
     svuShowMsg("", false);
     svuOpenVideo(d.id);
   }).catch(function(err){
@@ -8829,6 +8849,17 @@ function svuCreate(){
     if(err && err.code === "svu/login-required"){ svuShowMsg("", false); return; }
     var code = String((err && err.code) || "").replace(/^functions\//, "");
     var msg = (err && err.message) || "";
+    /* Het Xu / cham tran video ngay: server tra resource-exhausted kem
+       details {xuNeeded, dailyRemaining, permanent}. */
+    if(code === "resource-exhausted"){
+      var xuMsg = (typeof skXuInsufficientText === "function")
+        ? skXuInsufficientText(err && err.details, "video")
+        : "Bạn không đủ Xu để tạo bài từ video này. Video có phụ đề gốc miễn Xu; video không phụ đề tính 20 Xu/phút.";
+      svuShowMsg(xuMsg, true);
+      if(typeof skShowXuUpgradeModal === "function") skShowXuUpgradeModal(err && err.details, "video");
+      if(typeof skXuFetch === "function") skXuFetch(true);
+      return;
+    }
     /* Function chua deploy: SDK tra not-found kem message tieng Anh cua SDK,
        khong phai message tieng Viet backend gui — bao ro chua san sang */
     var backendMsg = /[àáảãạăắằẳẵặâấầẩẫậđèéẻẽẹêếềểễệìíỉĩịòóỏõọôốồổỗộơớờởỡợùúủũụưứừửữựỳýỷỹỵÀÁẢÃẠĂẮẰẲẴẶÂẤẦẨẪẬĐÈÉẺẼẸÊẾỀỂỄỆÌÍỈĨỊÒÓỎÕỌÔỐỒỔỖỘƠỚỜỞỠỢÙÚỦŨỤƯỨỪỬỮỰỲÝỶỸỴ]/.test(msg);
@@ -11325,7 +11356,7 @@ function dkByLevel(lv){ return (window.DOKKAI_PASSAGES || []).filter(function(p)
    Input {level, topic?}; output {passage, remaining, limit}; passage cùng
    hình dạng bài có sẵn nhưng KHÔNG có img/audio/timings nên player tự rơi về
    giọng đọc của máy (dkSpeakTTS) + sáng câu đang đọc, ẩn hàng tua MP3.
-   Giới hạn server đếm: free 3 bài/ngày, Premium 10 bài/ngày.
+    Tính Xu phía server: 20 Xu/bài (Xu hôm nay trước, rồi Xu vĩnh viễn).
    Bài đã tạo lưu localStorage "sk_dk_generated" dạng {uid: [bài mới nhất
    trước]} — tách theo uid để không lẫn tài khoản trên cùng máy, giữ tối đa
    50 bài gần nhất/tài khoản. Hệ đồng bộ hiện tại (SKSync) chỉ đồng bộ các
@@ -11339,7 +11370,7 @@ var DK_GEN_KEY = "sk_dk_generated";
 var DK_GEN_MAX = 50;
 var dkGenBusy = false;
 var dkGenFlash = "", dkGenFlashId = "";
-var dkGenQuota = null; /* {uid, day, remaining, limit} — lượt còn lại server báo gần nhất trong phiên */
+/* Số dư Xu hiện qua ví Xu dùng chung (skXuWalletHTML/getXuWallet), không đếm lượt/ngày nữa. */
 function dkGenUid(){
   try{ var u = (typeof skAuthUser === "function") ? skAuthUser() : webCurrentUser(); return (u && u.uid) ? u.uid : null; }catch(e){ return null; }
 }
@@ -11374,20 +11405,12 @@ function dkGenSave(p, uid){
 function dkGenDate(ts){
   try{ return new Date(ts).toLocaleDateString("vi-VN"); }catch(e){ return ""; }
 }
-function dkGenQuotaText(){
-  var uid = dkGenUid();
-  if(dkGenQuota && uid && dkGenQuota.uid === uid && dkGenQuota.day === new Date().toDateString() &&
-     typeof dkGenQuota.remaining === "number"){
-    return "Hôm nay bạn còn " + dkGenQuota.remaining + (dkGenQuota.limit ? "/" + dkGenQuota.limit : "") + " lượt tạo bài.";
-  }
-  return "Miễn phí tạo 3 bài/ngày · Premium tạo 10 bài/ngày.";
-}
 function dkGenBoxHTML(genLv){
   return '<div class="dk-gen" id="dkGenBox">' +
     "<h2>✨ Tạo bài đọc khác</h2>" +
     "<p>AI viết một bài đọc mới theo cấp và chủ đề bạn chọn, kèm bản dịch, từ vựng, ngữ pháp và câu hỏi kiểm tra. " +
-    '<span class="dk-gen-quota" id="dkGenQuota">' + esc(dkGenQuotaText()) + "</span> " +
-    "Bài bạn tạo được lưu trên máy này để mở lại sau.</p>" +
+    "<b>Tạo 1 bài tốn 20 Xu.</b> Bài bạn tạo được lưu trên máy này để mở lại sau.</p>" +
+    (typeof skXuWalletHTML === "function" ? skXuWalletHTML("compact") : "") +
     '<div class="dk-gen-row">' +
     '<select id="dkGenLevel" aria-label="Cấp độ bài tạo mới">' +
     LEVELS.map(function(l){ return '<option value="' + l + '"' + (l === genLv ? " selected" : "") + ">" + l + "</option>"; }).join("") +
@@ -11435,23 +11458,9 @@ function dkGenNormalize(raw, reqLv){
   };
 }
 function dkGenCallable(){
-  /* skAuth() khởi tạo Firebase app nếu chưa có (cùng config đăng nhập). */
-  try{ if(typeof skAuth === "function") skAuth(); }catch(e){}
-  function make(){
-    return firebase.app().functions("asia-northeast1").httpsCallable("generateReading");
-  }
-  if(typeof firebase !== "undefined" && firebase.app){
-    try{
-      var app = firebase.app();
-      if(app && typeof app.functions === "function") return Promise.resolve(make());
-    }catch(e){}
-  }
-  if(typeof firebase === "undefined"){
-    return Promise.reject({code: "unavailable", message: "Chưa kết nối được máy chủ — kiểm tra mạng rồi thử lại nhé."});
-  }
-  /* Trang web chưa nạp firebase-functions-compat ở <head> (chỉ app/auth/
-     firestore) — nạp lười đúng bản 10.12.2 khi bấm tạo lần đầu. */
-  return loadJS("https://www.gstatic.com/firebasejs/10.12.2/firebase-functions-compat.js").then(make);
+  /* Callable dùng chung (firebase.app().functions — dạng firebase.functions
+     ("asia-northeast1") throw đồng bộ, bẫy đã biết). */
+  return skCallable("generateReading");
 }
 function dkGenErrText(err, fallback){
   /* Message lỗi từ server đã là tiếng Việt — dùng nguyên văn, trừ khi chỉ là
@@ -11486,10 +11495,10 @@ function dkGenCreate(){
      Chặn phía client trước khi gọi server để không tốn lượt. */
   if((level === "N3" || level === "N2" || level === "N1") &&
      typeof skIsPremium === "function" && !skIsPremium()){
-    dkGenMsg("Tạo bài đọc " + level + " thuộc gói Premium — gói miễn phí tạo bài N5–N4 (3 bài/ngày).", true);
+    dkGenMsg("Tạo bài đọc " + level + " thuộc gói Vĩnh viễn — gói miễn phí tạo bài N5–N4 (20 Xu/bài).", true);
     if(typeof showModal === "function"){
       showModal("Bài đọc " + level + " cần Premium",
-        "Gói miễn phí gồm toàn bộ N5–N4 và tạo 3 bài đọc AI mỗi ngày ở cấp N5–N4. Nâng cấp Premium để tạo bài N3–N1 và tạo 10 bài/ngày.",
+        "Gói miễn phí gồm toàn bộ N5–N4, được cấp 40 Xu/ngày và tạo bài đọc AI cấp N5–N4 (20 Xu/bài). Nâng cấp gói Vĩnh viễn để tạo bài N3–N1, nhận nhiều Xu mỗi ngày hơn và mở toàn bộ nội dung.",
         "Xem gói Premium", "Để sau", function(){ goHash("#/nangcap"); });
     }
     return;
@@ -11502,15 +11511,10 @@ function dkGenCreate(){
     var data = (res && res.data) || {};
     var p = dkGenNormalize(data.passage, level);
     if(!p) throw {code: "internal", message: "Bài đọc tạo ra chưa hoàn chỉnh — bạn thử tạo lại nhé."};
-    if(typeof data.remaining === "number"){
-      dkGenQuota = {uid: uid, day: new Date().toDateString(), remaining: data.remaining,
-        limit: typeof data.limit === "number" ? data.limit : null};
-    }
+    if(typeof skXuFetch === "function") skXuFetch(true); /* server đã trừ 20 Xu */
     var saved = dkGenSave(p, uid);
     dkGenFlashId = p.id;
-    dkGenFlash = "✨ Đã tạo bài đọc mới" +
-      (dkGenQuota && dkGenQuota.uid === uid ? " · Hôm nay bạn còn " + dkGenQuota.remaining +
-        (dkGenQuota.limit ? "/" + dkGenQuota.limit : "") + " lượt tạo bài." : ".") +
+    dkGenFlash = "✨ Đã tạo bài đọc mới (đã trừ 20 Xu)." +
       (saved ? "" : " Lưu ý: máy này hết chỗ lưu nên bài chưa lưu lại được sau khi tải lại trang.");
     dkGenSetBusy(false);
     /* Người học đã chuyển trang trong lúc chờ thì không kéo họ về; bài đã
@@ -11525,21 +11529,13 @@ function dkGenCreate(){
       return;
     }
     if(code === "resource-exhausted"){
-      var det = (err && err.details) || {};
-      if(typeof det.remaining === "number" || typeof det.limit === "number"){
-        dkGenQuota = {uid: uid, day: new Date().toDateString(),
-          remaining: typeof det.remaining === "number" ? det.remaining : 0,
-          limit: typeof det.limit === "number" ? det.limit : null};
-        var q = document.getElementById("dkGenQuota");
-        if(q) q.textContent = dkGenQuotaText();
-      }
-      var msg = dkGenErrText(err, "Bạn đã hết lượt tạo bài đọc hôm nay — mai quay lại tạo tiếp nhé.");
-      dkGenMsg(msg, true);
-      if(typeof skIsPremium === "function" && !skIsPremium() && typeof showModal === "function"){
-        showModal("Đã hết lượt tạo bài hôm nay",
-          msg + " Gói miễn phí tạo 3 bài/ngày — nâng cấp Premium để tạo 10 bài/ngày, kèm mở toàn bộ nội dung N3–N1.",
-          "Xem gói Premium", "Để sau", function(){ goHash("#/nangcap"); });
-      }
+      /* Hết Xu: details {xuNeeded, dailyRemaining, permanent} từ server. */
+      var xuMsg = (typeof skXuInsufficientText === "function")
+        ? skXuInsufficientText(err && err.details, "reading")
+        : "Bạn không đủ Xu để tạo bài đọc (cần 20 Xu/bài).";
+      dkGenMsg(xuMsg, true);
+      if(typeof skShowXuUpgradeModal === "function") skShowXuUpgradeModal(err && err.details, "reading");
+      if(typeof skXuFetch === "function") skXuFetch(true);
       return;
     }
     dkGenMsg(dkGenErrText(err, "Chưa tạo được bài đọc lúc này — bạn thử lại sau ít phút nhé."), true);
@@ -12809,7 +12805,7 @@ function renderRankPage(){
         "</b><span>" + esc(r.tv) + "</span></span>" + badge + "</div>";
     }).join("") +
     '<h2 class="secttl">Hạng thành viên</h2>' +
-    '<p style="color:var(--muted);margin:0 0 12px;max-width:720px">Lên hạng bằng <b>Điểm đóng góp</b> — kiếm từ thắng Đấu trường, tặng Xu cho cộng đồng và giúp bạn học trong phòng chat. Điểm này không mua được bằng tiền.</p>' +
+    '<p style="color:var(--muted);margin:0 0 12px;max-width:720px">Lên hạng bằng <b>Điểm đóng góp</b> — kiếm từ thắng Đấu trường và giúp bạn học trong phòng chat. Điểm này không mua được bằng tiền.</p>' +
     OFFICE_LADDER.map(function(r){
       return '<div class="realmrow"><span class="r-ic jp">' + esc(r.k) + '</span><span class="r-main"><b>' + esc(r.n) +
         "</b><span>" + esc(r.tv) + "</span></span></div>";
@@ -12932,6 +12928,7 @@ function renderPersonalPage(){
   var h = '<div class="page-head"><div class="crumb"><a href="#/">Trang chủ</a> / Cá nhân hoá</div>' +
     "<h1>Lộ trình học cá nhân</h1>" +
     "<p>Khai trình độ JLPT bạn đã đạt — bên dưới là lộ trình 30 ngày của cấp bạn đang học, bắt đầu từ chặng tương ứng với trình độ đã khai. Hoàn thành ngày 30 (đề thi thử tổng kết) là xong lộ trình của cấp đang học. Cấp bậc quân đội tính theo tổng EXP — xem ở <a href=\"#/xephang\">Xếp hạng</a>.</p></div>" +
+    skXuWalletHTML() +
     '<div class="card" id="lvPickerCard" style="margin:16px 0"><h3 style="margin-top:0">Khai trình độ</h3>' +
     '<div class="cd-lv" style="padding:0">' +
     LV_NAMES_W.map(function(n, i){
@@ -13286,29 +13283,45 @@ function renderChuyenAmPage(){
 }
 
 /* ================= PREMIUM / THANH TOÁN =================
-   Gói miễn phí = toàn bộ N5–N4 ở mọi mục. Premium mở N3–N1.
+   Quyết định user 27/12/2026: chỉ còn 2 gói VĨNH VIỄN full tính năng —
+   lifetime_ads 120.000đ (có quảng cáo, cấp 120 Xu/ngày, tặng 500 Xu vĩnh
+   viễn) và lifetime_noads 170.000đ (không quảng cáo, cấp 200 Xu/ngày, tặng
+   1.000 Xu vĩnh viễn). Gói miễn phí: toàn bộ N5–N4 + ngoại lệ free hiện có,
+   có quảng cáo, cấp 40 Xu/ngày. Premium cũ (Tháng/3/6 tháng/Năm/Trọn đời)
+   còn hạn vẫn full tính năng + không quảng cáo; đơn cũ đang chờ vẫn thanh
+   toán được theo số tiền đã tạo.
    Thanh toán: chuyển khoản VietinBank + nội dung "SEVQR SK........"
    (VietQR động). SePay chỉ thấy giao dịch VietinBank khi nội dung bắt đầu
    bằng SEVQR — xem skTransferMemo.
-   Đơn hàng lưu ở Firestore sk_orders/{code} (xem skCreateOrder); kích hoạt
-   Premium do webhook SePay phía backend thực hiện, KHÔNG phải nút
-   "Tôi đã chuyển khoản" (nút đó chỉ ghi nhận phía client).
-   Premium đọc từ kanji_progress/{uid}.premium: until == null là Trọn đời,
-   until là thời điểm (Timestamp Firestore / millis / giây) còn trong tương
-   lai thì còn hạn. Cache trong phiên ở SK_PREMIUM. */
-var SK_SALE_END = new Date("2026-12-06T23:59:59+07:00").getTime(); /* hết 06/12/2026 */
+   Đơn hàng lưu ở Firestore sk_orders/{code} (xem skCreateOrder) với
+   package "lifetime_ads"|"lifetime_noads"; kích hoạt do webhook SePay phía
+   backend thực hiện, KHÔNG phải nút "Tôi đã chuyển khoản".
+   Premium đọc từ kanji_progress/{uid}.premium {plan, since, until}:
+   plan mới until == null (vĩnh viễn); Premium cũ until còn trong tương lai
+   thì còn hạn. Cache trong phiên ở SK_PREMIUM. */
 var SK_PACKAGES = {
-  month: {label: "Gói Tháng", dur: "1 tháng", sale: 59000, full: 69000, save: 10000},
-  "3months": {label: "Gói 3 tháng", dur: "3 tháng", sale: 179000, full: 179000, save: 0},
-  "6months": {label: "Gói 6 tháng", dur: "6 tháng", sale: 299000, full: 299000, save: 0},
-  year: {label: "Gói Năm", dur: "12 tháng", sale: 360000, full: 449000, save: 89000},
-  lifetime: {label: "Gói Trọn đời", dur: "Mở khóa vĩnh viễn", sale: 999000, full: 1199000, save: 200000}
+  lifetime_ads: {label: "Gói Vĩnh viễn — có quảng cáo", short: "Vĩnh viễn · có quảng cáo",
+    dur: "Mở khóa vĩnh viễn · có quảng cáo", price: 120000, dailyXu: 120, bonusXu: 500, ads: true},
+  lifetime_noads: {label: "Gói Vĩnh viễn — không quảng cáo", short: "Vĩnh viễn · không quảng cáo",
+    dur: "Mở khóa vĩnh viễn · không quảng cáo", price: 170000, dailyXu: 200, bonusXu: 1000, ads: false}
 };
+/* Nhãn gói CŨ — chỉ để hiển thị trạng thái/đơn đã tạo trước 27/12/2026,
+   không bán nữa. */
+var SK_OLD_PLAN_LABELS = {
+  month: "Gói Tháng (gói cũ)", "3months": "Gói 3 tháng (gói cũ)",
+  "6months": "Gói 6 tháng (gói cũ)", year: "Gói Năm (gói cũ)",
+  lifetime: "Gói Trọn đời (gói cũ)"
+};
+var SK_FREE_DAILY_XU = 40;
 var SK_VTB_ACC = "108888811513";
 var SK_VTB_NAME = "DONG THANH HUNG";
-function skSaleActive(){ return Date.now() <= SK_SALE_END; }
-function skPrice(pkg){ var p = SK_PACKAGES[pkg] || SK_PACKAGES.year; return skSaleActive() ? p.sale : p.full; }
+function skPrice(pkg){ var p = SK_PACKAGES[pkg]; return p ? p.price : 0; }
 function skFmtVND(n){ return Number(n).toLocaleString("vi-VN") + "đ"; }
+function skPlanLabel(plan){
+  if(plan && SK_PACKAGES[plan]) return SK_PACKAGES[plan].label;
+  if(plan && SK_OLD_PLAN_LABELS[plan]) return SK_OLD_PLAN_LABELS[plan];
+  return "Premium";
+}
 /* Nội dung chuyển khoản đầy đủ: SePay chỉ nhận giao dịch VietinBank khi
    nội dung bắt đầu bằng SEVQR. Mã đơn lưu Firestore vẫn là SK+8 (xem
    skCreateOrder) — tiền tố SEVQR chỉ thêm ở phần hiển thị + VietQR. */
@@ -13355,16 +13368,256 @@ function skAuthUser(){
 var SK_PREMIUM = {loaded: false, active: false, until: null, pkg: null};
 var skLockedTarget = null; /* hash trang bị khóa — về đó sau khi Premium kích hoạt */
 function skIsPremium(){ return !!SK_PREMIUM.active; }
-/* Nhắc hết hạn cho Gói Tháng mua bằng chuyển khoản tay (không tự gia hạn):
-   còn <=3 ngày thì hiện banner ở đầu Home. Chỉ gói Tháng — Năm/Trọn đời
-   không nhắc. Trả "" khi không cần nhắc. */
+/* Mua được gói nào: chưa Premium mua cả 2; đang lifetime_ads chỉ nâng lên
+   lifetime_noads; Premium cũ còn hạn (có thời hạn) mua được gói vĩnh viễn;
+   đã lifetime_noads / Trọn đời cũ / premium===true thì không mua nữa. */
+function skCanBuyPackage(pkg){
+  if(!SK_PACKAGES[pkg]) return false;
+  if(!SK_PREMIUM.active) return true;
+  if(!SK_PREMIUM.pkg) return false;
+  if(SK_PREMIUM.pkg === "lifetime_noads" || SK_PREMIUM.pkg === "lifetime") return false;
+  if(SK_PREMIUM.pkg === "lifetime_ads") return pkg === "lifetime_noads";
+  return true; /* Premium cũ còn hạn: nâng lên gói vĩnh viễn */
+}
+function skUpgradePackages(){
+  return ["lifetime_ads", "lifetime_noads"].filter(function(p){ return skCanBuyPackage(p); });
+}
+
+/* ================= VÍ XU (tiền AI) + SLOT QUẢNG CÁO =================
+   Xu cấp mỗi ngày, reset nếu không dùng: free 40, lifetime_ads 120,
+   lifetime_noads 200 (Premium cũ còn hạn theo mức server trả về). Xu vĩnh
+   viễn: tặng khi nâng cấp +500/+1.000, xong hết nhiệm vụ hôm nay +5/ngày.
+   Chi Xu: tạo bài đọc AI 20 Xu/bài; video không phụ đề 20 Xu/phút; video có
+   phụ đề miễn Xu. Server trừ Xu + là nguồn sự thật (callable getXuWallet);
+   client chỉ hiển thị. Đấu trường không cược Xu (thắng nhận EXP); cửa hàng
+   đổi bằng EXP/điểm đóng góp, không dùng Xu. */
+function skCallable(name){
+  /* skAuth() khởi tạo Firebase app nếu chưa có (cùng config đăng nhập). */
+  try{ if(typeof skAuth === "function") skAuth(); }catch(e){}
+  function make(){
+    return firebase.app().functions("asia-northeast1").httpsCallable(name);
+  }
+  if(typeof firebase !== "undefined" && firebase.app){
+    try{
+      var app = firebase.app();
+      if(app && typeof app.functions === "function") return Promise.resolve(make());
+    }catch(e){}
+  }
+  if(typeof firebase === "undefined"){
+    return Promise.reject({code: "unavailable", message: "Chưa kết nối được máy chủ — kiểm tra mạng rồi thử lại nhé."});
+  }
+  /* firebase-functions-compat chưa nạp ở <head> — nạp lười đúng bản 10.12.2. */
+  return loadJS("https://www.gstatic.com/firebasejs/10.12.2/firebase-functions-compat.js").then(make);
+}
+var SK_XU = {uid: null, loaded: false, loading: false, error: false, guest: false,
+  plan: null, dailyGrant: null, dailyRemaining: null, permanent: null, total: null, at: 0};
+function skXuNum(v){ var n = Number(v); return isFinite(n) ? Math.max(0, Math.floor(n)) : null; }
+function skXuWalletInnerHTML(){
+  if(SK_XU.guest){
+    return "<b>🪙 Ví Xu</b> — Xu dùng cho tính năng AI (tạo bài đọc 20 Xu/bài). " +
+      "Đăng nhập để xem Xu của bạn: mỗi ngày được cấp Xu miễn phí (gói miễn phí 40 Xu/ngày, reset nếu không dùng)." +
+      '<br><button class="btn sm" type="button" data-sk-xu-login="1">Đăng nhập để xem ví Xu</button>';
+  }
+  if(SK_XU.error && !SK_XU.loaded){
+    return "<b>🪙 Ví Xu</b> — chưa tải được số dư Xu. " +
+      '<button class="btn sm ghost" type="button" data-sk-xu-retry="1">Thử lại</button>';
+  }
+  if(!SK_XU.loaded){
+    return "<b>🪙 Ví Xu</b> — đang tải số dư Xu…";
+  }
+  var daily = SK_XU.dailyRemaining, grant = SK_XU.dailyGrant;
+  var h = "<b>🪙 Xu hôm nay: " + (daily == null ? "—" : daily.toLocaleString("vi-VN")) +
+    (grant == null ? "" : "/" + grant.toLocaleString("vi-VN")) + " Xu còn lại</b>" +
+    " · <b>Xu vĩnh viễn: " + (SK_XU.permanent == null ? "—" : SK_XU.permanent.toLocaleString("vi-VN")) + " Xu</b>" +
+    (SK_XU.total == null ? "" : " · Tổng: " + SK_XU.total.toLocaleString("vi-VN") + " Xu");
+  h += '<span class="xu-sub">Xu hôm nay được cấp lại mỗi ngày, không dùng hết sẽ mất khi sang ngày mới. ' +
+    "Xu vĩnh viễn giữ mãi. Tạo bài đọc AI: 20 Xu/bài · video không phụ đề: 20 Xu/phút · video có phụ đề: miễn Xu.</span>";
+  return h;
+}
+function skXuRenderAll(){
+  var nodes = document.querySelectorAll("[data-sk-xu-wallet]");
+  for(var i = 0; i < nodes.length; i++) nodes[i].innerHTML = skXuWalletInnerHTML();
+}
+/* Placeholder ví Xu — đặt ở Cài đặt, Lộ trình cá nhân, trang giá và gần nút
+   tạo bài AI. Tự lên lịch tải số dư (dedupe trong skXuFetch). */
+function skXuWalletHTML(variant){
+  try{ setTimeout(function(){ skXuFetch(false); }, 0); }catch(e){}
+  return '<div class="sk-xu-wallet' + (variant === "compact" ? " sk-xu-compact" : "") +
+    '" data-sk-xu-wallet="1" role="status" aria-live="polite">' + skXuWalletInnerHTML() + "</div>";
+}
+function skXuFetch(force){
+  var u = null;
+  try{ u = skAuthUser(); }catch(e){ u = null; }
+  if(!u || !u.uid){
+    SK_XU = {uid: null, loaded: false, loading: false, error: false, guest: true,
+      plan: null, dailyGrant: null, dailyRemaining: null, permanent: null, total: null, at: 0};
+    skXuRenderAll();
+    return Promise.resolve(SK_XU);
+  }
+  if(SK_XU.loading) return Promise.resolve(SK_XU);
+  if(!force && SK_XU.loaded && SK_XU.uid === u.uid && Date.now() - SK_XU.at < 60000){
+    skXuRenderAll();
+    return Promise.resolve(SK_XU);
+  }
+  if(SK_XU.uid !== u.uid){ SK_XU.loaded = false; SK_XU.error = false; }
+  SK_XU.uid = u.uid; SK_XU.guest = false; SK_XU.loading = true;
+  skXuRenderAll();
+  return skCallable("getXuWallet").then(function(fn){ return fn({}); }).then(function(res){
+    var d = (res && res.data) || {};
+    SK_XU.plan = d.plan || null;
+    SK_XU.dailyGrant = skXuNum(d.dailyGrant);
+    SK_XU.dailyRemaining = skXuNum(d.dailyRemaining);
+    SK_XU.permanent = skXuNum(d.permanent);
+    SK_XU.total = skXuNum(d.total);
+    if(SK_XU.total == null && SK_XU.dailyRemaining != null && SK_XU.permanent != null){
+      SK_XU.total = SK_XU.dailyRemaining + SK_XU.permanent;
+    }
+    SK_XU.loaded = true; SK_XU.error = false; SK_XU.loading = false; SK_XU.at = Date.now();
+    skXuRenderAll();
+    return SK_XU;
+  }).catch(function(){
+    SK_XU.loading = false; SK_XU.error = true;
+    skXuRenderAll();
+    return SK_XU;
+  });
+}
+/* Nhận +5 Xu vĩnh viễn khi nhiệm vụ hôm nay xong hết. Gọi một lần/ngày/tài
+   khoản phía client; server chống nhận trùng — lỗi (đã nhận, chưa đủ điều
+   kiện, mạng) đều bỏ qua lặng, không làm phiền người học. */
+var skXuMissionClaimKey = "";
+function skClaimDailyMissionXu(){
+  var u = null;
+  try{ u = skAuthUser(); }catch(e){ u = null; }
+  if(!u || !u.uid) return Promise.resolve(false);
+  var key = u.uid + "|" + new Date().toDateString();
+  if(skXuMissionClaimKey === key) return Promise.resolve(false);
+  try{
+    if(localStorage.getItem("sk_xu_mission_claimed") === key){
+      skXuMissionClaimKey = key;
+      return Promise.resolve(false);
+    }
+  }catch(e){}
+  skXuMissionClaimKey = key;
+  return skCallable("claimDailyMissionXu").then(function(fn){ return fn({}); }).then(function(){
+    try{ localStorage.setItem("sk_xu_mission_claimed", key); }catch(e){}
+    skXuFetch(true);
+    return true;
+  }).catch(function(){
+    /* Đã nhận rồi / server chưa sẵn sàng: ghi nhớ để không gọi lại hôm nay. */
+    try{ localStorage.setItem("sk_xu_mission_claimed", key); }catch(e){}
+    return false;
+  });
+}
+/* Thông báo hết Xu từ details {xuNeeded, dailyRemaining, permanent}. */
+function skXuInsufficientText(details, context){
+  var d = details || {};
+  var need = skXuNum(d.xuNeeded), daily = skXuNum(d.dailyRemaining), perm = skXuNum(d.permanent);
+  var what = context === "video"
+    ? "tạo bài từ video này (video có phụ đề gốc miễn Xu; video không phụ đề tính 20 Xu/phút)"
+    : "tạo bài đọc AI (20 Xu/bài)";
+  var h = "Bạn không đủ Xu để " + what + ".";
+  if(need != null) h += " Cần " + need.toLocaleString("vi-VN") + " Xu.";
+  if(daily != null || perm != null){
+    h += " Hiện có: Xu hôm nay " + (daily == null ? "—" : daily.toLocaleString("vi-VN")) +
+      " · Xu vĩnh viễn " + (perm == null ? "—" : perm.toLocaleString("vi-VN")) + ".";
+  }
+  h += " Xu hôm nay được cấp lại vào ngày mai; xong hết nhiệm vụ hôm nay được +5 Xu vĩnh viễn.";
+  return h;
+}
+function skShowXuUpgradeModal(details, context){
+  if(typeof showModal !== "function") return;
+  var msg = skXuInsufficientText(details, context);
+  if(SK_PREMIUM.active && SK_PREMIUM.pkg === "lifetime_noads"){
+    showModal("Không đủ Xu", msg + " Bạn đang dùng gói không quảng cáo (cấp 200 Xu/ngày) — chờ Xu cấp lại ngày mai hoặc hoàn thành nhiệm vụ để nhận thêm Xu vĩnh viễn.",
+      "Xem ví Xu", "Để sau", function(){ goHash("#/caidat"); });
+    return;
+  }
+  var up = SK_PREMIUM.active && SK_PREMIUM.pkg === "lifetime_ads"
+    ? " Nâng lên gói Vĩnh viễn không quảng cáo 170.000đ để được cấp 200 Xu/ngày và tặng thêm 1.000 Xu vĩnh viễn."
+    : " Nâng cấp gói Vĩnh viễn để được cấp nhiều Xu mỗi ngày hơn (120 Xu/ngày với gói 120.000đ có quảng cáo, 200 Xu/ngày với gói 170.000đ không quảng cáo) và tặng Xu vĩnh viễn.";
+  showModal("Không đủ Xu", msg + up, "Xem gói Vĩnh viễn", "Để sau", function(){ goHash("#/nangcap"); });
+}
+document.addEventListener("click", function(e){
+  var t = e.target;
+  if(!t || !t.closest) return;
+  if(t.closest("[data-sk-xu-login]")){
+    if(typeof openAuthModalContinue === "function"){
+      openAuthModalContinue(function(){ skLoadPremium(true); skXuFetch(true); skAdsRefresh(); });
+    } else if(typeof openAuthModal === "function") openAuthModal();
+  } else if(t.closest("[data-sk-xu-retry]")){
+    skXuFetch(true);
+  }
+});
+
+/* ----- Slot quảng cáo AdSense -----
+   Hiện cho: khách + gói miễn phí + lifetime_ads. Ẩn cho: lifetime_noads,
+   Premium cũ còn hạn, và khi đang làm bài thi / trang phát Shadowing.
+   Config trống (SK_ADS_CONFIG) thì không hiện gì, không nạp script. */
+function skAdsConfigured(){
+  var c = (typeof SK_ADS_CONFIG !== "undefined" && SK_ADS_CONFIG) || {};
+  return !!(c.publisherId && c.slotId);
+}
+function skShouldShowAds(){
+  if(SK_PREMIUM.active) return SK_PREMIUM.pkg === "lifetime_ads";
+  /* Đã đăng nhập nhưng chưa biết gói: ẩn tạm để gói không quảng cáo không
+     bị chớp quảng cáo; biết gói xong skApplyPremiumState vẽ lại. */
+  var u = null;
+  try{ u = skAuthUser(); }catch(e){ u = null; }
+  if(u && u.uid && !SK_PREMIUM.loaded) return false;
+  return true; /* khách + gói miễn phí */
+}
+function skAdsRouteExcluded(){
+  var h = location.hash || "#/";
+  /* Đang làm bài thi, trang phát video Shadowing, luyện Shadowing trong
+     trang hội thoại: không quảng cáo. */
+  return /^#\/thi\/[^\/]+\/[^\/]+\/lam/.test(h) ||
+    /^#\/nghe\/video\//.test(h) ||
+    /^#\/nghe\/[^\/]+\/[^\/]+/.test(h) ||
+    /^#\/shadowing/.test(h);
+}
+var skAdsScriptFor = "";
+function skAdsLoadScript(publisherId){
+  if(skAdsScriptFor === publisherId) return;
+  skAdsScriptFor = publisherId;
+  try{
+    var sc = document.createElement("script");
+    sc.async = true;
+    sc.src = "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=" +
+      encodeURIComponent(publisherId);
+    sc.crossOrigin = "anonymous";
+    sc.onerror = function(){ /* AdSense không tải được: slot giữ nguyên nhãn, không vỡ trang */ };
+    document.head.appendChild(sc);
+  }catch(e){}
+}
+function skAdsRefresh(){
+  var slot = document.getElementById("skAdSlot");
+  if(!slot) return;
+  if(!skAdsConfigured() || !skShouldShowAds() || skAdsRouteExcluded()){
+    slot.hidden = true;
+    slot.innerHTML = "";
+    return;
+  }
+  var c = SK_ADS_CONFIG;
+  slot.hidden = false;
+  slot.innerHTML = '<span class="sk-ad-label">Quảng cáo</span>' +
+    '<ins class="adsbygoogle" style="display:block" data-ad-client="' + esc(c.publisherId) +
+    '" data-ad-slot="' + esc(c.slotId) +
+    '" data-ad-format="auto" data-full-width-responsive="true"></ins>';
+  skAdsLoadScript(c.publisherId);
+  try{ (window.adsbygoogle = window.adsbygoogle || []).push({}); }catch(e){}
+}
+/* Nhắc hết hạn cho Premium cũ còn hạn (Tháng/3/6 tháng/Năm) khi còn <=3
+   ngày: hiện banner ở đầu Home, mời nâng lên gói Vĩnh viễn. Gói vĩnh viễn
+   (until null) không nhắc. */
 function skMonthExpiryNoteHTML(){
-  if(!SK_PREMIUM.active || SK_PREMIUM.pkg !== "month" || SK_PREMIUM.until == null) return "";
+  if(!SK_PREMIUM.active || SK_PREMIUM.until == null) return "";
   var ms = SK_PREMIUM.until - Date.now();
   if(ms <= 0 || ms > 3 * 86400000) return "";
   var d = Math.ceil(ms / 86400000);
   var dateTxt = new Date(SK_PREMIUM.until).toLocaleDateString("vi-VN");
-  return '<div class="note-box" style="margin:0 0 14px">⏰ Premium Tháng của bạn sắp hết hạn sau <b>' + d + ' ngày</b> (đến ' + dateTxt + ') — gia hạn ngay để không bị gián đoạn. <a href="#/nangcap"><b>Gia hạn ngay →</b></a></div>';
+  return '<div class="note-box" style="margin:0 0 14px">⏰ ' + esc(skPlanLabel(SK_PREMIUM.pkg)) +
+    ' của bạn sắp hết hạn sau <b>' + d + ' ngày</b> (đến ' + dateTxt +
+    ') — nâng lên gói Vĩnh viễn (120.000đ có quảng cáo hoặc 170.000đ không quảng cáo) để học mãi mãi, không lo hết hạn. <a href="#/nangcap"><b>Xem gói Vĩnh viễn →</b></a></div>';
 }
 function skLevelLocked(lv){ return lv !== "N5" && lv !== "N4" && !skIsPremium(); }
 /* Gate riêng cho đề thi (mở free Test 1–2 N3/N2/N1): N5/N4 không khóa;
@@ -13424,11 +13677,29 @@ function skDataKeyFetchFn(){
 if(window.SKCrypto) SKCrypto.setKeyFetcher(skDataKeyFetchFn);
 function skApplyPremiumState(next){
   var prev = !!SK_PREMIUM.active;
+  var prevPkg = SK_PREMIUM.pkg;
   SK_PREMIUM = next;
   /* A-17 P3: lên Premium -> lấy chìa nền 1 lần; mất Premium (hết hạn/đăng xuất) -> xóa chìa trên máy. */
   if(!!next.active && !prev) SKCrypto.prefetchKey();
   if(!next.active && prev) SKCrypto.clearKey();
-  if(prev === !!next.active) return false;
+  /* Quảng cáo + ví Xu phụ thuộc plan: đổi plan mà vẫn Premium (vd nâng
+     120k -> 170k) cũng phải vẽ lại ngay, không đợi đổi active. */
+  try{ skAdsRefresh(); }catch(e){}
+  if(prevPkg !== next.pkg || prev !== !!next.active){
+    try{ skXuFetch(true); }catch(e){}
+  }
+  if(prev === !!next.active){
+    /* Vẫn Premium nhưng đổi gói: đang ở trang giá/thanh toán thì hiện trạng
+       thái gói mới (trừ khi đang chờ thanh toán một gói khác). */
+    if(next.active && prevPkg !== next.pkg && /^#\/(nangcap|trondoi)/.test(location.hash || "")){
+      var pend0 = skPendingOrderLoad();
+      if(!pend0 || pend0.pkg === next.pkg){
+        skPendingOrderClear();
+        renderPremiumStatusView("🎉 Gói của bạn đã được cập nhật — chúc bạn học tốt!");
+      }
+    }
+    return false;
+  }
   skRefreshPremiumUI();
   return true;
 }
@@ -13448,6 +13719,8 @@ function skRefreshPremiumUI(){
     if(skLockedTarget){ var t = skLockedTarget; skLockedTarget = null; goHash(t); return; }
     var h0 = location.hash || "#/";
     if(/^\#\/(nangcap|trondoi)/.test(h0)){
+      var pend1 = skPendingOrderLoad();
+      if(pend1 && pend1.pkg !== SK_PREMIUM.pkg) return; /* đang chờ gói khác: giữ trang thanh toán */
       skPendingOrderClear();
       renderPremiumStatusView("🎉 Premium đã được kích hoạt — chúc bạn học tốt!");
       return;
@@ -13498,6 +13771,7 @@ function skLoadPremium(force){
   if(!u){
     SKCrypto.clearKey(); /* A-17 P3: đăng xuất thì xóa chìa trên máy */
     SK_PREMIUM = {loaded: true, active: false, until: null, pkg: null};
+    try{ skAdsRefresh(); skXuFetch(false); }catch(e){}
     return Promise.resolve(SK_PREMIUM);
   }
   if(SK_PREMIUM.loaded && !force) return Promise.resolve(SK_PREMIUM);
@@ -13549,7 +13823,8 @@ var skCheckoutPoll = null;
 function skCheckoutPollStart(){
   if(skCheckoutPoll) return;
   skCheckoutPoll = setInterval(function(){
-    if(!document.getElementById("recheckBtn") || SK_PREMIUM.active){
+    var pend2 = skPendingOrderLoad();
+    if(!document.getElementById("recheckBtn") || (SK_PREMIUM.active && (!pend2 || pend2.pkg === SK_PREMIUM.pkg))){
       skCheckoutPollStop(); return;
     }
     skLoadPremium(true);
@@ -13672,7 +13947,7 @@ function skGenOrderCode(){
   return out;
 }
 /* Tạo doc sk_orders/{code} theo hợp đồng backend:
-   {uid, email, displayName, package: "month"|"3months"|"6months"|"year"|"lifetime", amount, status: "pending", createdAt}.
+   {uid, email, displayName, package: "lifetime_ads"|"lifetime_noads", amount, status: "pending", createdAt}.
    displayName để admin đối soát khi tài khoản chưa có email. Tài khoản chưa có
    email thì không tạo đơn được (lỗi "no-email") — phải đăng nhập lại Google để
    bổ sung email trước khi mua.
@@ -13727,8 +14002,8 @@ function skCopyFallback(text){
 }
 /* ----- Trang Nâng cấp (#/nangcap, #/trondoi) ----- */
 function freeStatusHTML(){
-  return '<div class="card" style="margin:16px 0"><h3 style="margin-top:0">Gói miễn phí — toàn bộ N5–N4</h3>' +
-    "<p style=\"margin:0\">Không cần trả phí, bạn vẫn học được toàn bộ nội dung N5–N4 ở mọi mục:</p>" +
+  return '<div class="card" style="margin:16px 0"><h3 style="margin-top:0">Gói miễn phí — toàn bộ N5–N4 (có quảng cáo)</h3>' +
+    "<p style=\"margin:0\">Không cần trả phí, bạn vẫn học được toàn bộ nội dung N5–N4 ở mọi mục. Gói miễn phí có quảng cáo và được cấp <b>40 Xu/ngày</b> cho tính năng AI (Xu cấp lại mỗi ngày, không dùng hết sẽ mất):</p>" +
     '<ul style="margin:10px 0 2px;line-height:1.75">' +
     "<li>126 kanji N5, có thứ tự nét, chiết tự và video câu chuyện</li>" +
     "<li>235 kanji N4, có thứ tự nét và chiết tự</li>" +
@@ -13739,11 +14014,13 @@ function freeStatusHTML(){
     "<li>75 mẫu ngữ pháp N4 theo đúng Bài 26–50 Minna no Nihongo</li>" +
     "<li>Đề thi JLPT N5 Test 1–9, phần viết và phần nghe, chấm /180</li>" +
     "<li>Đề thi JLPT N4 Test 1–9, phần viết và phần nghe, chấm /180</li>" +
+    "<li>Đề thi N3/N2/N1: mở miễn phí Test 1–2</li>" +
     "<li>24 hội thoại luyện nghe N5 và bài đọc hiểu N5</li>" +
     "<li>28 hội thoại luyện nghe N4 và bài đọc hiểu N4</li>" +
-    "<li>Video Shadowing: 1 video đầu tiên mỗi mục xem full (5 video), các video còn lại xem thử 30 giây; tự tạo 1 video từ link YouTube</li></ul></div>" +
-    '<div class="card" style="margin:16px 0"><h3 style="margin-top:0">Premium mở thêm N3–N1</h3>' +
-    "<p style=\"margin:0\">Nâng cấp để mở toàn bộ N3–N1 ở mọi mục — lưới kanji theo cấp, từ vựng, ngữ pháp, đề thi, luyện nghe, đọc hiểu — xem full mọi video Shadowing và tạo video từ link không giới hạn, trên cả web và app điện thoại, đồng bộ theo tài khoản. Thanh toán bằng chuyển khoản ngân hàng, kích hoạt tự động thường vài phút, tối đa 24h.</p></div>";
+    "<li>Video Shadowing: 1 video đầu tiên mỗi mục xem full (5 video), các video còn lại xem thử 30 giây</li>" +
+    "<li>Tự tạo bài từ link YouTube: video có phụ đề gốc miễn Xu, video không phụ đề 20 Xu/phút; tạo bài đọc AI 20 Xu/bài</li></ul></div>" +
+    '<div class="card" style="margin:16px 0"><h3 style="margin-top:0">Gói Vĩnh viễn mở toàn bộ tính năng</h3>' +
+    "<p style=\"margin:0\">Cả hai gói đều mở toàn bộ N3–N1 ở mọi mục — lưới kanji theo cấp, từ vựng, ngữ pháp, đề thi, luyện nghe, đọc hiểu — xem full mọi video Shadowing, ôn thi Tokutei xây dựng 730 câu, trên cả web và app điện thoại, đồng bộ theo tài khoản, <b>mua 1 lần dùng mãi mãi</b>. Khác nhau chỉ ở quảng cáo và Xu: gói 120.000đ có quảng cáo, cấp 120 Xu/ngày, tặng 500 Xu vĩnh viễn; gói 170.000đ không quảng cáo, cấp 200 Xu/ngày, tặng 1.000 Xu vĩnh viễn. Thanh toán bằng chuyển khoản ngân hàng, kích hoạt tự động thường vài phút, tối đa 24h.</p></div>";
 }
 function renderTrondoiPage(){
   var rTok = skBeginRender();
@@ -13759,173 +14036,153 @@ function renderNangcapPage(){
   document.title = "Nâng cấp Premium | SoraKanji";
   document.body.classList.remove("plain");
   skLoadPremium(false); /* chưa biết trạng thái thì đi lấy; xong sẽ vẽ lại nếu đã Premium */
-  if(SK_PREMIUM.active){ renderPremiumStatusView(""); return; }
   var pend = skPendingOrderLoad();
   var u = skAuthUser();
+  /* Đơn đang chờ (kể cả đơn gói cũ / đơn nâng cấp khi đã Premium): hiện
+     trang thanh toán trước, không che bằng màn hình trạng thái. */
   if(pend && u && pend.uid === u.uid){ renderCheckoutView(pend); return; }
   /* Chỉ xóa đơn chờ khi đã biết chắc là tài khoản khác — chưa biết user
      (auth chưa kịp tải) thì giữ đơn lại, đăng nhập xong sẽ thấy tiếp. */
   if(pend && u && pend.uid !== u.uid) skPendingOrderClear();
+  if(SK_PREMIUM.active){ renderPremiumStatusView(""); return; }
   renderPackagesView();
 }
 function renderPremiumStatusView(notice){
   var rTok = skBeginRender();
   document.title = "Premium | SoraKanji";
-  var untilTxt = SK_PREMIUM.until == null ? "Trọn đời — không hết hạn" :
+  var untilTxt = SK_PREMIUM.until == null ? "Vĩnh viễn — không hết hạn" :
     "đến ngày " + new Date(SK_PREMIUM.until).toLocaleDateString("vi-VN");
-  var pkgTxt = SK_PREMIUM.pkg === "lifetime" ? "Gói Trọn đời" : SK_PREMIUM.pkg === "year" ? "Gói Năm" : SK_PREMIUM.pkg === "6months" ? "Gói 6 tháng" : SK_PREMIUM.pkg === "3months" ? "Gói 3 tháng" : SK_PREMIUM.pkg === "month" ? "Gói Tháng" : "Premium";
-  $app.innerHTML = '<div class="page-head"><div class="crumb"><a href="#/">Trang chủ</a> / Nâng cấp</div>' +
+  var adsTxt = SK_PREMIUM.pkg === "lifetime_ads"
+    ? "Gói của bạn có quảng cáo."
+    : "Gói của bạn không có quảng cáo.";
+  var upPkgs = skUpgradePackages();
+  var h = '<div class="page-head"><div class="crumb"><a href="#/">Trang chủ</a> / Nâng cấp</div>' +
     "<h1>💎 Bạn đang dùng Premium</h1>" +
-    "<p>Toàn bộ nội dung N3–N1 đã mở cho tài khoản của bạn.</p></div>" +
-    '<div style="max-width:680px;padding-bottom:36px">' +
+    "<p>Toàn bộ nội dung N3–N1 và Tokutei xây dựng đã mở cho tài khoản của bạn.</p></div>" +
+    '<div style="max-width:860px;padding-bottom:36px">' +
     (notice ? '<div class="note-box" style="border-color:var(--ok);background:var(--ok-bg)">' + esc(notice) + "</div>" : "") +
     '<div class="card"><h3 style="margin-top:0">Gói của bạn</h3>' +
-    "<p style=\"margin:0\">" + pkgTxt + " · " + untilTxt + "</p></div>" +
-    '<p style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px"><a class="btn" href="#/tuvung/N4">Học từ vựng N4</a>' +
-    '<a class="btn ghost" href="#/thi">Vào phòng thi JLPT</a></p></div>';
-}
-function pkgCardHTML(pkg, sale){
-  var p = SK_PACKAGES[pkg];
-  var price = sale ? p.sale : p.full;
-  /* Giá mỗi ngày (làm tròn tới 10đ) — Năm 360k -> ~990đ/ngày; Tháng 59k -> ~1.970đ/ngày. */
-  var pkgDays = {month: 30, "3months": 90, "6months": 180, year: 365, lifetime: 365};
-  var perDay = (Math.round(price / (pkgDays[pkg] || 365) / 10) * 10).toLocaleString("vi-VN");
-  var h = '<div class="pkg-card' + (pkg === "year" ? " hot" : "") + '">' +
-    (pkg === "year" ? '<span class="pkg-badge">Phổ biến nhất</span>' : "") +
-    "<h3>" + p.label + "</h3>" +
-    '<div class="pkg-sub">' + (pkg === "lifetime" ? "Mua 1 lần, học mãi mãi" : "Chỉ ~" + perDay + "đ/ngày") + "</div>";
-  if(sale && p.save > 0) h += '<div style="margin-top:8px"><span class="pkg-old">' + skFmtVND(p.full) + "</span></div>";
-  else h += '<div style="height:22px"></div>';
-  h += '<div class="pkg-price">' + skFmtVND(price) + "<small>" + (pkg === "year" ? "/năm" : pkg === "6months" ? "/6 tháng" : pkg === "3months" ? "/3 tháng" : pkg === "month" ? "/tháng" : " (mua 1 lần)") + "</small></div>";
-  if(sale && p.save > 0) h += '<div><span class="pkg-save">Tiết kiệm ' + skFmtVND(p.save) + "</span></div>";
-  else h += '<div style="height:30px"></div>';
-  if(pkg !== "lifetime"){
-    h += "<ul><li>Mở toàn bộ N3–N1: lưới kanji theo cấp, từ vựng, ngữ pháp</li>" +
-      "<li>Đề thi JLPT N3–N1 Test 1–9, chấm /180</li>" +
-      "<li>Luyện nghe + video Shadowing</li>" +
-      "<li>Đọc hiểu N3–N1</li>" +
-      ((pkg === "year") ? "<li>Tokutei xây dựng 730 câu</li>" : "") +
-      "<li>Đồng bộ web và app điện thoại</li></ul>";
-  } else {
-    h += "<ul><li>Tất cả tính năng của Gói Năm</li>" +
-      "<li>Không cần gia hạn, không lo hết hạn</li>" +
-      "<li>Thanh toán 1 lần duy nhất</li>" +
-      "<li>Dùng trọn đời trên web và app điện thoại</li></ul>";
+    "<p style=\"margin:0\">" + esc(skPlanLabel(SK_PREMIUM.pkg)) + " · " + untilTxt + ". " + adsTxt + "</p>" +
+    skXuWalletHTML() + "</div>";
+  if(upPkgs.length){
+    h += '<h2 class="secttl">' + (SK_PREMIUM.pkg === "lifetime_ads"
+      ? "Nâng lên gói không quảng cáo"
+      : "Nâng lên gói Vĩnh viễn") + "</h2>" +
+      '<p style="color:var(--muted);margin:0">Mua 1 lần, dùng mãi mãi, mở toàn bộ tính năng gồm Tokutei xây dựng. Xu vĩnh viễn tặng kèm cộng ngay khi kích hoạt.</p>' +
+      '<div class="pkg-grid">' + upPkgs.map(function(p){ return pkgCardHTML(p); }).join("") + "</div>";
   }
-  h += '<button class="btn" id="' + (pkg === "year" ? "buyYear" : pkg === "6months" ? "buy6Months" : pkg === "3months" ? "buy3Months" : pkg === "month" ? "buyMonth" : "buyLifetime") + '" type="button">' +
+  h += '<p style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px"><a class="btn" href="#/tuvung/N4">Học từ vựng N4</a>' +
+    '<a class="btn ghost" href="#/thi">Vào phòng thi JLPT</a></p></div>';
+  $app.innerHTML = h;
+  skBindPkgButtons();
+}
+function pkgCardHTML(pkg){
+  var p = SK_PACKAGES[pkg];
+  var hot = pkg === "lifetime_noads";
+  var h = '<div class="pkg-card' + (hot ? " hot" : "") + '">' +
+    (hot ? '<span class="pkg-badge">Không quảng cáo</span>' : "") +
+    "<h3>" + p.label + "</h3>" +
+    '<div class="pkg-sub">Mua 1 lần, học mãi mãi</div>' +
+    '<div class="pkg-price">' + skFmtVND(p.price) + "<small> (mua 1 lần)</small></div>" +
+    "<ul>" +
+    "<li>Mở toàn bộ N3–N1: lưới kanji theo cấp, từ vựng, ngữ pháp</li>" +
+    "<li>Đề thi JLPT N3–N1 Test 1–9, chấm /180</li>" +
+    "<li>Luyện nghe + xem full mọi video Shadowing</li>" +
+    "<li>Đọc hiểu N3–N1</li>" +
+    "<li>Tokutei xây dựng 730 câu</li>" +
+    (p.ads ? "<li>Có quảng cáo</li>" : "<li>Không quảng cáo</li>") +
+    "<li>Cấp " + p.dailyXu + " Xu/ngày cho tính năng AI (reset mỗi ngày)</li>" +
+    "<li>Tặng " + p.bonusXu.toLocaleString("vi-VN") + " Xu vĩnh viễn khi kích hoạt</li>" +
+    "<li>Đồng bộ web và app điện thoại</li></ul>" +
+    '<button class="btn" id="' + (pkg === "lifetime_ads" ? "buyLifetimeAds" : "buyLifetimeNoads") + '" type="button">' +
     (webCurrentUser() ? "Mua " + p.label : "Đăng nhập để mua") + "</button></div>";
   return h;
 }
-var skSaleTimer = null;
-function skSaleCountdownText(){
-  var ms = SK_SALE_END - Date.now();
-  if(ms <= 0) return "0 ngày 00:00:00";
-  var s = Math.floor(ms / 1000);
-  var d = Math.floor(s / 86400); s %= 86400;
-  var hh = Math.floor(s / 3600), mm = Math.floor((s % 3600) / 60), ss = s % 60;
-  function p2(n){ return (n < 10 ? "0" : "") + n; }
-  return d + " ngày " + p2(hh) + ":" + p2(mm) + ":" + p2(ss);
-}
-function skStartSaleCountdown(){
-  if(skSaleTimer){ clearInterval(skSaleTimer); skSaleTimer = null; }
-  function tick(){
-    var el = document.getElementById("saleCd");
-    if(!el){ clearInterval(skSaleTimer); skSaleTimer = null; return; }
-    if(!skSaleActive()){ clearInterval(skSaleTimer); skSaleTimer = null; route(); return; }
-    el.textContent = skSaleCountdownText();
-  }
-  tick();
-  skSaleTimer = setInterval(tick, 1000);
-}
-/* Bảng so sánh chi tiết 5 gói (trang Nâng cấp): tính năng đã có thì tick xanh
-   ở cả 5 cột (5 gói giống nhau mọi tính năng, trừ Tokutei chỉ Năm/Trọn đời, chỉ khác thời hạn); tính năng
-   roadmap chưa có thì ghi "Sắp có" ở cả 3 cột — KHÔNG tick xanh. */
+var skSaleTimer = null; /* giữ biến cho route() dọn timer cũ; không còn sale */
+/* Bảng so sánh: Miễn phí / Vĩnh viễn có quảng cáo / Vĩnh viễn không quảng
+   cáo. Hai gói trả phí giống nhau mọi tính năng (gồm Tokutei), chỉ khác
+   quảng cáo + Xu cấp ngày + Xu tặng. Tính năng roadmap chưa có ghi "Sắp có". */
 function upgradeCompareHTML(){
   var tick = '<span class="cmp-tick">✓</span>';
   var soon = '<span class="cmp-soon">Sắp có</span>';
-  function row(name, a, b, c, d, e){ return "<tr><td>" + name + "</td><td>" + a + "</td><td>" + b + "</td><td>" + c + "</td><td>" + d + "</td><td>" + e + "</td></tr>"; }
+  var dash = '<span class="cmp-val">—</span>';
+  function row(name, free, ads, noads){
+    return "<tr><td>" + name + "</td><td>" + free + "</td><td>" + ads + "</td><td>" + noads + "</td></tr>";
+  }
+  function val(t){ return '<span class="cmp-val">' + t + "</span>"; }
   var h = '<h2 class="secttl">So sánh chi tiết các gói</h2>' +
     '<div class="cmp-wrap"><table class="cmp-table"><thead><tr><th>Tính năng</th>' +
-    '<th class="cmp-month">Gói Tháng<span class="cmp-price">' + skFmtVND(skPrice("month")) + "/tháng</span></th>" +
-    '<th class="cmp-3months">Gói 3 tháng<span class="cmp-price">' + skFmtVND(skPrice("3months")) + "/3 tháng</span></th>" +
-    '<th class="cmp-6months">Gói 6 tháng<span class="cmp-price">' + skFmtVND(skPrice("6months")) + "/6 tháng</span></th>" +
-    '<th class="cmp-year">Gói Năm<span class="cmp-price">' + skFmtVND(skPrice("year")) + "/năm</span></th>" +
-    '<th class="cmp-life">Gói Trọn đời<span class="cmp-price">' + skFmtVND(skPrice("lifetime")) + " (mua 1 lần)</span></th>" +
+    '<th>Gói miễn phí<span class="cmp-price">0đ</span></th>' +
+    '<th class="cmp-ads">Vĩnh viễn · có quảng cáo<span class="cmp-price">' + skFmtVND(skPrice("lifetime_ads")) + " (mua 1 lần)</span></th>" +
+    '<th class="cmp-noads">Vĩnh viễn · không quảng cáo<span class="cmp-price">' + skFmtVND(skPrice("lifetime_noads")) + " (mua 1 lần)</span></th>" +
     "</tr></thead><tbody>" +
-    row("Thời hạn sử dụng", '<span class="cmp-val">1 tháng</span>', '<span class="cmp-val">3 tháng</span>', '<span class="cmp-val">6 tháng</span>', '<span class="cmp-val">12 tháng</span>', '<span class="cmp-val">Mãi mãi</span>') +
-    row("Kanji N3–N1 đầy đủ", tick, tick, tick, tick, tick) +
-    row("Từ vựng N3–N1 đầy đủ", tick, tick, tick, tick, tick) +
-    row("Ngữ pháp N3–N1 đầy đủ", tick, tick, tick, tick, tick) +
-    row("Luyện đề JLPT Test 1–9 × 5 cấp", tick, tick, tick, tick, tick) +
-    row("Luyện nghe + video Shadowing", tick, tick, tick, tick, tick) +
-    row("Đọc hiểu N3–N1", tick, tick, tick, tick, tick) +
-    row("Tokutei xây dựng 730 câu", '<span class="cmp-val">—</span>', '<span class="cmp-val">—</span>', '<span class="cmp-val">—</span>', tick, tick) +
-    row("Trợ từ, Cách chia thể, Trọng âm, Chuyển âm", tick, tick, tick, tick, tick) +
-    row("Flashcard (5 câu ví dụ mỗi từ)", tick, tick, tick, tick, tick) +
-    row("Lộ trình học 30 ngày", tick, tick, tick, tick, tick) +
-    row("Đồng bộ web và app điện thoại", tick, tick, tick, tick, tick) +
-    row("Đọc hiểu AI", soon, soon, soon, soon, soon) +
-    row("Credit AI (tra từ, hỏi đáp, chấm bài)", soon, soon, soon, soon, soon) +
-    row("Phân tích câu AI", soon, soon, soon, soon, soon) +
-    row("Kaiwa nhập vai với AI", soon, soon, soon, soon, soon) +
-    row("Affiliate 15% hoa hồng", soon, soon, soon, soon, soon) +
-    "<tr><td></td>" +
-    '<td><button class="btn" id="buyMonthT" type="button">Chọn Gói Tháng</button></td>' +
-    '<td><button class="btn" id="buy3MonthsT" type="button">Chọn Gói 3 tháng</button></td>' +
-    '<td><button class="btn" id="buy6MonthsT" type="button">Chọn Gói 6 tháng</button></td>' +
-    '<td><button class="btn" id="buyYearT" type="button">Chọn Gói Năm</button></td>' +
-    '<td><button class="btn" id="buyLifetimeT" type="button">Chọn Trọn đời</button></td></tr>' +
+    row("Thời hạn sử dụng", val("Mãi mãi"), val("Mãi mãi"), val("Mãi mãi")) +
+    row("Quảng cáo", val("Có"), val("Có"), val("Không")) +
+    row("Toàn bộ N5–N4 mọi mục", tick, tick, tick) +
+    row("Kanji N3–N1 đầy đủ", dash, tick, tick) +
+    row("Từ vựng N3–N1 đầy đủ", dash, tick, tick) +
+    row("Ngữ pháp N3–N1 đầy đủ", dash, tick, tick) +
+    row("Luyện đề JLPT Test 1–9 × 5 cấp", val("N5–N4 + Test 1–2 N3/N2/N1"), tick, tick) +
+    row("Video Shadowing xem full", val("1 video đầu mỗi mục"), tick, tick) +
+    row("Đọc hiểu N3–N1", dash, tick, tick) +
+    row("Tokutei xây dựng 730 câu", dash, tick, tick) +
+    row("Xu cấp mỗi ngày (reset nếu không dùng)", val("40 Xu/ngày"), val("120 Xu/ngày"), val("200 Xu/ngày")) +
+    row("Xu vĩnh viễn tặng khi nâng cấp", dash, val("+500 Xu"), val("+1.000 Xu")) +
+    row("Tạo bài đọc AI", val("20 Xu/bài (N5–N4)"), val("20 Xu/bài"), val("20 Xu/bài")) +
+    row("Tạo bài từ video YouTube", val("Có phụ đề miễn Xu · không phụ đề 20 Xu/phút"), val("Có phụ đề miễn Xu · không phụ đề 20 Xu/phút"), val("Có phụ đề miễn Xu · không phụ đề 20 Xu/phút")) +
+    row("Trợ từ, Cách chia thể, Trọng âm, Chuyển âm", tick, tick, tick) +
+    row("Flashcard (5 câu ví dụ mỗi từ)", tick, tick, tick) +
+    row("Lộ trình học 30 ngày", tick, tick, tick) +
+    row("Đồng bộ web và app điện thoại", tick, tick, tick) +
+    row("Phân tích câu AI", soon, soon, soon) +
+    row("Kaiwa nhập vai với AI", soon, soon, soon) +
+    "<tr><td></td><td></td>" +
+    '<td><button class="btn" id="buyLifetimeAdsT" type="button">Chọn gói có quảng cáo</button></td>' +
+    '<td><button class="btn" id="buyLifetimeNoadsT" type="button">Chọn gói không quảng cáo</button></td></tr>' +
     "</tbody></table></div>" +
-    '<p class="cmp-note">Năm gói có đầy đủ tính năng như nhau, chỉ khác thời hạn sử dụng — riêng ôn thi Tokutei xây dựng chỉ mở cho Gói Năm và Gói Trọn đời. ' +
-    "Các tính năng ghi “Sắp có” đang được phát triển và sẽ có cho cả 5 gói khi ra mắt.</p>";
+    '<p class="cmp-note">Hai gói Vĩnh viễn có đầy đủ tính năng như nhau (gồm Tokutei xây dựng), chỉ khác quảng cáo và Xu. ' +
+    "Xu là tiền dùng cho tính năng AI: Xu cấp ngày reset mỗi ngày, Xu vĩnh viễn giữ mãi; Xu không quy đổi thành tiền mặt. " +
+    "Xong hết nhiệm vụ hôm nay được +5 Xu vĩnh viễn. Các tính năng ghi “Sắp có” đang được phát triển.</p>";
   return h;
+}
+function skBindPkgButtons(){
+  var ba = document.getElementById("buyLifetimeAds");
+  var bn = document.getElementById("buyLifetimeNoads");
+  if(ba) ba.addEventListener("click", function(){ skStartCheckout("lifetime_ads"); });
+  if(bn) bn.addEventListener("click", function(){ skStartCheckout("lifetime_noads"); });
+  /* Nút chọn gói ở bảng so sánh bấm hộ nút mua trên thẻ gói — dùng đúng 1
+     luồng skStartCheckout; nút thẻ bị khóa ("Đang tạo đơn…") thì .click()
+     không có tác dụng nên không tạo trùng đơn. */
+  var baT = document.getElementById("buyLifetimeAdsT");
+  var bnT = document.getElementById("buyLifetimeNoadsT");
+  if(baT) baT.addEventListener("click", function(){ var b = document.getElementById("buyLifetimeAds"); if(b) b.click(); });
+  if(bnT) bnT.addEventListener("click", function(){ var b = document.getElementById("buyLifetimeNoads"); if(b) b.click(); });
 }
 function renderPackagesView(){
   var rTok = skBeginRender();
-  var sale = skSaleActive();
   var h = '<div class="page-head"><div class="crumb"><a href="#/">Trang chủ</a> / Nâng cấp</div>' +
-    "<h1>Nâng cấp Premium</h1>" +
-    "<p>Gói miễn phí mở toàn bộ nội dung <b>N5–N4</b> ở mọi mục. Premium mở thêm <b>N3–N1</b> — lưới kanji theo cấp, từ vựng, ngữ pháp, đề thi JLPT, luyện nghe và đọc hiểu — trên cả web và app điện thoại, đồng bộ theo tài khoản.</p></div>" +
-    '<div style="max-width:860px;padding-bottom:36px">';
-  if(sale){
-    h += '<div class="sale-bar">🎉 Ưu đãi ra mắt — giảm giá đến <b>06/12/2026</b> (ngày thi JLPT). Còn <span class="cd" id="saleCd"></span> nữa là hết ưu đãi.</div>';
-  } else {
-    h += '<div class="sale-bar" style="background:var(--card2);border-color:var(--line-strong);color:var(--muted)">Ưu đãi ra mắt đã kết thúc ngày 06/12/2026 — giá dưới đây là giá chính thức.</div>';
-  }
-  h += '<div class="pkg-grid">';
-  h += pkgCardHTML("month", sale);
-  h += pkgCardHTML("3months", sale);
-  h += pkgCardHTML("6months", sale);
-  h += pkgCardHTML("year", sale);
-  h += pkgCardHTML("lifetime", sale);
-  h += "</div>";
+    "<h1>Nâng cấp Premium — gói Vĩnh viễn</h1>" +
+    "<p>Gói miễn phí mở toàn bộ nội dung <b>N5–N4</b> ở mọi mục (có quảng cáo, cấp 40 Xu/ngày). " +
+    "Hai gói <b>Vĩnh viễn</b> mở thêm <b>N3–N1</b> và <b>Tokutei xây dựng</b> — mua 1 lần, dùng mãi mãi trên cả web và app điện thoại, đồng bộ theo tài khoản.</p></div>" +
+    '<div style="max-width:860px;padding-bottom:36px">' +
+    skXuWalletHTML() +
+    '<div class="pkg-grid">' +
+    pkgCardHTML("lifetime_ads") +
+    pkgCardHTML("lifetime_noads") +
+    "</div>";
   if(skCheckoutErr) h += '<div class="note-box" style="border-color:var(--bad);color:var(--bad)">' + esc(skCheckoutErr) + "</div>";
   h += upgradeCompareHTML();
   h += freeStatusHTML();
   h += '<p style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn ghost" href="#/tuvung/N5">Học N5–N4 miễn phí</a>' +
     '<a class="btn ghost" href="#/thi/N5">Thi thử N5</a></p></div>';
   $app.innerHTML = h;
-  var bm = document.getElementById("buyMonth"), b3 = document.getElementById("buy3Months"), b6 = document.getElementById("buy6Months"), by = document.getElementById("buyYear"), bl = document.getElementById("buyLifetime");
-  if(bm) bm.addEventListener("click", function(){ skStartCheckout("month"); });
-  if(b3) b3.addEventListener("click", function(){ skStartCheckout("3months"); });
-  if(b6) b6.addEventListener("click", function(){ skStartCheckout("6months"); });
-  if(by) by.addEventListener("click", function(){ skStartCheckout("year"); });
-  if(bl) bl.addEventListener("click", function(){ skStartCheckout("lifetime"); });
-  var bmT = document.getElementById("buyMonthT"), b3T = document.getElementById("buy3MonthsT"), b6T = document.getElementById("buy6MonthsT"), byT = document.getElementById("buyYearT"), blT = document.getElementById("buyLifetimeT");
-  if(bmT) bmT.addEventListener("click", function(){ var b = document.getElementById("buyMonth"); if(b) b.click(); });
-  if(b3T) b3T.addEventListener("click", function(){ var b = document.getElementById("buy3Months"); if(b) b.click(); });
-  if(b6T) b6T.addEventListener("click", function(){ var b = document.getElementById("buy6Months"); if(b) b.click(); });
-  /* Nút chọn gói ở bảng so sánh bấm hộ nút mua trên thẻ gói — dùng đúng 1 luồng
-     skStartCheckout; nút thẻ bị khóa ("Đang tạo đơn…") thì .click() không có
-     tác dụng nên không tạo trùng đơn. */
-  if(byT) byT.addEventListener("click", function(){ var b = document.getElementById("buyYear"); if(b) b.click(); });
-  if(blT) blT.addEventListener("click", function(){ var b = document.getElementById("buyLifetime"); if(b) b.click(); });
-  if(sale) skStartSaleCountdown();
+  skBindPkgButtons();
 }
 function skStartCheckout(pkg){
-  if(skIsPremium()){
-    /* Đã Premium rồi thì không tạo đơn mới — mirror guard của mobile
-       (tránh đơn trùng khi bấm mua lúc trang gói vừa tải, m-30). */
+  if(!skCanBuyPackage(pkg)){
+    /* Đã có gói này / gói cao hơn rồi thì không tạo đơn mới (tránh đơn trùng
+       khi bấm mua lúc trang gói vừa tải). Nâng cấp 120k -> 170k và Premium
+       cũ còn hạn mua gói Vĩnh viễn vẫn được (xem skCanBuyPackage). */
     renderPremiumStatusView("Bạn đang dùng Premium rồi — toàn bộ nội dung N3–N1 đã mở cho tài khoản của bạn.");
     return;
   }
@@ -13939,7 +14196,7 @@ function skStartCheckout(pkg){
     renderNangcapPage();
     return;
   }
-  var btn = document.getElementById(pkg === "year" ? "buyYear" : pkg === "6months" ? "buy6Months" : pkg === "3months" ? "buy3Months" : pkg === "month" ? "buyMonth" : "buyLifetime");
+  var btn = document.getElementById(pkg === "lifetime_ads" ? "buyLifetimeAds" : "buyLifetimeNoads");
   if(btn){ btn.disabled = true; btn.textContent = "Đang tạo đơn…"; }
   var amount = skPrice(pkg);
   skCreateOrder(pkg, amount).then(function(code){
@@ -13991,7 +14248,7 @@ function skRenderChatBox(orderCode){
 }
 function renderCheckoutView(o){
   var rTok = skBeginRender();
-  var p = SK_PACKAGES[o.pkg] || SK_PACKAGES.year;
+  var p = SK_PACKAGES[o.pkg] || {label: skPlanLabel(o.pkg), dur: "Đơn đã tạo trước khi đổi bảng giá — thanh toán đúng số tiền của đơn"};
   document.title = "Thanh toán — " + p.label + " | SoraKanji";
   var ckUser = skAuthUser() || {};
   var email = ckUser.email || "";
@@ -14064,7 +14321,7 @@ function renderCheckoutView(o){
     var m = document.getElementById("ckMsg");
     if(m) m.textContent = "Đang kiểm tra…";
     skLoadPremium(true).then(function(){
-      if(SK_PREMIUM.active){
+      if(SK_PREMIUM.active && SK_PREMIUM.pkg === o.pkg){
         skPendingOrderClear();
         renderPremiumStatusView("🎉 Premium đã được kích hoạt — chúc bạn học tốt!");
       } else {
@@ -14492,6 +14749,10 @@ function renderSettingsPage(){
     '<p><b>Android (Chrome):</b> mở menu <b>⋮</b> → <b>“Cài ứng dụng”</b> hoặc <b>“Thêm vào Màn hình chính”</b> → <b>Cài đặt</b>. Bấm phát video để xem từng bước.</p></div>' +
     "</div></div>" +
     accSec +
+    '<h2 class="secttl">Ví Xu</h2>' +
+    '<div class="card">' + skXuWalletHTML() +
+    '<p style="margin:6px 0 0;font-size:13.5px;color:var(--muted);line-height:1.65">Xu dùng cho tính năng AI: tạo bài đọc 20 Xu/bài, tạo bài từ video không phụ đề 20 Xu/phút (video có phụ đề miễn Xu). ' +
+    'Xong hết nhiệm vụ hôm nay được +5 Xu vĩnh viễn. <a href="#/nangcap">Xem gói Vĩnh viễn</a> để được cấp nhiều Xu mỗi ngày hơn.</p></div>' +
     '<h2 class="secttl">Tùy chọn</h2>' +
     '<button class="setrow" id="setSound"><span class="grow">Âm thanh &amp; giọng đọc<span class="sub">Tắt thì giọng đọc tiếng Nhật ở từ vựng, ví dụ và shadowing sẽ im</span></span>' +
     '<span class="switch' + (SET_SOUND ? " on" : "") + '" id="swSound"></span></button>' +
@@ -14564,7 +14825,7 @@ function renderTermsPage(){
   var h = '<div class="page-head"><div class="crumb"><a href="#/">Trang chủ</a> / Điều khoản sử dụng</div>' +
     "<h1>Điều khoản sử dụng</h1></div>" +
     '<div class="legal">' +
-    '<p class="legal-updated">Cập nhật lần cuối: 17/11/2026</p>' +
+    '<p class="legal-updated">Cập nhật lần cuối: 27/12/2026</p>' +
     "<h2>1. Dịch vụ</h2>" +
     "<p>SoraKanji là ứng dụng học tiếng Nhật dành cho người Việt, cung cấp các nội dung luyện thi JLPT và học Kanji: từ vựng, ngữ pháp, kanji, luyện nghe, đọc hiểu và thi thử. Dịch vụ hoạt động trên web (sorakanji.com) và trên điện thoại.</p>" +
     "<p>Bằng việc tạo tài khoản hoặc sử dụng SoraKanji, bạn đồng ý với các điều khoản dưới đây.</p>" +
@@ -14577,40 +14838,47 @@ function renderTermsPage(){
     "</ul>" +
     "<h2>3. Gói miễn phí và gói trả phí</h2>" +
     "<ul>" +
-    "<li><b>Miễn phí:</b> toàn bộ nội dung cấp độ N5–N4 ở mọi mục, cùng 1 video song ngữ đầu tiên mỗi mục xem full (5 video) và xem thử 30 giây các video còn lại.</li>" +
-    "<li><b>Gói Tháng:</b> mở toàn bộ nội dung N3–N1 trong 1 tháng kể từ ngày kích hoạt (không bao gồm mục Tokutei xây dựng — chỉ gói Năm và Trọn đời mới mở được).</li>" +
-    "<li><b>Gói 3 tháng:</b> mở toàn bộ nội dung N3–N1 trong 3 tháng kể từ ngày kích hoạt (không bao gồm mục Tokutei xây dựng — chỉ gói Năm và Trọn đời mới mở được).</li>" +
-    "<li><b>Gói 6 tháng:</b> mở toàn bộ nội dung N3–N1 trong 6 tháng kể từ ngày kích hoạt (không bao gồm mục Tokutei xây dựng — chỉ gói Năm và Trọn đời mới mở được).</li>" +
-    "<li><b>Gói Năm:</b> mở toàn bộ nội dung N3–N1 trong 12 tháng kể từ ngày kích hoạt.</li>" +
-    "<li><b>Gói Trọn đời:</b> mở toàn bộ nội dung N3–N1 không giới hạn thời gian.</li>" +
+    "<li><b>Miễn phí:</b> toàn bộ nội dung cấp độ N5–N4 ở mọi mục, cùng các ngoại lệ miễn phí hiện có (chi tiết kanji N3–N1 tra cứu miễn phí; đề thi N3/N2/N1 mở Test 1–2; 1 video Shadowing đầu tiên mỗi mục xem full, các video còn lại xem thử 30 giây). Gói miễn phí có quảng cáo của bên thứ ba và được cấp 40 Xu mỗi ngày cho tính năng AI (xem mục 4).</li>" +
+    "<li><b>Gói Vĩnh viễn — có quảng cáo (120.000đ):</b> mở toàn bộ nội dung N3–N1 và Tokutei xây dựng không giới hạn thời gian, có quảng cáo của bên thứ ba, được cấp 120 Xu mỗi ngày và tặng 500 Xu vĩnh viễn khi kích hoạt.</li>" +
+    "<li><b>Gói Vĩnh viễn — không quảng cáo (170.000đ):</b> mở toàn bộ nội dung N3–N1 và Tokutei xây dựng không giới hạn thời gian, không quảng cáo, được cấp 200 Xu mỗi ngày và tặng 1.000 Xu vĩnh viễn khi kích hoạt.</li>" +
+    "<li><b>Premium mua trước 27/12/2026</b> (gói Tháng, 3 tháng, 6 tháng, Năm, Trọn đời): còn hạn thì vẫn mở toàn bộ tính năng và không có quảng cáo cho tới khi hết hạn (gói Trọn đời không hết hạn).</li>" +
     "</ul>" +
-    "<p>Giá gói theo bảng giá tại thời điểm mua (giá hiện tại: Gói Tháng 69.000đ, Gói 3 tháng 179.000đ, Gói 6 tháng 299.000đ, Gói Năm 449.000đ, Gói Trọn đời 1.199.000đ). SoraKanji có thể điều chỉnh bảng giá; giá đã thanh toán không thay đổi.</p>" +
-    "<h2>4. Thanh toán và kích hoạt</h2>" +
+    "<p>Giá gói theo bảng giá tại thời điểm mua (giá hiện tại: Gói Vĩnh viễn có quảng cáo 120.000đ, Gói Vĩnh viễn không quảng cáo 170.000đ — mua 1 lần, không gia hạn). SoraKanji có thể điều chỉnh bảng giá; giá đã thanh toán không thay đổi.</p>" +
+    "<h2>4. Quảng cáo và Xu</h2>" +
+    "<ul>" +
+    "<li><b>Quảng cáo:</b> gói miễn phí và Gói Vĩnh viễn có quảng cáo hiển thị quảng cáo của bên thứ ba (Google AdSense). Gói Vĩnh viễn không quảng cáo và Premium cũ còn hạn không hiển thị quảng cáo. Quảng cáo không hiển thị trong lúc làm bài thi hoặc đang phát video Shadowing.</li>" +
+    "<li><b>Xu</b> là đơn vị dùng cho tính năng AI trong SoraKanji: tạo bài đọc AI tốn 20 Xu/bài; tạo bài từ video không có phụ đề tốn 20 Xu/phút; video có phụ đề gốc miễn Xu. Mức Xu có thể được điều chỉnh và sẽ hiển thị trước khi bạn sử dụng tính năng.</li>" +
+    "<li><b>Xu cấp ngày</b> (miễn phí 40, gói 120.000đ là 120, gói 170.000đ là 200) được cấp lại mỗi ngày và <b>reset nếu không dùng hết</b> — phần chưa dùng không cộng dồn sang ngày hôm sau.</li>" +
+    "<li><b>Xu vĩnh viễn</b> (tặng khi nâng cấp, thưởng hoàn thành hết nhiệm vụ hôm nay +5 Xu/ngày) được giữ lâu dài trong tài khoản.</li>" +
+    "<li>Xu <b>không quy đổi thành tiền mặt</b>, không chuyển nhượng giữa các tài khoản và không hoàn lại khi tài khoản bị chấm dứt do vi phạm điều khoản.</li>" +
+    "<li>Đấu trường không cược Xu; thắng trận nhận EXP. Vật phẩm/khung trong cửa hàng đổi bằng EXP hoặc điểm đóng góp, không dùng Xu.</li>" +
+    "</ul>" +
+"<h2>5. Thanh toán và kích hoạt</h2>" +
     "<ul>" +
     "<li>Thanh toán bằng chuyển khoản ngân hàng thủ công theo hướng dẫn hiển thị tại trang thanh toán (số tiền, nội dung chuyển khoản và mã đơn hàng riêng cho mỗi đơn).</li>" +
     "<li>Gói được kích hoạt sau khi SoraKanji xác nhận đã nhận được tiền chuyển khoản, thường trong vài phút và tối đa 24 giờ.</li>" +
-    "<li>Gói trả phí <b>không tự động gia hạn</b>. Khi gói có thời hạn (Tháng, 3 tháng, 6 tháng, Năm) hết hạn, bạn có thể mua lại nếu muốn tiếp tục sử dụng.</li>" +
+    "<li>Gói Vĩnh viễn <b>không tự động gia hạn</b> và không hết hạn. Premium cũ có thời hạn mua trước 27/12/2026 cũng không tự động gia hạn; khi hết hạn bạn có thể mua gói Vĩnh viễn nếu muốn tiếp tục sử dụng.</li>" +
     "<li>Mỗi đơn hàng gắn với tài khoản đã đăng nhập lúc mua; gói đã kích hoạt không chuyển sang tài khoản khác.</li>" +
     "</ul>" +
-    "<h2>5. Chính sách hoàn tiền</h2>" +
+    "<h2>6. Chính sách hoàn tiền</h2>" +
     "<p>Gói đã kích hoạt không được hoàn tiền, trừ trường hợp lỗi kỹ thuật phía SoraKanji (ví dụ: đã thanh toán nhưng gói không được kích hoạt sau 24 giờ, hoặc tài khoản bị lỗi không sử dụng được nội dung đã mua). Trong trường hợp đó, bạn liên hệ hỗ trợ để được xử lý hoàn tiền hoặc kích hoạt lại.</p>" +
-    "<h2>6. Quyền sở hữu nội dung</h2>" +
+    "<h2>7. Quyền sở hữu nội dung</h2>" +
     "<ul>" +
     "<li>Bài học, câu hỏi, bài đọc, hình minh họa và nội dung học tập trong SoraKanji do SoraKanji biên soạn và thuộc quyền sở hữu của SoraKanji.</li>" +
     "<li>Video YouTube nhúng trong ứng dụng (video bài hát, podcast, luyện nghe) thuộc về chủ kênh gốc; SoraKanji chỉ nhúng video công khai của họ, không sở hữu và không tái phân phối các video này.</li>" +
     "</ul>" +
-    "<h2>7. Hành vi bị cấm</h2>" +
+    "<h2>8. Hành vi bị cấm</h2>" +
     "<p>Khi sử dụng SoraKanji, bạn không được:</p>" +
     "<ul>" +
     "<li>Chia sẻ tài khoản Premium của mình cho người khác sử dụng.</li>" +
     "<li>Sao chép, tải về, phân phối lại hoặc bán lại nội dung của SoraKanji.</li>" +
     "<li>Sử dụng dịch vụ vào mục đích vi phạm pháp luật.</li>" +
     "</ul>" +
-    "<h2>8. Giới hạn trách nhiệm</h2>" +
+    "<h2>9. Giới hạn trách nhiệm</h2>" +
     "<p>SoraKanji cung cấp nội dung học tập với thiện chí chính xác nhất có thể, nhưng không cam kết nội dung hoàn toàn không có sai sót, và không chịu trách nhiệm đối với kết quả thi cử hay quyết định của người học. Dịch vụ có thể tạm gián đoạn để bảo trì hoặc do sự cố ngoài tầm kiểm soát.</p>" +
-    "<h2>9. Thay đổi điều khoản</h2>" +
+    "<h2>10. Thay đổi điều khoản</h2>" +
     "<p>SoraKanji có thể cập nhật Điều khoản sử dụng này khi cần. Bản cập nhật có hiệu lực ngay khi được đăng tải trong ứng dụng; ngày cập nhật được ghi ở đầu trang.</p>" +
-    "<h2>10. Liên hệ</h2>" +
+    "<h2>11. Liên hệ</h2>" +
     "<p>Mọi thắc mắc về điều khoản, thanh toán hoặc hỗ trợ kỹ thuật, vui lòng liên hệ qua fanpage SoraKanji hoặc email nongaphao@gmail.com.</p>" +
     "</div>";
   $app.innerHTML = h;
@@ -14623,7 +14891,7 @@ function renderPrivacyPage(){
   var h = '<div class="page-head"><div class="crumb"><a href="#/">Trang chủ</a> / Chính sách quyền riêng tư</div>' +
     "<h1>Chính sách quyền riêng tư</h1></div>" +
     '<div class="legal">' +
-    '<p class="legal-updated">Cập nhật lần cuối: 15/11/2026</p>' +
+    '<p class="legal-updated">Cập nhật lần cuối: 27/12/2026</p>' +
     "<h2>1. Dữ liệu chúng tôi thu thập</h2>" +
     "<p>Khi bạn sử dụng SoraKanji, chúng tôi thu thập:</p>" +
     "<ul>" +
@@ -14638,7 +14906,8 @@ function renderPrivacyPage(){
     "<ul>" +
     "<li>Duy trì tài khoản và đăng nhập của bạn.</li>" +
     "<li>Lưu và đồng bộ tiến độ học giữa các thiết bị dùng chung một tài khoản.</li>" +
-    "<li>Kích hoạt và quản lý gói Premium bạn đã mua.</li>" +
+    "<li>Kích hoạt và quản lý gói Premium bạn đã mua, cấp và trừ Xu khi bạn dùng tính năng AI.</li>" +
+    "<li>Hiển thị quảng cáo của bên thứ ba đối với gói miễn phí và Gói Vĩnh viễn có quảng cáo.</li>" +
     "<li>Cải thiện nội dung và chất lượng dịch vụ.</li>" +
     "</ul>" +
     "<h2>3. Lưu trữ và bảo mật</h2>" +
@@ -14655,6 +14924,7 @@ function renderPrivacyPage(){
     "<li><b>Google Firebase</b> — đăng nhập, lưu trữ dữ liệu và đồng bộ tiến độ.</li>" +
     "<li><b>Google Sign-In</b> — xác thực tài khoản Google.</li>" +
     "<li><b>YouTube</b> — phát các video luyện nghe được nhúng trong ứng dụng. Khi bạn xem video, YouTube có thể thu thập dữ liệu theo Chính sách quyền riêng tư của Google.</li>" +
+    "<li><b>Google AdSense</b> — hiển thị quảng cáo đối với gói miễn phí và Gói Vĩnh viễn có quảng cáo. Google và các đối tác quảng cáo có thể dùng cookie hoặc mã định danh thiết bị để hiển thị quảng cáo phù hợp theo chính sách của Google. Gói Vĩnh viễn không quảng cáo và Premium cũ còn hạn không hiển thị quảng cáo AdSense.</li>" +
     "</ul>" +
     "<h2>6. Quyền của bạn</h2>" +
     "<ul>" +
@@ -14720,11 +14990,14 @@ function skAdminPremiumInfo(p){
    today/week/month là {count, revenue} của đơn paid theo mốc JST
    (xem skAdminJstBounds). Key month (kỳ) giữ nguyên để khỏi vỡ skAdminFill. */
 function skAdminStats(progDocs, orderDocs, totalCount, nowMs){
-  var year = 0, monthPlan = 0, months3 = 0, months6 = 0, lifetime = 0, revenue = 0, pending = 0;
+  var year = 0, monthPlan = 0, months3 = 0, months6 = 0, lifetime = 0;
+  var lifetimeAds = 0, lifetimeNoAds = 0, revenue = 0, pending = 0;
   (progDocs || []).forEach(function(d){
     var info = skAdminPremiumInfo(d.premium);
     if(!info.active) return;
-    if(info.plan === "year") year++;
+    if(info.plan === "lifetime_ads") lifetimeAds++;
+    else if(info.plan === "lifetime_noads") lifetimeNoAds++;
+    else if(info.plan === "year") year++;
     else if(info.plan === "month") monthPlan++;
     else if(info.plan === "3months") months3++;
     else if(info.plan === "6months") months6++;
@@ -14736,7 +15009,9 @@ function skAdminStats(progDocs, orderDocs, totalCount, nowMs){
   });
   var periods = skAdminPeriodStats(orderDocs, nowMs);
   return {total: (totalCount != null ? totalCount : (progDocs || []).length),
-    year: year, monthPlan: monthPlan, months3: months3, months6: months6, lifetime: lifetime, active: year + monthPlan + months3 + months6 + lifetime,
+    year: year, monthPlan: monthPlan, months3: months3, months6: months6, lifetime: lifetime,
+    lifetimeAds: lifetimeAds, lifetimeNoAds: lifetimeNoAds,
+    active: year + monthPlan + months3 + months6 + lifetime + lifetimeAds + lifetimeNoAds,
     revenue: revenue, pending: pending,
     today: periods.today, week: periods.week, month: periods.month};
 }
@@ -14945,11 +15220,13 @@ function skAdminFmtDate(v){
   try{ return new Date(ms).toLocaleString("vi-VN"); }catch(e){ return "—"; }
 }
 function skAdminPkgLabel(pkg){
-  if(pkg === "month") return "Gói Tháng";
-  if(pkg === "3months") return "Gói 3 tháng";
-  if(pkg === "6months") return "Gói 6 tháng";
-  if(pkg === "year") return "Gói Năm";
-  if(pkg === "lifetime") return "Gói Trọn đời";
+  if(pkg === "lifetime_ads") return "Vĩnh viễn · có quảng cáo";
+  if(pkg === "lifetime_noads") return "Vĩnh viễn · không quảng cáo";
+  if(pkg === "month") return "Gói Tháng (cũ)";
+  if(pkg === "3months") return "Gói 3 tháng (cũ)";
+  if(pkg === "6months") return "Gói 6 tháng (cũ)";
+  if(pkg === "year") return "Gói Năm (cũ)";
+  if(pkg === "lifetime") return "Gói Trọn đời (cũ)";
   return pkg || "—";
 }
 /* Cấp Premium tay — ghi đúng dạng backend (activateOrder): premium =
@@ -14997,7 +15274,9 @@ function skAdminStudentRowHtml(s){
     : info.plan === "month" ? "<span class=\"adm-badge adm-year\">Tháng" + (info.untilMs ? " đến " + esc(skAdminFmtDate(info.untilMs)) : "") + "</span>"
     : info.plan === "3months" ? "<span class=\"adm-badge adm-year\">3 tháng" + (info.untilMs ? " đến " + esc(skAdminFmtDate(info.untilMs)) : "") + "</span>"
     : info.plan === "6months" ? "<span class=\"adm-badge adm-year\">6 tháng" + (info.untilMs ? " đến " + esc(skAdminFmtDate(info.untilMs)) : "") + "</span>"
-    : "<span class=\"adm-badge adm-life\">Trọn đời</span>";
+    : info.plan === "lifetime_ads" ? "<span class=\"adm-badge adm-life\">Vĩnh viễn · quảng cáo</span>"
+    : info.plan === "lifetime_noads" ? "<span class=\"adm-badge adm-life\">Vĩnh viễn · không quảng cáo</span>"
+    : "<span class=\"adm-badge adm-life\">Trọn đời (cũ)</span>";
   /* Chi tiết mở rộng khi bấm vào dòng: email đầy đủ (lấy từ đơn hàng gần
      nhất của UID — doc kanji_progress không lưu email) + UID + gói/hạn.
      Tài khoản chưa từng đặt hàng thì ghi rõ "chưa có email", không bịa. */
@@ -15165,7 +15444,7 @@ function skAdminFill(){
   if(statsEl){
     statsEl.innerHTML =
       '<div class="stat stat-click" data-adm-stat="total" role="button" tabindex="0" title="Bấm để xem danh sách học viên"><b>' + st.total.toLocaleString("vi-VN") + '</b><span>Tổng thành viên</span><small>Bấm để xem danh sách</small></div>' +
-      '<div class="stat" data-adm-stat="active"><b>' + st.active.toLocaleString("vi-VN") + '</b><span>Premium đang hoạt động</span><small>Năm: ' + st.year.toLocaleString("vi-VN") + ' · Tháng: ' + (st.monthPlan || 0).toLocaleString("vi-VN") + ' · 3 tháng: ' + (st.months3 || 0).toLocaleString("vi-VN") + ' · 6 tháng: ' + (st.months6 || 0).toLocaleString("vi-VN") + ' · Trọn đời: ' + st.lifetime.toLocaleString("vi-VN") + '</small></div>' +
+      '<div class="stat" data-adm-stat="active"><b>' + st.active.toLocaleString("vi-VN") + '</b><span>Premium đang hoạt động</span><small>Vĩnh viễn có quảng cáo: ' + (st.lifetimeAds || 0).toLocaleString("vi-VN") + ' · Vĩnh viễn không quảng cáo: ' + (st.lifetimeNoAds || 0).toLocaleString("vi-VN") + ' · Cũ còn hạn — Năm: ' + st.year.toLocaleString("vi-VN") + ' · Tháng: ' + (st.monthPlan || 0).toLocaleString("vi-VN") + ' · 3 tháng: ' + (st.months3 || 0).toLocaleString("vi-VN") + ' · 6 tháng: ' + (st.months6 || 0).toLocaleString("vi-VN") + ' · Trọn đời cũ: ' + st.lifetime.toLocaleString("vi-VN") + '</small></div>' +
       '<div class="stat" data-adm-stat="revenue"><b>' + skFmtVND(st.revenue) + '</b><span>Doanh thu (đơn đã thanh toán)</span></div>' +
       '<div class="stat" data-adm-stat="pending"><b>' + st.pending.toLocaleString("vi-VN") + '</b><span>Đơn chờ xử lý</span></div>';
     var totalCard = statsEl.querySelector('[data-adm-stat="total"]');
@@ -15229,9 +15508,9 @@ function skAdminRenderShell(){
     '<p id="admVisitDetail" class="adm-note" style="margin:10px 0 0">Bấm vào một cột để xem số lượt của ngày/tháng đó.</p>' +
     '<p class="adm-note" style="margin:6px 0 0">Số liệu truy cập chỉ có từ ngày bật ghi log — không có dữ liệu trước đó.</p></div>' +
     '<h2 class="secttl">Cấp Premium tay</h2>' +
-    '<div class="card" id="admGrantCard"><p class="adm-note" style="margin:0">Nhập UID học viên (lấy từ danh sách bên dưới — bấm "Cấp Premium" ở từng dòng để điền sẵn), chọn gói rồi bấm Cấp. Gói Tháng có hạn 1 tháng, Gói 3 tháng có hạn 3 tháng, Gói 6 tháng có hạn 6 tháng, Gói Năm có hạn 12 tháng, Trọn đời không hết hạn. Cấp cho UID chưa từng mở app cũng được.</p>' +
+    '<div class="card" id="admGrantCard"><p class="adm-note" style="margin:0">Nhập UID học viên (lấy từ danh sách bên dưới — bấm "Cấp Premium" ở từng dòng để điền sẵn), chọn gói rồi bấm Cấp. Cả hai gói Vĩnh viễn đều không hết hạn (lưu ý: cấp tay tại đây chỉ ghi Premium, Xu tặng kèm do backend cấp khi kích hoạt đơn — cấp tay không tự cộng Xu). Cấp cho UID chưa từng mở app cũng được.</p>' +
     '<label class="auth-field">UID học viên<input id="admGrantUid" type="text" autocomplete="off" placeholder="VD: xSqrzV8AKHdi8yNs0mlcw885N492"></label>' +
-    '<label class="auth-field">Gói<select id="admGrantPkg"><option value="month">Gói Tháng — 1 tháng</option><option value="3months">Gói 3 tháng — 3 tháng</option><option value="6months">Gói 6 tháng — 6 tháng</option><option value="year">Gói Năm — 12 tháng</option><option value="lifetime">Gói Trọn đời</option></select></label>' +
+    '<label class="auth-field">Gói<select id="admGrantPkg"><option value="lifetime_ads">Vĩnh viễn — có quảng cáo (120.000đ)</option><option value="lifetime_noads">Vĩnh viễn — không quảng cáo (170.000đ)</option></select></label>' +
     '<p id="admGrantMsg" style="font-size:13.5px;font-weight:700;min-height:20px;margin:12px 0 0"></p>' +
     '<button class="btn" id="admGrantBtn" type="button" style="margin-top:10px">Cấp Premium</button></div>' +
     '<h2 class="secttl">Liên kết liên hệ</h2>' +
@@ -15532,6 +15811,9 @@ function route(){
   var isPlayer = seg === "thi" && segs[3] === "lam";
   if(!isPlayer && exTimer){ clearInterval(exTimer); exTimer = null; }
   if(skSaleTimer){ clearInterval(skSaleTimer); skSaleTimer = null; }
+  /* Slot quảng cáo theo route + gói: vẽ lại sau khi trang mới render xong
+     (trang thi/shadowing bị loại trừ trong skAdsRefresh). */
+  try{ setTimeout(function(){ if(typeof skAdsRefresh === "function") skAdsRefresh(); }, 0); }catch(e){}
   if(kdAnimTimer){ clearTimeout(kdAnimTimer); kdAnimTimer = null; }
   deckTeardown();
   dkStop(); /* dừng giọng đọc Đọc hiểu AI khi chuyển trang */
@@ -15704,11 +15986,11 @@ var SORA_TOPICS = [
     actions:[{label:"Khai trình độ", action:"path"},{label:"Xem Xếp hạng", action:"rank"}] },
   { id:"duel", label:"Đấu trường đấu thế nào?",
     keywords:["dau truong","dau lech gio","thi dau","doi thu"],
-    answer:"Đấu trường hiện là tính năng của ứng dụng di động SoraKanji: đấu lệch giờ 10 câu (15 giây/câu) với bạn học cùng cấp bậc, thắng trận được cộng EXP, Điểm đóng góp và Xu, mỗi ngày 3 lượt đấu.\n\nTrên bản web, EXP của bạn đồng bộ từ ứng dụng di động; bản web hiện chưa cộng EXP khi luyện thi. Xem cấp bậc theo EXP ở tab Xếp hạng.",
+    answer:"Đấu trường hiện là tính năng của ứng dụng di động SoraKanji: đấu lệch giờ 10 câu (15 giây/câu) với bạn học cùng cấp bậc, thắng trận được cộng EXP, mỗi ngày 3 lượt đấu. Đấu trường không cược Xu và không trừ Xu.\n\nTrên bản web, EXP của bạn đồng bộ từ ứng dụng di động; bản web hiện chưa cộng EXP khi luyện thi. Xem cấp bậc theo EXP ở tab Xếp hạng.",
     actions:[{label:"Mở Luyện thi", action:"exam"},{label:"Xem Xếp hạng", action:"rank"}] },
   { id:"shop", label:"Xu, điểm đóng góp, Cửa hàng là gì?",
     keywords:["xu","diem dong gop","cua hang","mua do","khung avatar","hang thanh vien"],
-    answer:"Đây là hệ thống của ứng dụng di động SoraKanji:\n\n• Xu: tiền trong app — kiếm từ nhiệm vụ, streak và thắng Đấu trường; tiêu ở Cửa hàng để mua thêm lượt đấu, khung avatar…\n• Điểm đóng góp: không mua được bằng tiền, chỉ kiếm bằng đóng góp thật (thắng đấu, giúp bạn học trong phòng chat…) — tích đủ điểm thì lên hạng thành viên (Thành viên mới → Thành viên tích cực → Cộng tác viên → Cố vấn → Đại sứ SoraKanji).\n\nThang hạng thành viên đầy đủ xem ở tab Xếp hạng trên bản web này.",
+    answer:"• Xu là tiền dùng cho tính năng AI: tạo bài đọc AI 20 Xu/bài, tạo bài từ video không phụ đề 20 Xu/phút (video có phụ đề miễn Xu). Mỗi ngày bạn được cấp Xu (miễn phí 40, gói Vĩnh viễn có quảng cáo 120, gói không quảng cáo 200) — Xu cấp ngày reset nếu không dùng hết. Xu vĩnh viễn (tặng khi nâng cấp +500/+1.000, xong hết nhiệm vụ hôm nay +5/ngày) giữ mãi. Xu không quy đổi thành tiền mặt. Xem ví Xu ở tab Cài đặt hoặc Lộ trình cá nhân.\n• Cửa hàng đổi vật phẩm/khung bằng EXP hoặc Điểm đóng góp, không dùng Xu.\n• Điểm đóng góp: không mua được bằng tiền, chỉ kiếm bằng đóng góp thật (giúp bạn học trong phòng chat…) — tích đủ điểm thì lên hạng thành viên (Thành viên mới → Thành viên tích cực → Cộng tác viên → Cố vấn → Đại sứ SoraKanji).\n\nThang hạng thành viên đầy đủ xem ở tab Xếp hạng trên bản web này.",
     actions:[{label:"Xem Xếp hạng", action:"rank"},{label:"Mở Lộ trình cá nhân", action:"path"}] },
   { id:"rank", label:"Xếp hạng xem ở đâu?",
     keywords:["xep hang","bang xep hang","top tuan","hang cua toi"],
@@ -15716,7 +15998,7 @@ var SORA_TOPICS = [
     actions:[{label:"Mở Xếp hạng", action:"rank"}] },
   { id:"fun", label:"Đấu trường, xếp hạng, Xu ở đâu?",
     keywords:["dau truong xep hang xu"],
-    answer:"• Xếp hạng: tab “Xếp hạng” ở cột dọc bên trái — bảng top tuần, thang cấp bậc Tân binh → Tướng và thang hạng thành viên.\n• Đấu trường và Xu & Điểm đóng góp là tính năng của ứng dụng di động SoraKanji (Đấu trường đấu lệch giờ 10 câu; ví Xu nằm ở tab Cá nhân trong app).\n\nHỏi riêng từng mục (vd: “Xu là gì”) mình sẽ giải thích kỹ hơn.",
+    answer:"• Xếp hạng: tab “Xếp hạng” ở cột dọc bên trái — bảng top tuần, thang cấp bậc Tân binh → Tướng và thang hạng thành viên.\n• Đấu trường là tính năng của ứng dụng di động SoraKanji (đấu lệch giờ 10 câu, thắng nhận EXP, không cược Xu). Ví Xu xem ngay trên web ở tab Cài đặt hoặc Lộ trình cá nhân.\n\nHỏi riêng từng mục (vd: “Xu là gì”) mình sẽ giải thích kỹ hơn.",
     actions:[{label:"Mở Xếp hạng", action:"rank"}] },
   { id:"chat", label:"Phòng chat dùng thế nào?",
     keywords:["phong chat","chat voi","hoi dap","nhan tin","cong dong"],
@@ -15739,9 +16021,9 @@ var SORA_TOPICS = [
     answer:"Chào bạn! Nếu mới bắt đầu, đi theo đúng 3 bước này:\n\n1. Khai trình độ: tab “Lộ trình cá nhân” → chọn “Chưa khai” (hoặc cấp bạn đã đạt) để app xếp chặng lộ trình và lộ trình 30 ngày của cấp đang học cho bạn: mỗi tuần một vòng Kanji → Từ vựng → Ngữ pháp → Nghe → Đọc hiểu → Ôn tập → Thi thử, ngày 29 tổng ôn, ngày 30 thi thử tổng kết.\n2. Chọn cấp mục tiêu ở thẻ “Đếm ngược JLPT” trên trang chủ — thẻ sẽ gợi ý hôm nay nên học bao nhiêu kanji / từ vựng / ngữ pháp của cấp đó.\n3. Học theo thứ tự: Kanji ở trang chủ → Từ vựng (Sora Tango) → Ngữ pháp (Sora Bunpo) → Luyện nghe & Đọc hiểu → vào phòng thi Sora JLPT khi gần tới kỳ thi.",
     actions:[{label:"Khai trình độ ngay", action:"path"},{label:"Về trang chủ", action:"home"}] },
   { id:"premium", label:"Gói miễn phí mở những gì, Premium khác gì?",
-    keywords:["mien phi","goi free","premium","nang cap","mua goi","gia goi","tra phi","179","299","360","449","999"],
-    answer:"Gói miễn phí mở toàn bộ nội dung N5–N4 ở mọi mục (kanji, từ vựng, ngữ pháp, đề thi, luyện nghe, đọc hiểu). Riêng chi tiết kanji N3–N1 tra cứu miễn phí (chỉ lưới kanji theo cấp N3+ cần Premium). Riêng video Shadowing: 1 video đầu tiên mỗi mục xem full (5 video), các video còn lại xem thử 30 giây; tự tạo được 1 video từ link YouTube.\n\nPremium (Gói Tháng 69.000đ, Gói 3 tháng 179.000đ, Gói 6 tháng 299.000đ, Gói Năm 449.000đ, Gói Trọn đời 1.199.000đ) mở toàn bộ N3–N1, xem full mọi video Shadowing và tạo video từ link không giới hạn, trên cả web và app điện thoại. Riêng ôn thi Tokutei xây dựng chỉ mở cho Gói Năm và Gói Trọn đời. Thanh toán bằng chuyển khoản ngân hàng, kích hoạt tự động thường vài phút, tối đa 24 giờ.",
-    actions:[{label:"Xem gói Premium", action:"nangcap"}] }
+    keywords:["mien phi","goi free","premium","nang cap","mua goi","gia goi","tra phi","120","170","quang cao","vinh vien"],
+    answer:"Gói miễn phí mở toàn bộ nội dung N5–N4 ở mọi mục, có quảng cáo và được cấp 40 Xu/ngày cho tính năng AI. Riêng chi tiết kanji N3–N1 tra cứu miễn phí, đề thi N3/N2/N1 mở Test 1–2, video Shadowing 1 video đầu mỗi mục xem full (5 video) và các video còn lại xem thử 30 giây.\n\nChỉ có 2 gói Vĩnh viễn, mua 1 lần dùng mãi mãi, đều mở toàn bộ N3–N1, xem full mọi video Shadowing và Tokutei xây dựng, trên cả web và app điện thoại:\n• 120.000đ — có quảng cáo, cấp 120 Xu/ngày, tặng 500 Xu vĩnh viễn.\n• 170.000đ — không quảng cáo, cấp 200 Xu/ngày, tặng 1.000 Xu vĩnh viễn.\nXu dùng cho AI: tạo bài đọc 20 Xu/bài, video không phụ đề 20 Xu/phút, video có phụ đề miễn Xu; Xu cấp ngày reset nếu không dùng hết. Thanh toán bằng chuyển khoản ngân hàng, kích hoạt tự động thường vài phút, tối đa 24 giờ.",
+    actions:[{label:"Xem gói Vĩnh viễn", action:"nangcap"}] }
 ];
 var SORA_FALLBACK = {
   answer:"Câu này nằm ngoài phần hướng dẫn dùng trang mà mình trả lời được.\n\nNói rõ để bạn khỏi kỳ vọng nhầm: Sora là trợ lý chạy ngay trong máy với kho câu hỏi soạn sẵn về cách dùng SoraKanji — chưa phải AI trực tuyến, nên mình chưa dịch bài, chưa giải bài tập tiếng Nhật và chưa chấm bài được.\n\nBạn thử hỏi theo tính năng, ví dụ: “luyện nghe ở đâu”, “thi JLPT làm thế nào”, “Xu là gì”, “cài app ra màn hình chính” — hoặc bấm một chủ đề gợi ý bên dưới nhé.",
@@ -17614,21 +17896,8 @@ function initSkSync(){
     });
   }
 
-  /* --- Tag giảm giá Nâng Premium: tính thật từ SK_PACKAGES, chỉ khi đang sale --- */
-  function refreshSaleTag(){
-    var tag = $("skSaleTag"); if(!tag) return;
-    var show = false, pct = 0;
-    try{
-      if(typeof skSaleActive === "function" && skSaleActive() &&
-         typeof SK_PACKAGES !== "undefined" && SK_PACKAGES && SK_PACKAGES.year){
-        var y = SK_PACKAGES.year;
-        if(y.full > 0 && y.sale < y.full){ pct = Math.round((1 - y.sale / y.full) * 100); show = pct > 0; }
-      }
-    }catch(e){ show = false; }
-    tag.hidden = !show;
-    tag.textContent = show ? ("-" + pct + "%") : "";
-  }
-
+  /* --- Không còn chương trình giảm giá (2 gói Vĩnh viễn giá cố định) --- */
+  function refreshSaleTag(){}
   /* --- Mục đang chọn trong sidebar (theo hash hiện tại) --- */
   function syncActiveNav(){
     var seg = "";
