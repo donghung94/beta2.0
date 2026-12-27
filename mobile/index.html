@@ -5265,17 +5265,20 @@ Bấm một chủ đề gợi ý bên dưới, hoặc tự gõ câu hỏi của 
         <div id="admMain" hidden>
         <div class="balstrip" style="grid-template-columns:1fr 1fr;">
           <div class="stat clickable" id="admUsersCard" role="button" tabindex="0" aria-label="Tổng học viên — bấm để xem danh sách học viên"><b id="admUsers">…</b><span>TỔNG HỌC VIÊN</span><i>Bấm để xem danh sách</i></div>
-          <div class="stat"><b id="admPremYear">…</b><span>PREMIUM NĂM</span></div>
-          <div class="stat"><b id="admPremMonth">…</b><span>PREMIUM THÁNG</span></div>
-          <div class="stat"><b id="admPrem3Months">…</b><span>PREMIUM 3 THÁNG</span></div>
-          <div class="stat"><b id="admPrem6Months">…</b><span>PREMIUM 6 THÁNG</span></div>
-          <div class="stat"><b id="admPremLife">…</b><span>PREMIUM TRỌN ĐỜI (CŨ)</span></div>
-          <div class="stat"><b id="admPremAds">…</b><span>VĨNH VIỄN · CÓ QUẢNG CÁO</span></div>
-          <div class="stat"><b id="admPremNoads">…</b><span>VĨNH VIỄN · KHÔNG QUẢNG CÁO</span></div>
-          <div class="stat"><b id="admRevenue">…</b><span>DOANH THU (Đ)</span></div>
+          <div class="stat"><b id="admPremActive">…</b><span>PREMIUM ĐANG HOẠT ĐỘNG</span></div>
+          <div class="stat"><b id="admPremAds">…</b><span>VĨNH VIỄN · CÓ QUẢNG CÁO</span><i id="admOrdAds"></i></div>
+          <div class="stat"><b id="admPremNoads">…</b><span>VĨNH VIỄN · KHÔNG QUẢNG CÁO</span><i id="admOrdNoads"></i></div>
+          <div class="stat"><b id="admOrdUpgrade">…</b><span>ĐƠN NÂNG CẤP KHÔNG QUẢNG CÁO (+50.000Đ)</span><i id="admOrdUpgradeR"></i></div>
+          <div class="stat"><b id="admRevenue">…</b><span>DOANH THU (Đ)</span><i id="admRevenueNew"></i></div>
           <div class="stat"><b id="admPending">…</b><span>ĐƠN CHỜ XỬ LÝ</span></div>
           <div class="stat"><b id="admOrdersTotal">…</b><span>TỔNG ĐƠN HÀNG</span></div>
-          <div class="stat" style="grid-column:1 / -1;"><b id="admPremActive">…</b><span>PREMIUM ĐANG HOẠT ĐỘNG</span></div>
+          <div class="stat" style="grid-column:1 / -1; text-align:left;"><span>GÓI CŨ (ĐÃ NGỪNG BÁN — SỐ LIỆU LỊCH SỬ)</span></div>
+          <div class="stat"><b id="admPremMonth">…</b><span>THÁNG (GÓI CŨ)</span></div>
+          <div class="stat"><b id="admPrem3Months">…</b><span>3 THÁNG (GÓI CŨ)</span></div>
+          <div class="stat"><b id="admPrem6Months">…</b><span>6 THÁNG (GÓI CŨ)</span></div>
+          <div class="stat"><b id="admPremYear">…</b><span>NĂM (GÓI CŨ)</span></div>
+          <div class="stat"><b id="admPremLife">…</b><span>TRỌN ĐỜI (GÓI CŨ)</span></div>
+          <div class="stat"><b id="admRevenueOld">…</b><span>DOANH THU GÓI CŨ (Đ)</span><i id="admOrdOld"></i></div>
         </div>
         <p id="admMsg" style="font-size:13px; color:var(--amber); font-weight:700; min-height:20px; margin:10px 2px 0; line-height:1.5;"></p>
         <h2 class="secttl">Đăng ký Premium theo kỳ</h2>
@@ -5304,7 +5307,7 @@ Bấm một chủ đề gợi ý bên dưới, hoặc tự gõ câu hỏi của 
         <div class="card shopcard" id="admOrders" style="margin-top:0;"></div>
         <h2 class="secttl">Cấp Premium tay</h2>
         <div class="card shopcard" id="admGrant" style="margin-top:0;">
-          <p style="font-size:13px;color:var(--ink-2);line-height:1.55;margin:8px 0 10px;">Nhập UID của học viên (bấm “Cấp Premium” ở dòng học viên để điền sẵn), chọn gói rồi bấm cấp. Premium cũ của tài khoản đó (nếu có) sẽ bị thay thế.</p>
+          <p style="font-size:13px;color:var(--ink-2);line-height:1.55;margin:8px 0 10px;">Nhập UID của học viên (bấm “Cấp Premium” ở dòng học viên để điền sẵn), chọn gói rồi bấm cấp. Premium cũ của tài khoản đó (nếu có) sẽ bị thay thế. Bấm “Thu hồi Premium” để đưa tài khoản về Miễn phí.</p>
           <input class="adm-input" id="admGrantUid" type="text" placeholder="UID học viên (28 ký tự)" autocomplete="off" aria-label="UID học viên" />
           <div style="display:flex; gap:8px; margin-top:10px;">
             <select class="adm-input" id="admGrantPlan" aria-label="Chọn gói Premium" style="flex:1;">
@@ -5312,6 +5315,9 @@ Bấm một chủ đề gợi ý bên dưới, hoặc tự gõ câu hỏi của 
               <option value="lifetime_noads">Vĩnh viễn · Không quảng cáo (170.000đ)</option>
             </select>
             <button class="admbtn pri" id="admGrantBtn" type="button">Cấp Premium</button>
+          </div>
+          <div style="margin-top:8px;">
+            <button class="admbtn" id="admRevokeBtn" type="button">Thu hồi Premium</button>
           </div>
           <p id="admGrantMsg" style="font-size:13px; color:var(--amber); font-weight:700; min-height:20px; margin:10px 0 4px; line-height:1.5;"></p>
         </div>
@@ -22899,7 +22905,10 @@ function cjAccepts(q, formIdx, val){
   var admStudentsPage = 1; /* trang hiện tại (1-based) của danh sách học viên */
   var adminOverlay = document.getElementById("adminOverlay");
   function admMsg(t){ setTxt("admMsg", t); }
-  function admPlanLabel(pkg){ return pkg === "lifetime_ads" ? "Vĩnh viễn · Có quảng cáo" : (pkg === "lifetime_noads" ? "Vĩnh viễn · Không quảng cáo" : (pkg === "lifetime" ? "Trọn đời (cũ)" : (pkg === "year" ? "Gói Năm (cũ)" : (pkg === "6months" ? "Gói 6 tháng (cũ)" : (pkg === "3months" ? "Gói 3 tháng (cũ)" : (pkg === "month" ? "Gói Tháng (cũ)" : "—")))))); }
+  /* Nhãn gói trong Bảng điều khiển (27/12/2026): gói đang bán là 2 gói
+     vĩnh viễn + đơn nâng cấp upgrade_noads (+50.000đ); gói cũ đã ngừng bán
+     chỉ còn ở dữ liệu lịch sử nên luôn kèm "(gói cũ)" + tên gốc để tra cứu. */
+  function admPlanLabel(pkg){ return pkg === "lifetime_ads" ? "Vĩnh viễn · Có quảng cáo" : (pkg === "lifetime_noads" ? "Vĩnh viễn · Không quảng cáo" : (pkg === "upgrade_noads" ? "Nâng cấp không quảng cáo (+50.000đ)" : (pkg === "lifetime" ? "Trọn đời (gói cũ)" : (pkg === "year" ? "Năm (gói cũ)" : (pkg === "6months" ? "6 tháng (gói cũ)" : (pkg === "3months" ? "3 tháng (gói cũ)" : (pkg === "month" ? "Tháng (gói cũ)" : (pkg === "free" ? "Miễn phí" : (pkg ? String(pkg) : "—"))))))))); }
   function admFmtDate(ms){
     if(!ms) return "—";
     try{ return new Date(ms).toLocaleDateString("vi-VN"); }catch(_){ return "—"; }
@@ -23151,10 +23160,10 @@ function cjAccepts(q, formIdx, val){
     });
   }
   function renderAdminStats(){
-    var ids = ["admUsers", "admPremYear", "admPremMonth", "admPrem3Months", "admPrem6Months", "admPremLife", "admPremAds", "admPremNoads", "admRevenue", "admPending", "admOrdersTotal", "admPremActive", "admPerDayN", "admPerWeekN", "admPerMonthN"];
+    var ids = ["admUsers", "admPremYear", "admPremMonth", "admPrem3Months", "admPrem6Months", "admPremLife", "admPremAds", "admPremNoads", "admOrdUpgrade", "admRevenue", "admRevenueOld", "admPending", "admOrdersTotal", "admPremActive", "admPerDayN", "admPerWeekN", "admPerMonthN"];
     if(!admLoaded){
       ids.forEach(function(id){ setTxt(id, "…"); });
-      ["admPerDayR", "admPerWeekR", "admPerMonthR"].forEach(function(id){ setTxt(id, ""); });
+      ["admPerDayR", "admPerWeekR", "admPerMonthR", "admOrdAds", "admOrdNoads", "admOrdUpgradeR", "admRevenueNew", "admOrdOld"].forEach(function(id){ setTxt(id, ""); });
       return;
     }
     var y = 0, m = 0, q3 = 0, q6 = 0, l = 0, ads = 0, noads = 0;
@@ -23169,9 +23178,19 @@ function cjAccepts(q, formIdx, val){
         else if(s.premium.plan === "6months") q6++;
       }
     });
+    /* Doanh thu/đơn đã thanh toán theo gói: gói mới (2 vĩnh viễn + nâng
+       cấp 50k) tách khỏi gói cũ; tổng doanh thu vẫn cộng cả lịch sử. */
     var rev = 0, pend = 0;
+    var ordAds = 0, ordNoads = 0, ordUp = 0, ordOld = 0;
+    var revAds = 0, revNoads = 0, revUp = 0, revOld = 0;
     admOrders.forEach(function(o){
-      if(o.status === "paid") rev += o.amount;
+      if(o.status === "paid"){
+        rev += o.amount;
+        if(o.package === "lifetime_ads"){ ordAds++; revAds += o.amount; }
+        else if(o.package === "lifetime_noads"){ ordNoads++; revNoads += o.amount; }
+        else if(o.package === "upgrade_noads"){ ordUp++; revUp += o.amount; }
+        else { ordOld++; revOld += o.amount; }
+      }
       else if(o.status === "pending") pend++;
     });
     if(admTotalUsersMode === "fallback") setTxt("admUsers", fmtN(admStudents.length));
@@ -23185,7 +23204,14 @@ function cjAccepts(q, formIdx, val){
     setTxt("admPremAds", fmtN(ads));
     setTxt("admPremNoads", fmtN(noads));
     setTxt("admPremActive", fmtN(y + m + q3 + q6 + l + ads + noads));
+    setTxt("admOrdAds", fmtN(ordAds) + " đơn · " + fmtN(revAds) + "đ");
+    setTxt("admOrdNoads", fmtN(ordNoads) + " đơn · " + fmtN(revNoads) + "đ");
+    setTxt("admOrdUpgrade", fmtN(ordUp));
+    setTxt("admOrdUpgradeR", fmtN(revUp) + "đ");
     setTxt("admRevenue", fmtN(rev));
+    setTxt("admRevenueNew", "Gói mới " + fmtN(revAds + revNoads + revUp) + "đ");
+    setTxt("admRevenueOld", fmtN(revOld));
+    setTxt("admOrdOld", fmtN(ordOld) + " đơn gói cũ");
     setTxt("admPending", fmtN(pend));
     setTxt("admOrdersTotal", fmtN(admOrders.length));
     /* Đăng ký Premium theo kỳ (mốc JST) + doanh thu theo kỳ. */
@@ -23467,8 +23493,8 @@ function cjAccepts(q, formIdx, val){
       var badge;
       if(s.premium && premiumIsActive(s.premium)){
         badge = '<span class="badge">' + esc(admPlanLabel(s.premium.plan)) + ((s.premium.plan !== "lifetime" && s.premium.plan !== "lifetime_ads" && s.premium.plan !== "lifetime_noads") && s.premium.until ? " · hết hạn " + esc(admFmtDate(premiumTsToMs(s.premium.until))) : "") + '</span>';
-      } else if(s.premium && s.premium.plan){
-        badge = '<span class="badge blocked">Hết hạn</span>';
+      } else if(s.premium && s.premium.plan && s.premium.plan !== "free"){
+        badge = '<span class="badge blocked">' + esc(admPlanLabel(s.premium.plan)) + ' · hết hạn</span>';
       } else {
         badge = '<span class="badge todo">Miễn phí</span>';
       }
@@ -23491,7 +23517,8 @@ function cjAccepts(q, formIdx, val){
       var det = document.createElement("div");
       det.className = "stu-detail";
       det.hidden = true;
-      var planTxt = (s.premium && premiumIsActive(s.premium)) ? admPlanLabel(s.premium.plan)
+      var planTxt = (s.premium && s.premium.plan === "free") ? "Miễn phí"
+        : (s.premium && premiumIsActive(s.premium)) ? admPlanLabel(s.premium.plan)
         : (s.premium && s.premium.plan ? admPlanLabel(s.premium.plan) + " (đã hết hạn)" : "Miễn phí");
       det.innerHTML = '<div>Email: <b>' + (s.email ? esc(s.email) : "Chưa có email — tài khoản chưa từng đặt hàng") + '</b></div>' +
         '<div>UID: ' + esc(s.uid) + '</div>' +
@@ -23629,6 +23656,34 @@ function cjAccepts(q, formIdx, val){
       gmsg((err && err.code === "permission-denied") ? "Không có quyền cấp Premium (kiểm tra rules Firestore)." : "Cấp Premium lỗi — thử lại nhé.");
     });
   }
+  /* Thu hồi Premium tay: ghi premium {plan:"free", until: quá khứ} — client
+     (premiumIsActive/skCurrentPlan) và backend (xu-wallet planInfo) đều hiểu
+     là Miễn phí. KHÔNG ghi until:null vì until null = vĩnh viễn. */
+  function admRevokePremium(){
+    var inp = document.getElementById("admGrantUid");
+    var msg = document.getElementById("admGrantMsg");
+    var btn = document.getElementById("admRevokeBtn");
+    function gmsg(t){ if(msg) msg.textContent = t || ""; }
+    var uid = inp ? inp.value.trim() : "";
+    if(!uid){ gmsg("Bạn chưa nhập UID học viên."); if(inp) inp.focus(); return; }
+    if(!confirm("Thu hồi Premium của UID " + uid + "?\nTài khoản sẽ về gói Miễn phí.")) return;
+    var db = admDb();
+    if(!db){ gmsg("Chưa kết nối được máy chủ — kiểm tra mạng rồi thử lại."); return; }
+    gmsg("Đang thu hồi Premium…");
+    if(btn) btn.disabled = true;
+    var now = firebase.firestore.Timestamp.now();
+    var past = (firebase.firestore.Timestamp.fromMillis)
+      ? firebase.firestore.Timestamp.fromMillis(Date.now() - 1000) : now;
+    db.collection("kanji_progress").doc(uid).set({premium: {plan: "free", since: now, until: past}}, {merge: true}).then(function(){
+      if(btn) btn.disabled = false;
+      gmsg("Đã thu hồi Premium của " + uid + " — tài khoản về Miễn phí.");
+      admMsg("Đã thu hồi Premium — đang tải lại dữ liệu…");
+      admLoadDashboard();
+    }).catch(function(err){
+      if(btn) btn.disabled = false;
+      gmsg((err && err.code === "permission-denied") ? "Không có quyền thu hồi Premium (kiểm tra rules Firestore)." : "Thu hồi Premium lỗi — thử lại nhé.");
+    });
+  }
   /* ---------- Tài khoản + quyền Admin theo email ----------
      Email được cấp Admin trong app: nongaphao@gmail.com (cùng luật với bản
      web). Đăng nhập là Firebase Auth thật (project donghung-3208d) — xem
@@ -23706,6 +23761,7 @@ function cjAccepts(q, formIdx, val){
   document.getElementById("closeAdmin").addEventListener("click", function(){ if(window.SKAdminInbox){ try{ window.SKAdminInbox.closeThread(); }catch(_){} try{ window.SKAdminInbox.unmountList(); }catch(_){} } hideOv(adminOverlay); });
   document.getElementById("meAdminRow").addEventListener("click", openAdmin);
   document.getElementById("admGrantBtn").addEventListener("click", admGrantPremium);
+  document.getElementById("admRevokeBtn").addEventListener("click", admRevokePremium);
   ["7", "30", "12"].forEach(function(r){
     var b = document.getElementById("admChart" + r);
     if(b) b.addEventListener("click", function(){ admChartRange = r; admChartSel = -1; renderAdmChart(); });
