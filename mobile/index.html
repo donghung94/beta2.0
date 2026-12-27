@@ -972,6 +972,14 @@
      mua bang chu. .cta co display:flex nen [hidden] can rule rieng. */
   .pw-buy{margin-top:10px; min-height:48px; font-size:15.5px;}
   .pw-buy[hidden]{display:none;}
+  /* Nang cap 120k -> khong quang cao +50.000d (27/12/2026): the rieng
+     chi hien cho plan lifetime_ads; note chi hien cho free/guest. */
+  .pw-upgrade-card{border:1.5px solid var(--red); border-radius:14px; padding:12px 14px; background:var(--red-soft); margin:0 0 12px;}
+  .pw-upgrade-card[hidden], .pw-upgrade-note[hidden]{display:none;}
+  .pw-upgrade-card b{display:block; font-size:15px; margin-bottom:2px;}
+  .pw-upgrade-card .pw-price{font-size:17px; font-weight:800; color:var(--red);}
+  .pw-upgrade-card ul{margin:8px 0 0; padding-left:18px; font-size:13.5px; color:var(--ink-2); line-height:1.7;}
+  .pw-upgrade-note{font-size:13px; color:var(--ink-2); line-height:1.55; margin:0 0 12px;}
   .pw-buy[disabled]{opacity:.55;}
   .pw-plans-msg{font-size:13.5px; font-weight:700; line-height:1.6; margin:0 0 12px; color:var(--red);}
   .pw-plans-msg:empty{display:none;}
@@ -3944,6 +3952,7 @@
           </div>
           <p class="sk-xu-note sk-xu-status">Đăng nhập để xem ví Xu của bạn.</p>
           <button class="ghostbtn sk-xu-login" type="button" hidden>Đăng nhập để xem ví Xu</button>
+          <button class="cta pw-buy" id="setUpgradeNoadsBtn" type="button" hidden>Nâng cấp không quảng cáo +50.000đ</button>
         </div>
         <div class="sk-adslot" data-sk-adslot="settings" hidden aria-label="Quảng cáo"><span class="sk-ad-label">Quảng cáo</span><div class="sk-ad-body"></div></div>
         <div class="menu">
@@ -4241,6 +4250,19 @@ Bấm một chủ đề gợi ý bên dưới, hoặc tự gõ câu hỏi của 
       <div class="detailbody">
         <h3 class="wvsec">Nâng cấp Premium</h3>
         <p class="wvinfo">Gói miễn phí mở toàn bộ nội dung <b>N5–N4</b> ở mọi mục (kèm các ngoại lệ miễn phí hiện có) và có quảng cáo. Hai gói vĩnh viễn dưới đây mở <b>toàn bộ tính năng</b> — N3–N1, Tokutei xây dựng, Shadowing xem trọn vẹn — trên cả web và app điện thoại, đồng bộ theo tài khoản. Khác nhau chỉ ở quảng cáo và Xu cấp mỗi ngày.</p>
+        <div class="pw-upgrade-card" id="pwUpgradeCard" hidden>
+          <b>Nâng cấp không quảng cáo</b>
+          <div class="pw-per">Bạn đang dùng gói Vĩnh viễn · Có quảng cáo (120.000đ)</div>
+          <span class="pw-price">+50.000đ</span>
+          <ul>
+            <li>Chỉ trả thêm <b>50.000đ</b> chênh lệch — không phải mua lại gói 170.000đ</li>
+            <li><b>Bỏ quảng cáo vĩnh viễn</b></li>
+            <li>Xu cấp mỗi ngày tăng <b>120 → 200 Xu</b></li>
+            <li>Tặng thêm <b>+500 Xu vĩnh viễn</b> (tổng Xu tặng bằng gói 170.000đ)</li>
+          </ul>
+          <button class="cta pw-buy" id="pwBuyUpgradeNoads" type="button" data-pkg="upgrade_noads" hidden>Nâng cấp không quảng cáo +50.000đ</button>
+        </div>
+        <p class="pw-upgrade-note" id="pwUpgradeNote" hidden>Đã mua gói Vĩnh viễn · Có quảng cáo 120.000đ? Sau này bạn có thể nâng cấp lên không quảng cáo chỉ với <b>+50.000đ</b> chênh lệch (Xu mỗi ngày 120 → 200, tặng thêm +500 Xu vĩnh viễn).</p>
         <div class="pw-plans">
           <div class="pw-plan">
             <b>Vĩnh viễn · Có quảng cáo</b>
@@ -5741,6 +5763,7 @@ Bấm một chủ đề gợi ý bên dưới, hoặc tự gõ câu hỏi của 
             <li><b>Miễn phí:</b> toàn bộ nội dung cấp độ N5–N4 ở mọi mục, cùng các ngoại lệ miễn phí hiện có (1 video song ngữ mỗi mục, đề thi N3–N1 Test 1–2). Gói miễn phí có quảng cáo và được cấp 40 Xu mỗi ngày cho tính năng AI.</li>
             <li><b>Vĩnh viễn · Có quảng cáo (120.000đ):</b> mở toàn bộ tính năng gồm nội dung N3–N1 và Tokutei xây dựng, không giới hạn thời gian; có quảng cáo; được cấp 120 Xu mỗi ngày và tặng +500 Xu vĩnh viễn khi nâng cấp.</li>
             <li><b>Vĩnh viễn · Không quảng cáo (170.000đ):</b> mở toàn bộ tính năng gồm nội dung N3–N1 và Tokutei xây dựng, không giới hạn thời gian; không quảng cáo; được cấp 200 Xu mỗi ngày và tặng +1.000 Xu vĩnh viễn khi nâng cấp.</li>
+            <li><b>Nâng cấp từ gói Có quảng cáo lên Không quảng cáo:</b> tài khoản đang dùng gói Vĩnh viễn · Có quảng cáo (120.000đ) chỉ trả thêm <b>50.000đ</b> chênh lệch để bỏ quảng cáo vĩnh viễn, Xu cấp mỗi ngày tăng từ 120 lên 200 và được tặng thêm +500 Xu vĩnh viễn.</li>
             <li><b>Premium mua trước 27/12/2026 còn hạn:</b> tiếp tục dùng toàn bộ tính năng và không quảng cáo cho tới khi hết hạn gói cũ.</li>
           </ul>
           <p>Giá gói theo bảng giá tại thời điểm mua. SoraKanji có thể điều chỉnh bảng giá; giá đã thanh toán không thay đổi.</p>
@@ -6322,6 +6345,22 @@ window.SKCrypto = window.SKCrypto || {isEnvelope:function(){return false;}, skAr
      có đơn chờ (không có VietQR) nên bỏ qua bước này. */
 /* Gia the Premium mobile (27/12/2026): chi 2 goi vinh vien, gia co dinh
    120.000d / 170.000d, khong sale. Ve lai gia tu SK_PACKAGES moi lan mo. */
+/* Nang cap 120k -> khong quang cao +50.000d (27/12/2026): the/nut chi
+   hien cho plan lifetime_ads; free/guest chi thay dong nhac 1 cau;
+   lifetime_noads + Premium cu con han khong thay gi. Trong app boc
+   native nut mua web bi an nhu 2 nut goi (App Store 3.1.1). */
+function skRefreshUpgradeNoadsUi(){
+  var plan = skCurrentPlan();
+  var native = (typeof skIsNativeApp === "function") && skIsNativeApp();
+  var card = document.getElementById("pwUpgradeCard");
+  if(card) card.hidden = (plan !== "lifetime_ads");
+  var btn = document.getElementById("pwBuyUpgradeNoads");
+  if(btn) btn.hidden = native;
+  var note = document.getElementById("pwUpgradeNote");
+  if(note) note.hidden = (plan !== "free");
+  var setBtn = document.getElementById("setUpgradeNoadsBtn");
+  if(setBtn) setBtn.hidden = (plan !== "lifetime_ads" || native);
+}
 function skRefreshPwPlanPrices(){
   var ov = document.getElementById("pwPlansOverlay");
   if(!ov) return;
@@ -6346,6 +6385,7 @@ function skRefreshPwPlanPrices(){
       var pu = skCheckoutUser();
       if(pend && pu && pend.uid === pu.uid){
         if(!SK_PACKAGES[pend.pkg]){ skPendingOrderClear(); /* don goi cu: bo, chon lai 2 goi moi */ }
+        else if(pend.pkg === "upgrade_noads" && skCurrentPlan() !== "lifetime_ads"){ skPendingOrderClear(); /* don nang cap het hieu luc: plan khong con lifetime_ads */ }
         else if(skCurrentPlan() !== "lifetime_noads"){ skOpenCheckout(pend); return; }
         else skPendingOrderClear(); /* da co goi khong quang cao: don cho khong con can */
       }else if(pend && pu && pend.uid !== pu.uid){
@@ -6356,6 +6396,7 @@ function skRefreshPwPlanPrices(){
     }
     skClearPlansMsg();
     skRefreshPwPlanPrices();
+    skRefreshUpgradeNoadsUi();
     var ov = document.getElementById("pwPlansOverlay");
     if(!ov) return;
     var body = ov.querySelector(".detailbody");
@@ -6567,6 +6608,7 @@ function skRefreshPwPlanPrices(){
     if(isPremium() && !before) SKCrypto.prefetchKey();
     if(!isPremium() && before) SKCrypto.clearKey();
     skRenderMonthExpiryNote();
+    try{ skRefreshUpgradeNoadsUi(); }catch(_){}
     try{ skAdsRefresh(); skXuRefresh(); }catch(_){}
   }
   /* Đọc lại Premium từ Firestore (đường .get()). Chống gọi dồn 15 giây:
@@ -6687,7 +6729,7 @@ function skRefreshPwPlanPrices(){
        - SK_VTB_ACC = "108888811513" (VietinBank, DONG THANH HUNG)
        - memo = "SEVQR " + code (SePay chỉ nhận giao dịch VietinBank có nội
          dung bắt đầu bằng SEVQR)
-       - doc sk_orders/{code}: {uid, email, displayName, package: "lifetime_ads"|"lifetime_noads",
+       - doc sk_orders/{code}: {uid, email, displayName, package: "lifetime_ads"|"lifetime_noads"|"upgrade_noads",
           amount, status: "pending", createdAt: serverTimestamp}
        - code = "SK" + 8 ký tự [A-Z0-9]; đơn chờ lưu localStorage key
          "sk_pending_order" (CÙNG KEY với web — cùng origin sorakanji.com)
@@ -6702,7 +6744,13 @@ function skRefreshPwPlanPrices(){
       lifetime_noads 170.000d (khong quang cao) — ca hai vinh vien. */
   var SK_PACKAGES = {
     lifetime_ads: {label: "Vĩnh viễn · Có quảng cáo", dur: "Mở khóa vĩnh viễn · có quảng cáo", price: 120000, sale: 120000, full: 120000, save: 0},
-    lifetime_noads: {label: "Vĩnh viễn · Không quảng cáo", dur: "Mở khóa vĩnh viễn · không quảng cáo", price: 170000, sale: 170000, full: 170000, save: 0}
+    lifetime_noads: {label: "Vĩnh viễn · Không quảng cáo", dur: "Mở khóa vĩnh viễn · không quảng cáo", price: 170000, sale: 170000, full: 170000, save: 0},
+    /* Nang cap chenh lech cho tai khoan lifetime_ads: don KHONG ghi
+       thang sk_orders (rules cam client tao package upgrade_noads)
+       ma goi callable createUpgradeNoadsOrder — server kiem plan
+       lifetime_ads roi tao don, kich hoat -> lifetime_noads + tang
+       them 500 Xu vinh vien. Xem skCreateUpgradeNoadsOrder. */
+    upgrade_noads: {label: "Nâng cấp không quảng cáo", dur: "Trả thêm 50.000đ · bỏ quảng cáo vĩnh viễn · 200 Xu/ngày · tặng thêm +500 Xu vĩnh viễn", price: 50000, sale: 50000, full: 50000, save: 0}
   };
   var SK_VTB_ACC = "108888811513";
   var SK_VTB_NAME = "DONG THANH HUNG";
@@ -6776,6 +6824,9 @@ function skRefreshPwPlanPrices(){
      Tài khoản chưa có email thì reject "no-email" (đơn không gắn được
      email để đối soát) — cùng luật web. */
   function skCreateOrder(pkg, amount, attempt){
+    /* upgrade_noads cam ghi thang (rules deny): chi callable
+       createUpgradeNoadsOrder moi tao duoc don nay. */
+    if(pkg === "upgrade_noads") return Promise.reject(new Error("upgrade-via-callable"));
     attempt = attempt || 1;
     var db = skCheckoutDb();
     var u = skCheckoutUser();
@@ -6788,6 +6839,40 @@ function skRefreshPwPlanPrices(){
     }).then(function(){ return code; }).catch(function(err){
       if(attempt < 3 && err && err.code === "permission-denied") return skCreateOrder(pkg, amount, attempt + 1);
       throw err;
+    });
+  }
+  /* Tao don nang cap +50.000d qua callable createUpgradeNoadsOrder
+     (contract backend 27/12/2026): server chi cho plan lifetime_ads
+     tao don (kiem trong transaction, ghi bang Admin SDK), tra
+     {ok:true, code:"SK"+8 ky tu, package:"upgrade_noads",
+     amount:50000, status:"pending", createdAtMs}. Plan khac tra loi
+     failed-precondition (message tieng Viet + details{plan, rawPlan,
+     requiredPlan:"lifetime_ads", package, amount}) — khong tao don,
+     client hien message va KHONG dung QR. Dang compat dung duy nhat:
+     firebase.app().functions("asia-northeast1") — TUYET DOI khong
+     goi thang ham functions cua namespace firebase voi region
+     (throw dong bo
+     app-compat/invalid-app-argument). Response sai contract thi
+     reject, khong dung QR voi ma/so tien khong chac chan. */
+  function skCreateUpgradeNoadsOrder(){
+    var u = skCheckoutUser();
+    if(!u) return Promise.reject(new Error("not-ready"));
+    if(!u.email) return Promise.reject(new Error("no-email"));
+    if(typeof firebase === "undefined" || !firebase.app || !firebase.functions)
+      return Promise.reject(new Error("not-ready"));
+    var fn;
+    try{
+      if(typeof premiumFbApp === "function") premiumFbApp();
+      fn = firebase.app().functions("asia-northeast1").httpsCallable("createUpgradeNoadsOrder");
+    }catch(e){ return Promise.reject(e); }
+    return fn({}).then(function(res){
+      var d = (res && res.data) || {};
+      if(d.ok !== true || !/^SK[A-Z0-9]{8}$/.test(d.code || "") ||
+         d.package !== "upgrade_noads" || d.amount !== 50000 ||
+         d.status !== "pending"){
+        throw new Error("bad-upgrade-order");
+      }
+      return {code: d.code, amount: d.amount};
     });
   }
   /* Đơn chờ thanh toán — lưu local để tải lại trang vẫn thấy lại mã đơn.
@@ -6857,19 +6942,21 @@ function skRefreshPwPlanPrices(){
      khác nhau) trong lúc đang tạo đơn thì lần sau bị bỏ qua; nút mua cũng
      bị disable + đổi chữ "Đang tạo đơn…" cho tới khi xong/lỗi. */
   var skCheckoutInFlight = false;
-  function skBuyBtn(pkg){ return document.getElementById(pkg === "lifetime_ads" ? "pwBuyLifetimeAds" : "pwBuyLifetimeNoads"); }
+  function skBuyBtn(pkg){ return document.getElementById(pkg === "lifetime_ads" ? "pwBuyLifetimeAds" : (pkg === "upgrade_noads" ? "pwBuyUpgradeNoads" : "pwBuyLifetimeNoads")); }
   function skSetBuyBusy(pkg, busy){
     var btn = skBuyBtn(pkg);
     if(!btn) return;
     btn.disabled = busy;
-    btn.textContent = busy ? "Đang tạo đơn…" : ("Mua gói " + (SK_PACKAGES[pkg] || SK_PACKAGES.lifetime_noads).label);
+    btn.textContent = busy ? "Đang tạo đơn…" : (pkg === "upgrade_noads" ? "Nâng cấp không quảng cáo +50.000đ" : ("Mua gói " + (SK_PACKAGES[pkg] || SK_PACKAGES.lifetime_noads).label));
   }
   /* Luồng mua gói (mở từ nút mua trong trang gói, hoặc nối tiếp sau khi
      đăng nhập — xem skResumePendingGate). Thứ tự kiểm tra:
      native → đang tạo đơn → đã Premium → chưa đăng nhập → chưa có email →
      đã có đơn chờ (mở lại, không tạo mới) → tạo đơn mới. */
   function skStartCheckout(pkg){
-    pkg = (pkg === "lifetime_ads") ? "lifetime_ads" : "lifetime_noads";
+    pkg = (pkg === "lifetime_ads" || pkg === "upgrade_noads") ? pkg : "lifetime_noads";
+    /* Da co goi 120k ma bam mua goi 170k: chi thu chenh lech 50k. */
+    if(pkg === "lifetime_noads" && skCurrentPlan() === "lifetime_ads") pkg = "upgrade_noads";
     if(skIsNativeApp()) return; /* GATE NATIVE: không tạo đơn trong app bọc */
     if(skCheckoutInFlight) return;
     if(skCurrentPlan() === "lifetime_noads"){
@@ -6879,7 +6966,9 @@ function skRefreshPwPlanPrices(){
     if(pkg === "lifetime_ads" && isPremium()){
       /* Da Premium (goi co quang cao hoac Premium cu con han): khong mua
          lai goi co quang cao; chi nang len goi khong quang cao. */
-      skShowPlansMsg("Bạn đang dùng Premium rồi — nếu muốn bỏ quảng cáo và nhận 200 Xu/ngày, hãy chọn gói Vĩnh viễn · Không quảng cáo.", true);
+      skShowPlansMsg(skCurrentPlan() === "lifetime_ads"
+        ? "Bạn đang dùng gói Vĩnh viễn · Có quảng cáo rồi — muốn bỏ quảng cáo vĩnh viễn, nhận 200 Xu/ngày và tặng thêm +500 Xu vĩnh viễn thì bấm \"Nâng cấp không quảng cáo +50.000đ\" ở trên nhé."
+        : "Bạn đang dùng Premium rồi — toàn bộ tính năng đã mở và không có quảng cáo.", true);
       return;
     }
     var u = skCheckoutUser();
@@ -6894,12 +6983,19 @@ function skRefreshPwPlanPrices(){
       openLogin();
       return;
     }
+    if(pkg === "upgrade_noads" && skCurrentPlan() !== "lifetime_ads"){
+      skShowPlansMsg("Nâng cấp +50.000đ chỉ dành cho tài khoản đang dùng gói Vĩnh viễn · Có quảng cáo (120.000đ). Bạn chọn gói 120.000đ hoặc 170.000đ ở trên nhé.", true);
+      skRefreshUpgradeNoadsUi();
+      return;
+    }
     if(!u.email){
       skShowPlansError(SK_NO_EMAIL_MSG, null);
       return;
     }
     var pend = skPendingOrderLoad();
     if(pend && !SK_PACKAGES[pend.pkg]){ skPendingOrderClear(); pend = null; }
+    if(pend && pend.pkg === "upgrade_noads" && skCurrentPlan() !== "lifetime_ads"){ skPendingOrderClear(); pend = null; }
+    if(pend && pend.pkg === "lifetime_noads" && skCurrentPlan() === "lifetime_ads"){ skPendingOrderClear(); pend = null; /* don 170k cu: thay bang don chenh lech 50k */ }
     if(pend && pend.uid === u.uid){
       /* Đã có đơn chờ của chính tài khoản này: mở lại đơn đó thay vì tạo
          đơn mới (tránh trùng đơn khi user đóng trang thanh toán rồi bấm
@@ -6913,15 +7009,37 @@ function skRefreshPwPlanPrices(){
     skClearPlansMsg();
     skSetBuyBusy(pkg, true);
     var amount = skPrice(pkg);
-    skCreateOrder(pkg, amount).then(function(code){
+    /* upgrade_noads: callable server tao don (rules cam ghi thang);
+       lifetime_ads/lifetime_noads: ghi thang sk_orders nhu cu. */
+    var createOrder = (pkg === "upgrade_noads")
+      ? skCreateUpgradeNoadsOrder()
+      : skCreateOrder(pkg, amount);
+    createOrder.then(function(created){
       skCheckoutInFlight = false;
       skSetBuyBusy(pkg, false);
-      var order = {code: code, pkg: pkg, amount: amount, uid: u.uid, ack: false};
+      var code = (created && typeof created === "object") ? created.code : created;
+      var orderAmount = (created && typeof created === "object" && created.amount) ? created.amount : amount;
+      var order = {code: code, pkg: pkg, amount: orderAmount, uid: u.uid, ack: false};
       skPendingOrderSave(order);
       skOpenCheckout(order);
     }).catch(function(err){
       skCheckoutInFlight = false;
       skSetBuyBusy(pkg, false);
+      var errCode = (err && err.code) || "";
+      if(pkg === "upgrade_noads" && /failed-precondition$/.test(errCode)){
+        /* Server tu choi: plan khong (con) la lifetime_ads. Hien
+           message tieng Viet cua server, KHONG dung QR, khong nut
+           Thu lai (bam lai cung bi chan), refresh UI theo plan moi. */
+        try{ skRefreshUpgradeNoadsUi(); }catch(_){}
+        var srvMsg = (err && err.message && !/^[A-Z_]+$/.test(err.message)) ? err.message : "";
+        skShowPlansError(srvMsg ||
+          "Tài khoản của bạn hiện không đủ điều kiện nâng cấp +50.000đ — ưu đãi này chỉ dành cho gói Vĩnh viễn · Có quảng cáo (120.000đ).", null);
+        return;
+      }
+      if(pkg === "upgrade_noads" && /unauthenticated$/.test(errCode)){
+        skShowPlansError("Phiên đăng nhập đã hết hạn — bạn đăng nhập lại rồi bấm nâng cấp nhé.", null);
+        return;
+      }
       skShowPlansError(
         (err && err.message === "no-email") ? SK_NO_EMAIL_MSG :
         "Chưa tạo được đơn thanh toán — kiểm tra kết nối rồi thử lại." +
@@ -7040,6 +7158,11 @@ function skRefreshPwPlanPrices(){
       bn.hidden = native;
       if(!native) bn.addEventListener("click", function(){ skStartCheckout("lifetime_noads"); });
     }
+    var bu = document.getElementById("pwBuyUpgradeNoads");
+    if(bu && !native) bu.addEventListener("click", function(){ skStartCheckout("upgrade_noads"); });
+    var su = document.getElementById("setUpgradeNoadsBtn");
+    if(su && !native) su.addEventListener("click", openPwPlans);
+    skRefreshUpgradeNoadsUi();
     if(guide) guide.hidden = !native;
     var back = document.getElementById("closeSkCheckout");
     if(back) back.addEventListener("click", closeSkCheckout);
@@ -27852,7 +27975,7 @@ function cjAccepts(q, formIdx, val){
       actions:[{label:"Khai trình độ ngay", action:"path"},{label:"Mở Bảng kana", action:"kana"},{label:"Về Home", action:"home"}] },
     { id:"premium", label:"Gói miễn phí có gì? Premium là gì?",
       keywords:["goi mien phi","mien phi","premium","goi tra phi","nang cap","mua goi","gia goi","xem thu","vinh vien","120","170","quang cao"],
-      answer:"Gói miễn phí gồm toàn bộ nội dung N5–N4 ở mọi mục, 1 video Shadowing đầu tiên mỗi mục (xem trọn vẹn), đề thi N3–N1 Test 1–2 và 1 video tự tạo bằng cách dán link YouTube; các video Shadowing còn lại chỉ xem thử 30 giây. Gói miễn phí có quảng cáo và được cấp 40 Xu/ngày cho tính năng AI.\n\nCó 2 gói vĩnh viễn, mua 1 lần dùng mãi mãi, đều mở toàn bộ tính năng gồm N3–N1 và Tokutei xây dựng: Vĩnh viễn · Có quảng cáo 120.000đ (120 Xu/ngày, tặng +500 Xu vĩnh viễn) và Vĩnh viễn · Không quảng cáo 170.000đ (200 Xu/ngày, tặng +1.000 Xu vĩnh viễn). Xu dùng cho AI: tạo bài đọc 20 Xu, video không phụ đề 20 Xu/phút, video có phụ đề 0 Xu; Xu cấp ngày reset nếu không dùng hết.\n\nCách mua trên mobile web: mở trang gói, chọn gói và thanh toán VietQR bằng VND. Premium mở sau khi chuyển khoản thành công — thường trong vài phút, tối đa 24 giờ.",
+      answer:"Gói miễn phí gồm toàn bộ nội dung N5–N4 ở mọi mục, 1 video Shadowing đầu tiên mỗi mục (xem trọn vẹn), đề thi N3–N1 Test 1–2 và 1 video tự tạo bằng cách dán link YouTube; các video Shadowing còn lại chỉ xem thử 30 giây. Gói miễn phí có quảng cáo và được cấp 40 Xu/ngày cho tính năng AI.\n\nCó 2 gói vĩnh viễn, mua 1 lần dùng mãi mãi, đều mở toàn bộ tính năng gồm N3–N1 và Tokutei xây dựng: Vĩnh viễn · Có quảng cáo 120.000đ (120 Xu/ngày, tặng +500 Xu vĩnh viễn) và Vĩnh viễn · Không quảng cáo 170.000đ (200 Xu/ngày, tặng +1.000 Xu vĩnh viễn). Đã mua gói 120.000đ mà muốn bỏ quảng cáo thì chỉ trả thêm 50.000đ chênh lệch: bỏ quảng cáo vĩnh viễn, Xu mỗi ngày tăng 120 → 200, tặng thêm +500 Xu vĩnh viễn. Xu dùng cho AI: tạo bài đọc 20 Xu, video không phụ đề 20 Xu/phút, video có phụ đề 0 Xu; Xu cấp ngày reset nếu không dùng hết.\n\nCách mua trên mobile web: mở trang gói, chọn gói và thanh toán VietQR bằng VND. Premium mở sau khi chuyển khoản thành công — thường trong vài phút, tối đa 24 giờ.",
       actions:[] }
   ];
   var FALLBACK = {
