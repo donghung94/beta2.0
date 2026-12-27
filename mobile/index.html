@@ -931,6 +931,38 @@
   .pwdlg-later:active{background:var(--bg);}
   .pwdlg-plans{flex:1.35; min-height:46px; border:none; background:#1e88e5; color:#fff; cursor:pointer; font-family:inherit; font-size:15px; font-weight:700; border-radius:12px; box-shadow:0 6px 16px rgba(30,136,229,.32);}
   .pwdlg-plans:active{background:#1976d2;}
+
+  /* Nhắc đăng nhập 5 phút (27/12/2026): dialog căn giữa trong #phone
+     (absolute, không fixed — bám khung điện thoại cả bản xem thử desktop),
+     z-82 trên dialog Premium (81), dưới cổng SDK (90)/overlay phiên (95).
+     Chỉ hiện khi không modal nào khác đang mở nên không chồng bảng. */
+  .sklpdlg{position:absolute; inset:0; z-index:82; display:flex; align-items:center; justify-content:center;
+    padding:24px; background:rgba(10,8,6,.45); opacity:0; pointer-events:none; transition:opacity .22s;}
+  .sklpdlg.open{opacity:1; pointer-events:auto;}
+  .sklpdlg-card{position:relative; width:100%; max-width:320px; text-align:center;
+    background:var(--card); border:1px solid var(--line); border-radius:24px;
+    padding:22px 20px 18px; box-shadow:var(--shadow);
+    transform:translateY(12px) scale(.97); transition:transform .22s cubic-bezier(.32,.72,.28,1);}
+  .sklpdlg.open .sklpdlg-card{transform:none;}
+  @media (prefers-reduced-motion: reduce){ .sklpdlg,.sklpdlg-card{transition:none;} }
+  .sklpdlg-img{display:block; margin:2px auto 12px; height:96px; width:auto; max-width:100%; object-fit:contain;}
+  .sklpdlg-card h3{margin:0 0 6px; font-size:19px; font-weight:800;}
+  .sklpdlg-card p{margin:0 0 12px; font-size:14px; color:var(--ink-2); line-height:1.55;}
+  .sklpdlg-card ul{margin:0 0 16px; padding:0; list-style:none; text-align:left;
+    font-size:14px; color:var(--ink); line-height:1.5;}
+  .sklpdlg-card ul li{position:relative; padding-left:24px; margin-bottom:7px;}
+  .sklpdlg-card ul li::before{content:"✓"; position:absolute; left:2px; top:0;
+    color:var(--teal, #0f766e); font-weight:800;}
+  .sklpdlg-x{position:absolute; top:8px; right:10px; width:36px; height:36px; border:none;
+    background:transparent; font-size:24px; line-height:1; color:var(--ink-2); cursor:pointer;}
+  .sklpdlg-btns{display:flex; gap:10px; align-items:center;}
+  .sklpdlg-later{flex:1; min-height:46px; border:none; background:transparent; color:#1e88e5;
+    cursor:pointer; font-family:inherit; font-size:15.5px; font-weight:700; border-radius:12px;}
+  .sklpdlg-later:active{background:var(--bg);}
+  .sklpdlg-go{flex:1.35; min-height:46px; border:none; background:#1e88e5; color:#fff; cursor:pointer;
+    font-family:inherit; font-size:15px; font-weight:700; border-radius:12px;
+    box-shadow:0 6px 16px rgba(30,136,229,.32);}
+  .sklpdlg-go:active{background:#1976d2;}
   /* Trang gói Premium (#pwPlansOverlay): dùng lại .pw-plans/.pw-plan/.pw-guide
      của sheet cũ + vài rule riêng cho dòng giá/ngày, nhãn tiết kiệm, danh
      sách quyền lợi, dải giảm giá, thẻ gói miễn phí. Trang là .overlay thường
@@ -4230,6 +4262,28 @@ Bấm một chủ đề gợi ý bên dưới, hoặc tự gõ câu hỏi của 
         <div class="pwdlg-btns">
           <button class="pwdlg-later" id="pwDialogLater" type="button">Để sau</button>
           <button class="pwdlg-plans" id="pwDialogPlans" type="button">Xem các gói nâng cấp</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Nhắc đăng nhập sau 5 phút học (27/12/2026): chỉ guest ở khu vực
+         N5/N4 hoặc game/đấu trường; logic đếm/hoãn ở module
+         SK_LOGIN_PROMPT_5MIN cuối script chính. -->
+    <div class="sklpdlg" id="skLoginPrompt" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Đăng nhập SoraKanji">
+      <div class="sklpdlg-card">
+        <button class="sklpdlg-x" id="skLoginPromptClose" type="button" aria-label="Đóng">×</button>
+        <img class="sklpdlg-img" src="assets/chibi.png" alt="">
+        <h3>Đăng nhập để học tiếp hiệu quả hơn</h3>
+        <p>Bạn đang học với tư cách khách. Đăng nhập miễn phí để:</p>
+        <ul>
+          <li>Lưu tiến độ và đồng bộ giữa các máy</li>
+          <li>Nhận 40 Xu AI mỗi ngày</li>
+          <li>Lên bảng xếp hạng giờ online</li>
+          <li>Đấu với người thật trong Đấu trường</li>
+        </ul>
+        <div class="sklpdlg-btns">
+          <button class="sklpdlg-later" id="skLoginPromptLater" type="button">Để sau</button>
+          <button class="sklpdlg-go" id="skLoginPromptGo" type="button">Đăng nhập</button>
         </div>
       </div>
     </div>
@@ -27701,6 +27755,225 @@ function cjAccepts(q, formIdx, val){
     };
   }
 })(typeof window !== "undefined" ? window : globalThis);
+
+  /* ---------- Nhắc đăng nhập sau 5 phút học (27/12/2026) ----------
+     Guest chưa đăng nhập ở khu vực học N5/N4 hoặc game/đấu trường đủ
+     300 giây cộng dồn (chỉ đếm khi trang visible) thì hiện bảng mời
+     đăng nhập; "Để sau" đóng + reset đếm, đủ 300 giây tiếp theo hiện
+     lại. Rời khu vực / ẩn tab: tạm dừng đếm, quay lại đếm tiếp.
+     Đủ ngưỡng mà đang thi tính giờ (EXS.state==="run"), shadowing
+     đang phát, hoặc modal khác đang mở (sheet đăng nhập/Premium/
+     trợ lý/cổng SDK/overlay phiên) thì giữ chờ (pending, đếm giữ ở
+     ngưỡng 300) và kiểm tra lại mỗi nhịp 1 giây; hết cản + vẫn guest
+     + vẫn ở khu vực áp dụng thì hiện ngay. Rời khu vực lúc chờ vẫn
+     giữ pending — quay lại khu vực là hiện khi hết cản.
+     Đã đăng nhập: không bao giờ hiện; mỗi nhịp đều xóa đếm/pending
+     và đóng bảng nếu đang mở (đăng nhập thành công lúc bảng đang
+     hiện/chờ -> tắt hẳn; đăng xuất thì app tự tải lại trang).
+     Khu vực áp dụng xác định theo overlay TRÊN CÙNG đang mở (z-index
+     cao nhất, hòa thì sau hơn trong DOM — cùng luật swipe-back),
+     không có overlay thì theo màn hình tab đang active:
+       - Game/đấu trường: duelOverlay, pkOverlay.
+       - Hub chọn cấp + chi tiết không gắn cấp (mở cho mọi cấp theo
+         thiết kế): wordsOverlay, grammarOverlay, kjOverlay,
+         listenOverlay, kanaOverlay, shadowOverlay, lessonOverlay,
+         vocabOverlay, kanjiOverlay, grConjOverlay, grPtOverlay,
+         svAllOverlay.
+       - Theo biến cấp của từng mục, chỉ N5/N4: examOverlay +
+         exReport/exExplain (EXS.lv), lsN5/lsQuiz/lsSh (lsLevel),
+         rdType/rdList/rdRead (rdLevel), wvLessons/wvWords/wvFlash
+         (wvLevel; chuyên ngành wvSpecKey + từ đã lưu wvSavedMode
+         là nội dung free nên đếm), grLessons/grPatterns/grDetail
+         (grLevel), kjGridOverlay (kjLevel), drawOverlay
+         (writeLevel), dkLibOverlay (dkLibLv ALL/N5/N4),
+         dkPassOverlay (dkPass.level), readOverlay (tab AI theo
+         dkLibLv, tab JLPT là hub chọn cấp), pathOverlay
+         (planCourseLv()), shadowVideo/sv2 (cấp của video trong
+         SV_VIDEOS theo SV_ID/SV2_ID; video tự tạo/không rõ cấp thì
+         đếm, video N3+ thì không).
+       - Màn hình tab: scr-jlpt theo curLevel, scr-review theo
+         flashLevel (chỉ N5/N4). Home/Cá nhân/Xếp hạng/Phòng chat/
+         Cài đặt, trang giá/thanh toán, Tokutei, admin, giới thiệu/
+         liên hệ/điều khoản/chính sách: không đếm.
+     Bảng nằm absolute trong #phone (overflow:clip khóa cuộn khung),
+     không scrollIntoView. Nút "Đăng nhập" đóng bảng + mở đúng
+     openLogin() hiện có (Google + link email). */
+  (function(){
+    var SKLP_THRESHOLD = 300; /* giây cộng dồn ở khu vực áp dụng */
+    var sklpAcc = 0;          /* giây đã cộng dồn trong chu kỳ hiện tại */
+    var sklpPending = false;  /* đã đủ ngưỡng nhưng đang bị hoãn/rời khu vực */
+    var sklpOpen = false;
+    var sklpEl = document.getElementById("skLoginPrompt");
+    if(!sklpEl) return;
+
+    function sklpSignedIn(){
+      if(typeof signedInUid === "string" && signedInUid) return true;
+      return !!(window.SK_USER && window.SK_USER.uid);
+    }
+    function sklpLv54(lv){ return lv === "N5" || lv === "N4"; }
+    function sklpTopOverlay(){
+      var best = null, bestZ = -1;
+      var list = document.querySelectorAll(".overlay.open");
+      for(var i = 0; i < list.length; i++){
+        var z = parseInt(getComputedStyle(list[i]).zIndex, 10);
+        if(isNaN(z)) z = 0;
+        if(z >= bestZ){ bestZ = z; best = list[i]; }
+      }
+      return best;
+    }
+    function sklpSvLevel(id){
+      if(!id || typeof SV_VIDEOS === "undefined" || !SV_VIDEOS) return "";
+      for(var i = 0; i < SV_VIDEOS.length; i++){
+        if(SV_VIDEOS[i] && SV_VIDEOS[i].id === id) return SV_VIDEOS[i].level || "";
+      }
+      return "";
+    }
+    function sklpInArea(){
+      var ov = sklpTopOverlay();
+      if(!ov){
+        var scr = document.querySelector(".screen.active");
+        if(!scr) return false;
+        if(scr.id === "scr-jlpt") return sklpLv54(curLevel);
+        if(scr.id === "scr-review") return sklpLv54(flashLevel);
+        return false;
+      }
+      switch(ov.id){
+        case "duelOverlay": case "pkOverlay":
+        case "wordsOverlay": case "grammarOverlay": case "kjOverlay":
+        case "listenOverlay": case "kanaOverlay": case "shadowOverlay":
+        case "lessonOverlay": case "vocabOverlay": case "kanjiOverlay":
+        case "grConjOverlay": case "grPtOverlay": case "svAllOverlay":
+          return true;
+        case "examOverlay": case "exReportOverlay": case "exExplainOverlay":
+          return !!(EXS && sklpLv54(EXS.lv));
+        case "lsN5Overlay": case "lsQuizOverlay": case "lsShOverlay":
+          return sklpLv54(lsLevel);
+        case "rdTypeOverlay": case "rdListOverlay": case "rdReadOverlay":
+          return sklpLv54(rdLevel);
+        case "wvLessonsOverlay": case "wvWordsOverlay": case "wvFlashOverlay":
+          return !!(wvSpecKey || wvSavedMode || sklpLv54(wvLevel));
+        case "grLessonsOverlay": case "grPatternsOverlay": case "grDetailOverlay":
+          return sklpLv54(grLevel);
+        case "kjGridOverlay":
+          return sklpLv54(kjLevel);
+        case "drawOverlay":
+          return sklpLv54(writeLevel);
+        case "dkLibOverlay":
+          return dkLibLv === "ALL" || sklpLv54(dkLibLv);
+        case "dkPassOverlay":
+          return !!(dkPass && sklpLv54(dkPass.level));
+        case "readOverlay":
+          return rdTab === "ai" ? (dkLibLv === "ALL" || sklpLv54(dkLibLv)) : true;
+        case "pathOverlay":
+          return sklpLv54(planCourseLv());
+        case "shadowVideoOverlay": {
+          var lv1 = sklpSvLevel(SV_ID);
+          return !lv1 || sklpLv54(lv1);
+        }
+        case "sv2Overlay": {
+          var lv2 = sklpSvLevel(SV2_ID);
+          return !lv2 || sklpLv54(lv2);
+        }
+        default:
+          return false;
+      }
+    }
+    function sklpPlayerPlaying(p){
+      try{ return !!(p && typeof p.getPlayerState === "function" && p.getPlayerState() === 1); }
+      catch(_){ return false; }
+    }
+    function sklpBlocked(){
+      /* (a) đang làm bài thi tính giờ chưa nộp */
+      if(EXS && EXS.state === "run") return true;
+      /* (b) shadowing đang phát (video sv/sv2, hội thoại lsSh, câu mẫu shadow) */
+      if(sklpPlayerPlaying(sv2Player) || sklpPlayerPlaying(svPlayer)) return true;
+      if(lsShPlaying) return true;
+      if(shAudio && !shAudio.paused && !shAudio.ended) return true;
+      /* (c) bảng đăng nhập/Premium/modal khác đang mở */
+      if(document.querySelector(".sheet.open, .pwdlg.open, .assistant-panel.open")) return true;
+      var gate = document.getElementById("skAuthGate");
+      if(gate && !gate.hidden) return true;
+      var sess = document.getElementById("skSessionOverlay");
+      if(sess && !sess.hidden) return true;
+      return false;
+    }
+    function sklpShow(){
+      sklpOpen = true;
+      sklpPending = false;
+      sklpEl.classList.add("open");
+      sklpEl.setAttribute("aria-hidden", "false");
+    }
+    function sklpHide(){
+      sklpOpen = false;
+      sklpEl.classList.remove("open");
+      sklpEl.setAttribute("aria-hidden", "true");
+    }
+    function sklpTryShow(){
+      if(sklpOpen || sklpSignedIn()) return;
+      if(document.visibilityState !== "visible" || !sklpInArea() || sklpBlocked()){
+        sklpPending = true; /* giữ chờ, đếm giữ ở ngưỡng */
+        return;
+      }
+      sklpShow();
+    }
+    function sklpTick(dt){
+      if(sklpSignedIn()){
+        sklpAcc = 0; sklpPending = false;
+        if(sklpOpen) sklpHide();
+        return;
+      }
+      if(sklpOpen) return; /* đang hiện bảng: không đếm thêm */
+      if(document.visibilityState === "visible" && sklpInArea()){
+        if(sklpAcc < SKLP_THRESHOLD) sklpAcc = Math.min(SKLP_THRESHOLD, sklpAcc + dt);
+        if(sklpAcc >= SKLP_THRESHOLD) sklpTryShow();
+      }else if(sklpAcc >= SKLP_THRESHOLD){
+        sklpPending = true; /* rời khu vực/ẩn tab lúc chờ: giữ ngưỡng */
+      }
+    }
+    function sklpDismiss(){
+      sklpHide();
+      sklpAcc = 0;
+      sklpPending = false;
+    }
+    var sklpLater = document.getElementById("skLoginPromptLater");
+    if(sklpLater) sklpLater.addEventListener("click", sklpDismiss);
+    var sklpCloseX = document.getElementById("skLoginPromptClose");
+    if(sklpCloseX) sklpCloseX.addEventListener("click", sklpDismiss);
+    sklpEl.addEventListener("click", function(e){ if(e.target === sklpEl) sklpDismiss(); });
+    var sklpGo = document.getElementById("skLoginPromptGo");
+    if(sklpGo) sklpGo.addEventListener("click", function(){
+      sklpDismiss();
+      if(typeof openLogin === "function") openLogin();
+    });
+
+    var sklpLast = Date.now();
+    setInterval(function(){
+      var now = Date.now();
+      var dt = (now - sklpLast) / 1000;
+      sklpLast = now;
+      if(dt < 0) dt = 0;
+      if(dt > 5) dt = 5; /* máy ngủ/đổi đồng hồ: không cộng dồn nhảy vọt */
+      sklpTick(dt);
+    }, 1000);
+    document.addEventListener("visibilitychange", function(){ sklpLast = Date.now(); });
+
+    /* Hook kiểm chứng cho harness (không lộ UI, không đổi hành vi khi
+       không ai gọi): state() đọc trạng thái; advance(n) chạy n nhịp
+       1 giây qua đúng logic đếm/hoãn hiện tại thay vì chờ 5 phút thật. */
+    window.SK_LOGIN_PROMPT_5MIN = {
+      state: function(){
+        return {
+          acc: sklpAcc, pending: sklpPending, open: sklpOpen,
+          inArea: sklpInArea(), blocked: sklpBlocked(), signedIn: sklpSignedIn()
+        };
+      },
+      advance: function(sec){
+        var n = Math.max(0, Math.floor(sec || 0));
+        for(var i = 0; i < n; i++) sklpTick(1);
+        return this.state();
+      }
+    };
+  })();
 })();
 </script>
 <script>
