@@ -18328,5 +18328,211 @@ var KANA_WY = [
   }
 </script>
 
+<script>
+/* ================= NHẮC ĐĂNG NHẬP 5 PHÚT (27/12/2026) =================
+   Guest học N5/N4 (hoặc shadowing/flashcard/ôn tập) cộng dồn đủ 300 giây
+   ở khu vực áp dụng + trang visible thì hiện bảng mời đăng nhập; đóng
+   ("Để sau") reset bộ đếm, đủ 300 giây tiếp theo hiện lại. Đã đăng nhập:
+   không bao giờ hiện, hủy timer đếm/pending và đóng bảng nếu đang mở.
+   Hoãn hiển thị khi đang làm bài thi tính giờ chưa nộp, shadowing đang
+   phát, hoặc modal khác (đăng nhập/Premium/phiên/trợ lý) đang mở: giữ
+   pending, tick 1 giây kiểm tra lại, hiện ngay khi hết cản mà vẫn guest
+   + vẫn ở khu vực áp dụng. Rời khu vực lúc chờ: bộ đếm giữ ở ngưỡng,
+   quay lại là hiện ngay khi không còn điều kiện cản.
+   Module độc lập, chỉ đọc hash/trạng thái sẵn có (webCurrentUser, EX,
+   sv2Player, modalRoot), không sửa logic học/thi/giá/Xu/quảng cáo.
+   Game/Đấu trường trên web là trang riêng (/battle/, /classroom/,
+   /dance/) ngoài file này nên không nằm trong phạm vi đếm của module. */
+(function(){
+  var NEED_MS = 300000; /* 5 phút cộng dồn */
+  var accMs = 0, pending = false, isOpen = false;
+  var lastTs = Date.now();
+  function lpUser(){
+    try{ if(typeof webCurrentUser === "function") return webCurrentUser(); }catch(e){}
+    return window.SK_USER || null;
+  }
+  function lpParseHash(){
+    var raw = (location.hash || "#/").replace(/^#/, "");
+    var parts = raw.split("?");
+    var segs = parts[0].split("/").filter(Boolean).map(function(s){
+      try{ return decodeURIComponent(s); }catch(e){ return s; }
+    });
+    var query = {};
+    (parts[1] || "").split("&").forEach(function(kv){
+      if(!kv) return;
+      var p = kv.split("=");
+      try{ query[decodeURIComponent(p[0])] = decodeURIComponent(p[1] || ""); }catch(e){}
+    });
+    return {segs: segs, query: query};
+  }
+  function lpIsLv(s){ return s === "N5" || s === "N4" || s === "N3" || s === "N2" || s === "N1"; }
+  function lpFreeLv(s){ return s === "N5" || s === "N4"; }
+  /* Khu vực áp dụng theo hash route của client:
+     - kanji: lưới không cấp / ?lv=N5|N4; chi tiết chữ tra cấp trong
+       KANJI_DB (chữ N3+ không đếm; không tra được thì đếm).
+     - tuvung/nguphap/nghe/doc/thi: trang mục (chưa chọn cấp) đếm;
+       cấp N5/N4 đếm; cấp N3+ không đếm (đã có tường Premium/login).
+       tuvung/cn (Tokutei miễn phí), nguphap/trotu, nguphap/chia-the đếm.
+     - shadowing (#/shadowing, #/nghe/video/<id>, #/nghe/all/...): catalog
+       web không phân cấp theo route nên đếm toàn bộ mục; video Premium
+       hết xem thử sẽ mở bảng Premium (điều kiện hoãn) nên không chồng.
+     - dokkai: thư viện (không ?lv hoặc ?lv=N5|N4) và bài dk-n5-/dk-n4- đếm.
+     - kana/trongam/chuyenam/daluu (ôn thẻ đã lưu): đếm.
+     - Còn lại (Trang chủ, nangcap/trondoi giá, caidat, congdong, xephang,
+       canhan, dieukhoan, chinhsach, admin): không đếm. */
+  function lpApplicable(){
+    var h = lpParseHash(), segs = h.segs, seg = segs[0] || "";
+    if(seg === "kanji"){
+      if(h.query.lv && lpIsLv(h.query.lv)) return lpFreeLv(h.query.lv);
+      if(segs[1]){
+        try{
+          var e = (window.KANJI_DB || {})[segs[1]];
+          if(e && lpIsLv(e.jlpt)) return lpFreeLv(e.jlpt);
+        }catch(err){}
+      }
+      return true;
+    }
+    if(seg === "tuvung"){
+      if(!segs[1] || segs[1] === "cn") return true;
+      return lpIsLv(segs[1]) && lpFreeLv(segs[1]);
+    }
+    if(seg === "nguphap"){
+      if(!segs[1] || segs[1] === "trotu" || segs[1] === "chia-the") return true;
+      return lpIsLv(segs[1]) && lpFreeLv(segs[1]);
+    }
+    if(seg === "thi" || seg === "doc"){
+      if(!segs[1]) return true;
+      return lpIsLv(segs[1]) && lpFreeLv(segs[1]);
+    }
+    if(seg === "nghe"){
+      if(!segs[1] || segs[1] === "video" || segs[1] === "all") return true;
+      return lpIsLv(segs[1]) && lpFreeLv(segs[1]);
+    }
+    if(seg === "shadowing") return true;
+    if(seg === "dokkai"){
+      if(segs[1]){
+        var m = /^dk-(n[1-5])-/i.exec(segs[1]);
+        if(m) return lpFreeLv(m[1].toUpperCase());
+        return true;
+      }
+      if(h.query.lv && lpIsLv(h.query.lv)) return lpFreeLv(h.query.lv);
+      return true;
+    }
+    if(seg === "kana" || seg === "trongam" || seg === "chuyenam" || seg === "daluu") return true;
+    return false;
+  }
+  /* Điều kiện cản hiển thị (hoãn, không hủy ngưỡng). */
+  function lpBlocked(){
+    /* (a) Đang làm bài thi tính giờ chưa nộp. */
+    try{
+      var h = lpParseHash();
+      if(h.segs[0] === "thi" && h.segs[3] === "lam" &&
+         typeof EX !== "undefined" && EX && !EX.submitted) return true;
+    }catch(e){}
+    /* (b) Shadowing đang phát (YouTube qua sv2Player, mp4 qua <video>). */
+    try{
+      if(window.sv2Player && typeof sv2Player.getPlayerState === "function" &&
+         sv2Player.getPlayerState() === 1) return true;
+    }catch(e){}
+    try{
+      var vids = document.querySelectorAll("#app video");
+      for(var i = 0; i < vids.length; i++){
+        if(!vids[i].paused && !vids[i].ended) return true;
+      }
+    }catch(e){}
+    /* (c) Modal khác đang mở: đăng nhập/Premium/showModal/báo lỗi/luyện
+       viết kana đều sống trong #modalRoot; overlay phiên 2 thiết bị và
+       panel trợ lý Sora, hộp kế hoạch ở trang cá nhân kiểm riêng. */
+    try{
+      var mr = document.getElementById("modalRoot");
+      if(mr && mr.innerHTML.replace(/\s+/g, "") !== "") return true;
+      if(typeof skSessionOverlayVisible === "function" && skSessionOverlayVisible()) return true;
+      var pm = document.getElementById("planModal");
+      if(pm && !pm.hidden) return true;
+      var sp = document.getElementById("soraPanel");
+      if(sp && !sp.classList.contains("hidden")) return true;
+    }catch(e){}
+    return false;
+  }
+  function lpClose(){
+    isOpen = false;
+    var root = document.getElementById("skLoginPromptRoot");
+    if(root) root.innerHTML = "";
+  }
+  function lpDismiss(){
+    lpClose();
+    accMs = 0;
+    pending = false;
+    lastTs = Date.now();
+  }
+  function lpShow(){
+    if(isOpen || lpUser()) return;
+    var root = document.getElementById("skLoginPromptRoot");
+    if(!root){
+      root = document.createElement("div");
+      root.id = "skLoginPromptRoot";
+      document.body.appendChild(root);
+    }
+    root.innerHTML =
+      '<div class="modal-bg" id="skLpBg"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="skLpTitle">' +
+      '<h3 id="skLpTitle">Đăng nhập để học tiếp hiệu quả hơn</h3>' +
+      '<p style="margin-bottom:10px">Bạn đang học với tư cách khách. Đăng nhập miễn phí để:</p>' +
+      '<ul style="margin:0 0 14px;padding-left:20px;color:var(--muted);font-size:14.5px;line-height:1.7">' +
+      '<li>Lưu tiến độ học và đồng bộ giữa các máy</li>' +
+      '<li>Nhận 40 Xu AI mỗi ngày để dùng các tính năng AI</li>' +
+      '<li>Lên bảng xếp hạng giờ online cùng các học viên khác</li>' +
+      '<li>Đấu với người thật trong Đấu trường trên app SoraKanji</li>' +
+      '</ul>' +
+      '<p style="margin-bottom:16px;font-size:13px">Không đăng nhập vẫn học tiếp toàn bộ N5–N4 miễn phí như bình thường.</p>' +
+      '<div class="row"><button class="btn ghost sm" id="skLpLater" type="button">Để sau</button>' +
+      '<button class="btn sm" id="skLpLogin" type="button">Đăng nhập</button></div>' +
+      '</div></div>';
+    isOpen = true;
+    document.getElementById("skLpLater").addEventListener("click", lpDismiss);
+    document.getElementById("skLpLogin").addEventListener("click", function(){
+      lpDismiss();
+      if(typeof openAuthModal === "function") openAuthModal();
+    });
+    document.getElementById("skLpBg").addEventListener("click", function(e){
+      if(e.target === this) lpDismiss();
+    });
+  }
+  function lpTick(){
+    var now = Date.now();
+    var delta = now - lastTs;
+    lastTs = now;
+    if(delta < 0) delta = 0;
+    if(delta > 2000) delta = 2000; /* ngủ máy/treo tab: không tính lố */
+    if(lpUser()){
+      if(isOpen) lpClose();
+      accMs = 0;
+      pending = false;
+      return;
+    }
+    if(isOpen){
+      /* Bảng bị gỡ khỏi DOM bởi tác nhân khác: coi như đã đóng, reset. */
+      if(!document.getElementById("skLpBg")){ isOpen = false; accMs = 0; pending = false; }
+      return;
+    }
+    if(document.visibilityState !== "visible") return;
+    if(!lpApplicable()) return; /* rời khu vực: tạm dừng, giữ acc/pending */
+    if(pending){
+      if(!lpBlocked()){ pending = false; lpShow(); }
+      return;
+    }
+    accMs += delta;
+    if(accMs >= NEED_MS){
+      if(lpBlocked()) pending = true;
+      else lpShow();
+    }
+  }
+  document.addEventListener("visibilitychange", function(){ lastTs = Date.now(); });
+  document.addEventListener("keydown", function(e){
+    if(isOpen && (e.key === "Escape" || e.key === "Esc")) lpDismiss();
+  });
+  setInterval(lpTick, 1000);
+})();
+</script>
+
 </body>
 </html>
