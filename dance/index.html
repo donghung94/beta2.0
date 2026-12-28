@@ -654,7 +654,7 @@
   .seg button.sel{background:linear-gradient(180deg,var(--red2),var(--red));border-color:#ffb3c0;
     color:#fff;box-shadow:0 4px 14px rgba(200,16,46,.45);}
   .seg button:active{transform:scale(.97);}
-  /* Danh sách chọn bài nhạc: 22 bài chia nhóm Nhạc Tết / Có lời / Không lời,
+  /* Danh sách chọn bài nhạc: 31 bài chia nhóm Nhạc Tết / Có lời / Không lời,
      lưới 2 cột trong khung cuộn (thấy ~3 hàng), tên bài + phong cách · BPM */
   .songscroll{flex:1;min-width:0;max-height:160px;overflow-y:auto;overscroll-behavior:contain;
     padding-right:2px;scrollbar-width:thin;scrollbar-color:#3a4470 transparent;}
@@ -1655,16 +1655,16 @@
    dùng thương mại gồm game, không bắt buộc ghi credit, được chỉnh
    sửa/fade; không phân phối file nhạc độc lập hay để dễ trích xuất
    nên mỗi bài nhúng base64 trong assets/track-<id>.js, chỉ tải bài
-   đang chọn. 22 bài: 4 bài Nhạc Tết (group:"tet", BPM/offset đo
-   sẵn: 140/.418, 137/.023, 140/.418, 99/.116, 80/.603) + 8 bài có
-   lời + 10 bài không lời, menu chia 3 nhóm Nhạc Tết / Có lời /
+   đang chọn. 31 bài: 4 bài Nhạc Tết (group:"tet", BPM/offset đo
+   sẵn: 140/.418, 137/.023, 140/.418, 99/.116, 80/.603) + 12 bài có
+   lời + 15 bài không lời, menu chia 3 nhóm Nhạc Tết / Có lời /
    Không lời. BPM đo bằng onset comb nguyên BPM + autocorrelation (đối
    chiếu BPM công bố ở you again 129, Groovy High 140, chiptune 136,
    Weekend Swing 160 — khớp cả 4), offset là mốc phách đầu tiên trong
    file (giây). Stranger lưới phách nửa nhịp 92 (nhịp đôi 184 cũng
    khớp, lấy 92 cho câu hỏi 5,22s dễ chơi). 1 câu = 8 phách theo BPM
    bài: 90->5,33s, 120->4,00s, 132->3,64s, 140->3,43s, 160->3,00s.
-   File AAC 112kbps 48kHz loudnorm -14 LUFS TP=-1 đồng đều 22 bài. */
+   File AAC 112kbps 48kHz loudnorm -14 LUFS TP=-1 đồng đều 31 bài. */
 var SONGS=[
   {id:"cinderella",        title:"Cinderella",          artist:"",         style:"City pop",     vocal:true,  bpm:132, offset:.421, size:3587113},
   {id:"manatsu-no-fanfare",title:"真夏のファンファーレ", artist:"",         style:"Pop",          vocal:true,  bpm:132, offset:.085, size:4458425},
@@ -1674,6 +1674,10 @@ var SONGS=[
   {id:"groovy-high",       title:"Groovy High",         artist:"",         style:"EDM vocal chop",vocal:true, bpm:140, offset:.264, size:3374090},
   {id:"com-on",            title:"com'on",              artist:"",         style:"Dance",        vocal:true,  bpm:120, offset:.059, size:4055969},
   {id:"stranger",          title:"Stranger",            artist:"",         style:"Anime pop/rock",vocal:true, bpm:92,  offset:.206, size:4476087},
+  {id:"happy-road",title:"Happy Road",artist:"t.tam",style:"EDM J-pop",vocal:true,bpm:135,offset:0.210,size:1337564},
+  {id:"ride-on-the-wind",title:"Ride On The Wind",artist:"田中芳典",style:"Acoustic pop",vocal:true,bpm:120,offset:0.451,size:3293079},
+  {id:"sorairo-melody",title:"そらいろメロディ",artist:"table_1",style:"Pop",vocal:true,bpm:116,offset:0.117,size:3262446},
+  {id:"otsukisama-no-dance",title:"お月様のダンス",artist:"table_1",style:"Pop",vocal:true,bpm:105,offset:0.410,size:3555010},
   {id:"connection",        title:"Connection",          artist:"MFP",      style:"Hip hop",      vocal:false, bpm:90,  offset:.027, size:3170921},
   {id:"passion-red-flamenco",title:"Passion Red Flamenco",artist:"shimtone",style:"Latin",       vocal:false, bpm:116, offset:.053, size:2508299},
   {id:"merrily-pop",       title:"Merrily POP",         artist:"shimtone", style:"Pop",          vocal:false, bpm:130, offset:.031, size:1957722},
@@ -1684,6 +1688,11 @@ var SONGS=[
   {id:"weekend-swing",     title:"Weekend Swing",       artist:"",         style:"Swing jazz",   vocal:false, bpm:160, offset:.054, size:3122852},
   {id:"rhetoric-island",   title:"レトリックアイランド", artist:"",         style:"Synthwave",    vocal:false, bpm:100, offset:.073, size:3761818},
   {id:"ookami-no-kougun",  title:"狼達の行軍",           artist:"",         style:"Orchestral",   vocal:false, bpm:140, offset:.152, size:2412627},
+  {id:"dancing-star",title:"Dancing Star",artist:"hotaru sounds",style:"Dance rock",vocal:false,bpm:130,offset:0.240,size:2662702},
+  {id:"upset",title:"Upset",artist:"風人",style:"Dance",vocal:false,bpm:130,offset:0.079,size:2443305},
+  {id:"reward-myself",title:"Reward Myself",artist:"SHUNTA",style:"Dance pop",vocal:false,bpm:84,offset:0.024,size:1511516},
+  {id:"rainbow",title:"RAINBOW",artist:"蛍原ゆうき",style:"EDM",vocal:false,bpm:140,offset:0.385,size:2231434},
+  {id:"hakutaka",title:"Hakutaka",artist:"TECHNOTRAIN",style:"Techno pop",vocal:false,bpm:140,offset:0.287,size:2722686},
   {id:"tet-binh-an-remix", title:"Tết Bình An Remix",   artist:"",         style:"Electronic remix",vocal:false,group:"tet", bpm:140, offset:.418, size:4062568},
   {id:"tet-nguyen-dan-edm",title:"Tết Nguyên Đán Việt Nam EDM",artist:"", style:"EDM",          vocal:false,group:"tet", bpm:137, offset:.023, size:2772585},
   {id:"vui-xuan-cung-em-yeu-beat",title:"Vui Xuân Cùng Em Yêu",artist:"",style:"Beat nhạc xuân",vocal:false,group:"tet", bpm:140, offset:.418, size:3602976},
