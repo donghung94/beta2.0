@@ -5339,7 +5339,7 @@ Bấm một chủ đề gợi ý bên dưới, hoặc tự gõ câu hỏi của 
         </div>
         <h2 class="secttl">Liên kết liên hệ</h2>
         <div class="card shopcard" id="admContact" style="margin-top:0;">
-          <p style="font-size:13px;color:var(--ink-2);line-height:1.55;margin:8px 0 10px;">Link hiện ở mục “Liên hệ” trong Cài đặt. Kênh nào để trống sẽ không hiện với học viên.</p>
+          <p style="font-size:13px;color:var(--ink-2);line-height:1.55;margin:8px 0 10px;">Link hiện ở mục “Liên hệ” trong Cài đặt. Kênh nào để trống sẽ không hiện với học viên — riêng Facebook để trống sẽ dùng fanpage SoraKanji mặc định.</p>
           <label style="display:block;font-size:13px;font-weight:700;color:var(--ink-2);margin:10px 0 5px;" for="admContactFb">Facebook</label>
           <input class="adm-input" id="admContactFb" type="url" placeholder="https://www.facebook.com/…" autocomplete="off" aria-label="Link Facebook" />
           <label style="display:block;font-size:13px;font-weight:700;color:var(--ink-2);margin:10px 0 5px;" for="admContactTiktok">TikTok</label>
@@ -5876,7 +5876,7 @@ Bấm một chủ đề gợi ý bên dưới, hoặc tự gõ câu hỏi của 
           <h3>9. Thay đổi điều khoản</h3>
           <p>SoraKanji có thể cập nhật Điều khoản sử dụng này khi cần. Bản cập nhật có hiệu lực ngay khi được đăng tải trong ứng dụng; ngày cập nhật được ghi ở đầu trang.</p>
           <h3>10. Liên hệ</h3>
-          <p>Mọi thắc mắc về điều khoản, thanh toán hoặc hỗ trợ kỹ thuật, vui lòng liên hệ qua fanpage SoraKanji hoặc email nongaphao@gmail.com.</p>
+          <p>Mọi thắc mắc về điều khoản, thanh toán hoặc hỗ trợ kỹ thuật, vui lòng liên hệ qua <a href="https://www.facebook.com/profile.php?id=61598173283184" target="_blank" rel="noopener">fanpage SoraKanji</a> hoặc email nongaphao@gmail.com.</p>
         </div>
       </div>
     </div>
@@ -5936,7 +5936,7 @@ Bấm một chủ đề gợi ý bên dưới, hoặc tự gõ câu hỏi của 
           <h3>8. Thay đổi chính sách</h3>
           <p>SoraKanji có thể cập nhật Chính sách quyền riêng tư này khi cần. Bản cập nhật có hiệu lực ngay khi được đăng tải trong ứng dụng; ngày cập nhật được ghi ở đầu trang.</p>
           <h3>9. Liên hệ</h3>
-          <p>Mọi thắc mắc về quyền riêng tư hoặc yêu cầu liên quan đến dữ liệu cá nhân của bạn, vui lòng liên hệ qua fanpage SoraKanji hoặc email nongaphao@gmail.com.</p>
+          <p>Mọi thắc mắc về quyền riêng tư hoặc yêu cầu liên quan đến dữ liệu cá nhân của bạn, vui lòng liên hệ qua <a href="https://www.facebook.com/profile.php?id=61598173283184" target="_blank" rel="noopener">fanpage SoraKanji</a> hoặc email nongaphao@gmail.com.</p>
         </div>
       </div>
     </div>
@@ -11085,7 +11085,13 @@ function skRefreshPwPlanPrices(){
      link/email nào trong app (email hỗ trợ nongaphao@gmail.com trong Điều
      khoản/Chính sách KHÔNG làm fallback hiển thị). Kênh chưa nhập thì ẨN
      hẳn; cả 4 trống thì hiện "Chưa cập nhật kênh liên hệ.". Lỗi mạng/rules
-     → fail-open: hiện trạng thái trống, không crash, không chặn app. */
+     → fail-open: hiện trạng thái trống, không crash, không chặn app.
+     NGOẠI LỆ (28/12/2026): fanpage Facebook chính thức là mặc định khi
+     trường facebook trong doc trống/không hợp lệ (SK_FACEBOOK_FANPAGE) —
+     icon Facebook luôn hiện ngay cạnh TikTok ở banner Home + overlay
+     Liên hệ; Admin nhập link Facebook khác trong doc thì link đó thắng.
+     Zalo/TikTok/Email vẫn theo doc, không thêm mặc định. */
+  var SK_FACEBOOK_FANPAGE = "https://www.facebook.com/profile.php?id=61598173283184";
   var skSocialCache = null; /* {facebook, tiktok, zalo, email} hoặc null */
   function skContactDb(){
     try{
@@ -11096,7 +11102,8 @@ function skRefreshPwPlanPrices(){
   function skNormSocial(d){
     d = d || {};
     function t(v){ return (typeof v === "string") ? v.trim() : ""; }
-    return {facebook: t(d.facebook), tiktok: t(d.tiktok), zalo: t(d.zalo), email: t(d.email)};
+    var fb = t(d.facebook);
+    return {facebook: skIsHttpUrl(fb) ? fb : SK_FACEBOOK_FANPAGE, tiktok: t(d.tiktok), zalo: t(d.zalo), email: t(d.email)};
   }
   function skIsHttpUrl(v){ return /^https?:\/\/[^\s\"<>]+$/i.test(v || ""); }
   function skIsEmail(v){ return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v || ""); }
@@ -11104,7 +11111,7 @@ function skRefreshPwPlanPrices(){
      Liên hệ / mở mục Admin). Luôn resolve (fail-open), không bao giờ reject. */
   function skLoadSocialLinks(force){
     if(skSocialCache && !force) return Promise.resolve(skSocialCache);
-    var empty = {facebook: "", tiktok: "", zalo: "", email: ""};
+    var empty = {facebook: SK_FACEBOOK_FANPAGE, tiktok: "", zalo: "", email: ""};
     var db = skContactDb();
     if(!db) return Promise.resolve(skSocialCache || empty);
     try{
@@ -11217,6 +11224,7 @@ function skRefreshPwPlanPrices(){
     if(tt && !skIsHttpUrl(tt)){ cmsg("Link TikTok chưa đúng — nhập URL bắt đầu bằng http:// hoặc https://, hoặc để trống."); return; }
     if(zl && !skIsHttpUrl(zl)){ cmsg("Link Zalo chưa đúng — nhập URL bắt đầu bằng http:// hoặc https://, hoặc để trống."); return; }
     if(em && !skIsEmail(em)){ cmsg("Email chưa đúng định dạng — nhập đúng dạng email, hoặc để trống."); return; }
+    if(!fb) fb = SK_FACEBOOK_FANPAGE; /* để trống = fanpage mặc định, ghi luôn vào doc cấu hình */
     var db = skContactDb();
     if(!db){ cmsg("Chưa kết nối được máy chủ — kiểm tra mạng rồi thử lại."); return; }
     var btn = document.getElementById("admContactSaveBtn");
