@@ -338,52 +338,6 @@
   .wvsec:first-child{margin-top:0;}
   .wvinfo{font-size:13px; color:var(--ink-2); line-height:1.55; margin:0 0 12px;}
 
-  /* ---------- Tokutei: tab chọn ngành + thẻ “Đang biên soạn” ---------- */
-  .tk-tabs{display:flex; flex-direction:column; gap:8px; margin:0 0 14px;}
-  .tk-tab{width:100%; min-height:44px; padding:0 14px; text-align:left; border-radius:12px; display:flex; align-items:center; gap:6px; border:1.5px solid var(--line); background:var(--card); color:var(--ink); font-family:inherit; font-size:13.5px; font-weight:700; cursor:pointer;}
-  .tk-tab.on{background:var(--red); border-color:var(--red); color:#fff;}
-  .tk-tab .tk-todo{font-weight:600; font-size:12px; opacity:.65;}
-  .tk-tab.on .tk-todo{opacity:.9;}
-  .tk-panel{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:16px;}
-  .tk-phead{display:flex; align-items:center; gap:12px; margin-bottom:10px;}
-  .tk-glyph{flex:0 0 auto; width:46px; height:46px; border-radius:12px; background:var(--red-soft); color:var(--red); display:flex; align-items:center; justify-content:center; font-size:24px; font-weight:800;}
-  .tk-pmain{display:flex; flex-direction:column; gap:1px; min-width:0;}
-  .tk-pmain b{font-size:15.5px; font-weight:800; line-height:1.3;}
-  .tk-pmain span{font-size:12.5px; color:var(--ink-2);}
-  .tk-panel p{font-size:13.5px; color:var(--ink-2); line-height:1.6; margin:0 0 8px;}
-  .tk-tab.pw-locked{color:var(--ink-2);}
-  .tk-tab.pw-locked .tk-todo{color:var(--red); opacity:1;}
-  .tk-setgroup{margin:0 0 14px;}
-  .tk-setgroup h4{font-size:14px; font-weight:800; margin:16px 0 8px;}
-  .tk-setgroup h4:first-child{margin-top:2px;}
-  .tk-setrow{width:100%; min-height:46px; padding:9px 12px; text-align:left; border-radius:10px; display:flex; align-items:center; justify-content:space-between; gap:10px; border:1px solid var(--line); background:var(--bg); color:var(--ink); font-family:inherit; font-size:13.5px; font-weight:600; cursor:pointer; margin-bottom:6px;}
-  .tk-setrow:active{background:var(--red-soft);}
-  .tk-setcount{flex:none; font-size:12px; font-weight:700; color:var(--ink-2);}
-  .tk-setrow.random{border-style:dashed; color:var(--red);}
-  .tk-setrow.random .tk-setcount{color:var(--red);}
-  .tk-lockcard{text-align:center; padding:6px 4px 2px;}
-  .tk-lockcard .tk-glyph{margin:0 auto 10px;}
-  .tk-lockcard p{margin:0 0 12px;}
-  .tk-qhead{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:8px;}
-  .tk-qidx{font-size:13px; font-weight:800; color:var(--ink-2);}
-  .tk-qtext{font-size:15.5px; line-height:1.7; margin:0 0 10px;}
-  .tk-qtext ruby rt{font-size:10px;}
-  .tk-hira{font-size:13px; color:var(--ink-2); margin:0 0 10px; line-height:1.6;}
-  .tk-qimg{margin:0 0 12px;}
-  .tk-qimg img{max-width:100%; border:1px solid var(--line); border-radius:10px; display:block;}
-  .tk-opt{width:100%; text-align:left; padding:11px 12px; border-radius:10px; border:1.5px solid var(--line); background:var(--card); color:var(--ink); font-family:inherit; font-size:14px; line-height:1.6; cursor:pointer; margin-bottom:8px;}
-  .tk-opt.correct{border-color:var(--good); background:var(--good-soft);}
-  .tk-opt.incorrect{border-color:var(--red); background:var(--red-soft);}
-  .tk-opt:disabled{cursor:default;}
-  .tk-opt .tk-mark{float:right; font-weight:800;}
-  .tk-explain{margin-top:12px; padding:12px; border-radius:10px; background:var(--red-soft); font-size:13.5px; line-height:1.65;}
-  .tk-explain .tk-tip{margin-top:8px;}
-  .tk-vidbtn{display:inline-block; margin:0 0 12px; padding:9px 14px; border-radius:10px; background:var(--red); color:#fff; font-weight:800; font-size:13.5px; text-decoration:none;}
-  .tk-result-item{border:1px solid var(--line); border-radius:10px; padding:12px; margin-bottom:10px;}
-  .tk-result-item .tk-qtext{font-size:14.5px;}
-  .tk-result-item .tk-ans{font-size:13.5px; line-height:1.6; margin:4px 0;}
-  .tk-panel p.tk-note{margin-bottom:0;}
-  .tk-panel p b{color:var(--ink);}
   /* Trang con của mục Từ vựng xếp chồng lên trang chọn mục, chi tiết từ nằm trên cùng */
   #wvLessonsOverlay{z-index:47;}
   #wvWordsOverlay{z-index:48;}
@@ -2013,98 +1967,6 @@
   .hero-contact a[data-hero-channel="zalo"]{background:#0068FF; color:#fff;}
   .hero-contact a[data-hero-channel="zalo"] .hz{font-size:13px; font-weight:900; line-height:1; font-family:inherit;}
 
-  /* ---------- Nhiệm vụ hôm nay (hiện đại) — khuôn cuộn gọn ---------- */
-  .missions{
-    background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
-    padding:12px 12px 0; margin-top:10px;
-    display:flex; flex-direction:column; height:318px; max-height:318px; overflow:hidden;
-  }
-  .mission-head{display:flex; justify-content:space-between; align-items:flex-start; gap:10px; flex:0 0 auto; padding-bottom:8px;}
-  .mission-head h2{font-size:16px; margin:0 0 2px; font-weight:800;}
-  .mission-head p{margin:0; font-size:11.5px; color:var(--ink-2); line-height:1.35;}
-  .missions-scroll{
-    flex:1 1 auto; min-height:0; overflow-y:auto;
-    /* Không đặt overscroll-behavior: cuộn hết khung thì lực cuộn chuyền tiếp
-       ra trang ngoài, kéo xuống tới lưới Mục học — không bị kẹt trong khung */
-    -webkit-overflow-scrolling:touch; padding:4px 4px 10px 0; scroll-padding-top:4px;
-    scrollbar-width:thin; scrollbar-color:#C9A24B transparent;
-  }
-  .missions-scroll::-webkit-scrollbar{width:5px;}
-  .missions-scroll::-webkit-scrollbar-track{background:transparent;}
-  .missions-scroll::-webkit-scrollbar-thumb{background:#C9A24B; border-radius:99px;}
-  .tuvi{
-    flex:0 0 auto; background:var(--amber-soft); color:var(--amber); font-weight:800; font-size:12.5px;
-    padding:6px 10px; border-radius:999px; white-space:nowrap;
-  }
-  .realmprog{
-    margin-top:12px; background:var(--bg); border:1px solid var(--line); border-radius:13px; padding:11px 12px;
-  }
-  .missions .realmprog{margin-top:2px; padding:8px 10px;}
-  .missions .realmprog .rp-top{font-size:12.5px; white-space:nowrap;}
-  .missions .realmprog .rp-top span{font-size:10.5px;}
-  .realmprog .rp-top{display:flex; justify-content:space-between; align-items:baseline; gap:8px; font-size:13px; font-weight:700;}
-  .realmprog .rp-top span{font-size:11.5px; color:var(--ink-3); font-weight:600; white-space:nowrap;}
-  .realmprog .bar{margin-top:8px;}
-  .missions .realmprog .bar{margin-top:6px;}
-  .realmprog .bar i{background:linear-gradient(90deg,#B97A0B,#E3A008);}
-  .realmprog p{margin:7px 0 0; font-size:12px; color:var(--ink-2); line-height:1.45;}
-  .missions .realmprog p{margin-top:5px; font-size:11.5px; line-height:1.4;}
-  .mission-list{margin-top:6px; display:flex; flex-direction:column;}
-  .mission{
-    display:flex; gap:9px; align-items:center; padding:7px 0; border-bottom:1px solid var(--line);
-    background:none; border-top:none; border-left:none; border-right:none; width:100%;
-    font-family:inherit; color:var(--ink); text-align:left; cursor:pointer;
-  }
-  .mission:last-child{border-bottom:none; padding-bottom:2px;}
-  .mission .m-ic{
-    width:34px; height:34px; flex:0 0 auto; border-radius:10px;
-    display:flex; align-items:center; justify-content:center;
-  }
-  .mission .m-ic svg{width:18px; height:18px;}
-  .mission .m-main{flex:1; min-width:0;}
-  /* line-height rộng hơn (1.3 → 1.5): dấu tiếng Việt chồng như ố/ử/ẫ vượt
-     cao hơn hẳn chữ thường, line-height chật làm đầu chữ bị xén phía trên */
-  .mission .m-main b{display:block; font-size:13.5px; line-height:1.5;}
-  .mission .m-main span{display:block; font-size:11.5px; color:var(--ink-2); margin-top:1px; line-height:1.35;}
-  .mission .m-bar{height:5px; background:var(--line); border-radius:99px; overflow:hidden; margin-top:4px;}
-  .mission .m-bar i{display:block; height:100%; background:var(--red); border-radius:99px; transform-origin:left center;}
-  .mission .m-reward{flex:0 0 auto; text-align:right;}
-  .mission .m-reward b{display:block; font-size:12.5px; color:var(--amber);}
-  .mission .m-reward span{font-size:11px; color:var(--ink-3); font-weight:600;}
-  .mission.done .m-main b{color:var(--ink-3); text-decoration:line-through;}
-  .mission .m-state{
-    flex:0 0 auto; font-size:11px; font-weight:800; padding:5px 9px; border-radius:999px;
-    background:var(--bg); color:var(--ink-3); border:1px solid var(--line); white-space:nowrap;
-  }
-  .mission .m-state.doing{background:var(--red-soft); color:var(--red); border-color:transparent;}
-  .mission .m-state.done{background:var(--good-soft); color:var(--good); border-color:transparent;}
-  /* Hàng meta của Nhiệm vụ: ngày + giờ reset + đếm tổng + streak */
-  .mission-meta{
-    display:flex; flex-wrap:wrap; align-items:center; gap:5px 8px;
-    padding:0 0 8px; border-bottom:1px solid var(--line); flex:0 0 auto;
-  }
-  .mission-meta .mdate{font-size:12.5px; font-weight:800; color:var(--ink); white-space:nowrap;}
-  .mission-meta .mreset{font-size:11.5px; font-weight:600; color:var(--ink-2); white-space:nowrap;}
-  .mission-meta .mcount{
-    margin-left:auto; background:var(--red-soft); color:var(--red); font-weight:800; font-size:11.5px;
-    padding:4px 9px; border-radius:999px; white-space:nowrap;
-  }
-  .mission-meta .mstreak{
-    display:inline-flex; align-items:center; gap:4px; background:var(--amber-soft); color:var(--amber);
-    font-weight:800; font-size:11.5px; padding:4px 9px; border-radius:999px; white-space:nowrap;
-  }
-  .mission-meta .mstreak svg{width:13px; height:13px; flex:0 0 auto;}
-  /* Thanh nhắc 21:00 trong khung nhiệm vụ */
-  .remindbar{
-    display:flex; align-items:center; gap:8px; background:var(--amber-soft); color:var(--amber);
-    border-radius:10px; padding:8px 10px; font-size:12px; font-weight:700; line-height:1.4; margin-bottom:8px;
-  }
-  .remindbar[hidden]{display:none;}
-  .remindbar button{
-    margin-left:auto; flex:0 0 auto; background:none; border:none; color:inherit; cursor:pointer;
-    font-size:17px; font-weight:800; line-height:1; padding:2px 5px; font-family:inherit;
-  }
-
   /* ---------- Đếm ngược JLPT + lộ trình ôn ---------- */
   .jlptcd{
     background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
@@ -2287,33 +2149,6 @@
   .seemorebtn svg{width:18px; height:18px; transition:transform .2s;}
   .seemorebtn.open svg{transform:rotate(180deg);}
   @media (prefers-reduced-motion: reduce){ .seemorebtn svg{transition:none;} }
-
-  /* ---------- Phòng chat ---------- */
-  .chatlist{display:flex; flex-direction:column; gap:10px; margin-top:4px;}
-  .chatmsg{display:flex; gap:9px; align-items:flex-start;}
-  .chatmsg .c-av{width:34px; height:34px; flex:0 0 auto; border-radius:50%; background:var(--sky-soft); color:var(--sky); display:flex; align-items:center; justify-content:center; font-weight:800; font-size:13px;}
-  .chatmsg .c-av{position:relative; overflow:hidden;}
-  .chatmsg .c-av img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block;}
-  #botChatBox{display:contents;}
-  .chatmsg .c-bub{background:var(--card); border:1px solid var(--line); border-radius:4px 14px 14px 14px; padding:9px 12px; max-width:82%;}
-  .chatmsg .c-bub b{display:block; font-size:12px; color:var(--ink-2); margin-bottom:2px;}
-  .chatmsg .c-bub p{margin:0; font-size:14px; line-height:1.5;}
-  .chatmsg.mine{flex-direction:row-reverse;}
-  .chatmsg.mine .c-av{background:var(--red); color:#fff;}
-  .chatmsg.mine .c-bub{background:var(--red); color:#fff; border-color:var(--red); border-radius:14px 4px 14px 14px;}
-  .chatmsg.mine .c-bub b{color:rgba(255,255,255,.75);}
-  .chatbar{
-    display:flex; gap:8px; margin-top:16px; background:var(--card); border:1.5px solid var(--line);
-    border-radius:999px; padding:4px 4px 4px 15px; align-items:center;
-  }
-  .chatbar input{flex:1; min-width:0; border:none; outline:none; background:none; color:var(--ink); font-family:inherit; font-size:15px; min-height:40px;}
-  .chatbar textarea{flex:1; min-width:0; border:none; outline:none; background:none; color:var(--ink); font-family:inherit; font-size:15px; line-height:1.45; padding:9px 0; min-height:40px; max-height:127px; resize:none; overflow-y:auto;}
-  .chatbar input::placeholder,.chatbar textarea::placeholder{color:var(--ink-3);}
-  .chatsend{
-    width:42px; height:42px; border-radius:50%; border:none; background:var(--red); color:#fff; cursor:pointer;
-    display:flex; align-items:center; justify-content:center; flex:0 0 auto;
-  }
-  .chatsend svg{width:19px; height:19px;}
 
   /* ---------- Chat 1:1 admin (W1) ---------- */
   .appicon[data-app="adminchat"] .a-ic{position:relative;}
@@ -2589,38 +2424,6 @@
   .sk-boostpill{background:var(--amber); color:#fff; font-weight:800; font-size:11.5px; padding:5px 10px; border-radius:999px; white-space:nowrap;}
   .sk-boostline{font-size:13px; color:var(--amber); font-weight:700; margin:8px 2px 0; line-height:1.5;}
   .tuviwrap{display:flex; flex-direction:column; align-items:flex-end; gap:6px; flex:0 0 auto;}
-
-  /* ---------- Đấu trường ---------- */
-  .opprow{
-    display:flex; align-items:center; gap:12px; background:var(--card);
-    border:1px solid var(--line); border-radius:14px; padding:12px 14px; margin-bottom:8px;
-  }
-  .opprow .o-av{width:40px; height:40px; flex:0 0 auto; border-radius:50%; background:var(--red-soft); color:var(--red); display:flex; align-items:center; justify-content:center; font-weight:800; font-size:14px;}
-  .opprow .o-main{flex:1; min-width:0;}
-  .opprow .o-main b{display:block; font-size:14px; line-height:1.3;}
-  .opprow .o-main span{font-size:12px; color:var(--ink-2); line-height:1.45; display:block; margin-top:2px;}
-  .duelvs{display:flex; align-items:stretch; gap:10px; margin-bottom:12px;}
-  .dv-side{flex:1; background:var(--card); border:1px solid var(--line); border-radius:13px; padding:9px 12px;}
-  .dv-side b{display:block; font-size:12.5px; color:var(--ink-2); font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
-  .dv-score{display:block; font-size:20px; font-weight:800; margin-top:2px;}
-  .dv-mid{flex:0 0 auto; display:flex; flex-direction:column; align-items:center; justify-content:center; font-size:12.5px; font-weight:700; color:var(--ink-2); text-align:center; line-height:1.45;}
-  .dv-mid .stk{color:var(--amber); font-size:11px; font-weight:800;}
-  .dtimerbar{height:8px; background:var(--line); border-radius:99px; overflow:hidden;}
-  .dtimerbar i{display:block; height:100%; background:#E3A008; width:100%; transform-origin:left center;}
-  .dtimerbar i.low{background:var(--red);}
-  .dtime{display:flex; justify-content:space-between; gap:10px; font-size:12.5px; font-weight:700; color:var(--ink-2); margin:6px 2px 12px; font-variant-numeric:tabular-nums;}
-  .dtime .gain{color:var(--good);}
-  .ans.right{border-color:var(--good); background:var(--good-soft);}
-  .ans.right .an{background:var(--good); border-color:var(--good); color:#fff;}
-  .ans.wrong{border-color:var(--red); background:var(--red-soft);}
-  .ans.wrong .an{background:var(--red); border-color:var(--red); color:#fff;}
-  .ans:disabled{cursor:default;}
-  .vscmp{width:100%; max-width:320px; margin-top:16px; text-align:left;}
-  .vsc-row{display:flex; align-items:center; gap:10px; margin-top:9px; font-size:13px;}
-  .vsc-row>span{flex:0 0 92px; font-weight:600; color:var(--ink-2); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
-  .vsc-row .bar{flex:1; margin-top:0;}
-  .vsc-row b{flex:0 0 46px; text-align:right; font-size:14px;}
-  #drOppBar{background:var(--ink-3);}
 
   /* ---------- Trang Admin: Bảng điều khiển ---------- */
   .adm-tag{font-size:10px; font-weight:800; letter-spacing:.08em; background:var(--red); color:#fff; padding:4px 8px; border-radius:999px; white-space:nowrap;}
@@ -3035,7 +2838,7 @@
   <div class="phone" id="phone">
     <div class="notch"></div>
     <div class="statusbar">
-      <span>22:41</span>
+      <span id="statusClock">--:--</span>
       <span class="sicons" aria-hidden="true">
         <svg width="17" height="12" viewBox="0 0 17 12" fill="currentColor"><rect x="0" y="7" width="3" height="5" rx="1"/><rect x="4.5" y="5" width="3" height="7" rx="1"/><rect x="9" y="2.5" width="3" height="9.5" rx="1"/><rect x="13.5" y="0" width="3" height="12" rx="1"/></svg>
         <svg width="25" height="12" viewBox="0 0 25 12" fill="none"><rect x=".5" y=".5" width="20" height="11" rx="3" stroke="currentColor" opacity=".5"/><rect x="2" y="2" width="14" height="8" rx="1.6" fill="currentColor"/><path d="M23 4v4a2.2 2.2 0 0 0 0-4Z" fill="currentColor" opacity=".5"/></svg>
@@ -3162,14 +2965,6 @@
             <path d="M5.8 3.6l.6 1.5 1.5.6-1.5.6-.6 1.5-.6-1.5-1.5-.6 1.5-.6z" fill="#E3A008"/>
             <path d="M42.6 3.2l.5 1.3 1.3.5-1.3.5-.5 1.3-.5-1.3-1.3-.5 1.3-.5z" fill="#C8102E"/>
           </symbol>
-          <symbol id="ic-duel" viewBox="0 0 48 48">
-            <g transform="rotate(-33 24 24)"><path d="M21.8 21V7.2L24 2.6l2.2 4.6V21z" fill="#D9DEE6"/><path d="M24 5.5V21" stroke="#AEB6C2" stroke-width="1.1"/><rect x="17.6" y="21" width="12.8" height="3.4" rx="1.7" fill="#E3A008"/><rect x="22.4" y="24.4" width="3.2" height="6.6" rx="1.6" fill="#8A5A33"/><circle cx="24" cy="33.2" r="2.1" fill="#E3A008" stroke="#B97A0B" stroke-width="1"/></g>
-            <g transform="rotate(33 24 24)"><path d="M21.8 21V7.2L24 2.6l2.2 4.6V21z" fill="#EDF1F6"/><path d="M24 5.5V21" stroke="#B4BCC8" stroke-width="1.1"/><rect x="17.6" y="21" width="12.8" height="3.4" rx="1.7" fill="#E3A008"/><rect x="22.4" y="24.4" width="3.2" height="6.6" rx="1.6" fill="#8A5A33"/><circle cx="24" cy="33.2" r="2.1" fill="#E3A008" stroke="#B97A0B" stroke-width="1"/></g>
-            <circle cx="24" cy="24" r="2" fill="#C8102E" stroke="#F5D98A" stroke-width="1"/>
-            <path d="M24 1l.8 1.9 1.9.8-1.9.8-.8 1.9-.8-1.9-1.9-.8 1.9-.8z" fill="#E3A008"/>
-            <path d="M5.5 40.5l.7 1.7 1.7.7-1.7.7-.7 1.7-.7-1.7-1.7-.7 1.7-.7z" fill="#C8102E"/>
-            <path d="M42.5 40.5l.7 1.7 1.7.7-1.7.7-.7 1.7-.7-1.7-1.7-.7 1.7-.7z" fill="#C8102E"/>
-          </symbol>
           <symbol id="ic-review" viewBox="0 0 48 48">
             <path d="M6 44c1.5-5.5 8-8.8 18-8.8S40.5 38.5 42 44z" fill="#C8102E"/>
             <path d="M24 35.4 21.2 39.5h5.6z" fill="#FFF3D6"/>
@@ -3279,15 +3074,6 @@
             <path d="M6.5 27l.7 1.7 1.7.7-1.7.7-.7 1.7-.7-1.7-1.7-.7 1.7-.7z" fill="#C8102E"/>
             <path d="M41.5 27l.7 1.7 1.7.7-1.7.7-.7 1.7-.7-1.7-1.7-.7 1.7-.7z" fill="#C8102E"/>
           </symbol>
-          <symbol id="ic-chat" viewBox="0 0 48 48">
-            <path d="M7 10a6 6 0 0 1 6-6h22a6 6 0 0 1 6 6v15a6 6 0 0 1-6 6H20.5L12 39.5V31h1a6 6 0 0 1-6-6z" fill="#FFF8EC" stroke="#C8102E" stroke-width="2"/>
-            <ellipse cx="19" cy="15" rx="1.9" ry="2.6" fill="#33231A"/><ellipse cx="29" cy="15" rx="1.9" ry="2.6" fill="#33231A"/>
-            <circle cx="19.7" cy="14" r=".75" fill="#fff"/><circle cx="29.7" cy="14" r=".75" fill="#fff"/>
-            <ellipse cx="15.4" cy="19.4" rx="2" ry="1.2" fill="#FFB3C1"/><ellipse cx="32.6" cy="19.4" rx="2" ry="1.2" fill="#FFB3C1"/>
-            <path d="M22.3 20c.9 1 2.5 1 3.4 0" stroke="#B3543F" stroke-width="1.3" fill="none" stroke-linecap="round"/>
-            <circle cx="17.5" cy="26" r="1.7" fill="#C8102E"/><circle cx="24" cy="26" r="1.7" fill="#E3A008"/><circle cx="30.5" cy="26" r="1.7" fill="#C8102E"/>
-          </symbol>
-          <!-- icon Lo trinh hoc: route Lucide, phong x2 tu icon tab 24px -->
           <symbol id="ic-path" viewBox="0 0 48 48">
             <circle cx="12" cy="38" r="6" fill="none" stroke="#C8102E" stroke-width="4"/>
             <path d="M18 38h17a7 7 0 0 0 0-14h-22a7 7 0 0 1 0-14H30" fill="none" stroke="#C8102E" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
@@ -3337,22 +3123,6 @@
             <rect x="33.5" y="33.5" width="10.5" height="10.5" rx="2.2" fill="#C8102E" stroke="#E3A008" stroke-width="1.6"/>
             <path d="M38.7 36v5.4M36.2 38.7h5" stroke="#F5D98A" stroke-width="1.3" stroke-linecap="round"/>
           </symbol>
-          <symbol id="ic-tokutei" viewBox="0 0 48 48">
-            <path d="M13.5 44c.6-7.5 4.6-12 10.5-12s9.9 4.5 10.5 12z" fill="#C8102E"/>
-            <path d="M15.8 37.8h16.4" stroke="#F5D98A" stroke-width="2.4" stroke-linecap="round"/>
-            <path d="M24 32.6 20.9 37h6.2z" fill="#FFF3D6"/>
-            <circle cx="24" cy="20" r="12" fill="#FFE1C2"/>
-            <path d="M12.4 20.8c-.3-3.1.4-6 2-8.4.5 2.8-.1 6-1.1 8.6zM35.6 20.8c.3-3.1-.4-6-2-8.4-.5 2.8.1 6 1.1 8.6z" fill="#4A3226"/>
-            <path d="M11.2 19.2C11.2 10.8 16.9 5 24 5s12.8 5.8 12.8 14.2z" fill="#E3A008"/>
-            <path d="M24 5.2v13.8" stroke="#B97A0B" stroke-width="2"/>
-            <circle cx="24" cy="12.3" r="3.2" fill="#FFF8EC"/>
-            <text x="24" y="14.6" text-anchor="middle" font-size="5.6" font-weight="700" fill="#C8102E">特</text>
-            <rect x="8.2" y="18.4" width="31.6" height="4.2" rx="2.1" fill="#B97A0B"/>
-            <ellipse cx="19.5" cy="25.2" rx="1.8" ry="2.5" fill="#33231A"/><ellipse cx="28.5" cy="25.2" rx="1.8" ry="2.5" fill="#33231A"/>
-            <circle cx="20.1" cy="24.2" r=".7" fill="#fff"/><circle cx="29.1" cy="24.2" r=".7" fill="#fff"/>
-            <ellipse cx="16.2" cy="29" rx="2" ry="1.2" fill="#FFB3C1"/><ellipse cx="31.8" cy="29" rx="2" ry="1.2" fill="#FFB3C1"/>
-            <path d="M22.4 29.6c.9 1 2.3 1 3.2 0" stroke="#B3543F" stroke-width="1.4" fill="none" stroke-linecap="round"/>
-          </symbol>
         </svg>
 
         <div class="utilrow">
@@ -3381,9 +3151,9 @@
         <div class="greet hero">
           <div class="greetxt">
             <div class="brandmini"><span class="brandmark jp">空</span> SoraKanji <small>· Bầu trời Kanji</small></div>
-            <h1>Chào buổi tối, bạn học</h1>
-            <p id="heroSub">Hôm nay luyện tập tiếp N4 nhé</p>
-            <div class="hero-chiprow"><span class="realmchip" id="heroRealmChip"><i></i><svg class="ins" viewBox="0 0 24 24" aria-hidden="true"><use href="#rk1"></use></svg> BINH NHÌ · BẬC 2</span><span class="hero-contact" id="heroContactIcons" style="display:none"></span></div>
+            <h1 id="heroGreet">Chào bạn học</h1>
+            <p id="heroSub">Hôm nay bắt đầu học N5 nhé</p>
+            <div class="hero-chiprow"><span class="realmchip" id="heroRealmChip"><i></i><svg class="ins" viewBox="0 0 24 24" aria-hidden="true"><use href="#rk0"></use></svg> TÂN BINH · BẬC 1</span><span class="hero-contact" id="heroContactIcons" style="display:none"></span></div>
             <div id="heroMonthNote" style="display:none; margin-top:10px; padding:10px 12px; border:1.5px solid var(--amber); border-radius:12px; font-size:13.5px; line-height:1.55;"></div>
           </div>
           <img class="herologo" src="assets/logo.png" alt="Logo SoraKanji — chữ 空漢 màu xanh dương nằm dọc bên trái, bé chibi áo đen đeo kiếm đứng bên phải chỉ tay vào chữ" width="96" height="96" />
@@ -3464,9 +3234,6 @@
           </button>
           <button class="appicon" data-app="read">
             <span class="a-ic"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#ic-read"></use></svg></span><span>Đọc hiểu</span>
-          </button>
-          <button class="appicon" data-app="tokutei">
-            <span class="a-ic"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#ic-tokutei"></use></svg></span><span>Tokutei</span>
           </button>
           <button class="appicon" data-app="rank">
             <span class="a-ic"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#ic-rank"></use></svg></span><span>Xếp hạng</span>
@@ -3568,7 +3335,7 @@
           <p style="font-size:13px;color:var(--ink-2);text-align:center;margin:12px 0 0;" id="flashCount">Thẻ 1 / 12 · Đã thuộc 0 thẻ trong lượt ôn này</p>
           <div id="flashDone" hidden style="text-align:center; margin-top:16px; background:var(--good-soft); border-radius:var(--radius); padding:18px;">
             <b style="font-size:16px; color:var(--good);" id="flashDoneTitle">Đã ôn xong bài này</b>
-            <p style="font-size:13px; color:var(--ink-2); margin:6px 0 12px; line-height:1.5;" id="flashDoneNote">Đã ôn xong bộ thẻ — EXP đã được cộng.</p>
+            <p style="font-size:13px; color:var(--ink-2); margin:6px 0 12px; line-height:1.5;" id="flashDoneNote">Đã ôn xong bộ thẻ.</p>
             <button class="ghostbtn" id="flashRestart" style="min-height:48px;">Ôn lại bài này</button>
           </div>
         </div>
@@ -3588,19 +3355,18 @@
             </div>
             <div>
               <h2 id="meName">Học viên SoraKanji</h2>
-              <p id="meCourse">Đang học N4 · Mục tiêu thi 12/2026</p>
-              <span class="realmchip" id="meRealmChip" style="margin-top:7px;"><i></i><svg class="ins" viewBox="0 0 24 24" aria-hidden="true"><use href="#rk1"></use></svg> BINH NHÌ · BẬC 2</span>
+              <p id="meCourse">Chưa khai trình độ · Đang học N5</p>
+              <span class="realmchip" id="meRealmChip" style="margin-top:7px;"><i></i><svg class="ins" viewBox="0 0 24 24" aria-hidden="true"><use href="#rk0"></use></svg> TÂN BINH · BẬC 1</span>
             </div>
           </div>
           <div class="stats">
-            <div class="stat"><b id="meTuvi">1.240</b><span>EXP</span></div>
-            <div class="stat"><b id="meStreak">0</b><span>NGÀY STREAK</span></div>
-            <div class="stat"><b id="meKanjiDone">8</b><span>KANJI ĐÃ THUỘC</span></div>
+            <div class="stat"><b id="meTuvi">0</b><span>EXP</span></div>
+            <div class="stat"><b id="meKanjiDone">0</b><span>KANJI ĐÃ THUỘC</span></div>
           </div>
           <div class="realmprog" style="margin-top:12px;">
-            <div class="rp-top"><b id="meRankNext">Thăng cấp Binh nhất</b> <span id="meRankProg">1.240 / 2.000 EXP</span></div>
-            <div class="bar"><i id="meRankBar" style="width:62%"></i></div>
-            <p>Hoàn thành nhiệm vụ hôm nay mỗi ngày để giữ tốc độ luyện tập.</p>
+            <div class="rp-top"><b id="meRankNext">Thăng cấp Binh nhì</b> <span id="meRankProg">0 / 1.000 EXP</span></div>
+            <div class="bar"><i id="meRankBar" style="width:0%"></i></div>
+            <p>Học theo lộ trình mỗi ngày để giữ tốc độ luyện tập.</p>
           </div>
           <div class="acctbar">
             <div class="acctline">
@@ -3625,22 +3391,19 @@
           </div>
           <div class="walletrow">
             <span class="w-ic" style="background:var(--teal-soft);"><svg viewBox="0 0 48 48" style="width:27px;height:27px;" aria-hidden="true"><use href="#ic-linh"></use></svg></span>
-            <span class="w-main"><b>Xu vĩnh viễn</b><span>Xu tặng khi nâng cấp + thưởng nhiệm vụ — không reset, dùng cho AI khi Xu hôm nay hết.</span></span>
+            <span class="w-main"><b>Xu vĩnh viễn</b><span>Xu tặng khi nâng cấp — không reset, dùng cho AI khi Xu hôm nay hết.</span></span>
             <span class="w-num sk-xu-perm">—</span>
           </div>
           <p class="sk-xu-note sk-xu-status">Đăng nhập để xem ví Xu của bạn. Xu là credit dùng cho tính năng AI (tạo bài đọc 20 Xu; video không phụ đề 20 Xu/phút; video có phụ đề 0 Xu), không quy đổi thành tiền.</p>
           <button class="ghostbtn sk-xu-login" type="button" hidden>Đăng nhập để xem ví Xu</button>
           <div class="walletrow">
             <span class="w-ic" style="background:var(--amber-soft);"><svg viewBox="0 0 48 48" style="width:27px;height:27px;" aria-hidden="true"><use href="#ic-cong"></use></svg></span>
-            <span class="w-main"><b>Điểm đóng góp</b><span>Không mua được bằng tiền — chỉ kiếm bằng đóng góp thật. Dùng để lên chức trong cộng đồng.</span></span>
-            <span class="w-num" id="meCong">145</span>
+            <span class="w-main"><b>Điểm đóng góp</b><span>Không mua được bằng tiền. Dùng để đổi vật phẩm trong Cửa hàng và tính chức vụ cộng đồng.</span></span>
+            <span class="w-num" id="meCong">0</span>
           </div>
           <div class="walletrow">
             <span class="w-ic jp" style="background:var(--red-soft); color:var(--red);">門</span>
-            <span class="w-main"><b>Chức vụ cộng đồng</b><span id="meOffice">Thành viên mới · còn 155 điểm nữa lên Thành viên tích cực</span></span>
-          </div>
-          <div style="display:flex; gap:10px; margin-top:12px;">
-            <button class="cta" id="meDuelBtn" style="flex:1; margin-top:0; min-height:52px;">Đấu trường</button>
+            <span class="w-main"><b>Chức vụ cộng đồng</b><span id="meOffice">Thành viên mới · còn 300 điểm nữa lên Thành viên tích cực</span></span>
           </div>
         </div>
 
@@ -3653,7 +3416,7 @@
             <button class="buybtn" type="button" data-buy="1" data-name="Vật phẩm Tăng Tốc" data-cost-exp="50">50 EXP</button>
           </div>
           <div class="sk-shop-item">
-            <span class="w-main"><b>Hiệu ứng tên Chuông Gió</b><span>Hiệu ứng tên trong phòng chat.</span></span>
+            <span class="w-main"><b>Hiệu ứng tên Chuông Gió</b><span>Hiệu ứng tên hiển thị cạnh tên bạn.</span></span>
             <button class="buybtn" type="button" data-buy="1" data-name="Hiệu ứng tên Chuông Gió" data-cost-exp="120">120 EXP</button>
           </div>
           <div class="sk-shop-item">
@@ -3686,24 +3449,14 @@
         </div>
 
         <div class="menu">
-          <button class="mrow" id="meDuelRow">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m4 4 11 11M20 4 9 15M14.5 13.5 20 19M4 20l5.5-5.5M14 4h6v6M4 14v6h6"/></svg>
-            Đấu trường — đấu lệch giờ
-            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m9 6 6 6-6 6"/></svg>
-          </button>
           <button class="mrow" id="mePathRow">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="5" r="2.5"/><path d="M8.5 19H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h2"/></svg>
-            <span id="mePathLbl">Lộ trình học cá nhân — đã khai N5, chặng Binh nhì</span>
+            <span id="mePathLbl">Lộ trình học cá nhân — chưa khai trình độ, chặng Tân binh</span>
             <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m9 6 6 6-6 6"/></svg>
           </button>
           <button class="mrow" id="meRankRow">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0Z"/><path d="M7 6H4a2 2 0 0 0 0 4h3M17 6h3a2 2 0 0 1 0 4h-3"/></svg>
             Cấp độ &amp; xếp hạng
-            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m9 6 6 6-6 6"/></svg>
-          </button>
-          <button class="mrow" id="meChatRow">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-8 8H4l2-3a8 8 0 1 1 15-5Z"/></svg>
-            Phòng chat học viên
             <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m9 6 6 6-6 6"/></svg>
           </button>
           <button class="mrow" id="meAdminChatRow">
@@ -3740,7 +3493,7 @@
       <!-- ============ TAB: XẾP HẠNG (TU TIÊN) ============ -->
       <section class="screen" id="scr-rank">
         <h1 class="tabtitle">Xếp hạng</h1>
-        <p class="tabsub">Cấp độ & thăng cấp — tích EXP từ nhiệm vụ, quiz và đề thi để thăng cấp từ Tân binh lên Tướng.</p>
+        <p class="tabsub">Cấp độ & thăng cấp — EXP hiện có quyết định cấp bậc từ Tân binh lên Tướng.</p>
 
         <div class="rankboard">
           <h2 class="rankboard-title">Bảng xếp hạng</h2>
@@ -3750,7 +3503,7 @@
           <div id="rankPodium" class="rankpodium" aria-live="polite"></div>
           <div id="rankRows410" class="rankrows"></div>
           <div class="card rankme-card" style="margin-top:0; padding-top:6px; padding-bottom:6px;">
-            <div class="leadrow"><span class="l-rank" id="rankMyRank">—</span><span class="l-av" id="rankMyAv" style="background:var(--amber-soft); color:var(--amber);">B</span><span class="l-main"><b id="rankMyName">Bạn</b><span id="rankMyRealm"><svg class="ins" viewBox="0 0 24 24" aria-hidden="true"><use href="#rk1"></use></svg>Binh nhì · Bậc 2 · N4</span></span><span class="l-tv" id="rankTuvi2">—</span></div>
+            <div class="leadrow"><span class="l-rank" id="rankMyRank">—</span><span class="l-av" id="rankMyAv" style="background:var(--amber-soft); color:var(--amber);">B</span><span class="l-main"><b id="rankMyName">Bạn</b><span id="rankMyRealm"><svg class="ins" viewBox="0 0 24 24" aria-hidden="true"><use href="#rk1"></use></svg>Tân binh · Bậc 1 · N5</span></span><span class="l-tv" id="rankTuvi2">—</span></div>
             <div class="rankme-invite" id="rankMeInvite" hidden><span>Đăng nhập để lên bảng xếp hạng giờ online nhé!</span><button type="button" id="rankMeLoginBtn">Đăng nhập</button></div>
           </div>
         </div>
@@ -3759,14 +3512,14 @@
           <div class="prof">
             <div class="avatar" style="background:#E3A008;">B</div>
             <div>
-              <h2 id="rankMyTitle"><svg class="ins" viewBox="0 0 24 24" aria-hidden="true"><use href="#rk1"></use></svg>Binh nhì · Bậc 2</h2>
+              <h2 id="rankMyTitle"><svg class="ins" viewBox="0 0 24 24" aria-hidden="true"><use href="#rk0"></use></svg>Tân binh · Bậc 1</h2>
               <p id="rankMyRankNote">Cấp độ hiện tại của bạn</p>
             </div>
           </div>
           <div class="realmprog" style="margin-top:12px;">
-            <div class="rp-top"><span style="font-size:13px; color:var(--ink); font-weight:700;">EXP <b id="rankTuvi">1.240</b></span> <span id="rankNextLbl">Binh nhất cần 2.000</span></div>
-            <div class="bar"><i id="rankProgBar" style="width:62%"></i></div>
-            <p id="rankProgNote">Còn 760 EXP nữa là thăng cấp Binh nhất.</p>
+            <div class="rp-top"><span style="font-size:13px; color:var(--ink); font-weight:700;">EXP <b id="rankTuvi">0</b></span> <span id="rankNextLbl">Binh nhì cần 1.000</span></div>
+            <div class="bar"><i id="rankProgBar" style="width:0%"></i></div>
+            <p id="rankProgNote">Còn 1.000 EXP nữa là thăng cấp Binh nhì.</p>
           </div>
         </div>
 
@@ -3780,58 +3533,31 @@
           <div class="realmrow"><span class="r-ic jp">5</span><span class="r-main"><b><svg class="ins" viewBox="0 0 24 24" aria-hidden="true"><use href="#rk4"></use></svg>Trung sĩ</b><span>7.000 EXP</span></span><span class="r-state">Chưa mở</span></div>
           <div class="realmrow"><span class="r-ic jp">4</span><span class="r-main"><b><svg class="ins" viewBox="0 0 24 24" aria-hidden="true"><use href="#rk3"></use></svg>Hạ sĩ</b><span>4.000 EXP</span></span><span class="r-state">Chưa mở</span></div>
           <div class="realmrow"><span class="r-ic jp">3</span><span class="r-main"><b><svg class="ins" viewBox="0 0 24 24" aria-hidden="true"><use href="#rk2"></use></svg>Binh nhất</b><span>2.000 EXP</span></span><span class="r-state">Chưa mở</span></div>
-          <div class="realmrow cur"><span class="r-ic jp">2</span><span class="r-main"><b><svg class="ins" viewBox="0 0 24 24" aria-hidden="true"><use href="#rk1"></use></svg>Binh nhì</b><span>1.000 EXP · Đang luyện tập tại đây</span></span><span class="r-state">Hiện tại</span></div>
-          <div class="realmrow got"><span class="r-ic jp">1</span><span class="r-main"><b><svg class="ins" viewBox="0 0 24 24" aria-hidden="true"><use href="#rk0"></use></svg>Tân binh</b><span>0 EXP · Cấp khởi đầu</span></span><span class="r-state">Đã đạt</span></div>
+          <div class="realmrow"><span class="r-ic jp">2</span><span class="r-main"><b><svg class="ins" viewBox="0 0 24 24" aria-hidden="true"><use href="#rk1"></use></svg>Binh nhì</b><span>1.000 EXP</span></span><span class="r-state">Chưa mở</span></div>
+          <div class="realmrow cur"><span class="r-ic jp">1</span><span class="r-main"><b><svg class="ins" viewBox="0 0 24 24" aria-hidden="true"><use href="#rk0"></use></svg>Tân binh</b><span>0 EXP · Cấp khởi đầu · Đang luyện tập tại đây</span></span><span class="r-state">Hiện tại</span></div>
         </div>
 
         <h2 class="secttl">Chức vụ cộng đồng</h2>
-        <p style="font-size:13px;color:var(--ink-2);line-height:1.55;margin:0 2px 10px;">Lên chức bằng <b style="color:var(--ink);">điểm đóng góp</b> — kiếm từ thắng Đấu trường, giúp bạn học trong phòng chat. Điểm này không mua được bằng tiền.</p>
+        <p style="font-size:13px;color:var(--ink-2);line-height:1.55;margin:0 2px 10px;">Chức vụ cộng đồng tính theo <b style="color:var(--ink);">điểm đóng góp</b> hiện có của bạn. Điểm này không mua được bằng tiền và dùng để đổi vật phẩm trong Cửa hàng.</p>
         <div class="realmprog" style="margin:0 0 10px;">
-          <div class="rp-top">Tiến độ lên Thành viên tích cực <span id="officePts">145 / 300 điểm</span></div>
-          <div class="bar"><i id="officeBar" style="transform:scaleX(0.48)"></i></div>
-          <p id="officeNote">Bạn đang có 145 điểm đóng góp — còn 155 điểm nữa là lên Thành viên tích cực.</p>
+          <div class="rp-top">Tiến độ lên Thành viên tích cực <span id="officePts">0 / 300 điểm</span></div>
+          <div class="bar"><i id="officeBar" style="transform:scaleX(0)"></i></div>
+          <p id="officeNote">Bạn đang có 0 điểm đóng góp — còn 300 điểm nữa là lên Thành viên tích cực.</p>
         </div>
         <div id="officeLadder">
-          <div class="realmrow"><span class="r-ic jp">5</span><span class="r-main"><b>Đại sứ SoraKanji</b><span>5.000 điểm · Đỉnh cao địa vị cộng đồng</span></span><span class="r-state">Chưa đạt</span></div>
-          <div class="realmrow"><span class="r-ic jp">4</span><span class="r-main"><b>Cố vấn</b><span>2.000 điểm · Được giao nhiệm vụ cho học viên</span></span><span class="r-state">Chưa đạt</span></div>
-          <div class="realmrow"><span class="r-ic jp">3</span><span class="r-main"><b>Cộng tác viên</b><span>800 điểm · Vào được phòng luyện riêng</span></span><span class="r-state">Chưa đạt</span></div>
-          <div class="realmrow"><span class="r-ic jp">2</span><span class="r-main"><b>Thành viên tích cực</b><span>300 điểm · Mở nhiệm vụ cộng đồng cấp cao</span></span><span class="r-state">Chưa đạt</span></div>
+          <div class="realmrow"><span class="r-ic jp">5</span><span class="r-main"><b>Đại sứ SoraKanji</b><span>5.000 điểm đóng góp</span></span><span class="r-state">Chưa đạt</span></div>
+          <div class="realmrow"><span class="r-ic jp">4</span><span class="r-main"><b>Cố vấn</b><span>2.000 điểm đóng góp</span></span><span class="r-state">Chưa đạt</span></div>
+          <div class="realmrow"><span class="r-ic jp">3</span><span class="r-main"><b>Cộng tác viên</b><span>800 điểm đóng góp</span></span><span class="r-state">Chưa đạt</span></div>
+          <div class="realmrow"><span class="r-ic jp">2</span><span class="r-main"><b>Thành viên tích cực</b><span>300 điểm đóng góp</span></span><span class="r-state">Chưa đạt</span></div>
           <div class="realmrow cur"><span class="r-ic jp">1</span><span class="r-main"><b>Thành viên mới</b><span>0 điểm đóng góp · Chức vụ khởi đầu</span></span><span class="r-state">Hiện tại</span></div>
         </div>
 
-        <button class="card mocktest" id="rankDuelCard" style="width:100%; text-align:left; font-family:inherit; color:var(--ink);">
-          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m4 4 11 11M20 4 9 15M14.5 13.5 20 19M4 20l5.5-5.5M14 4h6v6M4 14v6h6"/></svg></span>
-          <span><h3>Đấu trường</h3><p>Đấu lệch giờ 10 câu với bạn học cùng cấp độ — thắng trận được cộng điểm đóng góp và EXP.</p></span>
-          <svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m9 6 6 6-6 6"/></svg>
-        </button>
-
-      </section>
-
-      <!-- ============ TAB: PHÒNG CHAT ============ -->
-      <section class="screen" id="scr-chat">
-        <h1 class="tabtitle">Phòng chat</h1>
-        <p class="tabsub">Nơi các bạn học cùng luyện tập hỏi đáp kanji, ngữ pháp và kinh nghiệm thi JLPT.</p>
-        <div class="chatlist" id="chatList">
-          <div id="botChatBox"></div>
-          <div class="chatmsg mine"><span class="c-av">B</span><span class="c-bub"><b>Bạn · <span id="chatMyRealm"><svg class="ins" viewBox="0 0 24 24" aria-hidden="true"><use href="#rk1"></use></svg>Binh nhì</span></b><p>Cảm ơn cả nhà, để mình ghi vào flashcard ôn luôn.</p></span></div>
-        </div>
-        <div class="chatbar">
-          <textarea id="chatInput" rows="1" maxlength="500" placeholder="Nhắn cho các bạn học…" aria-label="Nhắn tin phòng chat"></textarea>
-          <button class="chatsend" id="chatSend" aria-label="Gửi tin nhắn">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4Z"/></svg>
-          </button>
-        </div>
-        <div style="display:flex; justify-content:space-between; gap:10px; margin-top:8px; min-height:18px;">
-          <span id="chatHint" style="font-size:12px; color:var(--amber); font-weight:700; line-height:1.45;"></span>
-          <span id="chatCount" style="font-size:12px; color:var(--ink-3); font-weight:600; white-space:nowrap;">0/500</span>
-        </div>
-        <p style="font-size:12.5px;color:var(--ink-3);line-height:1.55;margin:8px 2px 0;">Giới hạn 500 ký tự mỗi tin và giãn cách gửi 3 giây chống spam — giống bản web chính. Bản xem thử: tin nhắn chỉ hiện trong phiên này, chưa gửi lên máy chủ.</p>
       </section>
 
       <!-- ============ TAB: CÀI ĐẶT ============ -->
       <section class="screen" id="scr-settings">
         <h1 class="tabtitle">Cài đặt</h1>
-        <p class="tabsub">Âm thanh, nhắc học và cách app hiển thị khi luyện tập.</p>
+        <p class="tabsub">Âm thanh và cách app hiển thị khi luyện tập.</p>
 
         <div class="card pwacard">
           <div class="lesson-head"><h3>App trên điện thoại (PWA)</h3><span>CÀI ĐẶT &amp; OFFLINE</span></div>
@@ -3953,13 +3679,13 @@
       </section>
     </div>
 
-    <!-- bottom nav kieu Facebook: chi icon, 5 nut ngang hang (Xep hang - Phong chat - Home - Ca nhan - Cai dat) -->
+    <!-- bottom nav: chi icon, 5 nut ngang hang (Xep hang - Thi JLPT - Home - Ca nhan - Cai dat) -->
     <nav class="tabbar" id="tabbar">
       <button class="tabbtn" data-tab="rank" aria-label="Xếp hạng">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0Z"/><path d="M7 6H4a2 2 0 0 0 0 4h3M17 6h3a2 2 0 0 1 0 4h-3"/></svg>
       </button>
-      <button class="tabbtn" data-tab="chat" aria-label="Phòng chat">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-8 8H4l2-3a8 8 0 1 1 15-5Z"/></svg>
+      <button class="tabbtn" data-tab="jlpt" aria-label="Thi JLPT">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h9l5 5v15H6Z"/><path d="M15 2v5h5"/><path d="m9 15 2 2 4-4"/></svg>
       </button>
       <button class="tabbtn on" data-tab="home" aria-label="Home">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 9-8 9 8"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></svg>
@@ -4006,7 +3732,7 @@ Bấm một chủ đề gợi ý bên dưới, hoặc tự gõ câu hỏi của 
         <button class="assistant-chip" type="button" data-assistant-topic="listenread">Luyện nghe &amp; đọc hiểu</button>
         <button class="assistant-chip" type="button" data-assistant-topic="write">Luyện viết, vẽ kanji</button>
         <button class="assistant-chip" type="button" data-assistant-topic="flash">Flashcard &amp; Shadowing</button>
-        <button class="assistant-chip" type="button" data-assistant-topic="fun">Đấu trường, xếp hạng, Xu</button>
+        <button class="assistant-chip" type="button" data-assistant-topic="shop">Xếp hạng, Xu, điểm đóng góp</button>
         <button class="assistant-chip" type="button" data-assistant-topic="install">Cài app &amp; học offline</button>
         <button class="assistant-chip" type="button" data-assistant-topic="search">Tìm kiếm &amp; tra cứu</button>
         <button class="assistant-chip" type="button" data-assistant-topic="premium">Gói miễn phí &amp; Premium</button>
@@ -4185,7 +3911,7 @@ Bấm một chủ đề gợi ý bên dưới, hoặc tự gõ câu hỏi của 
     </div>
 
     <!-- Nhắc đăng nhập sau 5 phút học (27/12/2026): chỉ guest ở khu vực
-         N5/N4 hoặc game/đấu trường; logic đếm/hoãn ở module
+         N5/N4; logic đếm/hoãn ở module
          SK_LOGIN_PROMPT_5MIN cuối script chính. -->
     <div class="sklpdlg" id="skLoginPrompt" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Đăng nhập SoraKanji">
       <div class="sklpdlg-card">
@@ -4197,7 +3923,7 @@ Bấm một chủ đề gợi ý bên dưới, hoặc tự gõ câu hỏi của 
           <li>Lưu tiến độ và đồng bộ giữa các máy</li>
           <li>Nhận 40 Xu AI mỗi ngày</li>
           <li>Lên bảng xếp hạng giờ online</li>
-          <li>Đấu với người thật trong Đấu trường</li>
+          <li>Nhắn tin riêng cho admin khi cần hỗ trợ</li>
         </ul>
         <div class="sklpdlg-btns">
           <button class="sklpdlg-later" id="skLoginPromptLater" type="button">Để sau</button>
@@ -4207,7 +3933,7 @@ Bấm một chủ đề gợi ý bên dưới, hoặc tự gõ câu hỏi của 
     </div>
 
     <!-- Trang giới thiệu gói Premium (mở từ dialog, nút "Nâng cấp Premium"
-         ở Tokutei, hoặc mục "Nâng cấp Premium" ở Cài đặt): nội dung như
+         hoặc mục "Nâng cấp Premium" ở Cài đặt): nội dung như
          trang #/nangcap bản web — 5 gói, quyền lợi từng gói, ghi chú giảm
          giá. Trên mobile web (PWA) mỗi gói có nút mua mở trang thanh toán
          VietQR (#skCheckoutOverlay); trong app bọc Capacitor nút mua bị ẩn
@@ -4221,7 +3947,7 @@ Bấm một chủ đề gợi ý bên dưới, hoặc tự gõ câu hỏi của 
       </div>
       <div class="detailbody">
         <h3 class="wvsec">Nâng cấp Premium</h3>
-        <p class="wvinfo">Gói miễn phí mở toàn bộ nội dung <b>N5–N4</b> ở mọi mục (kèm các ngoại lệ miễn phí hiện có) và có quảng cáo. Hai gói vĩnh viễn dưới đây mở <b>toàn bộ tính năng</b> — N3–N1, Tokutei xây dựng, Shadowing xem trọn vẹn — trên cả web và app điện thoại, đồng bộ theo tài khoản. Khác nhau chỉ ở quảng cáo và Xu cấp mỗi ngày.</p>
+        <p class="wvinfo">Gói miễn phí mở toàn bộ nội dung <b>N5–N4</b> ở mọi mục (kèm các ngoại lệ miễn phí hiện có) và có quảng cáo. Hai gói vĩnh viễn dưới đây mở <b>toàn bộ tính năng</b> — N3–N1, Shadowing xem trọn vẹn — trên cả web và app điện thoại, đồng bộ theo tài khoản. Khác nhau chỉ ở quảng cáo và Xu cấp mỗi ngày.</p>
         <div class="pw-upgrade-card" id="pwUpgradeCard" hidden>
           <b>Nâng cấp không quảng cáo</b>
           <div class="pw-per">Bạn đang dùng gói Vĩnh viễn · Có quảng cáo (120.000đ)</div>
@@ -4244,7 +3970,7 @@ Bấm một chủ đề gợi ý bên dưới, hoặc tự gõ câu hỏi của 
               <li>Mở toàn bộ N3–N1: lưới kanji, từ vựng, ngữ pháp</li>
               <li>Đề thi JLPT N3–N1 Test 1–9, chấm /180</li>
               <li>Luyện nghe + video Shadowing (xem trọn vẹn)</li>
-              <li>Đọc hiểu N3–N1 + Tokutei xây dựng 730 câu</li>
+              <li>Đọc hiểu N3–N1</li>
               <li><b>120 Xu cấp mỗi ngày</b> cho tính năng AI (reset nếu không dùng hết)</li>
               <li>Tặng <b>+500 Xu vĩnh viễn</b> khi nâng cấp</li>
               <li>Có quảng cáo · Đồng bộ web và app điện thoại</li>
@@ -4259,7 +3985,7 @@ Bấm một chủ đề gợi ý bên dưới, hoặc tự gõ câu hỏi của 
               <li>Mở toàn bộ N3–N1: lưới kanji, từ vựng, ngữ pháp</li>
               <li>Đề thi JLPT N3–N1 Test 1–9, chấm /180</li>
               <li>Luyện nghe + video Shadowing (xem trọn vẹn)</li>
-              <li>Đọc hiểu N3–N1 + Tokutei xây dựng 730 câu</li>
+              <li>Đọc hiểu N3–N1</li>
               <li><b>200 Xu cấp mỗi ngày</b> cho tính năng AI (reset nếu không dùng hết)</li>
               <li>Tặng <b>+1.000 Xu vĩnh viễn</b> khi nâng cấp</li>
               <li><b>Không quảng cáo</b> · Đồng bộ web và app điện thoại</li>
@@ -4313,7 +4039,7 @@ Bấm một chủ đề gợi ý bên dưới, hoặc tự gõ câu hỏi của 
     <div class="sheet" id="avatarSheet" aria-hidden="true">
       <div class="grab"></div>
       <h3>Ảnh đại diện</h3>
-      <p class="snote">Ảnh hiện ở tab Cá nhân, bảng Xếp hạng và Phòng chat — khung avatar đã có vẫn bọc quanh ảnh như thường. Khi đăng nhập bằng Google, app lấy thẳng ảnh của chính tài khoản đó (qua Firebase) làm avatar — đăng nhập xong là ảnh tự hiện ở đây; bạn cũng có thể tự tải ảnh lên.</p>
+      <p class="snote">Ảnh hiện ở tab Cá nhân và bảng Xếp hạng — khung avatar đã có vẫn bọc quanh ảnh như thường. Khi đăng nhập bằng Google, app lấy thẳng ảnh của chính tài khoản đó (qua Firebase) làm avatar — đăng nhập xong là ảnh tự hiện ở đây; bạn cũng có thể tự tải ảnh lên.</p>
       <div class="avprev">
         <div class="avatar jp bigav" id="avPreview">空</div>
         <p>Đang dùng: <b id="avCurSrc">avatar mặc định (chữ 空)</b><br><span id="avAcctLine">Chưa đăng nhập</span></p>
@@ -4932,45 +4658,6 @@ Bấm một chủ đề gợi ý bên dưới, hoặc tự gõ câu hỏi của 
       </div>
     </div>
 
-    <!-- ============ TOKUTEI: CHỌN NGÀNH — ĐANG BIÊN SOẠN ============ -->
-    <div class="overlay front" id="tokuteiOverlay" aria-hidden="true">
-      <div class="detailhead">
-        <button class="iconbtn" id="closeTokutei" aria-label="Quay lại — đóng Tokutei">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m14.5 5.5L8 12l6.5 6.5"/></svg>
-        </button>
-        <div><h2>Tokutei · Kỹ năng đặc định</h2><span>Ôn thi 特定技能 theo từng ngành nghề</span></div>
-      </div>
-      <div class="detailbody">
-        <h3 class="wvsec">Chọn ngành Tokutei</h3>
-        <p class="wvinfo">Mục ôn thi Tokutei (kỹ năng đặc định) chia theo 14 ngành nghề. Ngành Xây dựng đã có đủ 730 câu hỏi ôn thi Tokutei Gino 2 (mở cho cả 2 gói vĩnh viễn); các ngành còn lại đang được biên soạn từ tài liệu chính thức của ngành.</p>
-        <div class="tk-tabs" id="tkTabs" role="tablist" aria-label="Chọn ngành Tokutei"></div>
-        <div class="tk-panel" id="tkPanel"></div>
-        <div class="wv-endpad" aria-hidden="true"></div>
-      </div>
-    </div>
-
-    <!-- ============ TOKUTEI XÂY DỰNG: MÀN LÀM BÀI ============ -->
-    <div class="overlay front" id="tkQuizOverlay" aria-hidden="true">
-      <div class="examhead">
-        <button class="iconbtn" id="tkQuizBack" aria-label="Quay lại danh sách bộ Tokutei">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m14.5 5.5L8 12l6.5 6.5"/></svg>
-        </button>
-        <div class="et"><span id="tkQuizTitle">Tokutei Xây dựng</span><span id="tkQuizSub">Lý thuyết chung</span></div>
-        <div class="timer">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9.5V13l2.5 2.5M9.5 2.5h5"/></svg>
-          <span id="tkQuizTimer">60:00</span>
-        </div>
-        <button class="submitbtn" id="tkQuizSubmit">Nộp bài</button>
-      </div>
-      <div class="examprog"><i id="tkQuizProgBar"></i></div>
-      <div class="exambody" id="tkQuizBody"></div>
-      <div class="examfoot" id="tkQuizFoot">
-        <button class="navbtn" id="tkQuizPrev">← Trước</button>
-        <button class="sheetbtn" id="tkQuizExplain">📘 Giải thích</button>
-        <button class="navbtn" id="tkQuizNext">Sau →</button>
-      </div>
-    </div>
-
     <!-- ============ ĐỌC HIỂU: CHỌN DẠNG BÀI CỦA 1 CẤP ============ -->
     <div class="overlay front" id="rdTypeOverlay" aria-hidden="true">
       <div class="detailhead">
@@ -5052,81 +4739,13 @@ Bấm một chủ đề gợi ý bên dưới, hoặc tự gõ câu hỏi của 
       </div>
     </div>
 
-    <!-- ============ ĐẤU PHÁP ĐÀI OVERLAY ============ -->
-    <div class="overlay front" id="duelOverlay" aria-hidden="true">
-      <div class="detailhead">
-        <button class="iconbtn" id="closeDuel" aria-label="Quay lại — đóng Đấu trường">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m14.5 5.5L8 12l6.5 6.5"/></svg>
-        </button>
-        <div><h2>Đấu trường</h2><span>Đấu lệch giờ — mỗi người đấu lúc rảnh, cùng 1 bộ đề</span></div>
-      </div>
-      <div class="detailbody" id="duelHome">
-        <div class="balstrip" style="grid-template-columns:1fr 1fr;">
-          <div class="stat"><b id="dTuvi">1.240</b><span>EXP</span></div>
-          <div class="stat"><b id="dCong">145</b><span><svg class="curic" viewBox="0 0 48 48" aria-hidden="true"><use href="#ic-cong"></use></svg>ĐIỂM ĐÓNG GÓP</span></div>
-        </div>
-        <div class="card" style="margin-top:12px;">
-          <div class="lesson-head"><h3>Mùa đấu tuần này</h3><span>HẠNG 18 TUẦN NÀY</span></div>
-          <p style="margin:8px 0 0;font-size:13.5px;color:var(--ink-2);line-height:1.55;">Thành tích của bạn: <b style="color:var(--ink);" id="dRecord">3 thắng – 1 thua</b>. Cuối tuần, top mùa đấu được vinh danh trên bảng xếp hạng cộng đồng.</p>
-          <button class="cta" id="duelRandom" style="margin-top:12px;">Ghép đối thủ ngẫu nhiên</button>
-          <p style="font-size:12.5px;color:var(--ink-3);line-height:1.55;margin:10px 0 0;">Còn <b style="color:var(--ink);" id="dLeftTxt">3</b> lượt đấu hôm nay. Đối thủ ngẫu nhiên cùng cấp độ đã hoàn thành lượt đấu của họ — điểm của họ được ẩn cho đến khi bạn đấu xong.</p>
-          <p id="duelMsg" style="font-size:12.5px;color:var(--red);line-height:1.55;margin:8px 0 0;"></p>
-        </div>
-        <h2 class="secttl">Lời thách đấu đang chờ</h2>
-        <div class="opprow">
-          <span class="o-av">H</span>
-          <span class="o-main"><b>Hương Ly · <svg class="ins" viewBox="0 0 24 24" aria-hidden="true"><use href="#rk2"></use></svg>Binh nhất</b><span>Bộ đề N4 · đã đấu xong, điểm đang ẩn · còn 20 giờ để đáp chiến</span></span>
-          <button class="buybtn dchallenge" data-opp="0">Đáp chiến</button>
-        </div>
-        <div class="opprow">
-          <span class="o-av">T</span>
-          <span class="o-main"><b>Tuấn Kiệt · <svg class="ins" viewBox="0 0 24 24" aria-hidden="true"><use href="#rk3"></use></svg>Hạ sĩ</b><span>Bộ đề N4 · đã đấu xong, điểm đang ẩn · còn 9 giờ để đáp chiến</span></span>
-          <button class="buybtn dchallenge" data-opp="1">Đáp chiến</button>
-        </div>
-        <h2 class="secttl">Trận bạn đã gửi đi</h2>
-        <div class="opprow">
-          <span class="o-av" style="background:var(--amber-soft); color:var(--amber);">M</span>
-          <span class="o-main"><b>Bạn → Minh Anh · <svg class="ins" viewBox="0 0 24 24" aria-hidden="true"><use href="#rk4"></use></svg>Trung sĩ</b><span>Bộ đề N3 · đối thủ chưa đấu · trận hết hạn sau 18 giờ</span></span>
-          <span class="badge todo">Đang chờ</span>
-        </div>
-        <p style="font-size:12.5px;color:var(--ink-3);line-height:1.6;margin:14px 2px 0;">Luật đấu: 10 câu chung một bộ đề, mỗi câu 15 giây, không tạm dừng. Đúng +100 điểm, trả lời càng nhanh càng thêm tối đa +50, chuỗi đúng từ câu thứ 3 trở đi +25/câu. Thắng: +100 EXP, +15 điểm đóng góp. Thua vẫn được +20 EXP và +3 điểm đóng góp. Đấu trường không cược Xu. Điểm bằng nhau thì ai tổng thời gian ít hơn thắng.</p>
-      </div>
-      <div class="detailbody" id="duelPlay" hidden>
-        <div class="duelvs">
-          <div class="dv-side"><b id="dvMyName">Bạn · <span id="dvMyRealm"><svg class="ins" viewBox="0 0 24 24" aria-hidden="true"><use href="#rk1"></use></svg>Binh nhì</span></b><span class="dv-score" id="dvMyScore">0</span></div>
-          <div class="dv-mid">Câu <span id="dvQNum">1</span>/10<span class="stk" id="dvStreak"></span></div>
-          <div class="dv-side"><b id="dvOppName">Đối thủ</b><span class="dv-score" style="color:var(--ink-3);">Ẩn điểm</span></div>
-        </div>
-        <div class="dtimerbar"><i id="dvTimeBar"></i></div>
-        <div class="dtime"><span id="dvTimeTxt">15.0 giây</span><span class="gain" id="dvGain"></span></div>
-        <div class="qcard">
-          <p class="qtext jp" id="dvQText"></p>
-          <p class="qsub" id="dvQSub"></p>
-          <div class="answers" id="dvAnswers"></div>
-        </div>
-        <p style="font-size:12.5px;color:var(--ink-3);line-height:1.55;margin:12px 2px 0;">Đúng +100 · nhanh tối đa +50 · chuỗi đúng từ câu 3 +25/câu. Hết 15 giây tính là sai và tự chuyển câu.</p>
-      </div>
-      <div class="resultwrap" id="duelResult" hidden>
-        <span class="passpill" id="drPill">THẮNG</span>
-        <h2 id="drTitle" style="margin-top:14px;">Thắng trận rồi!</h2>
-        <div class="vscmp">
-          <div class="vsc-row"><span id="drMyName">Bạn</span><div class="bar"><i id="drMyBar"></i></div><b id="drMyScore">0</b></div>
-          <div class="vsc-row"><span id="drOppName">Đối thủ</span><div class="bar"><i id="drOppBar"></i></div><b id="drOppScore">0</b></div>
-        </div>
-        <p id="drNote"></p>
-        <p id="drReward" style="color:var(--amber); font-weight:700;"></p>
-        <button class="cta" id="drAgain" style="max-width:280px;">Đấu trận nữa</button>
-        <button class="ghostbtn" id="drBack" style="margin-top:10px;">Về Đấu trường</button>
-      </div>
-    </div>
-
     <!-- ============ PATH OVERLAY: KHAI TRÌNH ĐỘ + LỘ TRÌNH CÁ NHÂN ============ -->
     <div class="overlay front" id="pathOverlay" aria-hidden="true">
       <div class="detailhead">
         <button class="iconbtn" id="closePath" aria-label="Quay lại — đóng lộ trình học cá nhân">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m14.5 5.5L8 12l6.5 6.5"/></svg>
         </button>
-        <div><h2 id="pathTitle">Lộ trình · N4</h2><span>Lộ trình 30 ngày theo cấp bạn đang học</span></div>
+        <div><h2 id="pathTitle">Lộ trình · N5</h2><span>Lộ trình 30 ngày theo cấp bạn đang học</span></div>
         <button class="pathbtn" id="pathChangeBtn" style="margin-left:auto;" aria-label="Đổi cấp đang học — mở phần chọn cấp">⇄ Đổi</button>
       </div>
       <div class="detailbody">
@@ -5144,7 +4763,7 @@ Bấm một chủ đề gợi ý bên dưới, hoặc tự gõ câu hỏi của 
         <h2 class="secttl" id="planSectTitle">Lộ trình 30 ngày</h2>
         <div class="pathprog" id="pathProgCard"></div>
         <div class="pathmap" id="pathMap"></div>
-        <p class="pmap-hint" id="pathMapHint">Bấm vào ngày đang học (hoặc ngày đã xong) để xem chi tiết nhiệm vụ và học ngay.</p>
+        <p class="pmap-hint" id="pathMapHint">Bấm vào ngày đang học (hoặc ngày đã xong) để xem chi tiết bài học và học ngay.</p>
         <p style="font-size:12.5px; color:var(--ink-2); line-height:1.55; margin:10px 2px 0;">Mỗi tuần đi đủ 7 ngày theo nhịp <b style="color:var(--ink);">Kanji → Từ vựng → Ngữ pháp → Nghe → Đọc hiểu → Ôn tập → Thi thử</b>, lặp lại 4 tuần; ngày 29 tổng ôn, ngày 30 thi thử tổng kết. Học xong ngày nào thì bấm <b style="color:var(--ink);">Đánh dấu đã xong</b> ở ngày đó để mở khóa ngày tiếp theo.</p>
         <h2 class="secttl">Chính tuyến của bạn</h2>
         <div id="pathRoadmap"></div>
@@ -5342,7 +4961,7 @@ Bấm một chủ đề gợi ý bên dưới, hoặc tự gõ câu hỏi của 
           <p class="wvinfo">Bấm vào một cấp để mở trang danh sách bài của cấp đó, rồi chọn bài để xem từ.</p>
           <div id="wvLevels"></div>
           <h3 class="wvsec">Từ vựng chuyên ngành</h3>
-          <p class="wvinfo">Từ vựng theo các ngành nghề Tokutei (kỹ năng đặc định) — bấm vào một ngành để mở trang danh sách từ của ngành đó.</p>
+          <p class="wvinfo">Từ vựng theo 14 ngành nghề — bấm vào một ngành để mở trang danh sách từ của ngành đó.</p>
           <div id="wvSpecs"></div>
           <div class="wv-endpad" aria-hidden="true"></div>
         </div>
@@ -5621,7 +5240,7 @@ Bấm một chủ đề gợi ý bên dưới, hoặc tự gõ câu hỏi của 
         <div class="drows">
           <div class="drow"><b>Học</b><span class="v">2.138 kanji N5–N1 kèm chiết tự dễ nhớ, 214 bộ thủ, bảng kana đầy đủ (seion, dakuon, yōon) và flashcard ôn theo hạn quên.</span></div>
           <div class="drow"><b>Luyện thi</b><span class="v">Phòng thi JLPT đúng format đề thật: đủ số câu, thời gian và thang điểm 180 cho cả 5 cấp N5–N1.</span></div>
-          <div class="drow"><b>Cấp độ & Đấu trường</b><span class="v">10 cấp độ từ Tân binh đến Tướng và Đấu trường đấu lệch giờ.</span></div>
+          <div class="drow"><b>Cấp độ</b><span class="v">10 cấp độ từ Tân binh đến Tướng theo EXP hiện có, kèm bảng xếp hạng giờ online.</span></div>
           <div class="drow"><b>Nguyên tắc</b><span class="v">Gói miễn phí gồm toàn bộ N5–N4 ở mọi mục và 1 video Shadowing đầu tiên mỗi mục; nội dung N3–N1 thuộc gói Premium (trừ tra cứu lẻ từng chữ kanji). Xu là credit cho tính năng AI (Xu cấp ngày reset nếu không dùng hết; Xu vĩnh viễn không reset; không quy đổi thành tiền).</span></div>
         </div>
         <p style="font-size:12.5px;color:var(--ink-3);line-height:1.55;margin:12px 2px 0;">Đây là bản xem thử giao diện điện thoại — nội dung đầy đủ nằm ở bản web chính SoraKanji.</p>
@@ -5696,8 +5315,8 @@ Bấm một chủ đề gợi ý bên dưới, hoặc tự gõ câu hỏi của 
           <h3>3. Gói miễn phí và gói trả phí</h3>
           <ul>
             <li><b>Miễn phí:</b> toàn bộ nội dung cấp độ N5–N4 ở mọi mục, cùng các ngoại lệ miễn phí hiện có (1 video song ngữ mỗi mục, đề thi N3–N1 Test 1–2). Gói miễn phí có quảng cáo và được cấp 40 Xu mỗi ngày cho tính năng AI.</li>
-            <li><b>Vĩnh viễn · Có quảng cáo (120.000đ):</b> mở toàn bộ tính năng gồm nội dung N3–N1 và Tokutei xây dựng, không giới hạn thời gian; có quảng cáo; được cấp 120 Xu mỗi ngày và tặng +500 Xu vĩnh viễn khi nâng cấp.</li>
-            <li><b>Vĩnh viễn · Không quảng cáo (170.000đ):</b> mở toàn bộ tính năng gồm nội dung N3–N1 và Tokutei xây dựng, không giới hạn thời gian; không quảng cáo; được cấp 200 Xu mỗi ngày và tặng +1.000 Xu vĩnh viễn khi nâng cấp.</li>
+            <li><b>Vĩnh viễn · Có quảng cáo (120.000đ):</b> mở toàn bộ tính năng gồm nội dung N3–N1, không giới hạn thời gian; có quảng cáo; được cấp 120 Xu mỗi ngày và tặng +500 Xu vĩnh viễn khi nâng cấp.</li>
+            <li><b>Vĩnh viễn · Không quảng cáo (170.000đ):</b> mở toàn bộ tính năng gồm nội dung N3–N1, không giới hạn thời gian; không quảng cáo; được cấp 200 Xu mỗi ngày và tặng +1.000 Xu vĩnh viễn khi nâng cấp.</li>
             <li><b>Nâng cấp từ gói Có quảng cáo lên Không quảng cáo:</b> tài khoản đang dùng gói Vĩnh viễn · Có quảng cáo (120.000đ) chỉ trả thêm <b>50.000đ</b> chênh lệch để bỏ quảng cáo vĩnh viễn, Xu cấp mỗi ngày tăng từ 120 lên 200 và được tặng thêm +500 Xu vĩnh viễn.</li>
             <li><b>Premium mua trước 27/12/2026 còn hạn:</b> tiếp tục dùng toàn bộ tính năng và không quảng cáo cho tới khi hết hạn gói cũ.</li>
           </ul>
@@ -5705,7 +5324,7 @@ Bấm một chủ đề gợi ý bên dưới, hoặc tự gõ câu hỏi của 
           <h3>3b. Xu và quảng cáo</h3>
           <ul>
             <li>Xu là credit trong ứng dụng dùng cho tính năng AI: tạo bài đọc 20 Xu/bài, tạo bài từ video không phụ đề 20 Xu/phút, video có phụ đề 0 Xu.</li>
-            <li>Xu cấp mỗi ngày (miễn phí 40, gói có quảng cáo 120, gói không quảng cáo 200) sẽ <b>reset vào ngày mới</b> nếu không dùng hết. Xu vĩnh viễn (tặng khi nâng cấp, thưởng hoàn thành nhiệm vụ hôm nay +5 Xu/ngày) không reset.</li>
+            <li>Xu cấp mỗi ngày (miễn phí 40, gói có quảng cáo 120, gói không quảng cáo 200) sẽ <b>reset vào ngày mới</b> nếu không dùng hết. Xu vĩnh viễn (tặng khi nâng cấp) không reset.</li>
             <li>Xu <b>không quy đổi thành tiền</b>, không chuyển nhượng và không hoàn lại thành tiền mặt.</li>
             <li>Quảng cáo của bên thứ ba có thể hiển thị với gói miễn phí và gói Vĩnh viễn · Có quảng cáo. Gói Vĩnh viễn · Không quảng cáo và Premium cũ còn hạn không thấy quảng cáo. Quảng cáo không hiển thị trong lúc làm bài thi hoặc khi video Shadowing đang phát.</li>
           </ul>
@@ -5801,7 +5420,7 @@ Bấm một chủ đề gợi ý bên dưới, hoặc tự gõ câu hỏi của 
     </div>
 
   </div>
-  <p class="hint">Bản xem thử giao diện điện thoại của SoraKanji — logo chibi thu nhỏ ở đầu Home, lưới Mục học, thanh tab: Xếp hạng · Phòng chat · Home (giữa) · Cá nhân · Cài đặt. Đấu trường (đấu lệch giờ 10 câu, thắng cộng EXP + điểm đóng góp, không cược Xu), ví Xu AI trong tab Cá nhân/Cài đặt. Lộ trình học cá nhân: khai trình độ JLPT sau đăng ký (ô Lộ trình học, hoặc tab Cá nhân) — app soạn chính tuyến riêng bắt đầu từ cấp độ tương ứng, kèm lộ trình 30 ngày theo cấp đang học (nhịp tuần Kanji · Từ vựng · Ngữ pháp · Nghe · Đọc hiểu · Ôn tập · Thi thử × 4 tuần + tổng ôn + thi thử tổng kết, mở khóa từng ngày theo thứ tự, tiến độ lưu riêng từng cấp). Icon Dịch ảnh đã bỏ, chờ thêm icon khác sau. Toàn bộ icon ở lưới Mục học và hàng tiện ích đã đổi sang phong cách chibi hiện đại (học viên chibi cầm kiếm/bút lông, hồ lô, cúp vàng, tia sét…), giữ tông đỏ · kem · vàng đồng. Mới thêm: icon Xu (tinh thạch ngọc lục) và Điểm đóng góp (huy chương vàng) ở ví, nút giá và số dư; quân hàm cấp độ kiểu quân đội nằm cạnh tên cấp ở mọi nơi (1–3 vạch chevron → sao → huy hiệu cấp Tướng). Lưới Mục học (4 cột): Từ vựng · Ngữ pháp · Kanji · Luyện thi · Luyện nghe · Đọc hiểu · Tokutei · Xếp hạng · Lộ trình học. Ô Tokutei (icon học viên chibi đội mũ bảo hộ vàng có chữ 特) mở trang Kỹ năng đặc định (特定技能): danh sách dọc 1 cột 14 ngành lấy chung danh sách với mục Từ vựng → Chuyên ngành (Xây dựng · Thực phẩm · Kaigo · Nông nghiệp · Ngư nghiệp · Vệ sinh tòa nhà · Ô tô · Hàng không · Lưu trú · Ăn uống · Đóng tàu · Chế tạo · Lâm nghiệp · Chế biến gỗ), Xây dựng ở hàng đầu và mỗi hàng ghi “(đang biên soạn)” sau tên ngành — bấm vào 1 hàng là thẻ ngành đổi theo, mỗi thẻ hiện huy hiệu “Đang biên soạn” vì nội dung ôn thi Tokutei chưa có, không bịa bài học; cuối thẻ gợi ý học trước từ vựng của ngành ở mục Từ vựng → Chuyên ngành. Ô Luyện nghe nay mở trang chọn cấp: cả 5 cấp N5–N1 đều có nội dung thật — tổng 149 hội thoại Part 3 có file nghe MP3 giọng đã duyệt (N5 24, N4 28, N3 28, N2 32, N1 37; nghe, chọn đáp án dạng hình hoặc chữ, chấm đúng/sai, xem giải thích — giải thích N2/N1 đã dịch sang tiếng Việt) và mục Shadowing theo cấp luyện từng câu theo đúng các hội thoại đó (nghe cả hội thoại bằng giọng đã duyệt, luyện câu bằng giọng máy kèm furigana và dịch Việt, ghi âm tối đa 30 giây nghe lại so sánh; riêng N1 lượt thoại dài tách thành từng câu), kèm nhóm 8 câu Minna cũ ở trang N5. Ô Đọc hiểu nay mở mục luyện đọc thật: chọn cấp → dạng bài → danh sách bài → trang đọc. Đã có đủ 200 bài đọc tự viết mới (400 câu hỏi) trên 20 ô cấp × dạng — N5/N4 có 3 dạng (Ngắn · Vừa · Tìm thông tin), N3 thêm dạng Dài, N2/N1 đủ 5 dạng (thêm Hiểu ý chính); mỗi dạng 10 bài, mỗi bài 2 câu hỏi trắc nghiệm kèm giải thích tiếng Việt vì sao đúng / vì sao các đáp án khác sai và phần từ vựng cuối bài, đúng chuẩn từng cấp (furigana cho N5/N4/N3); trả lời hết câu hỏi thì bài được đánh dấu “ĐÃ ĐỌC”. Mới thêm: trang Quản lý học viên dành riêng cho Admin (ô “Quản trị” trong lưới Mục học và mục Quản lý học viên ở tab Cá nhân chỉ hiện khi tài khoản đang đăng nhập là Admin) — quyền Admin nối theo tài khoản Firebase Auth thật: đầu tab Cá nhân có mục Tài khoản để đăng nhập bằng Google, đăng nhập bằng nongaphao@gmail.com là ô Quản trị hiện và trang quản lý mở khóa ngay, email khác vẫn ẩn như cũ. Trang quản lý hiện tổng số người dùng app và số tài khoản bị khóa; từng học viên có nút Tặng 50 Xu và Khóa / Mở khóa, kèm ô tìm kiếm theo tên. Mọi trang con (phòng thi, chi tiết kanji, Đấu trường, lộ trình, quản trị…) đều có nút quay lại ở góc trái trên cùng, và thanh tab dưới luôn hiện ở mọi trang — bấm tab bất kỳ là đóng trang con để về tab đó. Mới thêm PWA: manifest + icon bé gái chibi (192/512 + maskable + Apple touch), banner “Cài SoraKanji lên màn hình chính” cuối Home, mục “App trên điện thoại (PWA)” ở tab Cài đặt hiện trạng thái hiển thị / kết nối / service worker và hướng dẫn cài cho Android Chrome + iPhone Safari, kèm lối tắt Thi JLPT / Ôn tập / Xếp hạng khi mở từ icon đã cài. File service worker nằm ở assets/sw.js kèm theo bộ PWA — trong bản xem thử này nó chỉ đăng ký được cho thư mục assets/ (trình duyệt giới hạn phạm vi theo vị trí file), khi phát hành thật đặt bản sao của nó cạnh index.html là học offline áp cho toàn app. Mới thêm: tài nguyên chữ đầy đủ 2.138 kanji N5–N1 — hàng gợi ý ở màn Vẽ kanji thu gọn thành một thanh nhỏ phía trên khung vẽ (kiểu Mazii), bấm vào một chữ gợi ý (hoặc nút kính lúp) là mở trang chi tiết của chữ đó: Hán Việt, phát âm On/Kun dạng chip có nghe, số nét + cấp JLPT, bộ và phân tích thành phần, nghĩa kèm ví dụ, mẹo ghi nhớ, danh sách từ vựng, bình luận của học viên (đăng thêm được ngay trong phiên), và hai mục Âm Kun / Âm On nhóm từ vựng theo từng cách đọc ở phía dưới. Mới thêm: đổi ảnh đại diện ở tab Cá nhân (bấm thẳng vào avatar có huy hiệu máy ảnh, hoặc mục “Ảnh đại diện” trong danh sách) — đăng nhập bằng Google thì app tự lấy ảnh hồ sơ của tài khoản đó làm avatar; ai cũng tự tải ảnh từ máy lên được (app tự cắt vuông, thu nhỏ 256px, lưu trên máy này), hoặc quay về avatar chữ 空 mặc định; ảnh hiện đồng bộ ở tab Cá nhân, hàng “Bạn” ở Xếp hạng và tin nhắn của bạn trong Phòng chat, khung avatar đã có vẫn bọc quanh ảnh như cũ. Đăng nhập bằng Google là app tự lấy ảnh hồ sơ của chính tài khoản đó (photoURL của Firebase) làm avatar; ai cũng tự tải ảnh từ máy lên được.</p>
+  <p class="hint">SoraKanji — Bầu trời Kanji cho người Việt: học Kanji, từ vựng, ngữ pháp và luyện thi JLPT N5–N1.</p>
 </div>
 
   <!-- handwriting.js (MIT) — lớp gọi Google Input Tools, file nguyên bản ở assets/ -->
@@ -5922,7 +5541,7 @@ window.SKCrypto = window.SKCrypto || {isEnvelope:function(){return false;}, skAr
      va lifetime_noads (170k, khong quang cao, 200 Xu/ngay, +1.000 vinh vien).
      Free: 40 Xu/ngay + quang cao. Premium cu con han: full + khong quang cao.
      Backend: callable getXuWallet -> {plan, dailyGrant, dailyRemaining,
-     permanent, total}; claimDailyMissionXu khi nhiem vu hom nay xong het.
+     permanent, total}.
      Quang cao mobile web (AdSense): dien ID vao window.SK_ADS_CONFIG truoc
      khi tai trang, hoac sua SK_ADS_CONFIG_DEFAULT duoi day:
        {adsenseClient:"ca-pub-...", adsenseSlotHome:"...", adsenseSlotSettings:"..."}
@@ -6031,7 +5650,7 @@ window.SKCrypto = window.SKCrypto || {isEnvelope:function(){return false;}, skAr
     else if(skXuWalletCache) have = (skXuWalletCache.dailyRemaining || 0) + (skXuWalletCache.permanent || 0);
     var t = "Bạn đã hết Xu cho tính năng AI này";
     if(typeof need === "number") t += " (cần " + skXuFmt(need) + " Xu" + (have !== null ? ", bạn còn " + skXuFmt(have) + " Xu" : "") + ")";
-    t += ". Xu hôm nay sẽ được cấp lại vào ngày mới; hoàn thành hết nhiệm vụ hôm nay được +5 Xu vĩnh viễn";
+    t += ". Xu hôm nay sẽ được cấp lại vào ngày mới";
     if(skCurrentPlan() !== "lifetime_noads")
       t += "; nâng cấp gói vĩnh viễn để được cấp nhiều Xu hơn mỗi ngày (120 hoặc 200 Xu/ngày) kèm Xu vĩnh viễn tặng thêm";
     return t + ".";
@@ -6039,40 +5658,6 @@ window.SKCrypto = window.SKCrypto || {isEnvelope:function(){return false;}, skAr
   function skXuPromptUpgrade(det, fallbackNeeded){
     if(skCurrentPlan() === "lifetime_noads") return;
     showPremiumPrompt(skXuOutText(det, fallbackNeeded));
-  }
-  function skMissionsAllDone(){
-    try{
-      if(typeof missionsState === "undefined" || !missionsState || !missionsState.done) return false;
-      var keys = (typeof MISSION_KEYS !== "undefined" && MISSION_KEYS) ? MISSION_KEYS : Object.keys(missionsState.done);
-      return keys.length > 0 && keys.every(function(k){ return !!missionsState.done[k]; });
-    }catch(_){ return false; }
-  }
-  var skMissionXuClaiming = false;
-  function skClaimDailyMissionXu(){
-    if(!skXuSignedIn() || skMissionXuClaiming) return Promise.resolve(null);
-    if(!skMissionsAllDone()) return Promise.resolve(null);
-    var day = "";
-    try{ day = missionsState.date || ""; }catch(_){}
-    var key = "sk_mission_xu_claimed_" + signedInUid + "_" + day;
-    try{ if(window.localStorage.getItem(key)) return Promise.resolve(null); }catch(_){}
-    var fn = skXuCallable("claimDailyMissionXu");
-    if(!fn) return Promise.resolve(null);
-    skMissionXuClaiming = true;
-    return fn({}).then(function(res){
-      try{ window.localStorage.setItem(key, "1"); }catch(_){}
-      var d = (res && res.data) || {};
-      if(d.wallet || d.xuWallet){
-        var w = d.wallet || d.xuWallet;
-        skXuWalletCache = {plan: w.plan || skCurrentPlan(),
-          dailyGrant: (typeof w.dailyGrant === "number" ? w.dailyGrant : null),
-          dailyRemaining: (typeof w.dailyRemaining === "number" ? w.dailyRemaining : 0),
-          permanent: (typeof w.permanent === "number" ? w.permanent : 0),
-          total: (typeof w.total === "number" ? w.total : null)};
-        skXuRender();
-      }else skXuRefresh(true);
-      return d;
-    }).catch(function(){ return null; })
-      .then(function(v){ skMissionXuClaiming = false; return v; });
   }
   function skAdsConfig(){
     var c = {adsenseClient: SK_ADS_CONFIG_DEFAULT.adsenseClient,
@@ -6097,9 +5682,7 @@ window.SKCrypto = window.SKCrypto || {isEnvelope:function(){return false;}, skAr
   }
   function skAdsBlockedNow(){
     function open(id){ var el = document.getElementById(id); return !!(el && el.classList.contains("open")); }
-    if(open("examOverlay") || open("tkQuizOverlay")) return true;
-    var duelPlay = document.getElementById("duelPlay");
-    if(open("duelOverlay") && duelPlay && !duelPlay.hidden) return true;
+    if(open("examOverlay")) return true;
     function ytPlaying(p){
       try{ return !!(p && typeof p.getPlayerState === "function" && p.getPlayerState() === 1); }
       catch(_){ return false; }
@@ -6165,7 +5748,7 @@ window.SKCrypto = window.SKCrypto || {isEnvelope:function(){return false;}, skAr
   /* Hook kiem thu/debug (khong chua du lieu nhay cam). */
   window.SK_PRICING_XU_ADS = {
     plan: skCurrentPlan, adsEligible: skAdsEligible, adsBlockedNow: skAdsBlockedNow,
-    refreshAds: skAdsRefresh, refreshXu: skXuRefresh, claimMissionXu: skClaimDailyMissionXu,
+    refreshAds: skAdsRefresh, refreshXu: skXuRefresh,
     wallet: function(){ return skXuWalletCache; }
   };
 
@@ -6272,7 +5855,7 @@ window.SKCrypto = window.SKCrypto || {isEnvelope:function(){return false;}, skAr
   /* Mở trang giới thiệu gói Premium (overlay thường, như mọi trang con):
      đóng dialog trước (nếu đang mở), cuộn trang gói về đầu rồi showOv —
      z-index do skOvRaise cấp nên trang luôn nằm trên overlay đang mở
-     (vd mở từ Tokutei thì nút quay lại về lại Tokutei). Mở được cả khi
+     (vd mở từ mục khác thì nút quay lại về lại mục đó). Mở được cả khi
      chưa đăng nhập (trang gói hiện nút mua trên mobile web; khách bấm mua
      thì hiện bảng đăng nhập trước — xem skStartCheckout). Có đơn chờ
      thanh toán của chính tài khoản này thì mở lại trang thanh toán thay
@@ -6396,13 +5979,6 @@ function skRefreshPwPlanPrices(){
   function svPreviewOnly(id){
     return svIsCurated(id) && !isPremium() && svFreeIds().indexOf(id) < 0;
   }
-  /* Gate Tokutei xay dung (27/12/2026): ca 2 goi vinh vien deu full gom
-     Tokutei; Premium cu con han cung full. Chi free/het han bi chan. */
-  function premiumHasTokutei(){ return isPremium(); }
-  function premiumGateTokutei(){
-    if(premiumHasTokutei()) return true;
-    return showPremiumPrompt("Ôn thi Tokutei xây dựng mở cho cả 2 gói vĩnh viễn (120.000đ có quảng cáo / 170.000đ không quảng cáo).");
-  }
   /* Cập nhật ổ khóa trên các nút chọn cấp + vẽ lại TẤT CẢ danh sách có
      khóa (kể cả overlay đang đóng — lần mở sau khỏi thấy khóa cũ) +
      dọn cờ xem thử 30s của player đang mở + đóng bảng nâng cấp nếu
@@ -6452,7 +6028,6 @@ function skRefreshPwPlanPrices(){
       if(typeof lsRenderLevels === "function") lsRenderLevels();
       if(typeof svRenderRows === "function") svRenderRows();
       if(typeof rdRenderLevels === "function") rdRenderLevels();
-      if(typeof tkRender === "function") tkRender();
       if(typeof dkRenderLib === "function") dkRenderLib();
       /* Danh sách đề thi (ổ khóa Test 3–9 theo trạng thái Premium mới). */
       if(typeof renderTests === "function") renderTests();
@@ -7107,18 +6682,18 @@ function skRefreshPwPlanPrices(){
 
   /* ---------- Data ---------- */
   var KANJI = [
-    {ch:"家", hv:"Gia", mean:"nhà; gia đình", on:"カ", kun:"いえ、や", stroke:"10 nét · Bộ 宀 (miên)", memo:"Mái nhà (宀) che cho con lợn (豕) — nhà là nơi có gia súc, có người thân.", done:true, ex:[["家族","かぞく","gia đình"],["家","いえ","nhà; ngôi nhà"]]},
-    {ch:"族", hv:"Tộc", mean:"gia tộc; họ hàng", on:"ゾク", kun:"—", stroke:"11 nét · Bộ 方 (phương)", memo:"Đi cùng dưới một lá cờ (方) — những người cùng một họ.", done:true, ex:[["家族","かぞく","gia đình"],["民族","みんぞく","dân tộc"]]},
-    {ch:"父", hv:"Phụ", mean:"cha (của mình)", on:"フ", kun:"ちち", stroke:"4 nét · Bộ 父 (phụ)", memo:"Người cha cầm gậy dạy con — chữ tượng hình đơn giản, ít nét.", done:true, ex:[["お父さん","おとうさん","bố (gọi kính trọng)"],["父親","ちちおや","người cha"]]},
-    {ch:"母", hv:"Mẫu", mean:"mẹ (của mình)", on:"ボ", kun:"はは", stroke:"5 nét · Bộ 毋 (vô)", memo:"Hình người mẹ đang cho con bú — hai chấm là bầu sữa.", done:true, ex:[["お母さん","おかあさん","mẹ (gọi kính trọng)"],["母親","ははおや","người mẹ"]]},
-    {ch:"兄", hv:"Huynh", mean:"anh trai (của mình)", on:"ケイ、キョウ", kun:"あに", stroke:"5 nét · Bộ 儿 (nhân)", memo:"Cái miệng (口) ở trên đôi chân (儿) — người anh hay nói, hay chỉ bảo.", done:true, ex:[["お兄さん","おにいさん","anh trai (gọi kính trọng)"],["兄弟","きょうだい","anh em"]]},
-    {ch:"姉", hv:"Tỉ", mean:"chị gái (của mình)", on:"シ", kun:"あね", stroke:"8 nét · Bộ 女 (nữ)", memo:"Người con gái (女) lớn tuổi nhất ở chợ (市) — chị gái hay đi chợ cho nhà.", done:true, ex:[["お姉さん","おねえさん","chị gái (gọi kính trọng)"],["姉妹","しまい","chị em gái"]]},
+    {ch:"家", hv:"Gia", mean:"nhà; gia đình", on:"カ", kun:"いえ、や", stroke:"10 nét · Bộ 宀 (miên)", memo:"Mái nhà (宀) che cho con lợn (豕) — nhà là nơi có gia súc, có người thân.", done:false, ex:[["家族","かぞく","gia đình"],["家","いえ","nhà; ngôi nhà"]]},
+    {ch:"族", hv:"Tộc", mean:"gia tộc; họ hàng", on:"ゾク", kun:"—", stroke:"11 nét · Bộ 方 (phương)", memo:"Đi cùng dưới một lá cờ (方) — những người cùng một họ.", done:false, ex:[["家族","かぞく","gia đình"],["民族","みんぞく","dân tộc"]]},
+    {ch:"父", hv:"Phụ", mean:"cha (của mình)", on:"フ", kun:"ちち", stroke:"4 nét · Bộ 父 (phụ)", memo:"Người cha cầm gậy dạy con — chữ tượng hình đơn giản, ít nét.", done:false, ex:[["お父さん","おとうさん","bố (gọi kính trọng)"],["父親","ちちおや","người cha"]]},
+    {ch:"母", hv:"Mẫu", mean:"mẹ (của mình)", on:"ボ", kun:"はは", stroke:"5 nét · Bộ 毋 (vô)", memo:"Hình người mẹ đang cho con bú — hai chấm là bầu sữa.", done:false, ex:[["お母さん","おかあさん","mẹ (gọi kính trọng)"],["母親","ははおや","người mẹ"]]},
+    {ch:"兄", hv:"Huynh", mean:"anh trai (của mình)", on:"ケイ、キョウ", kun:"あに", stroke:"5 nét · Bộ 儿 (nhân)", memo:"Cái miệng (口) ở trên đôi chân (儿) — người anh hay nói, hay chỉ bảo.", done:false, ex:[["お兄さん","おにいさん","anh trai (gọi kính trọng)"],["兄弟","きょうだい","anh em"]]},
+    {ch:"姉", hv:"Tỉ", mean:"chị gái (của mình)", on:"シ", kun:"あね", stroke:"8 nét · Bộ 女 (nữ)", memo:"Người con gái (女) lớn tuổi nhất ở chợ (市) — chị gái hay đi chợ cho nhà.", done:false, ex:[["お姉さん","おねえさん","chị gái (gọi kính trọng)"],["姉妹","しまい","chị em gái"]]},
     {ch:"弟", hv:"Đệ", mean:"em trai (của mình)", on:"テイ、ダイ", kun:"おとうと", stroke:"7 nét · Bộ 弓 (cung)", memo:"Người em theo sau anh, tập bắn cung (弓) như anh.", done:false, ex:[["弟","おとうと","em trai"],["兄弟","きょうだい","anh em"]]},
     {ch:"妹", hv:"Muội", mean:"em gái (của mình)", on:"マイ", kun:"いもうと", stroke:"8 nét · Bộ 女 (nữ)", memo:"Người con gái (女) chưa (未) lớn — em gái còn nhỏ.", done:false, ex:[["妹","いもうと","em gái"],["姉妹","しまい","chị em gái"]]},
     {ch:"空", hv:"Không", mean:"bầu trời; trống rỗng", on:"クウ", kun:"そら、あ(く)", stroke:"8 nét · Bộ 穴 (huyệt)", memo:"Dưới mái hiên (穴) người thợ (工) nhìn lên — thấy cả bầu trời.", done:false, ex:[["空","そら","bầu trời"],["空港","くうこう","sân bay"]]},
     {ch:"電", hv:"Điện", mean:"điện; sét", on:"デン", kun:"—", stroke:"13 nét · Bộ 雨 (vũ)", memo:"Mưa (雨) kèm tia chớp uốn lượn (申) — điện sinh ra từ sấm sét.", done:false, ex:[["電車","でんしゃ","tàu điện"],["電気","でんき","điện; đèn điện"]]},
-    {ch:"車", hv:"Xa", mean:"xe; ô tô", on:"シャ", kun:"くるま", stroke:"7 nét · Bộ 車 (xa)", memo:"Nhìn từ trên xuống: thùng xe với trục và hai bánh hai bên.", done:true, ex:[["電車","でんしゃ","tàu điện"],["車","くるま","ô tô; xe"]]},
-    {ch:"語", hv:"Ngữ", mean:"ngôn ngữ; lời nói", on:"ゴ", kun:"かた(る)", stroke:"14 nét · Bộ 言 (ngôn)", memo:"Lời nói (言) của ta (吾) — gom lại thành ngôn ngữ.", done:true, ex:[["日本語","にほんご","tiếng Nhật"],["英語","えいご","tiếng Anh"]]}
+    {ch:"車", hv:"Xa", mean:"xe; ô tô", on:"シャ", kun:"くるま", stroke:"7 nét · Bộ 車 (xa)", memo:"Nhìn từ trên xuống: thùng xe với trục và hai bánh hai bên.", done:false, ex:[["電車","でんしゃ","tàu điện"],["車","くるま","ô tô; xe"]]},
+    {ch:"語", hv:"Ngữ", mean:"ngôn ngữ; lời nói", on:"ゴ", kun:"かた(る)", stroke:"14 nét · Bộ 言 (ngôn)", memo:"Lời nói (言) của ta (吾) — gom lại thành ngôn ngữ.", done:false, ex:[["日本語","にほんご","tiếng Nhật"],["英語","えいご","tiếng Anh"]]}
   ];
 
   /* ===== SoraKanji — engine xây đề thi JLPT đầy đủ (port từ builder web site/index.html) =====
@@ -8023,7 +7598,7 @@ function skRefreshPwPlanPrices(){
 
 
   /* ---------- Tabs ---------- */
-  var screens = { home:"scr-home", jlpt:"scr-jlpt", review:"scr-review", me:"scr-me", rank:"scr-rank", chat:"scr-chat", settings:"scr-settings" };
+  var screens = { home:"scr-home", jlpt:"scr-jlpt", review:"scr-review", me:"scr-me", rank:"scr-rank", settings:"scr-settings" };
   /* ---------- A-14: dừng media Shadowing/Luyện nghe khi đổi tab ----------
      Tab handler chỉ hideOv overlay mà không dọn media nên audio ghi âm,
      ghi âm đang chạy, nhận dạng giọng nói, video YouTube và timer tick vẫn
@@ -8091,7 +7666,7 @@ function skRefreshPwPlanPrices(){
   document.querySelectorAll(".tabbtn").forEach(function(b){
     b.addEventListener("click", function(){
       /* Thanh tab luôn hiện ở mọi trang: bấm tab là đóng mọi trang con đang mở rồi về đúng tab đó */
-      closeExam(); closeKanji(); stopDTimer(); closeSheet();
+      closeExam(); closeKanji(); closeSheet();
       apHalt(null); /* dừng tự động phát flashcard từ vựng nếu đang phát */
       if(typeof dkStopAudio === "function") dkStopAudio(); /* dừng đọc Đọc hiểu AI nếu đang đọc */
       stopShadowAudio(); /* A-14: dừng audio/ghi âm/SR/video Shadowing — tab handler chỉ hideOv overlay */
@@ -8116,7 +7691,7 @@ function skRefreshPwPlanPrices(){
   function tabOnScroll(e){
     var el = (e && e.target) || document.querySelector(".screen.active");
     /* Chi container cuon CAP TRANG moi dieu khien thanh tab: .screen (tab chinh),
-       .detailbody (trang con overlay), .exambody (de thi JLPT/Tokutei),
+       .detailbody (trang con overlay), .exambody (de thi JLPT),
        .resultwrap (man ket qua thi/dau). Khung cuon NOI BO khong dieu khien:
        #sv2Subs tu cuon theo cau dang phat (gan vao se lam thanh tab + dock
        nhay lien tuc khi xem video), .missions-scroll/.assistant-msgs/bang
@@ -10492,7 +10067,6 @@ function skRefreshPwPlanPrices(){
     document.getElementById("resultParts").innerHTML = res.parts.map(function(p){
       return '<div class="rrow"><span>' + p.name + '</span><span>' + p.correct + '/' + p.total + ' câu · ' + (Math.round(p.pct * 10) / 10) + '%</span><b>' + p.score + '/60 · ' + p.grade + '</b></div>';
     }).join("");
-    onExamSubmitted(totalCorrect);
   }
   document.getElementById("submitBtn").addEventListener("click", function(){ submitExam(false); });
   document.getElementById("confirmBack").addEventListener("click", function(){ document.getElementById("examConfirm").hidden = true; });
@@ -10834,7 +10408,7 @@ function skRefreshPwPlanPrices(){
 
   /* ---------- Cài đặt: công tắc có hành vi thật + lưu localStorage ---------- */
   var settings = {
-    sound: true, remind: true,
+    sound: true,
     dark: !!(window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches),
     recog: true, sync: true, sora: true, explain: true
   };
@@ -10865,12 +10439,6 @@ function skRefreshPwPlanPrices(){
       saveSettings();
       renderSettings();
       if(key === "dark") setMsg(settings.dark ? "Đã bật giao diện tối — áp dụng ngay cho toàn app và được lưu lại." : "Đã tắt giao diện tối — app dùng giao diện sáng.");
-      if(key === "remind"){
-        setMsg(settings.remind
-          ? "Đã bật nhắc học lúc 21:00."
-          : "Đã tắt nhắc học 21:00.");
-        if(typeof checkRemind === "function") checkRemind();
-      }
       if(key === "sora"){
         setMsg(settings.sora
           ? "Đã hiện lại nút trợ lý Sora — nút tròn ảnh bé chibi nổi trên màn hình. Kéo thả nút tới vị trí nào cũng được, thả ra nút tự dính vào mép trái/phải; bấm nhanh vào nút để mở khung chat."
@@ -10905,7 +10473,6 @@ function skRefreshPwPlanPrices(){
       tuvi: state.tuvi, linhThach: state.linh, diemCongHien: state.cong,
       capDaKhai: LV_NAMES[appliedLv], changHienTai: REALMS[appliedLv].n,
       kanjiDaThuoc: KANJI.filter(function(k){ return k.done; }).map(function(k){ return k.ch; }),
-      nhiemVuDaXong: missionsState.done,
       caiDat: settings
     };
     try{
@@ -11591,9 +11158,8 @@ function skRefreshPwPlanPrices(){
       document.getElementById("flashDoneTitle").textContent =
         "Đã ôn xong Bài " + flashLessonNo + " · " + flashLevel;
       document.getElementById("flashDoneNote").textContent =
-        "Bạn thuộc " + flashKnown + " / " + DECK.length + " chữ trong bài này. " +
-        "Đã ôn xong bộ thẻ — EXP đã được cộng.";
-      if(!flashDeckDone){ flashDeckDone = true; completeMission("review"); }
+        "Bạn thuộc " + flashKnown + " / " + DECK.length + " chữ trong bài này.";
+      flashDeckDone = true;
       return;
     }
     var e = DECK[flashIdx];
@@ -11629,7 +11195,6 @@ function skRefreshPwPlanPrices(){
     flashIdx++;
     syncFlashProgress();
     renderFlash();
-    onFlashcardReviewed(); /* nhiệm vụ ngày "kanji": +1 thẻ đã ôn (trần 12/ngày) */
   }
   document.getElementById("flashOk").addEventListener("click", function(){ nextFlash(true); });
   document.getElementById("flashNo").addEventListener("click", function(){ nextFlash(false); });
@@ -13138,7 +12703,7 @@ function skMatchRank(keys, qn, qk, qr){
         var blob = new Blob(shChunks, {type: shRecorder.mimeType || "audio/webm"});
         if(shUrls[rIdx]) URL.revokeObjectURL(shUrls[rIdx]);
         shUrls[rIdx] = URL.createObjectURL(blob);
-        rotActivity("shadow");
+        
         if(rIdx === shIdx){
           shMineBtn.disabled = false;
           shStatus("Đã ghi xong. Bấm “Nghe giọng mình” rồi “Nghe câu mẫu” để nghe hai bản liền nhau và so sánh.");
@@ -13419,7 +12984,7 @@ function skMatchRank(keys, qn, qk, qr){
         btn.className = "lsimgopt";
         btn.setAttribute("aria-label", "Đáp án " + (j + 1));
         btn.innerHTML = '<img src="' + lsDir() + 'img/' + name + '" alt="Đáp án ' + (j + 1) + ' của ' + it.au.replace(".mp3", "") + '"><span class="n">' + (j + 1) + '</span>';
-        btn.addEventListener("click", function(){ if(lsAnswered[key] == null){ lsAnswered[key] = j; picked = j; mark(ibtns); rotActivity("listen"); } });
+        btn.addEventListener("click", function(){ if(lsAnswered[key] == null){ lsAnswered[key] = j; picked = j; mark(ibtns); } });
         box.appendChild(btn);
         return btn;
       });
@@ -13430,7 +12995,7 @@ function skMatchRank(keys, qn, qk, qr){
         var btn = document.createElement("button");
         btn.className = "lsopt";
         btn.innerHTML = '<span class="n">' + (j + 1) + '</span><span class="jp">' + furiHTML(op) + '</span>';
-        btn.addEventListener("click", function(){ if(lsAnswered[key] == null){ lsAnswered[key] = j; picked = j; mark(tbtns); rotActivity("listen"); } });
+        btn.addEventListener("click", function(){ if(lsAnswered[key] == null){ lsAnswered[key] = j; picked = j; mark(tbtns); } });
         box.appendChild(btn);
         return btn;
       });
@@ -13527,7 +13092,7 @@ function skMatchRank(keys, qn, qk, qr){
         var blob = new Blob(lsChunks, {type: lsRec.mimeType || "audio/webm"});
         if(lsUrls[key]) URL.revokeObjectURL(lsUrls[key]);
         lsUrls[key] = URL.createObjectURL(blob);
-        rotActivity("shadow");
+        
         lsRefreshRecBtns();
         lsShStatus("Đã ghi xong câu này. Bấm “Nghe giọng mình” rồi “Nghe” để so sánh với giọng máy.");
         scStop(mySR, function(st){ lsShowScore(st, jp, key); });
@@ -16098,7 +15663,7 @@ function skMatchRank(keys, qn, qk, qr){
       if(!answered) return;
       var wasRead = !!rdDone[doneKey];
       rdDone[doneKey] = 1;
-      if(!wasRead) rotActivity("read");
+      
       document.getElementById("rdReadDone").style.display = "";
       var sc = rdScore(i);
       document.getElementById("rdResultTitle").textContent =
@@ -17393,7 +16958,7 @@ function skMatchRank(keys, qn, qk, qr){
      của từng từ; 3 từ N1 không có hình thì không có trường img).
      Bấm vào 1 từ: phát âm TTS.
      Nhóm chuyên ngành: dữ liệu biên soạn từ tài liệu thật/chính thức
-     (giáo trình OTAFF, tài liệu Tokutei, sách kaigo…) sẽ được gắn qua file
+     (giáo trình OTAFF, sách kaigo…) sẽ được gắn qua file
      assets/vocab-spec.js (window.VOCAB_SPEC = { "<key>": [{word, reading,
      hanViet, meaning}, …] }) — đợt build nào có file đó thì ngành tương ứng
      tự hiện danh sách từ; chưa có dữ liệu thì ngành để trạng thái
@@ -17421,7 +16986,7 @@ function skMatchRank(keys, qn, qk, qr){
   var wvSpecKey = null;    /* key ngành chuyên ngành đang mở ở màn danh sách từ (null khi xem bài JLPT) */
   var WV_SPK_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor" stroke="none"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>';
 
-  /* Các ngành nghề Tokutei (kỹ năng đặc định) chính */
+  /* Các ngành nghề của mục Từ vựng chuyên ngành */
   var SPEC_FIELDS = [
     {key:"xay-dung",    name:"Xây dựng",                    jp:"建設",       glyph:"建"},
     {key:"thuc-pham",   name:"Thực phẩm (chế biến)",        jp:"飲食料品製造業", glyph:"品"},
@@ -17908,7 +17473,7 @@ function skMatchRank(keys, qn, qk, qr){
         ws.map(function(v, i){ return {word:v.word, reading:v.reading, hanViet:v.hanViet || "", meaning:v.meaning || "", ex:v.ex || null, img:specImg(key, i)}; }), "");
     }else{
       wvShowWords(f.name, "Từ vựng chuyên ngành " + f.jp, null,
-        "Bộ từ ngành " + f.name + " đang được biên soạn từ tài liệu chính thức của ngành (giáo trình và tài liệu thi Tokutei) — khi dữ liệu sẵn sàng, danh sách từ sẽ hiện ngay tại đây.");
+        "Bộ từ ngành " + f.name + " đang được biên soạn từ tài liệu chính thức của ngành — khi dữ liệu sẵn sàng, danh sách từ sẽ hiện ngay tại đây.");
     }
   });
   /* ---------- Lưu từ để ôn tập + góp ý sửa lỗi ----------
@@ -18330,7 +17895,6 @@ function skMatchRank(keys, qn, qk, qr){
         (known < wvDeck.length ? " Học lại để ôn tiếp các chữ chưa thuộc nhé." : " Thuộc hết cả bảng rồi — giỏi lắm!") :
         "Bạn đã thuộc " + known + " / " + wvDeck.length + " từ của bài này." +
         (known < wvDeck.length ? " Học lại bài để ôn tiếp các từ chưa thuộc nhé." : " Thuộc hết cả bài rồi — giỏi lắm!");
-      rotActivity("vocab");
       return;
     }
     var v = wvDeck[wvFIdx];
@@ -20172,7 +19736,6 @@ function cjAccepts(q, formIdx, val){
       var on = !!grLearned[key];
       this.classList.toggle("on", on);
       this.textContent = on ? "✓ Đã học mẫu này" : "Đánh dấu đã học";
-      if(on) rotActivity("grammar");
       if(grPatternsOverlay.classList.contains("open")) renderGrPatterns();
     });
     /* Nút báo lỗi (05/12): mở chat 1:1 admin, prefill kèm ngữ cảnh mẫu + cấp. */
@@ -20277,363 +19840,6 @@ function cjAccepts(q, formIdx, val){
   document.getElementById("closeGrLessons").addEventListener("click", function(){ hideOv(grLessonsOverlay); });
   document.getElementById("closeGrPatterns").addEventListener("click", function(){ hideOv(grPatternsOverlay); });
   document.getElementById("closeGrDetail").addEventListener("click", function(){ hideOv(grDetailOverlay); });
-  /* ---------- Tokutei (kỹ năng đặc định): tab chọn ngành ----------
-     Danh sách ngành lấy chung SPEC_FIELDS với mục Từ vựng → Chuyên ngành (14 ngành).
-     Ngành Xây dựng (hàng đầu) đã có đủ 730 câu ôn thi Tokutei Gino 2 — KHÓA THEO GÓI
-     (gói vĩnh viễn/Premium cũ còn hạn thấy danh sách bộ; miễn phí thấy hàng 🔒 + thẻ khóa).
-     13 ngành còn lại vẫn là trang chờ “Đang biên soạn”, không bịa nội dung học. */
-  var tokuteiOverlay = document.getElementById("tokuteiOverlay");
-  var tkTabsEl = document.getElementById("tkTabs");
-  var tkPanelEl = document.getElementById("tkPanel");
-  var tkCur = 0;
-  function tkRender(){
-    var prem = premiumHasTokutei();
-    tkTabsEl.innerHTML = "";
-    SPEC_FIELDS.forEach(function(f, i){
-      var b = document.createElement("button");
-      b.type = "button";
-      b.className = "tk-tab" + (i === tkCur ? " on" : "") + (i === 0 && !prem ? " pw-locked" : "");
-      b.setAttribute("role", "tab");
-      b.setAttribute("aria-selected", i === tkCur ? "true" : "false");
-      b.appendChild(document.createTextNode(f.name));
-      var todo = document.createElement("span");
-      todo.className = "tk-todo";
-      /* Xây dựng (hàng đầu) đã có nội dung: miễn phí thấy 🔒, gói vĩnh viễn/Premium cũ còn hạn thấy số câu.
-         13 ngành còn lại vẫn "(đang biên soạn)". */
-      todo.textContent = (i === 0) ? (prem ? "(730 câu)" : "🔒 Premium") : "(đang biên soạn)";
-      b.appendChild(todo);
-      b.addEventListener("click", function(){
-        if(i === 0 && !premiumHasTokutei()){ showPremiumPrompt("Ôn thi Tokutei xây dựng mở cho cả 2 gói vĩnh viễn (120.000đ có quảng cáo / 170.000đ không quảng cáo)."); return; }
-        tkCur = i; tkRender();
-      });
-      tkTabsEl.appendChild(b);
-    });
-    var f = SPEC_FIELDS[tkCur];
-    if(tkCur === 0){
-      /* Ngành Xây dựng: Premium → danh sách bộ; miễn phí → thẻ khóa. */
-      if(prem){
-        tkPanelEl.innerHTML =
-          '<div class="tk-phead"><span class="tk-glyph jp">' + f.glyph + '</span>' +
-          '<span class="tk-pmain"><b>' + f.name + '</b><span class="jp">' + f.jp + '</span></span>' +
-          '<span class="badge">730 câu</span></div>' +
-          '<p>Ôn thi Tokutei Gino 2 ngành xây dựng: lý thuyết chung (9 bộ) + thực hành 3 nhóm (15 bộ), kèm giải thích tiếng Việt và mẹo nhớ từng câu. Chọn 1 bộ để làm bài.</p>' +
-          tkSetListHtml();
-        tkPanelEl.querySelectorAll("[data-tkset]").forEach(function(el){
-          el.addEventListener("click", function(){ tkStartQuiz(el.getAttribute("data-tkset")); });
-        });
-      }else{
-        tkPanelEl.innerHTML =
-          '<div class="tk-lockcard"><span class="tk-glyph jp">' + f.glyph + '</span>' +
-          '<h3 style="margin:0 0 6px; font-size:16px;">' + f.name + ' · <span class="jp">' + f.jp + '</span></h3>' +
-          '<p>730 câu hỏi ôn thi Tokutei Gino 2 ngành xây dựng: lý thuyết chung (9 bộ) + thực hành 3 nhóm (15 bộ), kèm giải thích tiếng Việt và mẹo nhớ từng câu.</p>' +
-          '<p><b>🔒 Nội dung dành cho gói vĩnh viễn</b> — nâng cấp gói để mở toàn bộ đề luyện.</p>' +
-          '<button class="cta" id="tkGoPremium" type="button" style="max-width:280px;">Nâng cấp Premium</button></div>';
-        var gp = document.getElementById("tkGoPremium");
-        if(gp) gp.addEventListener("click", function(){ openPwPlans(); });
-      }
-      return;
-    }
-    tkPanelEl.innerHTML =
-      '<div class="tk-phead"><span class="tk-glyph jp">' + f.glyph + '</span>' +
-      '<span class="tk-pmain"><b>' + f.name + '</b><span class="jp">' + f.jp + '</span></span>' +
-      '<span class="badge todo">Đang biên soạn</span></div>' +
-      '<p>Nội dung ôn thi Tokutei ngành ' + f.name + ' — từ vựng chuyên ngành, câu hỏi lý thuyết và bài tập thực hành theo tài liệu chính thức của ngành — đang được biên soạn. Khi sẵn sàng, bài học và đề luyện sẽ hiện ngay tại đây.</p>' +
-      '<p class="tk-note">Trong lúc chờ, bạn có thể học trước từ vựng của ngành này ở mục <b>Từ vựng → Chuyên ngành</b> trên Home.</p>';
-  }
-  function openTokutei(){
-    tkRender();
-    var body = tokuteiOverlay.querySelector(".detailbody");
-    if(body) body.scrollTop = 0;
-    showOv(tokuteiOverlay);
-  }
-  document.getElementById("closeTokutei").addEventListener("click", function(){ hideOv(tokuteiOverlay); });
-
-  /* ================= TOKUTEI XÂY DỰNG: danh sách bộ + trình phát đề =================
-     Data: 4 file assets/tokutei-{theory,g1,g2,g3}.js (window.TOKUTEI_SETS, 24 bộ,
-     730 câu — nguồn repo donghung94/1, copy verbatim), nạp lười khi user Premium
-     bắt đầu làm bài lần đầu; user miễn phí không tải được data (gate ở
-     tkStartQuiz). Player port từ exam.js của app Tokutei gốc: chấm ngay từng
-     câu, giải thích ngay, nộp bài → điểm + làm lại câu sai. Toàn bộ nội dung
-     Tokutei xây dựng mở cho gói vĩnh viễn/Premium cũ còn hạn (premiumGateTokutei). */
-  var TK_DATA_FILES = ["assets/tokutei-theory.js", "assets/tokutei-g1.js", "assets/tokutei-g2.js", "assets/tokutei-g3.js"];
-  var TK_SET_META = [
-    {key:"t1", group:"theory", title:"Lý thuyết chung – (問1〜問30)", count:30},
-    {key:"t2", group:"theory", title:"Lý thuyết chung – (問31〜問60)", count:30},
-    {key:"t3", group:"theory", title:"Lý thuyết chung – (問61〜問90)", count:29},
-    {key:"t4", group:"theory", title:"Lý thuyết chung – (問91〜問120)", count:30},
-    {key:"t5", group:"theory", title:"Lý thuyết chung – (問121〜問150)", count:29},
-    {key:"t6", group:"theory", title:"Lý thuyết chung – (問151〜問180)", count:30},
-    {key:"t7", group:"theory", title:"Những câu lý thuyết hay thi phần 1", count:37},
-    {key:"t8", group:"theory", title:"Những câu lý thuyết hay thi phần 2", count:55},
-    {key:"t9", group:"theory", title:"Câu hỏi cập nhật", count:4},
-    {key:"g1_1", group:"g1", title:"Thực hành nhóm 1 – (問1〜問30)", count:30},
-    {key:"g1_2", group:"g1", title:"Thực hành nhóm 1 – (問31〜問60)", count:30},
-    {key:"g1_3", group:"g1", title:"Thực hành nhóm 1 – (問61〜問90)", count:29},
-    {key:"g1_4", group:"g1", title:"Thực hành nhóm 1 – (問91〜問132)", count:42},
-    {key:"g2_1", group:"g2", title:"Thực hành nhóm 2 – (問1〜問30)", count:30},
-    {key:"g2_2", group:"g2", title:"Thực hành nhóm 2 – (問31〜問60)", count:28},
-    {key:"g2_3", group:"g2", title:"Thực hành nhóm 2 – (問61〜問90)", count:29},
-    {key:"g2_4", group:"g2", title:"Thực hành nhóm 2 – (問91〜問130)", count:37},
-    {key:"g3_1", group:"g3", title:"Thực hành nhóm 3 – Bộ 1", count:25},
-    {key:"g3_2", group:"g3", title:"Thực hành nhóm 3 – Bộ 2", count:25},
-    {key:"g3_3", group:"g3", title:"Thực hành nhóm 3 – Bộ 3", count:25},
-    {key:"g3_4", group:"g3", title:"Thực hành nhóm 3 – Bộ 4", count:25},
-    {key:"g3_5", group:"g3", title:"Thực hành nhóm 3 – Bộ 5", count:25},
-    {key:"g3_6", group:"g3", title:"Thực hành nhóm 3 – (đề tinh gọn mới nhất 1)", count:36},
-    {key:"g3_7", group:"g3", title:"Thực hành nhóm 3 – (đề tinh gọn mới nhất 2)", count:40}
-  ];
-  var TK_GROUPS = [
-    {id:"theory", name:"Lý thuyết chung", random:{key:"random-theory", title:"🎲 Đề tổng hợp lý thuyết chung đảo ngẫu nhiên", count:40}},
-    {id:"g1", name:"🧰 Đề thực hành nhóm 1", random:{key:"random-g1", title:"🎲 Đề thi thử đảo ngẫu nhiên 40 câu thực hành nhóm 1", count:40}},
-    {id:"g2", name:"🧰 Đề thực hành nhóm 2", random:{key:"random-g2", title:"🎲 Đề thi thử đảo ngẫu nhiên 40 câu thực hành nhóm 2", count:40}},
-    {id:"g3", name:"🧰 Đề thực hành nhóm 3", random:null}
-  ];
-  function tkSetListHtml(){
-    var html = "";
-    TK_GROUPS.forEach(function(g){
-      html += '<div class="tk-setgroup"><h4>' + esc(g.name) + '</h4>';
-      TK_SET_META.forEach(function(m){
-        if(m.group !== g.id) return;
-        html += '<button class="tk-setrow" type="button" data-tkset="' + m.key + '"><span>' + esc(m.title) + '</span><span class="tk-setcount">' + m.count + ' câu</span></button>';
-      });
-      if(g.random) html += '<button class="tk-setrow random" type="button" data-tkset="' + g.random.key + '"><span>' + esc(g.random.title) + '</span><span class="tk-setcount">' + g.random.count + ' câu</span></button>';
-      html += '</div>';
-    });
-    return html;
-  }
-  /* Nạp lười 4 file data theo thứ tự; cb(true) khi đủ, cb(false) khi lỗi. */
-  var tkDataState = "idle";
-  var tkDataWaiters = [];
-  function tkLoadData(cb){
-    if(tkDataState === "ready"){ cb(true); return; }
-    tkDataWaiters.push(cb);
-    if(tkDataState === "loading") return;
-    tkDataState = "loading";
-    var i = 0;
-    function done(ok){
-      tkDataState = ok ? "ready" : "error";
-      var ws = tkDataWaiters; tkDataWaiters = [];
-      ws.forEach(function(w){ w(ok); });
-    }
-    function next(){
-      if(i >= TK_DATA_FILES.length){
-        done(typeof window.TOKUTEI_SETS !== "undefined" && !!window.TOKUTEI_SETS["t1"]);
-        return;
-      }
-      var s = document.createElement("script");
-      s.src = TK_DATA_FILES[i++];
-      s.onload = next;
-      s.onerror = function(){ done(false); };
-      document.head.appendChild(s);
-    }
-    next();
-  }
-  /* Furigana: 漢字（かな） → <ruby> (regex chép từ exam.js của app gốc). */
-  function tkFuri(s){
-    if(!s) return "";
-    return esc(s).replace(/([一-龯々〆ヶ]+)\s*[（(]([^）)]+)[）)]/g, function(m, kanji, kana){
-      return "<ruby>" + kanji + "<rt>" + kana + "</rt></ruby>";
-    });
-  }
-  function tkShuffle(arr){
-    for(var i = arr.length - 1; i > 0; i--){
-      var j = Math.floor(Math.random() * (i + 1));
-      var t = arr[i]; arr[i] = arr[j]; arr[j] = t;
-    }
-    return arr;
-  }
-  function tkFmtT(sec){
-    var m = Math.floor(sec / 60), s = sec % 60;
-    return (m < 10 ? "0" : "") + m + ":" + (s < 10 ? "0" : "") + s;
-  }
-  var TKQ = null;
-  function tkStartQuiz(key){
-    if(!premiumGateTokutei()) return;
-    var ov = document.getElementById("tkQuizOverlay");
-    var body = document.getElementById("tkQuizBody");
-    document.getElementById("tkQuizTitle").textContent = "Tokutei Xây dựng";
-    document.getElementById("tkQuizSub").textContent = "Đang tải đề…";
-    document.getElementById("tkQuizTimer").textContent = "60:00";
-    setBar(document.getElementById("tkQuizProgBar"), 0);
-    document.getElementById("tkQuizFoot").style.display = "none";
-    document.getElementById("tkQuizSubmit").style.display = "none";
-    body.innerHTML = '<p class="wvinfo" style="margin-top:16px;">Đang tải đề…</p>';
-    showOv(ov);
-    tkLoadData(function(ok){
-      if(!ov.classList.contains("open")) return; /* user đã đóng overlay lúc đang tải */
-      if(!ok || typeof window.TOKUTEI_SETS === "undefined"){
-        body.innerHTML = '<p class="wvinfo" style="margin-top:16px;">Không tải được đề — kiểm tra mạng rồi thử lại.</p>';
-        return;
-      }
-      var meta = null, qs = [], title = "", sub = "", videoUrl = null;
-      if(key === "random-theory" || key === "random-g1" || key === "random-g2"){
-        var g = key === "random-theory" ? "theory" : key.slice(7);
-        TK_SET_META.forEach(function(m){
-          if(m.group !== g) return;
-          var st = window.TOKUTEI_SETS[m.key];
-          if(st && st.questions) qs = qs.concat(st.questions);
-        });
-        qs = tkShuffle(qs.slice()).slice(0, 40);
-        var rg = null;
-        TK_GROUPS.forEach(function(x){ if(x.random && x.random.key === key) rg = x.random; });
-        title = rg ? rg.title : "Đề ngẫu nhiên";
-        sub = "40 câu · đảo ngẫu nhiên";
-      }else{
-        TK_SET_META.forEach(function(m){ if(m.key === key) meta = m; });
-        var set = window.TOKUTEI_SETS[key];
-        if(!meta || !set || !set.questions){
-          body.innerHTML = '<p class="wvinfo" style="margin-top:16px;">Không tìm thấy bộ đề này.</p>';
-          return;
-        }
-        qs = set.questions.slice();
-        title = meta.title;
-        sub = qs.length + " câu";
-        videoUrl = set.videoUrl || null;
-      }
-      if(!qs.length){
-        body.innerHTML = '<p class="wvinfo" style="margin-top:16px;">Bộ đề này chưa có câu hỏi.</p>';
-        return;
-      }
-      TKQ = {key:key, title:title, qs:qs, cur:0, user:new Array(qs.length).fill(null),
-             videoUrl:videoUrl, timeLeft:3600, timerId:null, explainOpen:false};
-      document.getElementById("tkQuizTitle").textContent = title;
-      document.getElementById("tkQuizSub").textContent = sub;
-      document.getElementById("tkQuizFoot").style.display = "";
-      document.getElementById("tkQuizSubmit").style.display = "";
-      tkRenderQ();
-      TKQ.timerId = setInterval(function(){
-        if(!TKQ) return;
-        TKQ.timeLeft--;
-        if(TKQ.timeLeft <= 0){ TKQ.timeLeft = 0; tkSubmit(true); return; }
-        document.getElementById("tkQuizTimer").textContent = tkFmtT(TKQ.timeLeft);
-      }, 1000);
-    });
-  }
-  function tkExplainHtml(q){
-    var h = "";
-    if(q.vi) h += '<div><b>Dịch:</b> ' + tkFuri(q.vi) + '</div>';
-    if(q.explain) h += '<div><b>📘 Giải thích:</b> ' + tkFuri(q.explain).replace(/\n/g, "<br>") + '</div>';
-    if(q.tip) h += '<div class="tk-tip">' + tkFuri(q.tip) + '</div>';
-    return h;
-  }
-  function tkRenderQ(){
-    if(!TKQ) return;
-    var q = TKQ.qs[TKQ.cur], cur = TKQ.cur, n = TKQ.qs.length;
-    var answered = TKQ.user[cur] !== null;
-    document.getElementById("tkQuizTimer").textContent = tkFmtT(TKQ.timeLeft);
-    setBar(document.getElementById("tkQuizProgBar"), (cur + 1) / n * 100);
-    var html = '<div class="tk-qhead"><span class="tk-qidx">Câu ' + (cur + 1) + '/' + n + '</span></div>';
-    if(cur === 0 && TKQ.videoUrl) html += '<a class="tk-vidbtn" href="' + esc(TKQ.videoUrl) + '" target="_blank" rel="noopener">▶ Xem video bài giảng</a>';
-    html += '<p class="tk-qtext jp">' + tkFuri(q.q) + '</p>';
-    if(q.hira) html += '<p class="tk-hira jp">' + tkFuri(q.hira) + '</p>';
-    if(q.img) html += '<div class="tk-qimg"><img src="' + esc(q.img) + '" alt="" onerror="this.parentNode.style.display=\'none\'"></div>';
-    /* Render đúng số lựa chọn có sẵn (2 câu gốc chỉ có 3 lựa chọn — không giả định 4). */
-    (q.options || []).forEach(function(op, i){
-      var cls = "tk-opt jp", mark = "";
-      if(answered){
-        if(i === q.answer){ cls += " correct"; mark = "✅"; }
-        else if(TKQ.user[cur] === i){ cls += " incorrect"; mark = "❌"; }
-      }
-      html += '<button class="' + cls + '" type="button" data-tkopt="' + i + '"' + (answered ? " disabled" : "") + '>' + tkFuri(op) + (mark ? ' <span class="tk-mark">' + mark + '</span>' : "") + '</button>';
-    });
-    var showExp = answered || TKQ.explainOpen;
-    html += '<div class="tk-explain" id="tkExplainBox" style="display:' + (showExp ? "block" : "none") + ';">' + tkExplainHtml(q) + '</div>';
-    var body = document.getElementById("tkQuizBody");
-    body.innerHTML = html;
-    body.scrollTop = 0;
-    body.querySelectorAll("[data-tkopt]").forEach(function(el){
-      el.addEventListener("click", function(){
-        if(!TKQ || TKQ.user[TKQ.cur] !== null) return;
-        TKQ.user[TKQ.cur] = parseInt(el.getAttribute("data-tkopt"), 10);
-        tkRenderQ();
-      });
-    });
-    document.getElementById("tkQuizPrev").disabled = (cur === 0);
-    /* Nút Sau chỉ đi tiếp khi đã trả lời câu hiện tại (như app Tokutei gốc). */
-    document.getElementById("tkQuizNext").disabled = (cur === n - 1) || !answered;
-  }
-  function tkCloseQuiz(){
-    if(TKQ && TKQ.timerId) clearInterval(TKQ.timerId);
-    TKQ = null;
-    document.getElementById("tkQuizFoot").style.display = "";
-    document.getElementById("tkQuizSubmit").style.display = "";
-    hideOv(document.getElementById("tkQuizOverlay"));
-  }
-  function tkSubmit(auto){
-    if(!TKQ) return;
-    if(TKQ.timerId) clearInterval(TKQ.timerId);
-    var correct = 0, wrongs = [];
-    TKQ.qs.forEach(function(q, i){
-      if(TKQ.user[i] !== null && TKQ.user[i] === q.answer) correct++;
-      else wrongs.push({q:q, picked:TKQ.user[i]});
-    });
-    var n = TKQ.qs.length;
-    TKQ.wrongs = wrongs;
-    TKQ.timerId = null;
-    document.getElementById("tkQuizFoot").style.display = "none";
-    document.getElementById("tkQuizSubmit").style.display = "none";
-    document.getElementById("tkQuizTimer").textContent = auto ? "Hết giờ" : tkFmtT(TKQ.timeLeft);
-    var html = '<h3 style="font-size:17px; margin:8px 0 4px;">✅ Bạn làm đúng ' + correct + '/' + n + '</h3>';
-    if(!wrongs.length){
-      html += '<p class="wvinfo">🎉 Bạn đúng hết!</p>';
-    }else{
-      html += '<p class="wvinfo">Bạn sai các câu sau:</p>';
-      wrongs.forEach(function(w){
-        var q = w.q;
-        html += '<div class="tk-result-item"><p class="tk-qtext jp">' + tkFuri(q.q) + '</p>';
-        if(q.hira) html += '<p class="tk-hira jp">' + tkFuri(q.hira) + '</p>';
-        if(q.img) html += '<div class="tk-qimg"><img src="' + esc(q.img) + '" alt="" onerror="this.parentNode.style.display=\'none\'"></div>';
-        html += '<p class="tk-ans">❌ <b>Bạn chọn:</b> ' + (w.picked !== null ? tkFuri(q.options[w.picked]) : "(chưa chọn)") + '</p>';
-        html += '<p class="tk-ans">✅ <b>Đáp án đúng:</b> ' + tkFuri(q.options[q.answer]) + '</p>';
-        html += '<div class="tk-explain" style="margin-top:8px;">' + tkExplainHtml(q) + '</div></div>';
-      });
-    }
-    if(wrongs.length) html += '<button class="cta" id="tkRedoWrong" type="button" style="max-width:280px;">Làm lại câu sai (' + wrongs.length + ' câu)</button>';
-    html += '<button class="ghostbtn" id="tkBackToList" type="button" style="width:100%; max-width:280px; margin-top:10px; min-height:50px; justify-content:center;">Về danh sách bộ</button>';
-    var body = document.getElementById("tkQuizBody");
-    body.innerHTML = html;
-    body.scrollTop = 0;
-    var rw = document.getElementById("tkRedoWrong");
-    if(rw) rw.addEventListener("click", function(){ tkRedoWrong(); });
-    document.getElementById("tkBackToList").addEventListener("click", function(){ tkCloseQuiz(); });
-  }
-  function tkRedoWrong(){
-    if(!TKQ || !TKQ.wrongs || !TKQ.wrongs.length) return;
-    var qs = tkShuffle(TKQ.wrongs.map(function(w){ return w.q; }));
-    TKQ.qs = qs;
-    TKQ.cur = 0;
-    TKQ.user = new Array(qs.length).fill(null);
-    TKQ.wrongs = null;
-    TKQ.timeLeft = 3600;
-    TKQ.explainOpen = false;
-    document.getElementById("tkQuizSub").textContent = qs.length + " câu sai · làm lại";
-    document.getElementById("tkQuizFoot").style.display = "";
-    document.getElementById("tkQuizSubmit").style.display = "";
-    tkRenderQ();
-    TKQ.timerId = setInterval(function(){
-      if(!TKQ) return;
-      TKQ.timeLeft--;
-      if(TKQ.timeLeft <= 0){ TKQ.timeLeft = 0; tkSubmit(true); return; }
-      document.getElementById("tkQuizTimer").textContent = tkFmtT(TKQ.timeLeft);
-    }, 1000);
-  }
-  document.getElementById("tkQuizBack").addEventListener("click", function(){ tkCloseQuiz(); });
-  document.getElementById("tkQuizSubmit").addEventListener("click", function(){ tkSubmit(false); });
-  document.getElementById("tkQuizPrev").addEventListener("click", function(){
-    if(!TKQ || TKQ.cur === 0) return;
-    TKQ.cur--; TKQ.explainOpen = false; tkRenderQ();
-  });
-  document.getElementById("tkQuizNext").addEventListener("click", function(){
-    if(!TKQ || TKQ.cur >= TKQ.qs.length - 1 || TKQ.user[TKQ.cur] === null) return;
-    TKQ.cur++; TKQ.explainOpen = false; tkRenderQ();
-  });
-  document.getElementById("tkQuizExplain").addEventListener("click", function(){
-    if(!TKQ) return;
-    TKQ.explainOpen = !TKQ.explainOpen;
-    var box = document.getElementById("tkExplainBox");
-    if(box) box.style.display = (TKQ.explainOpen || TKQ.user[TKQ.cur] !== null) ? "block" : "none";
-  });
-
   document.querySelectorAll("[data-app]").forEach(function(b){
     b.addEventListener("click", function(){
       var a = b.dataset.app;
@@ -20643,13 +19849,11 @@ function cjAccepts(q, formIdx, val){
       else if(a === "jlpt") goTab("jlpt");
       else if(a === "listen"){ lsShadowEntry = false; showOv(document.getElementById("listenOverlay")); }
       else if(a === "read") rdOpenPage();
-      else if(a === "tokutei") openTokutei();
       else if(a === "review" || a === "flash") goTab("review");
       else if(a === "draw") openDraw("free", null);
       else if(a === "write") openWorksheet();
       else if(a === "kana") showOv(document.getElementById("kanaOverlay"));
       else if(a === "luyen") openWriting();
-      else if(a === "duel") openDuel();
       else if(a === "rank") goTab("rank");
       else if(a === "path") openPath();
       else if(a === "me") goTab("me");
@@ -20661,7 +19865,6 @@ function cjAccepts(q, formIdx, val){
 
   /* ---------- Hàng trong tab Cá nhân ---------- */
   document.getElementById("meRankRow").addEventListener("click", function(){ goTab("rank"); });
-  document.getElementById("meChatRow").addEventListener("click", function(){ goTab("chat"); });
   document.getElementById("meAdminChatRow").addEventListener("click", function(){ openAdminChat(); });
   document.getElementById("meWriteRow").addEventListener("click", function(){ openWorksheet(); });
   document.getElementById("meSettingsRow").addEventListener("click", function(){ goTab("settings"); });
@@ -20680,8 +19883,8 @@ function cjAccepts(q, formIdx, val){
     {n:"Tướng", kanji:"10", course:"Đỉnh phong", courseLbl:"Cấp cao nhất SoraKanji · thông thạo toàn diện"}
   ];
   var LV_NAMES = ["Chưa biết", "N5", "N4", "N3", "N2", "N1"];
-  var pathLv = 1;       /* cấp đang chọn trong trang Khai trình độ */
-  var appliedLv = 1;    /* cấp đang thật sự áp dụng: hồ sơ mẫu đã khai N5 → chặng Binh nhì, đang học N4 */
+  var pathLv = 0;       /* cấp đang chọn trong trang Khai trình độ */
+  var appliedLv = 0;    /* cấp đã khai: mặc định 0 = chưa khai trình độ, học từ N5 (28/12/2026 bỏ hồ sơ mẫu) */
   /* ---------- Cấp bậc theo EXP (USER QUYẾT 2026-11-18) ----------
      Cấp bậc HIỂN THỊ tính từ TỔNG EXP (state.tuvi), KHÔNG theo cấp đã khai.
      appliedLv chỉ còn quyết định lộ trình/khóa học (planCourseLv, chặng lộ
@@ -20765,11 +19968,6 @@ function cjAccepts(q, formIdx, val){
       }
       lad.innerHTML = h;
     }
-    /* Huy hiệu tên: tin nhắn mẫu trong Phòng chat + Đấu trường. */
-    var cm = document.getElementById("chatMyRealm");
-    if(cm) cm.innerHTML = rankBadgeHtml(ri.idx);
-    var dm = document.getElementById("dvMyRealm");
-    if(dm) dm.innerHTML = rankBadgeHtml(ri.idx);
   }
   /* Lộ trình nay dùng tiến độ 30 ngày lưu riêng theo cấp ở sk_plan_done_<cấp>.
      Bản lưu sk_progress cũ có thể còn trường pathStepDone của sơ đồ cũ — code
@@ -20998,7 +20196,7 @@ function cjAccepts(q, formIdx, val){
       var extra = st === "cur"
         ? '<img class="pnode-chibi" src="assets/chibi.png" alt="" draggable="false"><span class="pnode-flag">' + PFLG_SVG + "</span>"
         : "";
-      var stTxt = st === "done" ? "Đã hoàn thành" : (st === "cur" ? "Đang học — bấm để xem nhiệm vụ" : "Chưa mở khóa");
+      var stTxt = st === "done" ? "Đã hoàn thành" : (st === "cur" ? "Đang học — bấm để xem bài học" : "Chưa mở khóa");
       var lblStyle = xs[i] > W / 2
         ? "top:" + ys[i] + "px; left:2%; width:calc(" + leftPct + "% - 62px); text-align:right;"
         : "top:" + ys[i] + "px; left:calc(" + leftPct + "% + 62px); right:2%; text-align:left;";
@@ -21066,10 +20264,21 @@ function cjAccepts(q, formIdx, val){
     });
     renderPathMap();
   }
+  /* Lời chào + đồng hồ statusbar theo giờ thật của máy (28/12/2026: bỏ
+     "Chào buổi tối" và 22:41 cứng). Cập nhật mỗi phút. */
+  function renderGreetingClock(){
+    var now = new Date(), h = now.getHours();
+    var g = document.getElementById("heroGreet");
+    if(g) g.textContent = (h < 5 ? "Chào đêm khuya" : h < 11 ? "Chào buổi sáng" : h < 14 ? "Chào buổi trưa" : h < 18 ? "Chào buổi chiều" : "Chào buổi tối") + ", bạn học";
+    var c = document.getElementById("statusClock");
+    if(c) c.textContent = String(h).padStart(2, "0") + ":" + String(now.getMinutes()).padStart(2, "0");
+  }
+  renderGreetingClock();
+  setInterval(renderGreetingClock, 30000);
   function renderPathHome(){
     var r = REALMS[appliedLv];
     var _psl=document.getElementById("pathStageLine"); if(_psl) _psl.textContent =
-      "Đã khai " + LV_NAMES[appliedLv] + " · Đang ở chặng " + r.n + " — " + r.courseLbl;
+      (appliedLv === 0 ? "Chưa khai trình độ" : "Đã khai " + LV_NAMES[appliedLv]) + " · Đang ở chặng " + r.n + " — " + r.courseLbl;
     var plv = planCourseLv();
     var pdone = planDoneGet(plv);
     var _pst=document.getElementById("pathSteps"); if(_pst) _pst.innerHTML =
@@ -21081,7 +20290,7 @@ function cjAccepts(q, formIdx, val){
     var _pph=document.getElementById("pathPlanHome"); if(_pph) _pph.addEventListener("click", openPath);
     var _pn=document.getElementById("pathNote"); if(_pn) _pn.innerHTML = pdone >= 30
       ? "Bạn đã đi hết 30 ngày của khóa <b>" + plv + "</b> — tiếp tục ôn luyện mỗi ngày để giữ phong độ trước kỳ thi."
-      : "Lộ trình 30 ngày của khóa <b>" + plv + "</b>: mỗi tuần Kanji · Từ vựng · Ngữ pháp · Nghe · Đọc hiểu · Ôn tập · Thi thử. Hôm nay là <b>Ngày " + (pdone + 1) + "</b> — bấm vào để xem nhiệm vụ.";
+      : "Lộ trình 30 ngày của khóa <b>" + plv + "</b>: mỗi tuần Kanji · Từ vựng · Ngữ pháp · Nghe · Đọc hiểu · Ôn tập · Thi thử. Hôm nay là <b>Ngày " + (pdone + 1) + "</b> — bấm vào để xem bài học.";
     /* Chip cấp bậc theo EXP (không theo cấp đã khai) — renderRank() vẽ. */
     renderRank();
     skRenderMonthExpiryNote();
@@ -21092,13 +20301,15 @@ function cjAccepts(q, formIdx, val){
        nếu lần tải lúc mở app gặp lỗi (Firebase chưa khởi tạo xong ở boot). */
     if(typeof skLoadJlptCountdown === "function") skLoadJlptCountdown(true);
     document.getElementById("heroSub").textContent = r.course.indexOf("N") === 0
-      ? "Hôm nay luyện tập tiếp " + r.course + " nhé"
+      ? (appliedLv === 0 ? "Hôm nay bắt đầu học " + r.course + " nhé" : "Hôm nay luyện tập tiếp " + r.course + " nhé")
       : (appliedLv >= 9 ? "Hôm nay luyện tập giữ vững đỉnh phong nhé" : "Hôm nay luyện tập nâng cao sau N1 nhé");
-    document.getElementById("meCourse").textContent = (r.course.indexOf("N") === 0
-      ? "Đang học " + r.course
-      : (appliedLv >= 9 ? "Đã đạt cấp Tướng · cấp cao nhất" : "Đang luyện tập nâng cao sau N1")) + " · Mục tiêu thi 12/2026";
+    document.getElementById("meCourse").textContent = (appliedLv === 0
+      ? "Chưa khai trình độ · Đang học " + r.course
+      : (r.course.indexOf("N") === 0
+        ? "Đang học " + r.course
+        : (appliedLv >= 9 ? "Đã đạt cấp Tướng · cấp cao nhất" : "Đang luyện tập nâng cao sau N1")));
     document.getElementById("mePathLbl").textContent =
-      "Lộ trình học cá nhân — đã khai " + LV_NAMES[appliedLv] + ", chặng " + r.n;
+      "Lộ trình học cá nhân — " + (appliedLv === 0 ? "chưa khai trình độ" : "đã khai " + LV_NAMES[appliedLv]) + ", chặng " + r.n;
     /* Duong 30 ngay o Home (#pathMapHome): re-render cung moi diem goi
        renderPathHome() — doi cap, danh dau xong ngay, dong bo tien do —
        nen Home va overlay khong bao gio lech. */
@@ -21155,206 +20366,25 @@ function cjAccepts(q, formIdx, val){
   renderPathHome();
   renderPathMap();
 
-  /* ---------- Nhiệm vụ hôm nay: theo ngày + reset 00:00 + nối hoạt động thật + streak ----------
-     missionsState.date là ngày (giờ máy) mà bộ nhiệm vụ hiện tại thuộc về. Sang ngày mới,
-     ensureMissionDay() đặt lại toàn bộ tiến độ của ngày, sinh nhiệm vụ luân phiên của ngày mới
-     và xóa số cũ — hôm sau mở app không còn thấy tiến độ hôm qua. Tiến độ chỉ tăng từ hoạt
-     động thật trong app: ôn thẻ flashcard ở tab Ôn tập (kanjiProg — mỗi thẻ bấm
-     "Đã thuộc"/"Chưa thuộc" tính 1, trần 12/ngày), số câu đúng khi nộp đề thi
-     (quizProg), ôn xong bộ flashcard, nộp 1 đề Test, và hoạt động khớp nhiệm vụ luân phiên.
-     missionsState.days ghi các ngày có ít nhất 1 nhiệm vụ hoàn thành -> streak tính từ đó. */
-  var ROT_DEFS = {
-    listen:  { title:"Trinh sát — Luyện nghe", sub:"Nghe và trả lời 1 hội thoại ở mục Luyện nghe", reward:30, cls:"u-sky",
-               svg:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.6"/><rect x="17" y="14" width="4" height="6" rx="1.6"/></svg>' },
-    read:    { title:"Giải mã — Đọc hiểu", sub:"Đọc và trả lời hết câu hỏi của 1 bài đọc", reward:30, cls:"u-green",
-               svg:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6c-2-1.5-4.5-2-8-2v14c3.5 0 6 .5 8 2 2-1.5 4.5-2 8-2V4c-3.5 0-6 .5-8 2z"/><path d="M12 6v14"/></svg>' },
-    vocab:   { title:"Trang bị — Từ vựng", sub:"Học hết bộ flashcard của 1 bài từ vựng", reward:30, cls:"u-amber",
-               svg:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg>' },
-    grammar: { title:"Chiến thuật — Ngữ pháp", sub:"Mở 1 mẫu ngữ pháp và bấm “Đã học”", reward:30, cls:"u-red",
-               svg:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h14M5 9h14M5 14h9M5 19h6"/></svg>' },
-    shadow:  { title:"Liên lạc — Shadowing", sub:"Ghi âm nhắc lại 1 câu mẫu shadowing", reward:30, cls:"u-sky",
-               svg:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>' }
-  };
-  var ROT_ORDER = ["listen", "read", "vocab", "grammar", "shadow"];
+  /* ---------- Dữ liệu cũ (hệ nhiệm vụ đã gỡ 28/12/2026) ----------
+     Không còn giao diện/logic nhiệm vụ, thưởng EXP nhiệm vụ, claim Xu
+     nhiệm vụ hay nhắc học 21:00. missionsState chỉ giữ làm vùng chứa dữ
+     liệu cũ để bản lưu/đồng bộ của người dùng cũ không vỡ; không nơi nào
+     cộng thưởng hay gọi server từ dữ liệu này nữa. Streak trước đây tính
+     từ nhiệm vụ (không có check-in riêng) nên cũng đã gỡ khỏi giao diện. */
   var MISSION_KEYS = ["kanji", "quiz", "review", "exam", "rot"];
   var missionsState = {
-    date: "", rotKind: "",
+    date: "", rotKind: "listen",
     done: { kanji:false, quiz:false, review:false, exam:false, rot:false },
-    quizProg: 0, kanjiProg: -1, days: {}
-  };
-  var MISSIONS = {
-    kanji: { el: "missionKanji", reward: 40 },
-    quiz: { el: "missionQuiz", reward: 30 },
-    review: { el: "missionReview", reward: 35 },
-    exam: { el: "missionExam", reward: 60 },
-    rot: { el: "missionRot", reward: 30 }
+    quizProg: 0, kanjiProg: 0, days: {}
   };
   function dayKeyOf(d){
     return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
   }
-  function rotKindFor(d){
-    var idx = Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86400000);
-    return ROT_ORDER[((idx % ROT_ORDER.length) + ROT_ORDER.length) % ROT_ORDER.length];
-  }
   function kanjiDoneCount(){ return KANJI.filter(function(k){ return k.done; }).length; }
-  function ensureMissionDay(){
-    var now = new Date(), t = dayKeyOf(now);
-    if(missionsState.date === t){
-      if(!missionsState.rotKind || !ROT_DEFS[missionsState.rotKind]) missionsState.rotKind = rotKindFor(now);
-      if(missionsState.kanjiProg < 0) missionsState.kanjiProg = 0; /* mốc -1 của bản cũ = chưa ôn thẻ nào */
-      return;
-    }
-    /* Sang ngày mới (hoặc lần chạy đầu tiên): đặt lại tiến độ ngày.
-       kanjiProg luôn bắt đầu từ 0 — không gieo từ số kanji đã thuộc sẵn
-       (28/12/2026: nhiệm vụ kanji chuyển sang đếm thẻ flashcard đã ôn
-       trong ngày, không còn gắn với 1 bài kanji cố định). Tiến độ/done của
-       hôm nay đã có từ trước khi cập nhật thì giữ nguyên ở nhánh trên. */
-    missionsState.date = t;
-    missionsState.done = { kanji:false, quiz:false, review:false, exam:false, rot:false };
-    missionsState.quizProg = 0;
-    missionsState.kanjiProg = 0;
-    missionsState.rotKind = rotKindFor(now);
-    /* Lỗi có sẵn (sửa 2026-11-15): lượt đấu không reset mỗi ngày dù giao
-       diện ghi "Hết lượt hôm nay" — sang ngày mới thì trả lại 3 lượt. */
-    state.duelLeft = 3;
-    saveProgress();
-  }
-  function missionStreak(){
-    var days = missionsState.days || {};
-    var d = new Date();
-    if(!days[dayKeyOf(d)]) d.setDate(d.getDate() - 1); /* hôm nay chưa xong việc nào thì tính chuỗi tới hôm qua */
-    var n = 0;
-    while(days[dayKeyOf(d)]){ n++; d.setDate(d.getDate() - 1); }
-    return n;
-  }
   function syncKanjiStat(){
     setTxt("meKanjiDone", kanjiDoneCount());
   }
-  function setMissionUI(key, done, total, subText){
-    var el = document.getElementById(MISSIONS[key].el);
-    if(!el) return;
-    var isDone = !!missionsState.done[key];
-    el.classList.toggle("done", isDone);
-    var sub = el.querySelector(".m-main span");
-    if(sub) sub.textContent = subText;
-    var bar = el.querySelector(".m-bar i");
-    if(bar) setBar(bar, Math.min(100, Math.round(done / total * 100)));
-    var st = el.querySelector(".m-state");
-    if(st){
-      st.textContent = isDone ? "Đã xong ✓" : (done > 0 ? "Đang làm" : "Chưa làm");
-      st.className = "m-state" + (isDone ? " done" : (done > 0 ? " doing" : ""));
-    }
-  }
-  var WD_VN = ["Chủ Nhật", "Thứ Hai", "Thứ Ba", "Thứ Tư", "Thứ Năm", "Thứ Sáu", "Thứ Bảy"];
-  function renderMissionMeta(){
-    var now = new Date();
-    setTxt("missionDate", WD_VN[now.getDay()] + " · " +
-      String(now.getDate()).padStart(2, "0") + "/" + String(now.getMonth() + 1).padStart(2, "0") + "/" + now.getFullYear());
-    var mid = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, 0, 0, 0);
-    var mins = Math.max(0, Math.round((mid - now) / 60000));
-    setTxt("missionReset", "Làm mới lúc 00:00 · còn " +
-      (mins >= 60 ? Math.floor(mins / 60) + " giờ " + (mins % 60) + " phút" : mins + " phút"));
-    var doneN = MISSION_KEYS.filter(function(k){ return missionsState.done[k]; }).length;
-    setTxt("missionCount", "Đã xong " + doneN + "/" + MISSION_KEYS.length);
-    var streak = missionStreak();
-    setTxt("missionStreak", "Streak " + streak + " ngày");
-    setTxt("meStreak", streak);
-    var rot = ROT_DEFS[missionsState.rotKind] || ROT_DEFS.listen;
-    var sum = MISSIONS.kanji.reward + MISSIONS.quiz.reward + MISSIONS.review.reward + MISSIONS.exam.reward + rot.reward;
-    setTxt("rpCount", MISSION_KEYS.length);
-    setTxt("rpSum", "+" + sum);
-  }
-  function renderMissions(){
-    ensureMissionDay();
-    var kp = Math.min(Math.max(missionsState.kanjiProg, 0), 12);
-    setMissionUI("kanji", kp, 12, "Ôn 12 thẻ flashcard · Đã ôn " + kp + "/12");
-    var qp = Math.min(missionsState.quizProg, 10);
-    setMissionUI("quiz", qp, 10, "Trả lời đúng 10 câu · Đã đúng " + qp + "/10");
-    setMissionUI("review", missionsState.done.review ? 23 : 0, 23, "Ôn 23 thẻ sắp quên hôm nay");
-    setMissionUI("exam", missionsState.done.exam ? 1 : 0, 1, "Làm 1 đề Test JLPT đầy đủ");
-    var rot = ROT_DEFS[missionsState.rotKind] || ROT_DEFS.listen;
-    setTxt("rotTitle", rot.title);
-    setTxt("rotReward", "+" + rot.reward);
-    var ric = document.getElementById("rotIcon");
-    if(ric){ ric.className = "m-ic " + rot.cls; ric.innerHTML = rot.svg; }
-    setMissionUI("rot", missionsState.done.rot ? 1 : 0, 1, rot.sub);
-    renderMissionMeta();
-    syncKanjiStat();
-    checkRemind();
-  }
-  function missionReward(key){
-    if(key === "rot"){ var r = ROT_DEFS[missionsState.rotKind]; return r ? r.reward : MISSIONS.rot.reward; }
-    return MISSIONS[key].reward;
-  }
-  function completeMission(key){
-    ensureMissionDay();
-    if(missionsState.done[key]){ renderMissions(); return; }
-    missionsState.done[key] = true;
-    missionsState.days[missionsState.date] = 1;
-    var expGranted = addExp(missionReward(key)); /* M-14: x2 khi boost Tăng Tốc đang kích hoạt */
-    /* Ghi sổ nhận thưởng để chống nhận 2 lần khi 2 máy cùng hoàn thành
-       nhiệm vụ này trong ngày (SYNC-DESIGN.md §5). Ghi kèm số EXP thực
-       nhận (M-14b) để clawback trừ đúng khi 1 trong 2 máy đang boost. */
-    if(typeof SKSync !== "undefined") SKSync.grantMission(key, expGranted);
-    renderMissions();
-    renderWallet();
-    /* Xong het nhiem vu hom nay: nhan +5 Xu vinh vien tu server (27/12/2026). */
-    try{ if(typeof skClaimDailyMissionXu === "function") skClaimDailyMissionXu(); }catch(_){}
-  }
-  /* Hoạt động thật cho nhiệm vụ luân phiên: chỉ hoàn thành khi hoạt động khớp đúng
-     mục luân phiên của hôm nay (nghe / đọc / từ vựng / ngữ pháp / shadowing). */
-  function rotActivity(kind){
-    ensureMissionDay();
-    if(missionsState.rotKind === kind) completeMission("rot");
-  }
-  /* Nhiệm vụ "kanji" (+40 EXP): ôn đủ 12 thẻ flashcard ở tab Ôn tập trong
-     ngày. Mỗi lượt qua 1 thẻ (bấm "Đã thuộc" hoặc "Chưa thuộc" ở
-     nextFlash) tính 1 vào kanjiProg, trần 12/ngày; ôn lại cùng bộ thẻ
-     vẫn tính lượt mới nhưng không vượt trần và nhiệm vụ chỉ thưởng 1 lần
-     (completeMission tự chặn khi đã done). Giữ nguyên tên trường
-     kanjiProg + định dạng đồng bộ cũ. */
-  function onFlashcardReviewed(){
-    ensureMissionDay();
-    if(missionsState.done.kanji) return;
-    missionsState.kanjiProg = Math.min(12, Math.max(0, missionsState.kanjiProg) + 1);
-    if(missionsState.kanjiProg >= 12) completeMission("kanji");
-    else { renderMissions(); saveProgress(); }
-  }
-  function onExamSubmitted(correct){
-    if(examKind === "test") completeMission("exam");
-    if(!missionsState.done.quiz){
-      missionsState.quizProg = Math.min(10, missionsState.quizProg + correct);
-      if(missionsState.quizProg >= 10) completeMission("quiz");
-      else { renderMissions(); saveProgress(); }
-    }
-  }
-  /* ---------- Nhắc nhiệm vụ 21:00 (bật/tắt ở Cài đặt, khóa "remind") ---------- */
-  function remindHiddenToday(){
-    try{ return window.localStorage.getItem("sk_remind_hide") === dayKeyOf(new Date()); }catch(_){ return false; }
-  }
-  function checkRemind(){
-    var bar = document.getElementById("remindBar");
-    if(!bar) return;
-    var show = false;
-    if(typeof settings !== "undefined" && settings && settings.remind && !remindHiddenToday()){
-      if(new Date().getHours() >= 21){
-        var left = MISSION_KEYS.filter(function(k){ return !missionsState.done[k]; }).length;
-        if(left > 0){
-          show = true;
-          setTxt("remindTxt", "Đã qua 21:00 — bạn còn " + left + "/" + MISSION_KEYS.length +
-            " nhiệm vụ chưa xong hôm nay. Làm nốt để giữ streak nhé!");
-        }
-      }
-    }
-    bar.hidden = !show;
-  }
-  var _rc=document.getElementById("remindClose"); if(_rc) _rc.addEventListener("click", function(){
-    try{ window.localStorage.setItem("sk_remind_hide", dayKeyOf(new Date())); }catch(_){}
-    checkRemind();
-  });
-  /* Đồng hồ nền: cập nhật đếm ngược tới 00:00, tự sang bộ nhiệm vụ của ngày mới
-     nếu app đang mở qua nửa đêm, và bật thanh nhắc khi qua 21:00. */
-  setInterval(function(){ renderMissions(); }, 30000);
   function saveProgress(){
     try{
       window.localStorage.setItem("sk_progress", JSON.stringify({
@@ -21413,10 +20443,18 @@ function cjAccepts(q, formIdx, val){
         if(typeof d.missions.quizProg === "number") missionsState.quizProg = d.missions.quizProg;
         if(typeof d.missions.kanjiProg === "number") missionsState.kanjiProg = d.missions.kanjiProg;
         if(typeof d.missions.date === "string") missionsState.date = d.missions.date;
-        if(typeof d.missions.rotKind === "string" && ROT_DEFS[d.missions.rotKind]) missionsState.rotKind = d.missions.rotKind;
+        if(typeof d.missions.rotKind === "string") missionsState.rotKind = d.missions.rotKind;
         if(d.missions.days && typeof d.missions.days === "object") missionsState.days = d.missions.days;
       }
-      if(d.kanjiDone) KANJI.forEach(function(kk, i){ if(d.kanjiDone[i] != null) kk.done = !!d.kanjiDone[i]; });
+      if(d.kanjiDone){
+        /* Bản lưu cũ của máy chưa học gì có thể chứa đúng 8 chữ preset mẫu
+           (28/12/2026 đã bỏ preset): chỉ xóa khi khớp nguyên mẫu VÀ chưa có
+           EXP/điểm đóng góp nào — tiến độ thật của người cũ giữ nguyên. */
+        var _preset = [1,1,1,1,1,1,0,0,0,0,1,1];
+        var _isSample = d.kanjiDone.length === 12 && _preset.every(function(v, i){ return (d.kanjiDone[i] ? 1 : 0) === v; })
+          && !(state.tuvi > 0) && !(state.cong > 0);
+        if(!_isSample) KANJI.forEach(function(kk, i){ if(d.kanjiDone[i] != null) kk.done = !!d.kanjiDone[i]; });
+      }
       /* Cửa hàng (Lỗi 1): khôi phục vật phẩm đã mua + khung đang đeo. Chỉ giữ
          khóa còn bán trong shop (món đã gỡ khỏi shop tự rơi ra) và khung phải
          là món đã mua. Hiệu lực hiển thị áp ở renderShopEffects() cuối mục
@@ -21459,16 +20497,13 @@ function cjAccepts(q, formIdx, val){
     return { name:"Thành viên mới", next:"Thành viên tích cực", need:300 - c, nextAt:300 };
   }
   function renderWallet(){
+    syncKanjiStat(); /* so kanji da thuoc dong theo tien do that */
     setTxt("wTuvi", fmtN(state.tuvi) + " EXP");
     setTxt("meTuvi", fmtN(state.tuvi));
     setTxt("rankTuvi", fmtN(state.tuvi));
     renderRankMeStat(); /* hang "Ban": gio online + hang tren bang (khong con tab XP/Dau tri) */
     setTxt("meCong", fmtN(state.cong));
-    setTxt("dTuvi", fmtN(state.tuvi));
-    setTxt("dCong", fmtN(state.cong));
     setTxt("sCong", fmtN(state.cong));
-    setTxt("dLeftTxt", state.duelLeft);
-    setTxt("dRecord", state.wins + " thắng – " + state.losses + " thua");
     var of = officeInfo(state.cong);
     setTxt("meOffice", of.name + (of.next ? " · còn " + fmtN(of.need) + " điểm nữa lên " + of.next : " · chức vụ cao nhất của cộng đồng"));
     setTxt("officePts", fmtN(state.cong) + " / " + fmtN(of.nextAt) + " điểm");
@@ -21483,181 +20518,7 @@ function cjAccepts(q, formIdx, val){
     var ex = document.getElementById("exchangeBtn");
     if(ex) ex.disabled = false;
     saveProgress();
-    refreshDuelBtns();
   }
-  function refreshDuelBtns(){
-    var noLeft = state.duelLeft <= 0;
-    document.querySelectorAll(".dchallenge").forEach(function(b){
-      if(!b.classList.contains("done")) b.disabled = noLeft;
-    });
-    var rnd = document.getElementById("duelRandom");
-    if(rnd) rnd.disabled = noLeft;
-  }
-
-  /* ---------- Đấu trường (đấu lệch giờ) ---------- */
-  var DUELQ = [
-    { q:"<u>電車</u>で 学校へ 行きます。", sub:"Chọn cách đọc đúng của từ được gạch chân.", opts:["でんしゃ","でんちゃ","てんしゃ","でんじゃ"], ans:0 },
-    { q:"家族は 四人です。", sub:"Từ 家族 nghĩa là gì?", opts:["gia đình","bạn bè","trường học","công ty"], ans:0 },
-    { q:"<u>学校</u>は どこですか。", sub:"Chọn cách đọc đúng của từ được gạch chân.", opts:["がっこう","がくこう","かっこう","がっこ"], ans:0 },
-    { q:"先生に 聞きます。", sub:"Từ 先生 nghĩa là gì?", opts:["học sinh","thầy / cô giáo","bác sĩ","bạn bè"], ans:1 },
-    { q:"空", sub:"Chữ kanji này có Hán Việt là gì?", opts:["Điện","Xa","Không","Ngữ"], ans:2 },
-    { q:"<u>電気</u>を 消してください。", sub:"Chọn cách đọc đúng của từ được gạch chân.", opts:["でんき","てんき","でんぎ","てんぎ"], ans:0 },
-    { q:"映画を 見ます。", sub:"Từ 映画 nghĩa là gì?", opts:["âm nhạc","du lịch","phim / điện ảnh","thời tiết"], ans:2 },
-    { q:"<u>猫</u>が 好きです。", sub:"Chọn cách đọc đúng của từ được gạch chân.", opts:["いぬ","ねこ","とり","さかな"], ans:1 },
-    { q:"旅行が 好きです。", sub:"Từ 旅行 nghĩa là gì?", opts:["mua sắm","du lịch","điện thoại","bệnh viện"], ans:1 },
-    { q:"<u>天気</u>が いいですね。", sub:"Chọn cách đọc đúng của từ được gạch chân.", opts:["てんき","でんき","てんぎ","てんきい"], ans:0 }
-  ];
-  var OPP_CHALLENGES = [
-    { name:"Hương Ly", realm:"Binh nhất", score:1120, time:97 },
-    { name:"Tuấn Kiệt", realm:"Hạ sĩ", score:1240, time:89 }
-  ];
-  var OPP_RANDOM = [
-    { name:"Khánh Linh", realm:"Binh nhì", score:940, time:106 },
-    { name:"Văn Đức", realm:"Binh nhất", score:1175, time:93 },
-    { name:"Thu Hằng", realm:"Binh nhì", score:865, time:111 }
-  ];
-  var duelOverlay = document.getElementById("duelOverlay");
-  var duelHome = document.getElementById("duelHome");
-  var duelPlay = document.getElementById("duelPlay");
-  var duelResult = document.getElementById("duelResult");
-  var dOpp = null, dBtn = null, dIdx = 0, dScore = 0, dStreak = 0, dUsed = 0;
-  var dTimeLeft = 15, dTimerId = null, dLock = false;
-
-  function stopDTimer(){ if(dTimerId){ clearInterval(dTimerId); dTimerId = null; } }
-  function openDuel(){ showOv(duelOverlay); showDuelHome(); }
-  function showDuelHome(){
-    stopDTimer();
-    duelHome.hidden = false; duelPlay.hidden = true; duelResult.hidden = true;
-    renderWallet();
-  }
-  function startMatch(opp, btn){
-    if(state.duelLeft <= 0) return;
-    state.duelLeft--;
-    dOpp = opp; dBtn = btn || null;
-    dIdx = 0; dScore = 0; dStreak = 0; dUsed = 0;
-    duelHome.hidden = true; duelResult.hidden = true; duelPlay.hidden = false;
-    setTxt("dvOppName", opp.name + " · " + opp.realm);
-    renderDQ();
-    renderWallet();
-  }
-  function updateDTime(){
-    var bar = document.getElementById("dvTimeBar");
-    setBar(bar, dTimeLeft / 15 * 100);
-    bar.classList.toggle("low", dTimeLeft < 5);
-    setTxt("dvTimeTxt", dTimeLeft.toFixed(1) + " giây");
-  }
-  function renderDQ(){
-    var q = DUELQ[dIdx];
-    dLock = false; dTimeLeft = 15;
-    setTxt("dvQNum", dIdx + 1);
-    setTxt("dvMyScore", fmtN(dScore));
-    setTxt("dvStreak", dStreak >= 2 ? "Chuỗi đúng ×" + dStreak : "");
-    setTxt("dvGain", "");
-    document.getElementById("dvQText").innerHTML = q.q;
-    setTxt("dvQSub", q.sub);
-    var box = document.getElementById("dvAnswers");
-    box.innerHTML = "";
-    q.opts.forEach(function(o, i){
-      var b = document.createElement("button");
-      b.className = "ans jp";
-      b.innerHTML = '<span class="an">' + (i + 1) + "</span>" + o;
-      b.addEventListener("click", function(){ answerDuel(i); });
-      box.appendChild(b);
-    });
-    updateDTime();
-    stopDTimer();
-    dTimerId = setInterval(function(){
-      dTimeLeft = Math.max(0, dTimeLeft - 0.1);
-      updateDTime();
-      if(dTimeLeft <= 0){ stopDTimer(); timeoutDuel(); }
-    }, 100);
-  }
-  function lockAnswers(rightIdx, pickedIdx){
-    document.getElementById("dvAnswers").querySelectorAll(".ans").forEach(function(b, i){
-      b.disabled = true;
-      if(i === rightIdx) b.classList.add("right");
-      if(i === pickedIdx && pickedIdx !== rightIdx) b.classList.add("wrong");
-    });
-  }
-  function nextDQ(){
-    if(dIdx >= DUELQ.length - 1) finishMatch();
-    else { dIdx++; renderDQ(); }
-  }
-  function answerDuel(i){
-    if(dLock) return;
-    dLock = true; stopDTimer();
-    var q = DUELQ[dIdx];
-    dUsed += (15 - dTimeLeft);
-    if(i === q.ans){
-      dStreak++;
-      var gain = 100 + Math.round(50 * dTimeLeft / 15) + (dStreak >= 3 ? 25 : 0);
-      dScore += gain;
-      setTxt("dvGain", "+" + gain + " điểm");
-    } else {
-      dStreak = 0;
-      setTxt("dvGain", "Sai rồi · +0");
-    }
-    setTxt("dvMyScore", fmtN(dScore));
-    setTxt("dvStreak", dStreak >= 2 ? "Chuỗi đúng ×" + dStreak : "");
-    lockAnswers(q.ans, i);
-    setTimeout(nextDQ, 900);
-  }
-  function timeoutDuel(){
-    if(dLock) return;
-    dLock = true;
-    dStreak = 0; dUsed += 15;
-    setTxt("dvGain", "Hết giờ · +0");
-    lockAnswers(DUELQ[dIdx].ans, -1);
-    setTimeout(nextDQ, 900);
-  }
-  function finishMatch(){
-    duelPlay.hidden = true; duelResult.hidden = false;
-    var tie = dScore === dOpp.score;
-    var win = dScore > dOpp.score || (tie && dUsed < dOpp.time);
-    var pill = document.getElementById("drPill");
-    pill.textContent = win ? "THẮNG" : "THUA";
-    pill.classList.toggle("fail", !win);
-    setTxt("drTitle", win ? "Thắng trận rồi!" : "Thua trận này — đấu lại nhé");
-    setTxt("drMyScore", fmtN(dScore));
-    setTxt("drOppScore", fmtN(dOpp.score));
-    setTxt("drOppName", dOpp.name);
-    var mx = Math.max(dScore, dOpp.score, 1);
-    setBar(document.getElementById("drMyBar"), Math.round(dScore / mx * 100));
-    setBar(document.getElementById("drOppBar"), Math.round(dOpp.score / mx * 100));
-    setTxt("drNote", dOpp.name + " (" + dOpp.realm + ") đã đấu bộ đề này trước bạn — đúng luật đấu lệch giờ, điểm của đối thủ chỉ hiện khi bạn đấu xong. Tổng thời gian: bạn " + Math.round(dUsed) + " giây · đối thủ " + dOpp.time + " giây" + (tie ? " — điểm bằng nhau nên phân thắng bại theo thời gian." : "."));
-    if(win){
-      var expWon = addExp(100); /* M-14: x2 khi boost Tăng Tốc đang kích hoạt */
-      state.cong += 15; state.wins++;
-      setTxt("drReward", "Thưởng: +" + expWon + " EXP" + (expWon > 100 ? " (x2 Tăng Tốc)" : "") + " · +15 điểm đóng góp");
-    } else {
-      var expGot = addExp(20); /* M-14: x2 khi boost Tăng Tốc đang kích hoạt */
-      state.cong += 3; state.losses++;
-      setTxt("drReward", "Thưởng an ủi: +" + expGot + " EXP" + (expGot > 20 ? " (x2 Tăng Tốc)" : "") + " · +3 điểm đóng góp");
-    }
-    if(dBtn){ dBtn.classList.add("done"); dBtn.disabled = true; dBtn.textContent = "Đã đấu"; dBtn = null; }
-    var again = document.getElementById("drAgain");
-    again.disabled = state.duelLeft <= 0;
-    again.textContent = state.duelLeft > 0 ? "Đấu trận nữa" : "Hết lượt hôm nay";
-    renderWallet();
-  }
-  document.querySelectorAll(".dchallenge").forEach(function(b){
-    b.addEventListener("click", function(){ startMatch(OPP_CHALLENGES[parseInt(b.dataset.opp, 10)], b); });
-  });
-  document.getElementById("duelRandom").addEventListener("click", function(){
-    startMatch(OPP_RANDOM[Math.floor(Math.random() * OPP_RANDOM.length)], null);
-  });
-  document.getElementById("drAgain").addEventListener("click", function(){
-    startMatch(OPP_RANDOM[Math.floor(Math.random() * OPP_RANDOM.length)], null);
-  });
-  document.getElementById("drBack").addEventListener("click", showDuelHome);
-  document.getElementById("closeDuel").addEventListener("click", function(){
-    /* m-06: đang đấu dở mà rời thì mất lượt này (lượt đã trừ lúc startMatch)
-       — hỏi trước, chỉ đóng khi user đồng ý; ở màn hình chính/kết quả thì
-       đóng thẳng vì không mất gì. */
-    if(duelPlay && !duelPlay.hidden && !confirm("Rời đấu trường sẽ mất lượt này?")) return;
-    stopDTimer(); hideOv(duelOverlay);
-  });
-
   /* ---------- Cửa hàng ---------- */
   function shopMsg(t){ var el = document.getElementById("shopMsg"); if(el) el.textContent = t || ""; }
   var FRAME_CLASSES = ["fr-fire","fr-leaf","fr-wave","fr-sakura","fr-gold","fr-jade"];
@@ -21683,13 +20544,13 @@ function cjAccepts(q, formIdx, val){
      bấm Dùng -> rời khỏi túi đồ, expBoostUntil = lúc dùng + 1 giờ.
      Khác Chuông Gió/Chiến Tâm (vĩnh viễn, tự bật khi mua, không có nút
      Dùng) và khác khung (Đeo/Gỡ, không mất). Mọi EXP cộng qua addExp()
-     — điểm choke duy nhất — nên boost áp cho cả nhiệm vụ lẫn đấu trường. */
+     — điểm choke duy nhất — nên boost áp cho mọi lần cộng EXP. */
   function expBoostActive(){ return Date.now() < shopBoostUntil; }
   function expBoostLeftMin(){ return Math.max(0, Math.ceil((shopBoostUntil - Date.now()) / 60000)); }
   function expBoostLeftText(){ return expBoostLeftMin() + " phút"; }
   function fmtClock(ms){ var d = new Date(ms); return String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0"); }
   /* Điểm cộng EXP duy nhất: nhân đôi khi boost đang kích hoạt. Trả về số
-     EXP thực cộng (để màn kết quả đấu trường ghi đúng số đã nhận). */
+     EXP thực cộng. */
   function addExp(n){
     var g = expBoostActive() ? n * 2 : n;
     state.tuvi += g;
@@ -21764,22 +20625,11 @@ function cjAccepts(q, formIdx, val){
     });
     if(shopFrame) applyFrame(shopFrame);
     if(shopOwned[SHOP_TITLE]){
-      ["meName", "rankMyName", "dvMyName", "drMyName"].forEach(function(id){
+      ["meName", "rankMyName"].forEach(function(id){
         var el = document.getElementById(id);
         if(el && !el.querySelector(".sk-title")) el.appendChild(shopTitleBadge());
       });
     }
-    document.querySelectorAll("#chatList .chatmsg.mine .c-bub > b").forEach(function(who){
-      if(shopOwned[SHOP_WIND]){
-        who.classList.add("sk-wind");
-        if(!who.querySelector(".sk-windbell")){
-          var bell = document.createElement("span");
-          bell.className = "sk-windbell"; bell.setAttribute("aria-hidden", "true"); bell.textContent = "鈴";
-          who.insertBefore(bell, who.firstChild);
-        }
-      }
-      if(shopOwned[SHOP_TITLE] && !who.querySelector(".sk-title")) who.appendChild(shopTitleBadge());
-    });
     renderShopBag();
     renderBoostUI(); /* M-14: pill/dòng trạng thái x2 EXP */
   }
@@ -21807,7 +20657,7 @@ function cjAccepts(q, formIdx, val){
           + '</span></span><button class="buybtn" type="button" data-use-boost="1">Dùng</button></div>';
       } else {
         rows += '<div class="walletrow"><span class="w-main"><b>' + name + '</b><span>'
-          + (key === SHOP_WIND ? "Hiệu ứng tên trong phòng chat — đang bật."
+          + (key === SHOP_WIND ? "Hiệu ứng tên hiển thị — đang bật."
             : key === SHOP_TITLE ? "Danh hiệu hiện cạnh tên bạn ở mọi nơi."
             : "Vật phẩm sưu tầm trong túi đồ của bạn.")
           + '</span></span><span class="sk-bag-owned">Đã sở hữu ✓</span></div>';
@@ -21855,86 +20705,11 @@ function cjAccepts(q, formIdx, val){
     shopMsg("Đã đổi " + (buyBtn.dataset.name || key) + " — xem trong Túi đồ bên dưới.");
   });
 
-  /* ---------- Lối vào Đấu trường ---------- */
-  document.getElementById("meDuelRow").addEventListener("click", openDuel);
-  document.getElementById("meDuelBtn").addEventListener("click", openDuel);
-  document.getElementById("rankDuelCard").addEventListener("click", openDuel);
   /* (2 tab "Tong XP" / "Dau tri thang" da bo 15/12 — bang xep hang gio
      online chi co 1 tieu chi, xem khoi lb* o duoi.) */
 
-  /* ----- Bot bạn học: chat tuần (client-side, không backend) ----- */
-  /* BOT_BADGE: BẬT — hiện nhãn nhỏ "Bot" cạnh tên bot ở Phòng chat
-     để bot không bị nhầm là học viên thật (dữ liệu bot vẫn giữ nguyên theo
-     quyết định của user 2026-11-16, chỉ thêm nhãn). Bot KHÔNG còn ở bảng
-     xếp hạng từ 15/12 — bảng dùng học viên thật theo giờ online. */
-  var BOT_BADGE = true;
-  var BOTS = [
-    { id:"bot-01", name:"Mai Phương",  lv:"N3", realm:"Trung sĩ",  rk:4, base:7100, av:"assets/bot-avatars/bot-01.jpg" },
-    { id:"bot-02", name:"Đức Anh",     lv:"N2", realm:"Hạ sĩ", rk:3, base:5900, av:"assets/bot-avatars/bot-02.jpg" },
-    { id:"bot-03", name:"Thu Thảo",    lv:"N4", realm:"Binh nhất",    rk:2, base:3400, av:"assets/bot-avatars/bot-03.jpg" },
-    { id:"bot-04", name:"Hoàng Nam",   lv:"N3", realm:"Binh nhất",    rk:2, base:3050, av:"assets/bot-avatars/bot-04.jpg" },
-    { id:"bot-05", name:"Khánh Vy",    lv:"N5", realm:"Binh nhất",    rk:2, base:2700, av:"assets/bot-avatars/bot-05.jpg" },
-    { id:"bot-06", name:"Minh Quân",   lv:"N4", realm:"Binh nhất",    rk:2, base:2350, av:"assets/bot-avatars/bot-06.jpg" },
-    { id:"bot-07", name:"Ngọc Ánh",    lv:"N3", realm:"Binh nhì",    rk:1, base:1980, av:"assets/bot-avatars/bot-07.jpg" },
-    { id:"bot-08", name:"Gia Bảo",     lv:"N5", realm:"Binh nhì",    rk:1, base:1760, av:"assets/bot-avatars/bot-08.jpg" },
-    { id:"bot-09", name:"Phương Linh", lv:"N4", realm:"Binh nhì",    rk:1, base:1540, av:"assets/bot-avatars/bot-09.jpg" },
-    { id:"bot-10", name:"Quang Huy",   lv:"N4", realm:"Binh nhì",    rk:1, base:1380, av:"assets/bot-avatars/bot-10.jpg" }
-  ];
-  /* 8 đoạn hội thoại viết sẵn, mỗi đoạn 3 tin: [id bot, nội dung] */
-  var BOT_CONVS = [
-    [ ["bot-03", "Mọi người ơi, 「家族」với「家庭」khác nhau chỗ nào vậy? Mình cứ nhầm hai từ này hoài."],
-      ["bot-02", "家族 là người trong nhà — bố mẹ, anh chị em. Còn 家庭 là không khí, đời sống gia đình á. Ví dụ 家庭的 nghĩa là ấm cúng kiểu gia đình."],
-      ["bot-03", "À ra vậy, dễ nhớ hẳn! Cảm ơn Đức Anh nha, để mình ghi vào flashcard ôn luôn."] ],
-    [ ["bot-05", "Câu \"私は学生です\" sao dùng は mà không dùng が vậy mọi người? Mình học tới trợ từ là rối."],
-      ["bot-01", "Hiểu đơn giản vầy nè: は nhấn mạnh phần thông tin phía sau (tôi là HỌC SINH), còn が nhấn mạnh chính chủ ngữ (TÔI là người...). Câu giới thiệu bản thân thì dùng は là chuẩn."],
-      ["bot-05", "Ồ, giải thích vậy thì mình hiểu rồi. Cảm ơn chị Phương nha!"] ],
-    [ ["bot-04", "Nghe N3 Part 3 mình hay miss câu cuối quá, đoạn cuối nói nhanh mà đáp án cứ na ná nhau."],
-      ["bot-07", "Mình hay nghe 2 lần nè: lần 1 nắm ý chính với từ khóa, lần 2 nghe lại rồi mới chốt đáp án. Từ ngày làm vậy đỡ miss hẳn luôn."],
-      ["bot-04", "Hay đó, cảm ơn Ánh nha. Tối nay mình thử cách này luôn."] ],
-    [ ["bot-09", "Khoe nhẹ: mình vừa đủ streak 14 ngày làm nhiệm vụ liên tục, thăng cấp Binh nhì rồi nè!"],
-      ["bot-08", "Chúc mừng Linh nha! Mình mới giữ được 9 ngày, đang cố không để đứt chuỗi đây."],
-      ["bot-06", "Streak là vũ khí mạnh nhất đó, giữ được nhịp là lên cấp nhanh lắm. Đừng để đứt ngày nào nha hai bạn."] ],
-    [ ["bot-10", "Ai có mẹo nhớ từ vựng N4 không? Mình học trước quên sau hoài, hơi nản."],
-      ["bot-03", "Mình học theo câu ví dụ á: mỗi từ tự đặt 1 câu của riêng mình, gắn với chuyện của mình thì nhớ lâu hơn hẳn. Học chay từng từ rời rạc mau quên lắm."],
-      ["bot-10", "Nghe hợp lý, để từ mai mình thử cách này. Cảm ơn Thảo nha!"] ],
-    [ ["bot-06", "Còn chưa tới 1 tháng nữa là thi JLPT rồi, mọi người ôn tới đâu rồi?"],
-      ["bot-01", "Mình đang cày đề, mỗi tuần 2 đề full rồi chữa kỹ từng lỗi sai. Lo nhất phần đọc hiểu, bài dài mà thời gian ít."],
-      ["bot-02", "Đọc hiểu cứ làm nhiều là quen tốc độ thôi. Đừng dịch từng chữ, đọc câu hỏi trước rồi quay lại bài tìm ý sẽ nhanh hơn nhiều."] ],
-    [ ["bot-07", "Shadowing theo video ngắn hiệu quả thật sự, mới 2 tuần mà mình nói trôi hơn hẳn."],
-      ["bot-04", "Đồng ý! Mình hay shadowing bài podcast N5 mỗi sáng, vừa nghe vừa nhại theo, miệng quen dần lúc nào không hay."],
-      ["bot-07", "Vậy mai mình thử thêm bài hát nữa, vừa giải trí vừa luyện tai."] ],
-    [ ["bot-08", "Đi làm thêm ở Nhật mà khách nói kính ngữ nhanh quá mình nghe không kịp, phải làm sao đây mọi người?"],
-      ["bot-09", "Học thuộc mấy mẫu hay gặp trước đi: いらっしゃいませ、お待たせしました、かしこまりました. Ở quán người ta lặp đi lặp lại mấy mẫu này thôi, nghe riết là quen."],
-      ["bot-08", "Cảm ơn Linh nha, tối nay mình luyện thuộc mấy mẫu đó trước."] ]
-  ];
-  /* Số tuần ISO-8601 (tuần bắt đầu thứ 2, tuần 1 chứa thứ 5 đầu tiên) -> seed = năm*100 + tuần */
-  function botWeekSeed(){
-    var d = new Date();
-    var date = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
-    var dayNum = (date.getUTCDay() + 6) % 7;
-    date.setUTCDate(date.getUTCDate() - dayNum + 3);
-    var firstThu = new Date(Date.UTC(date.getUTCFullYear(), 0, 4));
-    var fDay = (firstThu.getUTCDay() + 6) % 7;
-    firstThu.setUTCDate(firstThu.getUTCDate() - fDay + 3);
-    var week = 1 + Math.round((date - firstThu) / 604800000);
-    return date.getUTCFullYear() * 100 + week;
-  }
-  /* Random xác định: cùng seed cho cùng dãy số trên mọi máy */
-  function mulberry32(a){
-    return function(){
-      a |= 0; a = a + 0x6D2B79F5 | 0;
-      var t = Math.imul(a ^ a >>> 15, 1 | a);
-      t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
-      return ((t ^ t >>> 14) >>> 0) / 4294967296;
-    };
-  }
-  function botById(id){
-    for(var i = 0; i < BOTS.length; i++) if(BOTS[i].id === id) return BOTS[i];
-    return null;
-  }
-  function botTagHtml(){ return BOT_BADGE ? '<span class="bot-tag">Bot</span>' : ""; }
   /* ----- Bảng xếp hạng học viên thật theo giờ online (USER QUYẾT 15/12) -----
-     Xóa bot khỏi bảng xếp hạng (bot phòng chat + đấu trường GIỮ NGUYÊN);
+     Bảng xếp hạng chỉ gồm học viên thật;
      xếp theo giờ online cộng dồn, không reset. Dữ liệu: collection
      sk_leaderboard/{uid} = {name, avatar, onlineSec, exp, premium, updatedAt}.
      Đếm giờ: chỉ khi đã đăng nhập + trang đang hiện (visibilityState
@@ -21945,7 +20720,7 @@ function cjAccepts(q, formIdx, val){
      Tên: displayName của hồ sơ đăng nhập (window.SK_USER.displayName) —
      TUYỆT ĐỐI không hiện/ghi email đầy đủ; không có tên (hoặc tên dạng
      email) -> "Học viên SoraKanji". Avatar: effectiveAvatarUrl() — cùng
-     nguồn ảnh đang dùng ở Cá nhân/Phòng chat, NHƯNG rules
+     nguồn ảnh đang dùng ở Cá nhân, NHƯNG rules
      sk_leaderboard chỉ cho avatar string <= 500 ký tự: chỉ ghi khi là
      URL https:// <= 500 ký tự (ảnh Google); ảnh tự tải là data URL
      dài hơn nhiều nên ghi chuỗi rỗng, UI vẽ chữ cái đầu — ghi data
@@ -22359,32 +21134,8 @@ function cjAccepts(q, formIdx, val){
       }
     }catch(_){}
   }
-  /* Chat tuần: xáo trộn 8 đoạn theo seed tuần, lấy 3 đoạn đầu (9 tin) */
-  function renderBotChat(){
-    var box = document.getElementById("botChatBox");
-    if(!box) return;
-    var rnd = mulberry32(botWeekSeed());
-    var order = BOT_CONVS.map(function(c, i){ return i; });
-    for(var i = order.length - 1; i > 0; i--){
-      var j = Math.floor(rnd() * (i + 1));
-      var tmp = order[i]; order[i] = order[j]; order[j] = tmp;
-    }
-    var html = "";
-    order.slice(0, 3).forEach(function(ci){
-      BOT_CONVS[ci].forEach(function(m){
-        var b = botById(m[0]); if(!b) return;
-        html += '<div class="chatmsg"><span class="c-av"><img src="' + b.av + '" alt="" onerror="this.remove()">' + b.name.charAt(0) + '</span>'
-          + '<span class="c-bub"><b>' + b.name + ' · <svg class="ins" viewBox="0 0 24 24" aria-hidden="true"><use href="#rk' + b.rk + '"></use></svg>' + b.realm + botTagHtml() + '</b>'
-          + '<p>' + m[1] + '</p></span></div>';
-      });
-    });
-    box.innerHTML = html;
-  }
-  /* ----- Hết bot bạn học ----- */
   renderPathHome();
-  renderMissions();
   renderWallet();
-  renderBotChat();
   lbInitLeaderboard();
 
   /* ---------- Bảng điều khiển Admin: thống kê + đơn hàng + học viên (dữ liệu Firestore thật) ----------
@@ -24267,7 +23018,7 @@ function cjAccepts(q, formIdx, val){
       /* Đồng bộ tiến độ khi đăng nhập thành công (kéo dữ liệu của tài
          khoản này về + đẩy thay đổi local chưa kịp đẩy). */
       skSyncOnLogin(user.uid);
-      try{ skXuRefresh(true); skAdsRefresh(); if(typeof skClaimDailyMissionXu === "function") skClaimDailyMissionXu(); }catch(_){}
+      try{ skXuRefresh(true); skAdsRefresh(); }catch(_){}
       /* Two-session (21/11): claim phiên 2-thiết-bị — chặn đăng nhập khi
          tài khoản đang online ở 2 thiết bị khác (fail-open khi lỗi mạng). */
       var skClaimP = null;
@@ -24549,7 +23300,6 @@ function cjAccepts(q, formIdx, val){
   function renderAvatarPhoto(){
     document.querySelectorAll(".avatar").forEach(function(a){ fillAvatarEl(a, a.dataset.def || "空"); });
     fillAvatarEl(document.getElementById("rankMyAv"), "B");
-    document.querySelectorAll("#chatList .chatmsg.mine .c-av").forEach(function(a){ fillAvatarEl(a, "B"); });
     renderAvatarSheetState();
   }
   function renderAvatarSheetState(){
@@ -24632,7 +23382,7 @@ function cjAccepts(q, formIdx, val){
         avatarCustom = data; avatarChoice = "custom";
         var kept = saveAvatarPrefs();
         renderAvatarPhoto();
-        avatarMsg(kept ? "Đã đổi ảnh đại diện — ảnh mới hiện ở tab Cá nhân, Xếp hạng và Phòng chat." : "Đã đổi ảnh đại diện (ảnh nặng nên chỉ giữ trong phiên này, chưa lưu lâu dài trên máy).");
+        avatarMsg(kept ? "Đã đổi ảnh đại diện — ảnh mới hiện ở tab Cá nhân và Xếp hạng." : "Đã đổi ảnh đại diện (ảnh nặng nên chỉ giữ trong phiên này, chưa lưu lâu dài trên máy).");
       };
       img.onerror = function(){ avatarMsg("Không đọc được ảnh này — thử ảnh khác nhé."); };
       img.src = rd.result;
@@ -24754,64 +23504,6 @@ function cjAccepts(q, formIdx, val){
     if(new URLSearchParams(window.location.search).get("open") === "adminchat") skPendingAdminChat = true;
   }catch(_){}
   renderPWA();
-
-  /* ---------- Phòng chat (bản xem thử, chỉ trong phiên) ---------- */
-  var chatList = document.getElementById("chatList");
-  var chatInput = document.getElementById("chatInput");
-  var lastChatAt = 0;
-  function updChatCount(){ setTxt("chatCount", (chatInput.value || "").length + "/500"); }
-  /* Khung nhập tự giãn cao theo nội dung (tối đa ~5 dòng rồi cuộn trong):
-     đặt height = auto rồi = scrollHeight, kẹp bằng max-height trong CSS. */
-  function growChatInput(el){
-    if(!el) return;
-    var cs = null;
-    try{ cs = window.getComputedStyle(el); }catch(_){}
-    var max = cs ? parseFloat(cs.maxHeight) : NaN;
-    if(!max || isNaN(max)) max = 127;
-    el.style.height = "auto";
-    var h = el.scrollHeight;
-    el.style.height = Math.min(h, max) + "px";
-    el.style.overflowY = h > max ? "auto" : "hidden";
-  }
-  chatInput.addEventListener("input", updChatCount);
-  chatInput.addEventListener("input", function(){ growChatInput(chatInput); });
-  growChatInput(chatInput);
-  function sendChat(){
-    var t = (chatInput.value || "").trim();
-    if(!t) return;
-    if(t.length > 500){ setTxt("chatHint", "Tin nhắn tối đa 500 ký tự — rút gọn lại giúp mình nhé."); return; }
-    var now = Date.now();
-    if(now - lastChatAt < 3000){
-      setTxt("chatHint", "Gửi chậm lại chút — chờ " + Math.ceil((3000 - (now - lastChatAt)) / 1000) + " giây nữa (chống spam).");
-      return;
-    }
-    lastChatAt = now;
-    setTxt("chatHint", "");
-    var wrap = document.createElement("div");
-    wrap.className = "chatmsg mine";
-    var bub = document.createElement("span");
-    bub.className = "c-bub";
-    var who = document.createElement("b");
-    /* Hiệu lực shop (Lỗi 6): chuông gió + danh hiệu gắn vào tên tin nhắn mới. */
-    if(shopOwned[SHOP_WIND]) who.classList.add("sk-wind");
-    who.innerHTML = (shopOwned[SHOP_WIND] ? '<span class="sk-windbell" aria-hidden="true">鈴</span>' : '')
-      + 'Bạn · ' + rankBadgeHtml(rankFromExp(state.tuvi).idx)
-      + (shopOwned[SHOP_TITLE] ? '<span class="sk-title">「Chiến Tâm」</span>' : '');
-    var p = document.createElement("p");
-    p.textContent = t;
-    bub.appendChild(who); bub.appendChild(p);
-    var av = document.createElement("span");
-    av.className = "c-av"; fillAvatarEl(av, "B");
-    wrap.appendChild(av); wrap.appendChild(bub);
-    chatList.appendChild(wrap);
-    chatInput.value = "";
-    growChatInput(chatInput);
-    updChatCount();
-    var scr = document.getElementById("scr-chat");
-    scr.scrollTop = scr.scrollHeight;
-  }
-  document.getElementById("chatSend").addEventListener("click", sendChat);
-  chatInput.addEventListener("keydown", function(e){ if(e.key === "Enter" && !e.shiftKey){ e.preventDefault(); sendChat(); } });
 
   /* ---------- Đếm ngược JLPT + lộ trình ôn ----------
      Kỳ thi JLPT: Chủ nhật đầu tiên của tháng 7 và tháng 12 hằng năm — ngày thi
@@ -27204,12 +25896,12 @@ function cjAccepts(q, formIdx, val){
           });
           var out = { done: done };
           // appliedLv: lần đồng bộ ĐẦU TIÊN mà appliedLv vẫn là mặc định
-          // (1) thì KHÔNG gửi lên — để cấp thật từ máy khác thắng (LWW sẽ
+          // (0 = chưa khai) thì KHÔNG gửi lên — để cấp thật từ máy khác thắng (LWW sẽ
           // lấy appliedAt mới nhất, mà máy mới nào cũng đóng dấu "now").
           // Sau lần đầu, meta đã có appliedLv nên thay đổi thật vẫn thắng.
           var migrated = false;
           try { migrated = !!lsGet("sk_sync_migrated"); } catch (_) {}
-          if (typeof d.appliedLv === "number" && (migrated || d.appliedLv !== 1)) {
+          if (typeof d.appliedLv === "number" && (migrated || d.appliedLv !== 0)) {
             out.appliedLv = d.appliedLv;
           }
           return out;
@@ -27245,7 +25937,7 @@ function cjAccepts(q, formIdx, val){
         var s = lsGetJSON("sk_settings", null);
         if (!s) return null;
         // Chỉ 5 trường đồng bộ; dark + sync ở lại local (theo thiết kế §9).
-        return { sound: s.sound, remind: s.remind, recog: s.recog, sora: s.sora, explain: s.explain };
+        return { sound: s.sound, recog: s.recog, sora: s.sora, explain: s.explain };
       }
       if (docId === "avatar") {
         var choice = lsGet("sk_avatar_choice");
@@ -27284,7 +25976,6 @@ function cjAccepts(q, formIdx, val){
             if (payload.days) missionsState.days = payload.days;
           }
           saveProgress();
-          renderMissions();
           return;
         }
         if (docId === "kanji") {
@@ -27458,7 +26149,7 @@ function cjAccepts(q, formIdx, val){
 })(typeof window !== "undefined" ? window : globalThis);
 
   /* ---------- Nhắc đăng nhập sau 5 phút học (27/12/2026) ----------
-     Guest chưa đăng nhập ở khu vực học N5/N4 hoặc game/đấu trường đủ
+     Guest chưa đăng nhập ở khu vực học N5/N4 đủ
      300 giây cộng dồn (chỉ đếm khi trang visible) thì hiện bảng mời
      đăng nhập; "Để sau" đóng + reset đếm, đủ 300 giây tiếp theo hiện
      lại. Rời khu vực / ẩn tab: tạm dừng đếm, quay lại đếm tiếp.
@@ -27474,7 +26165,6 @@ function cjAccepts(q, formIdx, val){
      Khu vực áp dụng xác định theo overlay TRÊN CÙNG đang mở (z-index
      cao nhất, hòa thì sau hơn trong DOM — cùng luật swipe-back),
      không có overlay thì theo màn hình tab đang active:
-       - Game/đấu trường: duelOverlay.
        - Hub chọn cấp + chi tiết không gắn cấp (mở cho mọi cấp theo
          thiết kế): wordsOverlay, grammarOverlay, kjOverlay,
          listenOverlay, kanaOverlay, shadowOverlay,
@@ -27493,8 +26183,8 @@ function cjAccepts(q, formIdx, val){
          SV_VIDEOS theo SV_ID/SV2_ID; video tự tạo/không rõ cấp thì
          đếm, video N3+ thì không).
        - Màn hình tab: scr-jlpt theo curLevel, scr-review theo
-         flashLevel (chỉ N5/N4). Home/Cá nhân/Xếp hạng/Phòng chat/
-         Cài đặt, trang giá/thanh toán, Tokutei, admin, giới thiệu/
+         flashLevel (chỉ N5/N4). Home/Cá nhân/Xếp hạng/Cài đặt,
+         trang giá/thanh toán, admin, giới thiệu/
          liên hệ/điều khoản/chính sách: không đếm.
      Bảng nằm absolute trong #phone (overflow:clip khóa cuộn khung),
      không scrollIntoView. Nút "Đăng nhập" đóng bảng + mở đúng
@@ -27539,7 +26229,6 @@ function cjAccepts(q, formIdx, val){
         return false;
       }
       switch(ov.id){
-        case "duelOverlay":
         case "wordsOverlay": case "grammarOverlay": case "kjOverlay":
         case "listenOverlay": case "kanaOverlay": case "shadowOverlay":
         case "vocabOverlay": case "kanjiOverlay":
@@ -27840,9 +26529,8 @@ function cjAccepts(q, formIdx, val){
       else if(action === "exam") clickApp("jlpt");
       else if(action === "listen") clickApp("listen");
       else if(action === "read") clickApp("read");
-      else if(action === "duel") clickApp("duel");
       else if(action === "rank") clickTab("rank");
-      else if(action === "chat") clickId("meChatRow");
+      else if(action === "adminchat") clickId("meAdminChatRow");
       else if(action === "me") clickTab("me");
       else if(action === "settings") clickTab("settings");
       else if(action === "draw") clickId("utilDraw");
@@ -27865,7 +26553,7 @@ function cjAccepts(q, formIdx, val){
   var TOPICS = [
     { id:"exam", label:"Luyện thi JLPT ở đâu, làm đề thế nào?",
       keywords:["luyen thi","thi jlpt","lam de","de thi","phong thi","test 1","nop bai","phieu dap an","de chuan","thi thu","180 diem","cham diem"],
-      answer:"Vào phòng thi theo 2 đường: Home → lưới Mục học → ô “Luyện JLPT”.\n\nCách làm đề:\n• Chọn cấp N5–N1 ở hàng nút trên cùng, rồi bấm 1 đề Test trong danh sách (riêng N3 có thêm “Đề chuẩn · N3” 102 câu theo đúng cấu trúc chính thức).\n• Trong phòng thi có đồng hồ đếm ngược chung cho cả đề, bấm đáp án để chọn, dùng nút “Phiếu đáp án” để nhảy nhanh tới câu bất kỳ.\n• Bấm “Nộp bài” để xem điểm trên thang 180, điểm từng phần và “Xem lại đáp án” kèm giải thích.\n\nLưu ý: cả 5 cấp N5/N4/N3/N2/N1 đều đã mở đủ Test 1–9 (phần viết của N3/N2/N1 là 9 bộ đề cố định mỗi cấp, mỗi đề một bộ riêng không trùng câu). Chỗ trống trong câu hỏi hiển thị dạng (........).",
+      answer:"Vào phòng thi theo 2 đường: tab “Thi JLPT” ở thanh dưới cùng, hoặc Home → lưới Mục học → ô “Luyện JLPT”.\n\nCách làm đề:\n• Chọn cấp N5–N1 ở hàng nút trên cùng, rồi bấm 1 đề Test trong danh sách (riêng N3 có thêm “Đề chuẩn · N3” 102 câu theo đúng cấu trúc chính thức).\n• Trong phòng thi có đồng hồ đếm ngược chung cho cả đề, bấm đáp án để chọn, dùng nút “Phiếu đáp án” để nhảy nhanh tới câu bất kỳ.\n• Bấm “Nộp bài” để xem điểm trên thang 180, điểm từng phần và “Xem lại đáp án” kèm giải thích.\n\nLưu ý: cả 5 cấp N5/N4/N3/N2/N1 đều đã mở đủ Test 1–9 (phần viết của N3/N2/N1 là 9 bộ đề cố định mỗi cấp, mỗi đề một bộ riêng không trùng câu). Chỗ trống trong câu hỏi hiển thị dạng (........).",
       actions:[{label:"Mở Luyện thi", action:"exam"}] },
     { id:"listen", label:"Luyện nghe ở đâu?",
       keywords:["luyen nghe","nghe hieu","part 3","file nghe","mp3","nghe o dau"],
@@ -27880,8 +26568,8 @@ function cjAccepts(q, formIdx, val){
       answer:"Hai mục này nằm cạnh nhau trong lưới Mục học ở Home:\n\n• Luyện nghe: ô “Luyện nghe” → chọn cấp N5–N1 ở lưới trên đầu trang → luyện Part 3 (149 hội thoại có MP3, chọn đáp án, xem giải thích), Shadowing theo hội thoại và Shadowing bằng video có phụ đề chạy.\n• Đọc hiểu: ô “Đọc hiểu” → chọn cấp → chọn dạng bài (Ngắn · Vừa · Tìm thông tin · Dài · Hiểu ý chính tùy cấp) → đọc bài, trả lời 2 câu, xem giải thích và từ vựng cuối bài.\n\nHỏi riêng “luyện nghe ở đâu” hoặc “đọc hiểu ở đâu” mình sẽ chỉ chi tiết từng mục.",
       actions:[{label:"Mở Luyện nghe", action:"listen"},{label:"Mở Đọc hiểu", action:"read"}] },
     { id:"vocab", label:"Học từ vựng ở đâu?",
-      keywords:["tu vung","hoc tu","tango","chuyen nganh","tokutei","minna"],
-      answer:"Home → lưới Mục học → ô “Từ vựng”. Trong mục Từ vựng có 2 nhóm:\n\n• JLPT: chọn cấp N5–N1 → danh sách bài xếp theo đúng thứ tự bài Minna no Nihongo → danh sách từ của bài. Bấm vào 1 hàng từ để mở flashcard của từ đó — chỉ nút loa mới nghe cách đọc; nút “Flashcard” đỏ ở góc phải trên trang từ là để ôn flashcard riêng của bài đó.\n• Chuyên ngành: 14 nhóm từ ngành (thi Tokutei) — bấm vào 1 nhóm để xem danh sách từ của ngành đó.",
+      keywords:["tu vung","hoc tu","tango","chuyen nganh","minna"],
+      answer:"Home → lưới Mục học → ô “Từ vựng”. Trong mục Từ vựng có 2 nhóm:\n\n• JLPT: chọn cấp N5–N1 → danh sách bài xếp theo đúng thứ tự bài Minna no Nihongo → danh sách từ của bài. Bấm vào 1 hàng từ để mở flashcard của từ đó — chỉ nút loa mới nghe cách đọc; nút “Flashcard” đỏ ở góc phải trên trang từ là để ôn flashcard riêng của bài đó.\n• Chuyên ngành: 14 nhóm từ theo ngành nghề — bấm vào 1 nhóm để xem danh sách từ của ngành đó.",
       actions:[{label:"Mở Từ vựng", action:"vocab"}] },
     { id:"grammar", label:"Học ngữ pháp ở đâu?",
       keywords:["ngu phap","bunpo","tro tu","chia the","dong tu","mau ngu phap"],
@@ -27908,29 +26596,21 @@ function cjAccepts(q, formIdx, val){
       answer:"Ôn flashcard có 3 đường:\n\n• Ôn kanji theo bài: hàng tiện ích đầu Home → “Flashcard” → chọn cấp N5–N1 → chọn bài (12 chữ/bài) → bấm vào thẻ để lật xem cách đọc + nghĩa, rồi bấm “Đã thuộc” hoặc “Chưa thuộc”.\n• Ôn từ vựng theo bài: mở Từ vựng → cấp → bài → trang danh sách từ → nút “Flashcard” đỏ ở góc phải trên.\n• Ôn bảng chữ cái: mở Bảng chữ cái (hàng tiện ích đầu Home) → nút “Flashcard” đỏ ở góc phải trên, cạnh 2 tab Hiragana/Katakana.\n\nKhu “Sắp đến hạn” ở trang Ôn tập liệt kê các chữ sắp quên để bạn ôn lại trước.\n\nShadowing (luyện nói đuổi): hàng tiện ích đầu Home → “Shadowing” mở mục Shadowing đầy đủ — chọn cấp N5–N1 rồi shadowing theo từng hội thoại Part 3 (nghe mẫu → nghe chậm → ghi âm nhắc lại tối đa 30 giây → nghe lại so sánh); 8 câu Minna vẫn còn ở cuối trang N5. Vào Luyện nghe → chọn cấp cũng tới được mục này và xem video phụ đề chạy.",
       actions:[{label:"Mở Flashcard", action:"flash"},{label:"Mở Shadowing", action:"shadow"}] },
     { id:"path", label:"Lộ trình, EXP là gì?",
-      keywords:["lo trinh","khai trinh do","exp","cap do","streak","thang cap","chinh tuyen"],
+      keywords:["lo trinh","khai trinh do","exp","cap do","thang cap","chinh tuyen"],
       answer:"Lộ trình cá nhân mở từ Home → Mục học → ô “Lộ trình học” (hoặc tab Cá nhân → “Lộ trình học cá nhân”): chọn trình độ bạn đã đạt (Chưa biết / N5 / N4 / N3 / N2 / N1) — app xếp bạn vào chặng cấp độ tương ứng và soạn lộ trình 30 ngày theo cấp đang học: mỗi tuần theo nhịp Kanji · Từ vựng · Ngữ pháp · Nghe · Đọc hiểu · Ôn tập · Thi thử; ngày 29 là Tổng ôn, ngày 30 là Thi thử tổng kết. Học xong ngày nào thì đánh dấu đã xong để mở khóa ngày tiếp theo. EXP tích đủ mốc thì lên cấp độ (Tân binh → … → Tướng), xem thang đầy đủ ở tab Xếp hạng.",
       actions:[{label:"Khai trình độ", action:"path"},{label:"Xem Xếp hạng", action:"rank"}] },
-    { id:"duel", label:"Đấu trường đấu thế nào?",
-      keywords:["dau truong","dau phap","dau lech gio","thi dau","doi thu"],
-      answer:"Home → lưới Mục học → ô “Đấu trường” (hoặc tab Cá nhân → “Đấu trường”).\n\nĐấu lệch giờ: bạn trả lời 10 câu, mỗi câu tối đa 15 giây — đúng được điểm, trả lời càng nhanh điểm tốc độ càng cao; đối thủ là “bóng” của một bạn học cùng cấp độ đã đấu trước. Thắng trận được cộng EXP và điểm đóng góp; thua vẫn được một ít EXP và đóng góp. Đấu trường không cược Xu. Mỗi ngày có 3 lượt đấu.",
-      actions:[{label:"Mở Đấu trường", action:"duel"}] },
     { id:"shop", label:"Xu, điểm đóng góp là gì?",
       keywords:["xu","diem dong gop","chuc vu"],
-      answer:"Xem số dư ở tab Cá nhân → thẻ “Ví của bạn” (hoặc tab Cài đặt → Ví Xu):\n\n• Xu: credit cho tính năng AI — tạo bài đọc 20 Xu, video không phụ đề 20 Xu/phút, video có phụ đề 0 Xu. Xu hôm nay được cấp mỗi ngày (miễn phí 40, gói có quảng cáo 120, gói không quảng cáo 200) và reset nếu không dùng hết; Xu vĩnh viễn (tặng khi nâng cấp, +5 khi xong hết nhiệm vụ hôm nay) không reset. Xu không quy đổi thành tiền.\n• Điểm đóng góp: không mua được bằng tiền, chỉ kiếm bằng đóng góp thật (thắng đấu, giúp bạn học trong phòng chat…) — tích đủ điểm thì lên chức vụ cộng đồng (Thành viên mới → Thành viên tích cực → Cộng tác viên → Cố vấn → Đại sứ SoraKanji).",
+      answer:"Xem số dư ở tab Cá nhân → thẻ “Ví của bạn” (hoặc tab Cài đặt → Ví Xu):\n\n• Xu: credit cho tính năng AI — tạo bài đọc 20 Xu, video không phụ đề 20 Xu/phút, video có phụ đề 0 Xu. Xu hôm nay được cấp mỗi ngày (miễn phí 40, gói có quảng cáo 120, gói không quảng cáo 200) và reset nếu không dùng hết; Xu vĩnh viễn (tặng khi nâng cấp) không reset. Xu không quy đổi thành tiền.\n• Điểm đóng góp: không mua được bằng tiền, dùng để đổi vật phẩm trong Cửa hàng; số điểm hiện có quyết định chức vụ cộng đồng (Thành viên mới → Thành viên tích cực → Cộng tác viên → Cố vấn → Đại sứ SoraKanji).",
       actions:[{label:"Mở ví của tôi", action:"me"}] },
     { id:"rank", label:"Xếp hạng xem ở đâu?",
       keywords:["xep hang","bang xep hang","top tuan","hang cua toi"],
-      answer:"Bấm tab “Xếp hạng” ở thanh dưới cùng (icon cúp).\n\nTrang này có: bảng top 10 học viên theo giờ online cộng dồn (không reset) kèm vị trí của bạn, cấp độ hiện tại và EXP còn thiếu để thăng cấp, thang 10 cấp độ từ Tân binh lên Tướng, và thang chức vụ cộng đồng tính bằng điểm đóng góp.",
+      answer:"Bấm tab “Xếp hạng” ở thanh dưới cùng (icon cúp).\n\nTrang này có: bảng top 10 học viên theo giờ online cộng dồn (không reset) kèm vị trí của bạn, cấp độ hiện tại và EXP còn thiếu để thăng cấp, thang 10 cấp độ từ Tân binh lên Tướng, và thang chức vụ cộng đồng tính bằng điểm đóng góp hiện có.",
       actions:[{label:"Mở Xếp hạng", action:"rank"}] },
-    { id:"fun", label:"Đấu trường, xếp hạng, Xu ở đâu?",
-      keywords:["dau truong xep hang linh thach"],
-      answer:"Ba mục này đều có lối vào ở Home và thanh tab dưới:\n\n• Đấu trường: Mục học → “Đấu trường” — đấu lệch giờ 10 câu (15 giây/câu) với bạn học cùng cấp độ, thắng được EXP + điểm đóng góp (không cược Xu), 3 lượt/ngày.\n• Xếp hạng: tab “Xếp hạng” ở thanh dưới — bảng top 10 giờ online, thang cấp độ Tân binh → Tướng và thang chức vụ cộng đồng.\n• Xu & điểm đóng góp: số dư ở tab Cá nhân → “Ví của bạn”.\n\nHỏi riêng từng mục (vd: “Xu là gì”) mình sẽ giải thích kỹ hơn.",
-      actions:[{label:"Mở Đấu trường", action:"duel"},{label:"Mở Xếp hạng", action:"rank"}] },
-    { id:"chat", label:"Phòng chat dùng thế nào?",
-      keywords:["phong chat","chat voi","hoi dap","nhan tin","cong dong"],
-      answer:"Bấm tab “Phòng chat” ở thanh dưới cùng (hoặc tab “Cá nhân” → “Phòng chat học viên”) — nơi các bạn học hỏi đáp kanji, ngữ pháp và kinh nghiệm thi JLPT.\n\nGõ tin ở ô dưới cùng rồi bấm nút gửi: mỗi tin tối đa 500 ký tự và giãn cách 3 giây giữa 2 lần gửi (chống spam).\n\nLưu ý: ở bản xem thử này, tin nhắn bạn gửi chỉ hiện trong phiên đang mở, chưa gửi lên máy chủ — đóng app là tin biến mất.",
-      actions:[{label:"Mở Phòng chat", action:"chat"}] },
+    { id:"adminchat", label:"Nhắn tin cho admin / báo lỗi thế nào?",
+      keywords:["nhan tin","nhan admin","bao loi","hoi dap","lien he admin","gop y"],
+      answer:"Nhắn tin riêng 1:1 cho admin: tab Cá nhân → “Nhắn tin cho admin” (hoặc Home → Mục học → ô “Nhắn admin”). Đăng nhập rồi gõ tin và gửi — admin trả lời ngay trong khung chat đó, có thông báo khi có tin mới.\n\nGặp câu hỏi sai trong đề thi, bấm nút báo lỗi ngay ở câu đó để gửi kèm nội dung câu hỏi.",
+      actions:[{label:"Nhắn tin cho admin", action:"adminchat"}] },
     { id:"install", label:"Cài app lên màn hình chính, học offline được không?",
       keywords:["cai app","man hinh chinh","pwa","offline","khong co mang","mat mang","tai goi","cai dat app"],
       answer:"Cài lên màn hình chính:\n• Cách nhanh: kéo xuống cuối Home, banner “Cài SoraKanji lên màn hình chính” → bấm “Cài app”. Hoặc tab Cài đặt → mục “App trên điện thoại (PWA)” → nút cài.\n• Android (Chrome): menu ⋮ → “Cài ứng dụng / Thêm vào Màn hình chính”. iPhone (Safari): nút Chia sẻ → “Thêm vào Màn hình chính”. Sau đó mở app từ icon chibi ngoài màn hình chính để học toàn màn hình.\n\nVề offline, nói thật để bạn khỏi hiểu lầm: bản xem thử này CHƯA học offline hoàn toàn được. Service worker hiện mới bao phủ thư mục assets nên phần chữ đã mở qua có thể còn xem lại, nhưng file nghe vẫn cần mạng mỗi lần phát. Khi phát hành thật, app sẽ chuyển service worker về cạnh trang chính và thêm nút “Tải để học offline” theo từng gói cấp/đề — tải gói lúc có mạng, sau đó học không cần mạng, giống các app học khác.",
@@ -27949,7 +26629,7 @@ function cjAccepts(q, formIdx, val){
       actions:[{label:"Khai trình độ ngay", action:"path"},{label:"Mở Bảng kana", action:"kana"},{label:"Về Home", action:"home"}] },
     { id:"premium", label:"Gói miễn phí có gì? Premium là gì?",
       keywords:["goi mien phi","mien phi","premium","goi tra phi","nang cap","mua goi","gia goi","xem thu","vinh vien","120","170","quang cao"],
-      answer:"Gói miễn phí gồm toàn bộ nội dung N5–N4 ở mọi mục, 1 video Shadowing đầu tiên mỗi mục (xem trọn vẹn), đề thi N3–N1 Test 1–2 và 1 video tự tạo bằng cách dán link YouTube; các video Shadowing còn lại chỉ xem thử 30 giây. Gói miễn phí có quảng cáo và được cấp 40 Xu/ngày cho tính năng AI.\n\nCó 2 gói vĩnh viễn, mua 1 lần dùng mãi mãi, đều mở toàn bộ tính năng gồm N3–N1 và Tokutei xây dựng: Vĩnh viễn · Có quảng cáo 120.000đ (120 Xu/ngày, tặng +500 Xu vĩnh viễn) và Vĩnh viễn · Không quảng cáo 170.000đ (200 Xu/ngày, tặng +1.000 Xu vĩnh viễn). Đã mua gói 120.000đ mà muốn bỏ quảng cáo thì chỉ trả thêm 50.000đ chênh lệch: bỏ quảng cáo vĩnh viễn, Xu mỗi ngày tăng 120 → 200, tặng thêm +500 Xu vĩnh viễn. Xu dùng cho AI: tạo bài đọc 20 Xu, video không phụ đề 20 Xu/phút, video có phụ đề 0 Xu; Xu cấp ngày reset nếu không dùng hết.\n\nCách mua trên mobile web: mở trang gói, chọn gói và thanh toán VietQR bằng VND. Premium mở sau khi chuyển khoản thành công — thường trong vài phút, tối đa 24 giờ.",
+      answer:"Gói miễn phí gồm toàn bộ nội dung N5–N4 ở mọi mục, 1 video Shadowing đầu tiên mỗi mục (xem trọn vẹn), đề thi N3–N1 Test 1–2 và 1 video tự tạo bằng cách dán link YouTube; các video Shadowing còn lại chỉ xem thử 30 giây. Gói miễn phí có quảng cáo và được cấp 40 Xu/ngày cho tính năng AI.\n\nCó 2 gói vĩnh viễn, mua 1 lần dùng mãi mãi, đều mở toàn bộ tính năng gồm N3–N1: Vĩnh viễn · Có quảng cáo 120.000đ (120 Xu/ngày, tặng +500 Xu vĩnh viễn) và Vĩnh viễn · Không quảng cáo 170.000đ (200 Xu/ngày, tặng +1.000 Xu vĩnh viễn). Đã mua gói 120.000đ mà muốn bỏ quảng cáo thì chỉ trả thêm 50.000đ chênh lệch: bỏ quảng cáo vĩnh viễn, Xu mỗi ngày tăng 120 → 200, tặng thêm +500 Xu vĩnh viễn. Xu dùng cho AI: tạo bài đọc 20 Xu, video không phụ đề 20 Xu/phút, video có phụ đề 0 Xu; Xu cấp ngày reset nếu không dùng hết.\n\nCách mua trên mobile web: mở trang gói, chọn gói và thanh toán VietQR bằng VND. Premium mở sau khi chuyển khoản thành công — thường trong vài phút, tối đa 24 giờ.",
       actions:[] }
   ];
   var FALLBACK = {
