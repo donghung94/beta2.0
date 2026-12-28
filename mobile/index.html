@@ -5321,6 +5321,22 @@ Bấm một chủ đề gợi ý bên dưới, hoặc tự gõ câu hỏi của 
           </div>
           <p id="admGrantMsg" style="font-size:13px; color:var(--amber); font-weight:700; min-height:20px; margin:10px 0 4px; line-height:1.5;"></p>
         </div>
+        <h2 class="secttl">Tặng Xu cho học viên</h2>
+        <div class="card shopcard" id="admGiftXu" style="margin-top:0;">
+          <p style="font-size:13px;color:var(--ink-2);line-height:1.55;margin:8px 0 10px;">Chọn học viên từ danh sách (hoặc bấm “Tặng Xu” ở dòng học viên), hoặc nhập tay email/UID. Nhập số Xu (1–10.000) rồi bấm tặng — sẽ có hộp xác nhận hiện rõ người nhận trước khi gửi.</p>
+          <label style="display:block;font-size:13px;font-weight:700;color:var(--ink-2);margin:10px 0 5px;" for="admGiftStudent">Chọn học viên từ danh sách</label>
+          <select class="adm-input" id="admGiftStudent" aria-label="Chọn học viên để tặng Xu" style="max-width:100%;text-overflow:ellipsis;">
+            <option value="">— Chọn học viên / nhập tay bên dưới —</option>
+          </select>
+          <label style="display:block;font-size:13px;font-weight:700;color:var(--ink-2);margin:10px 0 5px;" for="admGiftTarget">Hoặc nhập email / UID học viên</label>
+          <input class="adm-input" id="admGiftTarget" type="text" placeholder="email@example.com hoặc UID" autocomplete="off" autocapitalize="none" spellcheck="false" aria-label="Email hoặc UID học viên nhận Xu" />
+          <label style="display:block;font-size:13px;font-weight:700;color:var(--ink-2);margin:10px 0 5px;" for="admGiftAmount">Số Xu tặng (1–10.000)</label>
+          <input class="adm-input" id="admGiftAmount" type="text" inputmode="numeric" pattern="[0-9]*" placeholder="Ví dụ: 500" autocomplete="off" aria-label="Số Xu tặng" />
+          <label style="display:block;font-size:13px;font-weight:700;color:var(--ink-2);margin:10px 0 5px;" for="admGiftReason">Lý do (không bắt buộc)</label>
+          <input class="adm-input" id="admGiftReason" type="text" maxlength="200" placeholder="Ví dụ: Thưởng học chăm" autocomplete="off" aria-label="Lý do tặng Xu" />
+          <div style="margin-top:12px;"><button class="admbtn pri" id="admGiftBtn" type="button" style="width:100%;min-height:48px;justify-content:center;font-size:15px;">Tặng Xu</button></div>
+          <p id="admGiftMsg" aria-live="polite" style="font-size:13px; color:var(--amber); font-weight:700; min-height:20px; margin:10px 0 4px; line-height:1.5; overflow-wrap:anywhere;"></p>
+        </div>
         <h2 class="secttl">Liên kết liên hệ</h2>
         <div class="card shopcard" id="admContact" style="margin-top:0;">
           <p style="font-size:13px;color:var(--ink-2);line-height:1.55;margin:8px 0 10px;">Link hiện ở mục “Liên hệ” trong Cài đặt. Kênh nào để trống sẽ không hiện với học viên.</p>
@@ -23456,6 +23472,7 @@ function cjAccepts(q, formIdx, val){
     });
   }
   function renderAdmin(){
+    admGiftPopulate();
     renderAdminStats();
     renderAdminOrders();
     renderAdmVisits();
@@ -23510,7 +23527,7 @@ function cjAccepts(q, formIdx, val){
       row.innerHTML = '<div class="stu-top"><span class="stu-av">' + esc(av) + '</span>' +
         '<span class="stu-main"><b>' + esc(s.name || admShortUid(s.uid)) + '</b>' +
         '<span>' + esc(bits.join(" · ")) + '</span></span>' + badge + '</div>' +
-        '<div class="stu-actions"><button class="admbtn" data-admgrant="' + esc(s.uid) + '">Cấp Premium</button><button class="admbtn" data-admmsg="' + esc(s.uid) + '">Nhắn tin</button></div>';
+        '<div class="stu-actions"><button class="admbtn" data-admgrant="' + esc(s.uid) + '">Cấp Premium</button><button class="admbtn" data-admgift="' + esc(s.uid) + '">Tặng Xu</button><button class="admbtn" data-admmsg="' + esc(s.uid) + '">Nhắn tin</button></div>';
       /* Chi tiết mở rộng khi bấm vào dòng: email đầy đủ (join từ đơn hàng
          gần nhất — kanji_progress không lưu email) + UID đầy đủ + gói/hạn.
          Chưa từng đặt hàng thì ghi rõ, không bịa. */
@@ -23528,7 +23545,7 @@ function cjAccepts(q, formIdx, val){
       row.setAttribute("role", "button");
       row.setAttribute("tabindex", "0");
       row.addEventListener("click", function(e){
-        if(e.target && e.target.closest && (e.target.closest("[data-admgrant]") || e.target.closest("[data-admmsg]"))) return;
+        if(e.target && e.target.closest && (e.target.closest("[data-admgrant]") || e.target.closest("[data-admgift]") || e.target.closest("[data-admmsg]"))) return;
         det.hidden = !det.hidden;
       });
       row.addEventListener("keydown", function(e){
@@ -23559,6 +23576,15 @@ function cjAccepts(q, formIdx, val){
         ensureAdminInbox().then(function(){
           if(window.SKAdminInbox && window.SKAdminInbox.openThread) SKAdminInbox.openThread(uid, s.name, s.email);
         }).catch(function(){ /* module chưa tải: bỏ qua êm, không gãy dashboard */ });
+      });
+    });
+    list.querySelectorAll("[data-admgift]").forEach(function(b){
+      b.addEventListener("click", function(){
+        admGiftPick(b.getAttribute("data-admgift"));
+        var amt = document.getElementById("admGiftAmount");
+        if(amt) amt.focus();
+        var g = document.getElementById("admGiftXu");
+        if(g && g.scrollIntoView) g.scrollIntoView({behavior: "smooth", block: "start"});
       });
     });
     renderAdminInbox();
@@ -23684,6 +23710,112 @@ function cjAccepts(q, formIdx, val){
       gmsg((err && err.code === "permission-denied") ? "Không có quyền thu hồi Premium (kiểm tra rules Firestore)." : "Thu hồi Premium lỗi — thử lại nhé.");
     });
   }
+  /* ---------- Tặng Xu cho học viên (adminGiftXu, 28/12/2026) ----------
+     Mục nằm trong #admMain (chỉ Admin thấy); hàm vẫn tự chặn nếu không
+     phải Admin. Backend callable adminGiftXu (asia-northeast1) là nơi
+     kiểm tra quyền/số dư thật — client chỉ validate + xác nhận rõ ràng. */
+  var admGiftBusy = false;
+  var admGiftListSig = "";
+  var admGiftReqSeq = 0;
+  function admGiftMsg(t){ var m = document.getElementById("admGiftMsg"); if(m) m.textContent = t || ""; }
+  function admGiftPopulate(){
+    var sel = document.getElementById("admGiftStudent");
+    if(!sel) return;
+    var list = (typeof admStudents !== "undefined" && admStudents) ? admStudents : [];
+    var sig = list.length + ":" + (list[0] ? list[0].uid : "") + ":" + (list[list.length - 1] ? list[list.length - 1].uid : "");
+    if(sig === admGiftListSig && sel.options.length === list.length + 1) return;
+    admGiftListSig = sig;
+    var cur = sel.value;
+    sel.innerHTML = "";
+    var o0 = document.createElement("option");
+    o0.value = ""; o0.textContent = "— Chọn học viên / nhập tay bên dưới —";
+    sel.appendChild(o0);
+    list.forEach(function(st){
+      var o = document.createElement("option");
+      o.value = st.uid;
+      o.textContent = (st.name || "Học viên") + (st.email ? " · " + st.email : "") + " · UID " + admShortUid(st.uid);
+      sel.appendChild(o);
+    });
+    if(cur) sel.value = cur;
+  }
+  function admGiftPick(uid){
+    if(!uid) return;
+    admGiftPopulate();
+    var sel = document.getElementById("admGiftStudent");
+    var inp = document.getElementById("admGiftTarget");
+    if(sel) sel.value = uid;
+    if(inp) inp.value = uid;
+    var st = admGiftFind(uid);
+    admGiftMsg("Đã chọn " + (st && st.name ? st.name : uid) + " — nhập số Xu rồi bấm Tặng Xu.");
+  }
+  function admGiftFind(target){
+    var t = String(target || "").trim().toLowerCase();
+    var found = null;
+    (admStudents || []).forEach(function(st){
+      if(st.uid === target || (st.email && st.email.toLowerCase() === t)) found = st;
+    });
+    return found;
+  }
+  function admGiftXu(){
+    if(admGiftBusy) return;
+    if(!isAdminAccount){ admGiftMsg("Chỉ tài khoản Admin mới tặng Xu được."); return; }
+    var sel = document.getElementById("admGiftStudent");
+    var inp = document.getElementById("admGiftTarget");
+    var amtInp = document.getElementById("admGiftAmount");
+    var rsnInp = document.getElementById("admGiftReason");
+    var btn = document.getElementById("admGiftBtn");
+    var target = inp ? inp.value.trim() : "";
+    if(!target && sel && sel.value) target = sel.value;
+    if(!target){ admGiftMsg("Bạn chưa chọn học viên hoặc nhập email/UID."); if(inp) inp.focus(); return; }
+    var isEmail = target.indexOf("@") >= 0;
+    if(isEmail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(target)){ admGiftMsg("Email chưa đúng định dạng — kiểm tra lại nhé."); if(inp) inp.focus(); return; }
+    var rawAmt = amtInp ? amtInp.value.trim() : "";
+    if(!/^\d+$/.test(rawAmt)){ admGiftMsg("Số Xu phải là số nguyên dương từ 1 đến 10.000 (không dấu chấm/phẩy, không số lẻ)."); if(amtInp) amtInp.focus(); return; }
+    var amount = parseInt(rawAmt, 10);
+    if(!(amount >= 1 && amount <= 10000)){ admGiftMsg("Số Xu phải từ 1 đến 10.000."); if(amtInp) amtInp.focus(); return; }
+    var reason = rsnInp ? rsnInp.value.trim() : "";
+    if(reason.length > 200){ admGiftMsg("Lý do tối đa 200 ký tự."); if(rsnInp) rsnInp.focus(); return; }
+    var st = admGiftFind(target);
+    var who = st
+      ? ("Tên: " + (st.name || "—") + "\nEmail: " + (st.email || "—") + "\nUID: " + st.uid)
+      : ((isEmail ? "Email: " : "UID: ") + target + "\n(chưa có trong danh sách đã tải — máy chủ sẽ kiểm tra học viên này)");
+    if(!confirm("Tặng " + fmtN(amount) + " Xu cho học viên sau?\n" + who + (reason ? "\nLý do: " + reason : "") + "\n\nXu sẽ cộng vào ví của học viên ngay sau khi xác nhận.")) return;
+    if(typeof firebase === "undefined" || !firebase.app || !firebase.functions){ admGiftMsg("Chưa kết nối được máy chủ — kiểm tra mạng rồi thử lại."); return; }
+    var fn;
+    try{
+      if(typeof premiumFbApp === "function") premiumFbApp();
+      fn = firebase.app().functions("asia-northeast1").httpsCallable("adminGiftXu");
+    }catch(_){ admGiftMsg("Chưa kết nối được máy chủ — kiểm tra mạng rồi thử lại."); return; }
+    admGiftReqSeq++;
+    var requestId = "";
+    try{ if(window.crypto && crypto.randomUUID) requestId = crypto.randomUUID(); }catch(_){}
+    if(!requestId) requestId = "gift-" + Date.now().toString(36) + "-" + admGiftReqSeq + "-" + Math.random().toString(36).slice(2, 10);
+    var payload = {amount: amount, requestId: requestId};
+    if(isEmail) payload.email = target; else payload.uid = target;
+    if(reason) payload.reason = reason;
+    admGiftBusy = true;
+    if(btn){ btn.disabled = true; btn.textContent = "Đang tặng…"; }
+    admGiftMsg("Đang tặng " + fmtN(amount) + " Xu…");
+    fn(payload).then(function(res){
+      var d = (res && res.data) || {};
+      var w = (d.wallet && typeof d.wallet === "object") ? d.wallet
+        : ((d.balance && typeof d.balance === "object") ? d.balance : d);
+      var parts = [];
+      if(typeof w.permanent === "number") parts.push("Xu vĩnh viễn: " + fmtN(w.permanent));
+      if(typeof w.dailyRemaining === "number") parts.push("Xu hôm nay còn: " + fmtN(w.dailyRemaining));
+      var name = d.name || d.displayName || (st && st.name) || target;
+      admGiftMsg("Đã tặng " + fmtN(amount) + " Xu cho " + name + "." + (parts.length ? " Số dư mới — " + parts.join(" · ") + "." : ""));
+      if(amtInp) amtInp.value = "";
+      if(rsnInp) rsnInp.value = "";
+    }).catch(function(err){
+      var m = (err && err.message) ? String(err.message) : "";
+      if(err && err.code === "permission-denied" && !m) m = "Tài khoản này không có quyền Admin để tặng Xu.";
+      admGiftMsg("Tặng Xu lỗi: " + (m || "máy chủ không phản hồi — kiểm tra mạng rồi thử lại."));
+    }).then(function(){
+      admGiftBusy = false;
+      if(btn){ btn.disabled = false; btn.textContent = "Tặng Xu"; }
+    });
+  }
   /* ---------- Tài khoản + quyền Admin theo email ----------
      Email được cấp Admin trong app: nongaphao@gmail.com (cùng luật với bản
      web). Đăng nhập là Firebase Auth thật (project donghung-3208d) — xem
@@ -23762,6 +23894,12 @@ function cjAccepts(q, formIdx, val){
   document.getElementById("meAdminRow").addEventListener("click", openAdmin);
   document.getElementById("admGrantBtn").addEventListener("click", admGrantPremium);
   document.getElementById("admRevokeBtn").addEventListener("click", admRevokePremium);
+  document.getElementById("admGiftBtn").addEventListener("click", admGiftXu);
+  document.getElementById("admGiftStudent").addEventListener("change", function(){ admGiftPick(this.value); });
+  document.getElementById("admGiftTarget").addEventListener("input", function(){
+    var sel = document.getElementById("admGiftStudent");
+    if(sel && sel.value && this.value.trim() !== sel.value) sel.value = "";
+  });
   ["7", "30", "12"].forEach(function(r){
     var b = document.getElementById("admChart" + r);
     if(b) b.addEventListener("click", function(){ admChartRange = r; admChartSel = -1; renderAdmChart(); });
