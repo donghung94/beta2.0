@@ -7359,7 +7359,7 @@ function onProbeConn(){
   onFirebase().then(function(fb){
       /* dò cả Firestore: rules chưa mở dance_rooms thì get này bị
          permission-denied ngay, không phải chờ tới lúc bấm Tạo phòng */
-      return fb.db.collection("dance_rooms").doc("__probe__").get();
+      return fb.db.collection("dance_rooms").doc("PROBE0").get();
     })
     .then(function(){ onSetConn("online",""); })
     .catch(function(err){
