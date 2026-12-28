@@ -654,7 +654,7 @@
   .seg button.sel{background:linear-gradient(180deg,var(--red2),var(--red));border-color:#ffb3c0;
     color:#fff;box-shadow:0 4px 14px rgba(200,16,46,.45);}
   .seg button:active{transform:scale(.97);}
-  /* Danh sách chọn bài nhạc: 23 bài chia nhóm Nhạc Tết / Có lời / Không lời,
+  /* Danh sách chọn bài nhạc: 22 bài chia nhóm Nhạc Tết / Có lời / Không lời,
      lưới 2 cột trong khung cuộn (thấy ~3 hàng), tên bài + phong cách · BPM */
   .songscroll{flex:1;min-width:0;max-height:160px;overflow-y:auto;overscroll-behavior:contain;
     padding-right:2px;scrollbar-width:thin;scrollbar-color:#3a4470 transparent;}
@@ -1655,7 +1655,7 @@
    dùng thương mại gồm game, không bắt buộc ghi credit, được chỉnh
    sửa/fade; không phân phối file nhạc độc lập hay để dễ trích xuất
    nên mỗi bài nhúng base64 trong assets/track-<id>.js, chỉ tải bài
-   đang chọn. 23 bài: 5 bài Nhạc Tết (group:"tet", BPM/offset đo
+   đang chọn. 22 bài: 4 bài Nhạc Tết (group:"tet", BPM/offset đo
    sẵn: 140/.418, 137/.023, 140/.418, 99/.116, 80/.603) + 8 bài có
    lời + 10 bài không lời, menu chia 3 nhóm Nhạc Tết / Có lời /
    Không lời. BPM đo bằng onset comb nguyên BPM + autocorrelation (đối
@@ -1664,7 +1664,7 @@
    file (giây). Stranger lưới phách nửa nhịp 92 (nhịp đôi 184 cũng
    khớp, lấy 92 cho câu hỏi 5,22s dễ chơi). 1 câu = 8 phách theo BPM
    bài: 90->5,33s, 120->4,00s, 132->3,64s, 140->3,43s, 160->3,00s.
-   File AAC 112kbps 48kHz loudnorm -14 LUFS TP=-1 đồng đều 23 bài. */
+   File AAC 112kbps 48kHz loudnorm -14 LUFS TP=-1 đồng đều 22 bài. */
 var SONGS=[
   {id:"cinderella",        title:"Cinderella",          artist:"",         style:"City pop",     vocal:true,  bpm:132, offset:.421, size:3587113},
   {id:"manatsu-no-fanfare",title:"真夏のファンファーレ", artist:"",         style:"Pop",          vocal:true,  bpm:132, offset:.085, size:4458425},
@@ -1687,8 +1687,7 @@ var SONGS=[
   {id:"tet-binh-an-remix", title:"Tết Bình An Remix",   artist:"",         style:"Electronic remix",vocal:false,group:"tet", bpm:140, offset:.418, size:4062568},
   {id:"tet-nguyen-dan-edm",title:"Tết Nguyên Đán Việt Nam EDM",artist:"", style:"EDM",          vocal:false,group:"tet", bpm:137, offset:.023, size:2772585},
   {id:"vui-xuan-cung-em-yeu-beat",title:"Vui Xuân Cùng Em Yêu",artist:"",style:"Beat nhạc xuân",vocal:false,group:"tet", bpm:140, offset:.418, size:3602976},
-  {id:"mua-xuan-oi",       title:"MÙA XUÂN ƠI",         artist:"",         style:"Pop vocal",    vocal:true, group:"tet", bpm:99,  offset:.116, size:3278578},
-  {id:"mua-xuan-dau-tien-lofi",title:"Mùa Xuân Đầu Tiên (Lofi)",artist:"",style:"Lofi",        vocal:true, group:"tet", bpm:80,  offset:.603, size:5110473}
+  {id:"mua-xuan-oi",       title:"MÙA XUÂN ƠI",         artist:"",         style:"Pop vocal",    vocal:true, group:"tet", bpm:99,  offset:.116, size:3278578}
 ];
 var selectedSong=SONGS[0];                        // mặc định Cinderella (có lời, 132 BPM)
 var BPM=selectedSong.bpm, BEAT=60/BPM, QDUR=BEAT*8;
@@ -5791,8 +5790,7 @@ function loadSong(song,bypassCache){
   });
 }
 function selectSong(id){
-  var song=songById(id);
-  if(!song) return;
+  var song=songById(id)||SONGS[0]; // bài đã gỡ/không còn -> Cinderella
   /* chạm chọn bài là cử chỉ hợp lệ: tạo/resume context ngay tại đây
      để iOS không giữ suspended; thẻ audio câm để dành lúc Bắt đầu */
   if(ensureAC()){
