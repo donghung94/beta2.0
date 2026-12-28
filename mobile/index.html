@@ -540,83 +540,6 @@
   }
   .wv-grouphead:first-child{padding-top:6px;}
 
-  /* ---------- Game Pikachu kana ↔ kanji (bản mẫu trong mục Từ vựng) ---------- */
-  #pkOverlay{z-index:50;}
-  .pk-entry{
-    width:100%; display:flex; align-items:center; gap:13px; text-align:left; cursor:pointer;
-    background:var(--red); color:#fff; border:none; border-radius:var(--radius);
-    padding:16px; margin:2px 0 6px; font-family:inherit;
-    box-shadow:0 8px 20px rgba(200,16,46,.25);
-  }
-  .pk-entry:active{background:var(--red-dark);}
-  .pk-entry .pk-eic{
-    width:46px; height:46px; flex:0 0 auto; border-radius:13px; background:rgba(255,255,255,.16);
-    display:flex; align-items:center; justify-content:center; font-size:23px; font-weight:800;
-  }
-  .pk-entry b{display:block; font-size:16.5px;}
-  .pk-entry span{display:block; font-size:12.5px; opacity:.88; line-height:1.45; margin-top:2px;}
-  .pk-entry .pk-chev{margin-left:auto; flex:0 0 auto; opacity:.85;}
-  .pk-entry .pk-chev svg{width:20px; height:20px; display:block;}
-  .pk-hud{display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px; margin-bottom:10px;}
-  .pk-stat{
-    background:var(--card); border:1px solid var(--line); border-radius:14px;
-    padding:9px 6px 7px; text-align:center;
-  }
-  .pk-stat b{display:block; font-size:19px; line-height:1.15;}
-  .pk-stat b.low{color:var(--red);}
-  .pk-stat span{font-size:10.5px; font-weight:700; color:var(--ink-3); letter-spacing:.06em;}
-  .pk-tools{display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px; margin:10px 0 8px;}
-  .pk-tbtn{
-    min-height:46px; border-radius:13px; border:1.5px solid var(--line); background:var(--card);
-    font-family:inherit; font-size:13.5px; font-weight:800; cursor:pointer; color:var(--ink);
-    display:flex; align-items:center; justify-content:center; gap:6px; padding:0 6px;
-  }
-  .pk-tbtn:active{border-color:var(--red); color:var(--red); background:var(--red-soft);}
-  .pk-tbtn:disabled{opacity:.45; cursor:default;}
-  .pk-tbtn:disabled:active{border-color:var(--line); color:var(--ink); background:var(--card);}
-  .pk-msg{font-size:13px; color:var(--ink-2); line-height:1.5; min-height:20px; margin:0 2px 8px; font-weight:600;}
-  .pk-msg b{color:var(--ink);}
-  .pk-boardwrap{position:relative;}
-  .pk-board{
-    position:relative; display:grid; grid-template-columns:repeat(5,1fr); gap:6px;
-    background:var(--card); border:1px solid var(--line); border-radius:16px; padding:8px;
-  }
-  .pk-tile{
-    height:52px; border-radius:11px; cursor:pointer; font-family:inherit;
-    display:flex; align-items:center; justify-content:center; padding:2px 3px;
-    border:1.5px solid transparent; line-height:1.2; text-align:center;
-    overflow-wrap:anywhere; word-break:break-word; user-select:none; -webkit-user-select:none;
-  }
-  .pk-tile.kana{background:var(--sky-soft); border-color:var(--sky); color:var(--sky); font-weight:700; font-size:16px;}
-  .pk-tile.kanji{background:var(--amber-soft); border-color:var(--amber); color:var(--ink); font-weight:800; font-size:19px;}
-  .pk-tile.s1{font-size:15px;}
-  .pk-tile.s2{font-size:13.5px;}
-  .pk-tile.kanji.s1{font-size:17px;}
-  .pk-tile.kanji.s2{font-size:15px;}
-  .pk-tile.sel{box-shadow:inset 0 0 0 2px var(--red), 0 0 0 2px var(--red); border-color:var(--red);}
-  .pk-tile.hint{box-shadow:inset 0 0 0 2px var(--good), 0 0 0 2px var(--good); border-color:var(--good); animation:pkPulse .55s ease 2;}
-  .pk-tile.bad{animation:pkShake .32s ease;}
-  @keyframes pkPulse{0%,100%{transform:scale(1);}50%{transform:scale(1.07);}}
-  @keyframes pkShake{0%,100%{transform:translateX(0);}25%{transform:translateX(-4px);}75%{transform:translateX(4px);}}
-  .pk-empty{height:52px; border-radius:11px; background:var(--bg); opacity:.55;}
-  #pkSvg{position:absolute; inset:0; width:100%; height:100%; pointer-events:none; overflow:visible;}
-  #pkSvg polyline{fill:none; stroke:var(--red); stroke-width:4; stroke-linecap:round; stroke-linejoin:round;}
-  #pkSvg circle{fill:var(--red);}
-  .pk-legend{display:flex; gap:16px; margin:10px 2px 0; font-size:12.5px; color:var(--ink-2); font-weight:600;}
-  .pk-legend i{display:inline-block; width:13px; height:13px; border-radius:4px; margin-right:6px; vertical-align:-2px; border:1.5px solid;}
-  .pk-legend .lg-kana{background:var(--sky-soft); border-color:var(--sky);}
-  .pk-legend .lg-kanji{background:var(--amber-soft); border-color:var(--amber);}
-  .pk-result{
-    margin-top:14px; text-align:center; background:var(--card); border:1px solid var(--line);
-    border-radius:var(--radius); padding:20px 16px;
-  }
-  .pk-result.win{background:var(--good-soft); border-color:var(--good);}
-  .pk-result h3{margin:0 0 6px; font-size:20px; font-weight:800;}
-  .pk-result p{margin:0 0 14px; font-size:13.5px; color:var(--ink-2); line-height:1.55;}
-  @media (prefers-reduced-motion: reduce){
-    .pk-tile.hint, .pk-tile.bad{animation:none;}
-  }
-
   /* ---------- Ngữ pháp: trang chọn cấp → trang bài → trang mẫu → chi tiết mẫu ---------- */
   /* Các trang con xếp chồng lên trang chọn cấp, chi tiết mẫu nằm trên cùng */
   #grLessonsOverlay{z-index:47;}
@@ -3577,12 +3500,6 @@
           </div>
         </div>
 
-        <button class="cta" id="ctaContinue">
-          Tiếp tục luyện tập
-          <small>· Bài 12 — Gia đình</small>
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-        </button>
-
         <div class="offlinebar" id="offlineBar" role="status">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" style="flex:0 0 auto;"><path d="M2 8.5A15 15 0 0 1 22 8.5M5.5 12.5a10.5 10.5 0 0 1 13 0M9 16.2a6 6 0 0 1 6 0"/><circle cx="12" cy="19.4" r="1.15" fill="currentColor" stroke="none"/><path d="M3 3l18 18" stroke="#F08A94"/></svg>
           Đang offline — dữ liệu mới sẽ cập nhật khi có mạng lại.
@@ -5380,20 +5297,6 @@ Bấm một chủ đề gợi ý bên dưới, hoặc tự gõ câu hỏi của 
       </div>
     </div>
 
-    <!-- ============ BÀI 12: DANH SÁCH 12 KANJI ============ -->
-    <div class="overlay front" id="lessonOverlay" aria-hidden="true">
-      <div class="detailhead">
-        <button class="iconbtn" id="closeLesson" aria-label="Quay lại — đóng danh sách kanji Bài 12">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m14.5 5.5L8 12l6.5 6.5"/></svg>
-        </button>
-        <div><h2>Bài 12 · Gia đình</h2><span>Đủ 12 kanji của bài — bấm vào từng chữ để học chi tiết</span></div>
-      </div>
-      <div class="detailbody">
-        <div class="kanjigrid jp" id="lessonGrid"></div>
-        <p id="lessonNote" style="font-size:12.5px;color:var(--ink-3);line-height:1.55;margin:12px 2px 0;"></p>
-      </div>
-    </div>
-
     <!-- ============ KANJI: TRANG CHỌN CẤP JLPT ============ -->
     <div class="overlay front" id="kjOverlay" aria-hidden="true">
       <div class="detailhead">
@@ -5435,11 +5338,6 @@ Bấm một chủ đề gợi ý bên dưới, hoặc tự gõ câu hỏi của 
       </div>
       <div class="detailbody">
         <div id="wvHub">
-          <button class="pk-entry" id="pkOpenBtn">
-            <span class="pk-eic jp">あ</span>
-            <span style="flex:1; min-width:0; margin:0; opacity:1;"><b>Chơi game Pikachu</b><span>Bản mẫu · Bảng N5, 20 cặp — nối thẻ hiragana với thẻ kanji của cùng một từ</span></span>
-            <span class="pk-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9.5 5.5L16 12l-6.5 6.5"/></svg></span>
-          </button>
           <h3 class="wvsec">Từ vựng JLPT</h3>
           <p class="wvinfo">Bấm vào một cấp để mở trang danh sách bài của cấp đó, rồi chọn bài để xem từ.</p>
           <div id="wvLevels"></div>
@@ -5607,46 +5505,6 @@ Bấm một chủ đề gợi ý bên dưới, hoặc tự gõ câu hỏi của 
           <b style="font-size:16px; color:var(--good);" id="wvFlashDoneTitle">Đã học hết thẻ của bài</b>
           <p style="font-size:13px; color:var(--ink-2); margin:6px 0 12px; line-height:1.5;" id="wvFlashDoneNote"></p>
           <button class="ghostbtn" id="wvFlashRestart" style="min-height:48px;">Học lại bài này</button>
-        </div>
-        <div class="wv-endpad" aria-hidden="true"></div>
-      </div>
-    </div>
-
-    <!-- ============ GAME PIKACHU KANA ↔ KANJI (BẢN MẪU, BẢNG N5) ============ -->
-    <div class="overlay front" id="pkOverlay" aria-hidden="true">
-      <div class="detailhead">
-        <button class="iconbtn" id="closePk" aria-label="Quay lại — đóng game Pikachu">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m14.5 5.5L8 12l6.5 6.5"/></svg>
-        </button>
-        <div><h2>Game Pikachu</h2><span>Bản mẫu · Bảng N5 — nối trước khi hết giờ</span></div>
-      </div>
-      <div class="detailbody">
-        <p class="wvinfo" style="margin-bottom:10px;">Bấm 1 thẻ <b>hiragana</b> rồi bấm thẻ <b>kanji</b> của cùng một từ. Hai thẻ chỉ ăn nhau khi nối được bằng đường đi qua ô trống, gấp khúc tối đa 2 lần (đi vòng ngoài biên cũng được).</p>
-        <div class="pk-hud">
-          <div class="pk-stat"><b id="pkTime">5:00</b><span>THỜI GIAN</span></div>
-          <div class="pk-stat"><b id="pkPairs">0 / 20</b><span>CẶP ĐÃ ĂN</span></div>
-          <div class="pk-stat"><b id="pkHintsLeft">3</b><span>GỢI Ý CÒN</span></div>
-        </div>
-        <div class="bar" style="margin-top:0;"><i id="pkBar" style="width:100%;"></i></div>
-        <div class="pk-tools">
-          <button class="pk-tbtn" id="pkHintBtn">Gợi ý</button>
-          <button class="pk-tbtn" id="pkShuffleBtn">Đảo bài</button>
-          <button class="pk-tbtn" id="pkNewBtn">Ván mới</button>
-        </div>
-        <p class="pk-msg" id="pkMsg" role="status"></p>
-        <div class="pk-boardwrap">
-          <div class="pk-board" id="pkBoard"></div>
-          <svg id="pkSvg" aria-hidden="true"></svg>
-        </div>
-        <div class="pk-legend">
-          <span><i class="lg-kana"></i>Thẻ hiragana (cách đọc)</span>
-          <span><i class="lg-kanji"></i>Thẻ kanji (chữ Hán)</span>
-        </div>
-        <div class="pk-result" id="pkResult" hidden>
-          <h3 id="pkResultTitle">Thắng rồi!</h3>
-          <p id="pkResultNote"></p>
-          <button class="cta" id="pkAgainBtn" style="max-width:280px; margin:0 auto;">Chơi lại — bảng mới</button>
-          <button class="ghostbtn" id="pkExitBtn" style="max-width:280px; margin:10px auto 0; min-height:50px; justify-content:center; width:100%;">Về Từ vựng</button>
         </div>
         <div class="wv-endpad" aria-hidden="true"></div>
       </div>
@@ -9521,16 +9379,10 @@ function skRefreshPwPlanPrices(){
     document.getElementById("kdDone").textContent = currentPool.done ? "Đã thuộc ✓ Bấm để bỏ dấu" : "Đánh dấu đã thuộc";
     if(currentCell) currentCell.classList.toggle("done", currentPool.done);
     syncKanjiStat();
-    /* Nhiệm vụ Kanji của ngày chỉ tính chữ thuộc Bài 12 được đánh dấu trong hôm nay */
-    if(KANJI.indexOf(currentPool) !== -1){
-      ensureMissionDay();
-      missionsState.kanjiProg = Math.min(12, Math.max(0,
-        missionsState.kanjiProg + (currentPool.done ? 1 : -1)));
-      if(missionsState.kanjiProg >= 12) completeMission("kanji");
-      else { renderMissions(); saveProgress(); }
-    } else {
-      saveProgress();
-    }
+    /* Đánh dấu thuộc ở chi tiết chữ chỉ cập nhật trạng thái thuộc + số
+       "Kanji đã thuộc" — không còn tính vào nhiệm vụ ngày (nhiệm vụ kanji
+       nay tính thẻ flashcard đã ôn ở tab Ôn tập, xem onFlashcardReviewed). */
+    saveProgress();
   });
   document.getElementById("speakKanji").addEventListener("click", function(){
     if(!currentKanji || !("speechSynthesis" in window)) return;
@@ -10980,10 +10832,6 @@ function skRefreshPwPlanPrices(){
     if(ta) ta.addEventListener("input", exRepUpdateCount);
   })();
 
-  document.getElementById("ctaContinue").addEventListener("click", function(){
-    openKanjiLesson();
-  });
-
   /* ---------- Cài đặt: công tắc có hành vi thật + lưu localStorage ---------- */
   var settings = {
     sound: true, remind: true,
@@ -11781,6 +11629,7 @@ function skRefreshPwPlanPrices(){
     flashIdx++;
     syncFlashProgress();
     renderFlash();
+    onFlashcardReviewed(); /* nhiệm vụ ngày "kanji": +1 thẻ đã ôn (trần 12/ngày) */
   }
   document.getElementById("flashOk").addEventListener("click", function(){ nextFlash(true); });
   document.getElementById("flashNo").addEventListener("click", function(){ nextFlash(false); });
@@ -17406,28 +17255,6 @@ function skMatchRank(keys, qn, qk, qr){
   });
   dkGenSyncUI();
 
-  /* ---------- App grid (kiểu iPhone) + nhiệm vụ hôm nay ---------- */
-  function openKanjiLesson(){
-    renderLesson();
-    showOv(document.getElementById("lessonOverlay"));
-  }
-  function renderLesson(){
-    var g = document.getElementById("lessonGrid");
-    g.innerHTML = "";
-    KANJI.forEach(function(k){
-      var cell = kanjiCell(k);
-      cell.addEventListener("click", function(){ hideOv(document.getElementById("lessonOverlay")); });
-      g.appendChild(cell);
-    });
-    var doneN = KANJI.filter(function(k){ return k.done; }).length;
-    document.getElementById("lessonNote").textContent =
-      "Đã thuộc " + doneN + "/12 chữ của Bài 12. Thuộc hết 12 chữ là hoàn thành nhiệm vụ “Luyện tập Kanji” hôm nay (+40 EXP).";
-    ensureMissionDay();
-    if(missionsState.kanjiProg >= 12) completeMission("kanji");
-    else renderMissions();
-  }
-  document.getElementById("closeLesson").addEventListener("click", function(){ hideOv(document.getElementById("lessonOverlay")); });
-
   /* ---------- Kanji: hub chọn cấp JLPT → lưới chữ của cấp ----------
      Bấm ô Kanji mở trang chọn cấp N5–N1; bấm một cấp mở THẲNG lưới chữ
      của cấp đó (không còn tầng danh sách bài). Dữ liệu là tài nguyên chữ
@@ -18877,350 +18704,6 @@ function skMatchRank(keys, qn, qk, qr){
     wvView = "hub";
     wvCtx = null;
     wvSpecKey = null;
-  });
-
-  /* ---------- Game Pikachu kana ↔ kanji — BẢN MẪU (bảng N5, 20 cặp) ----------
-     Luật Pikachu cổ điển: mỗi từ vựng N5 thành 1 cặp gồm 1 thẻ hiragana
-     (cách đọc) + 1 thẻ kanji (dạng chữ Hán). Bấm 2 thẻ: đúng 1 cặp VÀ nối
-     được bằng đường đi qua ô trống với tối đa 2 lần gấp khúc (kể cả đi vòng
-     ngoài biên) thì 2 thẻ ăn nhau và biến mất; phá hết bàn là thắng.
-     Từ lấy từ dữ liệu từ vựng N5 sẵn có (window.VOCAB_MINNA qua
-     ensureMinnaData): chỉ lấy từ có cả chữ Hán lẫn cách đọc thuần hiragana,
-     chữ đủ ngắn để đọc rõ trên thẻ; trong 1 bảng không lấy 2 từ đồng âm
-     (khử trùng theo reading). Chưa gắn thưởng Xu / EXP. ---------- */
-  var pkOverlay = document.getElementById("pkOverlay");
-  var pkBoardEl = document.getElementById("pkBoard");
-  var pkSvg = document.getElementById("pkSvg");
-  var pkMsgEl = document.getElementById("pkMsg");
-  var pkTimeEl = document.getElementById("pkTime");
-  var pkPairsEl = document.getElementById("pkPairs");
-  var pkHintsEl = document.getElementById("pkHintsLeft");
-  var pkBarEl = document.getElementById("pkBar");
-  var pkHintBtn = document.getElementById("pkHintBtn");
-  var pkResultEl = document.getElementById("pkResult");
-  var PK_ROWS = 8, PK_COLS = 5, PK_PAIRS = 20, PK_TIME = 300, PK_HINTS = 3;
-  var pkGrid = [];        /* [r][c] -> tile {pid, kind, text, v, r, c} | null */
-  var pkSel = null;       /* tile đang chọn */
-  var pkPairsDone = 0;
-  var pkHintsLeft = PK_HINTS;
-  var pkTimeLeft = PK_TIME;
-  var pkTimer = null;
-  var pkPlaying = false;
-  var pkBusy = false;     /* đang hiện đường nối — khóa bấm */
-  var pkStarted = false;
-
-  function pkShuffleArr(a){
-    for(var i = a.length - 1; i > 0; i--){
-      var j = Math.floor(Math.random() * (i + 1));
-      var t = a[i]; a[i] = a[j]; a[j] = t;
-    }
-    return a;
-  }
-  function pkMsg(html){ pkMsgEl.innerHTML = html; }
-  /* Pool từ N5 hợp lệ cho 1 thẻ: có chữ Hán, cách đọc thuần hiragana,
-     từ khác cách đọc, độ dài vừa thẻ (từ ≤ 4 ký tự, đọc ≤ 6 ký tự). */
-  function pkPool(){
-    var rows = (window.VOCAB_MINNA && window.VOCAB_MINNA.N5) || [];
-    var seenRead = {}, out = [];
-    rows.forEach(function(v){
-      if(!v || !v.word || !v.reading) return;
-      if(!/[\u3400-\u9fff]/.test(v.word)) return;
-      if(!/^[\u3041-\u3096\u30fc]+$/.test(v.reading)) return;
-      if(v.word === v.reading) return;
-      if(v.word.length > 4 || v.reading.length > 6) return;
-      if(seenRead[v.reading]) return; /* không lấy 2 từ đồng âm trong pool */
-      seenRead[v.reading] = 1;
-      out.push(v);
-    });
-    return out;
-  }
-  /* Ô có đi qua được không: ô trống trong bàn, hoặc vòng biên ngoài bàn
-     (r = -1 / PK_ROWS, c = -1 / PK_COLS); ô đích luôn tới được. */
-  function pkPassable(r, c, B){
-    if(r === B.r && c === B.c) return true;
-    if(r < -1 || r > PK_ROWS || c < -1 || c > PK_COLS) return false;
-    if(r === -1 || r === PK_ROWS || c === -1 || c === PK_COLS) return true;
-    return !pkGrid[r][c];
-  }
-  /* Tìm đường A → B gấp khúc tối đa 2 lần. BFS trên trạng thái (ô, hướng)
-     với chi phí = số lần đổi hướng; trả về mảng điểm gấp khúc hoặc null. */
-  function pkFindPath(A, B){
-    var dirs = [[-1, 0], [1, 0], [0, -1], [0, 1]];
-    var best = {};
-    var q = [{ r: A.r, c: A.c, dir: -1, turns: 0, path: [[A.r, A.c]] }];
-    best[A.r + "," + A.c + ",-1"] = 0;
-    while(q.length){
-      var bi = 0;
-      for(var i = 1; i < q.length; i++) if(q[i].turns < q[bi].turns) bi = i;
-      var cur = q.splice(bi, 1)[0];
-      for(var d = 0; d < 4; d++){
-        var nt = (cur.dir === -1 || cur.dir === d) ? cur.turns : cur.turns + 1;
-        if(nt > 2) continue;
-        var nr = cur.r + dirs[d][0], nc = cur.c + dirs[d][1];
-        if(!pkPassable(nr, nc, B)) continue;
-        if(nr === B.r && nc === B.c) return cur.path.concat([[nr, nc]]);
-        var key = nr + "," + nc + "," + d;
-        if(best[key] !== undefined && best[key] <= nt) continue;
-        best[key] = nt;
-        var np = cur.path.slice();
-        if(cur.dir === d) np[np.length - 1] = [nr, nc];
-        else np.push([nr, nc]);
-        q.push({ r: nr, c: nc, dir: d, turns: nt, path: np });
-      }
-    }
-    return null;
-  }
-  function pkTilesLeft(){
-    var out = [];
-    for(var r = 0; r < PK_ROWS; r++) for(var c = 0; c < PK_COLS; c++)
-      if(pkGrid[r][c]) out.push(pkGrid[r][c]);
-    return out;
-  }
-  /* Một nước đi hợp lệ bất kỳ còn trên bàn (đúng cặp + nối được), hoặc null */
-  function pkFindMove(){
-    var byPid = {};
-    pkTilesLeft().forEach(function(t){ (byPid[t.pid] = byPid[t.pid] || []).push(t); });
-    var pids = Object.keys(byPid);
-    for(var i = 0; i < pids.length; i++){
-      var pr = byPid[pids[i]];
-      if(pr.length !== 2) continue;
-      var path = pkFindPath(pr[0], pr[1]);
-      if(path) return { a: pr[0], b: pr[1], path: path };
-    }
-    return null;
-  }
-  /* Xáo vị trí các thẻ còn lại (giữ nguyên tập ô đang có thẻ) cho tới khi
-     còn ít nhất 1 nước đi. Trả về true nếu xếp được bàn còn chơi tiếp. */
-  function pkShufflePositions(){
-    var tiles = pkTilesLeft();
-    if(tiles.length < 2) return true;
-    var spots = tiles.map(function(t){ return [t.r, t.c]; });
-    for(var attempt = 0; attempt < 60; attempt++){
-      pkShuffleArr(tiles);
-      tiles.forEach(function(t, i){ t.r = spots[i][0]; t.c = spots[i][1]; });
-      for(var r = 0; r < PK_ROWS; r++) for(var c = 0; c < PK_COLS; c++) pkGrid[r][c] = null;
-      tiles.forEach(function(t){ pkGrid[t.r][t.c] = t; });
-      if(pkFindMove()) return true;
-    }
-    return !!pkFindMove();
-  }
-  function pkTileSizeCls(text, kind){
-    if(text.length >= 6 || (kind === "kanji" && text.length >= 4)) return " s2";
-    if(text.length >= 4) return " s1";
-    return "";
-  }
-  function pkRender(){
-    pkBoardEl.innerHTML = "";
-    for(var r = 0; r < PK_ROWS; r++){
-      for(var c = 0; c < PK_COLS; c++){
-        var t = pkGrid[r][c];
-        if(!t){
-          var e = document.createElement("div");
-          e.className = "pk-empty";
-          pkBoardEl.appendChild(e);
-          continue;
-        }
-        var b = document.createElement("button");
-        b.className = "pk-tile jp " + t.kind + pkTileSizeCls(t.text, t.kind) + (pkSel === t ? " sel" : "");
-        b.textContent = t.text;
-        b.setAttribute("data-pkr", String(r));
-        b.setAttribute("data-pkc", String(c));
-        b.setAttribute("aria-label", (t.kind === "kana" ? "Thẻ hiragana " : "Thẻ kanji ") + t.text);
-        pkBoardEl.appendChild(b);
-      }
-    }
-    pkPairsEl.textContent = pkPairsDone + " / " + PK_PAIRS;
-    pkHintsEl.textContent = String(pkHintsLeft);
-    pkHintBtn.disabled = !pkPlaying || pkHintsLeft <= 0;
-    pkHintBtn.textContent = "Gợi ý (" + pkHintsLeft + ")";
-  }
-  /* Quy đổi tọa độ ô (kể cả ô biên -1 / PK_ROWS / PK_COLS) sang điểm SVG:
-     ô biên vẽ ép sát mép bàn để đường vòng ngoài vẫn nằm trong khung. */
-  function pkPoint(r, c){
-    var W = pkBoardEl.clientWidth, H = pkBoardEl.clientHeight;
-    var pad = 8, gap = 6;
-    var cw = (W - pad * 2 - gap * (PK_COLS - 1)) / PK_COLS;
-    var ch = (H - pad * 2 - gap * (PK_ROWS - 1)) / PK_ROWS;
-    var x, y;
-    if(c === -1) x = 3; else if(c === PK_COLS) x = W - 3; else x = pad + c * (cw + gap) + cw / 2;
-    if(r === -1) y = 3; else if(r === PK_ROWS) y = H - 3; else y = pad + r * (ch + gap) + ch / 2;
-    return [x, y];
-  }
-  function pkDrawPath(path){
-    var W = pkBoardEl.clientWidth, H = pkBoardEl.clientHeight;
-    pkSvg.setAttribute("viewBox", "0 0 " + W + " " + H);
-    var pts = path.map(function(p){ return pkPoint(p[0], p[1]).join(","); }).join(" ");
-    var first = pkPoint(path[0][0], path[0][1]);
-    var last = pkPoint(path[path.length - 1][0], path[path.length - 1][1]);
-    pkSvg.innerHTML = '<polyline points="' + pts + '"></polyline>' +
-      '<circle cx="' + first[0] + '" cy="' + first[1] + '" r="4"></circle>' +
-      '<circle cx="' + last[0] + '" cy="' + last[1] + '" r="4"></circle>';
-  }
-  function pkClearPath(){ pkSvg.innerHTML = ""; }
-  function pkFmtTime(s){
-    var m = Math.floor(s / 60), ss = s % 60;
-    return m + ":" + (ss < 10 ? "0" : "") + ss;
-  }
-  function pkRenderTime(){
-    pkTimeEl.textContent = pkFmtTime(pkTimeLeft);
-    pkTimeEl.classList.toggle("low", pkPlaying && pkTimeLeft <= 30);
-    setBar(pkBarEl, Math.max(0, Math.round(pkTimeLeft / PK_TIME * 100)));
-  }
-  function pkStopTimer(){
-    if(pkTimer){ clearInterval(pkTimer); pkTimer = null; }
-  }
-  function pkStartTimer(){
-    pkStopTimer();
-    pkTimer = setInterval(function(){
-      if(!pkPlaying) return;
-      pkTimeLeft--;
-      pkRenderTime();
-      if(pkTimeLeft <= 0) pkEndGame(false);
-    }, 1000);
-  }
-  function pkEndGame(win){
-    pkPlaying = false;
-    pkStopTimer();
-    pkClearPath();
-    pkResultEl.hidden = false;
-    pkResultEl.classList.toggle("win", win);
-    document.getElementById("pkResultTitle").textContent = win ? "Thắng rồi — phá hết bàn!" : "Hết giờ!";
-    document.getElementById("pkResultNote").textContent = win
-      ? "Bạn đã ăn hết " + PK_PAIRS + " cặp kana ↔ kanji và còn " + pkFmtTime(pkTimeLeft) + ". Bấm Chơi lại để nhận một bảng N5 ngẫu nhiên mới."
-      : "Bạn đã ăn " + pkPairsDone + " / " + PK_PAIRS + " cặp. Bấm Chơi lại để thử một bảng N5 ngẫu nhiên mới.";
-    pkMsg(win ? "Hoàn thành cả bàn. Giỏi lắm!" : "Hết giờ rồi — xem kết quả bên dưới nhé.");
-    pkRender();
-    pkResultEl.scrollIntoView({ block: "nearest", behavior: "smooth" });
-  }
-  function pkNewGame(){
-    var pool = pkPool();
-    if(pool.length < PK_PAIRS){
-      pkMsg("Đang tải dữ liệu từ vựng N5…");
-      ensureMinnaData(function(){ if(pkOverlay.classList.contains("open")) pkNewGame(); });
-      return;
-    }
-    var words = pkShuffleArr(pool.slice()).slice(0, PK_PAIRS);
-    var tiles = [];
-    words.forEach(function(v, i){
-      tiles.push({ pid: i, kind: "kana", text: v.reading, v: v });
-      tiles.push({ pid: i, kind: "kanji", text: v.word, v: v });
-    });
-    pkShuffleArr(tiles);
-    pkGrid = [];
-    var k = 0;
-    for(var r = 0; r < PK_ROWS; r++){
-      pkGrid.push([]);
-      for(var c = 0; c < PK_COLS; c++){
-        var t = tiles[k++]; t.r = r; t.c = c;
-        pkGrid[r].push(t);
-      }
-    }
-    pkSel = null; pkBusy = false;
-    pkPairsDone = 0; pkHintsLeft = PK_HINTS; pkTimeLeft = PK_TIME;
-    pkResultEl.hidden = true;
-    pkPlaying = true; pkStarted = true;
-    if(!pkFindMove()) pkShufflePositions(); /* bàn mở đầu luôn có nước đi */
-    pkClearPath();
-    pkRender();
-    pkRenderTime();
-    pkStartTimer();
-    pkMsg("Ván mới đã sẵn sàng — chọn 1 thẻ hiragana và thẻ kanji cùng từ để bắt đầu.");
-  }
-  function pkAfterMatch(){
-    if(pkPairsDone >= PK_PAIRS){ pkEndGame(true); return; }
-    if(!pkFindMove()){
-      pkMsg("Hết nước đi — đang tự đảo bài…");
-      setTimeout(function(){
-        if(!pkPlaying) return;
-        pkShufflePositions();
-        pkRender();
-        pkMsg("Đã tự đảo bài vì hết nước đi. Chơi tiếp nào!");
-      }, 450);
-    }
-  }
-  function pkFlashBad(a, b){
-    [a, b].forEach(function(t){
-      var el = pkBoardEl.querySelector('[data-pkr="' + t.r + '"][data-pkc="' + t.c + '"]');
-      if(el) el.classList.add("bad");
-    });
-    setTimeout(function(){
-      pkBoardEl.querySelectorAll(".pk-tile.bad").forEach(function(el){ el.classList.remove("bad"); });
-    }, 360);
-  }
-  pkBoardEl.addEventListener("click", function(ev){
-    var el = ev.target.closest("[data-pkr]");
-    if(!el || !pkPlaying || pkBusy) return;
-    var t = pkGrid[parseInt(el.getAttribute("data-pkr"), 10)][parseInt(el.getAttribute("data-pkc"), 10)];
-    if(!t) return;
-    if(!pkSel){ pkSel = t; pkRender(); return; }
-    if(pkSel === t){ pkSel = null; pkRender(); return; }
-    if(t.pid === pkSel.pid && t.kind !== pkSel.kind){
-      var path = pkFindPath(pkSel, t);
-      if(path){
-        var a = pkSel, b = t, v = t.v;
-        pkSel = null; pkBusy = true;
-        pkDrawPath(path);
-        pkMsg("<b class='jp'>" + esc(v.word) + "</b> · <span class='jp'>" + esc(v.reading) + "</span> — " + esc(v.meaning || "") + " · +1 cặp!");
-        setTimeout(function(){
-          pkGrid[a.r][a.c] = null;
-          pkGrid[b.r][b.c] = null;
-          pkPairsDone++;
-          pkBusy = false;
-          pkClearPath();
-          pkRender();
-          pkAfterMatch();
-        }, 420);
-      }else{
-        pkMsg("Đúng cặp rồi, nhưng đường nối bị chặn — đường đi chỉ được gấp khúc tối đa 2 lần qua ô trống. Thử ăn cặp khác hoặc bấm Đảo bài.");
-        pkFlashBad(pkSel, t);
-        pkSel = null;
-        setTimeout(pkRender, 360);
-      }
-      return;
-    }
-    pkMsg("Chưa đúng cặp — thẻ hiragana phải nối với thẻ kanji của <b>cùng một từ</b>.");
-    pkSel = t;
-    pkRender();
-  });
-  pkHintBtn.addEventListener("click", function(){
-    if(!pkPlaying || pkHintsLeft <= 0 || pkBusy) return;
-    var mv = pkFindMove();
-    if(!mv){ pkShufflePositions(); pkRender(); pkMsg("Hết nước đi — đã tự đảo bài."); return; }
-    pkHintsLeft--;
-    pkSel = null;
-    pkRender();
-    [mv.a, mv.b].forEach(function(t){
-      var el = pkBoardEl.querySelector('[data-pkr="' + t.r + '"][data-pkc="' + t.c + '"]');
-      if(el) el.classList.add("hint");
-    });
-    pkMsg("Gợi ý: cặp <b class='jp'>" + esc(mv.a.v.reading) + "</b> ↔ <b class='jp'>" + esc(mv.a.v.word) + "</b> đang nối được với nhau.");
-    setTimeout(function(){
-      pkBoardEl.querySelectorAll(".pk-tile.hint").forEach(function(el){ el.classList.remove("hint"); });
-    }, 1600);
-  });
-  document.getElementById("pkShuffleBtn").addEventListener("click", function(){
-    if(!pkPlaying || pkBusy) return;
-    pkSel = null;
-    pkShufflePositions();
-    pkClearPath();
-    pkRender();
-    pkMsg("Đã đảo bài — các thẻ còn lại được xáo trộn, vẫn còn nước đi.");
-  });
-  document.getElementById("pkNewBtn").addEventListener("click", function(){ pkNewGame(); });
-  document.getElementById("pkAgainBtn").addEventListener("click", function(){ pkNewGame(); });
-  document.getElementById("pkExitBtn").addEventListener("click", function(){
-    pkPlaying = false; pkStopTimer();
-    hideOv(pkOverlay);
-  });
-  document.getElementById("closePk").addEventListener("click", function(){
-    pkPlaying = false; pkStopTimer();
-    hideOv(pkOverlay);
-  });
-  document.getElementById("pkOpenBtn").addEventListener("click", function(){
-    showOv(pkOverlay);
-    var body = pkOverlay.querySelector(".detailbody");
-    if(body) body.scrollTop = 0;
-    pkNewGame();
   });
 
   /* ---------- Ngữ pháp: trang chọn cấp → trang bài → trang mẫu → chi tiết mẫu ----------
@@ -21676,7 +21159,8 @@ function cjAccepts(q, formIdx, val){
      missionsState.date là ngày (giờ máy) mà bộ nhiệm vụ hiện tại thuộc về. Sang ngày mới,
      ensureMissionDay() đặt lại toàn bộ tiến độ của ngày, sinh nhiệm vụ luân phiên của ngày mới
      và xóa số cũ — hôm sau mở app không còn thấy tiến độ hôm qua. Tiến độ chỉ tăng từ hoạt
-     động thật trong app: đánh dấu thuộc kanji Bài 12 (kanjiProg), số câu đúng khi nộp đề thi
+     động thật trong app: ôn thẻ flashcard ở tab Ôn tập (kanjiProg — mỗi thẻ bấm
+     "Đã thuộc"/"Chưa thuộc" tính 1, trần 12/ngày), số câu đúng khi nộp đề thi
      (quizProg), ôn xong bộ flashcard, nộp 1 đề Test, và hoạt động khớp nhiệm vụ luân phiên.
      missionsState.days ghi các ngày có ít nhất 1 nhiệm vụ hoàn thành -> streak tính từ đó. */
   var ROT_DEFS = {
@@ -21717,17 +21201,18 @@ function cjAccepts(q, formIdx, val){
     var now = new Date(), t = dayKeyOf(now);
     if(missionsState.date === t){
       if(!missionsState.rotKind || !ROT_DEFS[missionsState.rotKind]) missionsState.rotKind = rotKindFor(now);
-      if(missionsState.kanjiProg < 0) missionsState.kanjiProg = Math.min(12, kanjiDoneCount());
+      if(missionsState.kanjiProg < 0) missionsState.kanjiProg = 0; /* mốc -1 của bản cũ = chưa ôn thẻ nào */
       return;
     }
     /* Sang ngày mới (hoặc lần chạy đầu tiên): đặt lại tiến độ ngày.
-       Lần đầu chưa từng có ngày nào được lưu thì lấy số kanji Bài 12 đã thuộc sẵn
-       làm mốc bắt đầu của hôm nay — đúng với số "Kanji đã thuộc" ở tab Cá nhân. */
-    var firstEver = !missionsState.date;
+       kanjiProg luôn bắt đầu từ 0 — không gieo từ số kanji đã thuộc sẵn
+       (28/12/2026: nhiệm vụ kanji chuyển sang đếm thẻ flashcard đã ôn
+       trong ngày, không còn gắn với 1 bài kanji cố định). Tiến độ/done của
+       hôm nay đã có từ trước khi cập nhật thì giữ nguyên ở nhánh trên. */
     missionsState.date = t;
     missionsState.done = { kanji:false, quiz:false, review:false, exam:false, rot:false };
     missionsState.quizProg = 0;
-    missionsState.kanjiProg = firstEver ? Math.min(12, kanjiDoneCount()) : 0;
+    missionsState.kanjiProg = 0;
     missionsState.rotKind = rotKindFor(now);
     /* Lỗi có sẵn (sửa 2026-11-15): lượt đấu không reset mỗi ngày dù giao
        diện ghi "Hết lượt hôm nay" — sang ngày mới thì trả lại 3 lượt. */
@@ -21782,7 +21267,7 @@ function cjAccepts(q, formIdx, val){
   function renderMissions(){
     ensureMissionDay();
     var kp = Math.min(Math.max(missionsState.kanjiProg, 0), 12);
-    setMissionUI("kanji", kp, 12, "Học 12 kanji · Đã xong " + kp + "/12");
+    setMissionUI("kanji", kp, 12, "Ôn 12 thẻ flashcard · Đã ôn " + kp + "/12");
     var qp = Math.min(missionsState.quizProg, 10);
     setMissionUI("quiz", qp, 10, "Trả lời đúng 10 câu · Đã đúng " + qp + "/10");
     setMissionUI("review", missionsState.done.review ? 23 : 0, 23, "Ôn 23 thẻ sắp quên hôm nay");
@@ -21821,6 +21306,19 @@ function cjAccepts(q, formIdx, val){
   function rotActivity(kind){
     ensureMissionDay();
     if(missionsState.rotKind === kind) completeMission("rot");
+  }
+  /* Nhiệm vụ "kanji" (+40 EXP): ôn đủ 12 thẻ flashcard ở tab Ôn tập trong
+     ngày. Mỗi lượt qua 1 thẻ (bấm "Đã thuộc" hoặc "Chưa thuộc" ở
+     nextFlash) tính 1 vào kanjiProg, trần 12/ngày; ôn lại cùng bộ thẻ
+     vẫn tính lượt mới nhưng không vượt trần và nhiệm vụ chỉ thưởng 1 lần
+     (completeMission tự chặn khi đã done). Giữ nguyên tên trường
+     kanjiProg + định dạng đồng bộ cũ. */
+  function onFlashcardReviewed(){
+    ensureMissionDay();
+    if(missionsState.done.kanji) return;
+    missionsState.kanjiProg = Math.min(12, Math.max(0, missionsState.kanjiProg) + 1);
+    if(missionsState.kanjiProg >= 12) completeMission("kanji");
+    else { renderMissions(); saveProgress(); }
   }
   function onExamSubmitted(correct){
     if(examKind === "test") completeMission("exam");
@@ -27976,10 +27474,10 @@ function cjAccepts(q, formIdx, val){
      Khu vực áp dụng xác định theo overlay TRÊN CÙNG đang mở (z-index
      cao nhất, hòa thì sau hơn trong DOM — cùng luật swipe-back),
      không có overlay thì theo màn hình tab đang active:
-       - Game/đấu trường: duelOverlay, pkOverlay.
+       - Game/đấu trường: duelOverlay.
        - Hub chọn cấp + chi tiết không gắn cấp (mở cho mọi cấp theo
          thiết kế): wordsOverlay, grammarOverlay, kjOverlay,
-         listenOverlay, kanaOverlay, shadowOverlay, lessonOverlay,
+         listenOverlay, kanaOverlay, shadowOverlay,
          vocabOverlay, kanjiOverlay, grConjOverlay, grPtOverlay,
          svAllOverlay.
        - Theo biến cấp của từng mục, chỉ N5/N4: examOverlay +
@@ -28041,10 +27539,10 @@ function cjAccepts(q, formIdx, val){
         return false;
       }
       switch(ov.id){
-        case "duelOverlay": case "pkOverlay":
+        case "duelOverlay":
         case "wordsOverlay": case "grammarOverlay": case "kjOverlay":
         case "listenOverlay": case "kanaOverlay": case "shadowOverlay":
-        case "lessonOverlay": case "vocabOverlay": case "kanjiOverlay":
+        case "vocabOverlay": case "kanjiOverlay":
         case "grConjOverlay": case "grPtOverlay": case "svAllOverlay":
           return true;
         case "examOverlay": case "exReportOverlay": case "exExplainOverlay":
@@ -28382,8 +27880,8 @@ function cjAccepts(q, formIdx, val){
       answer:"Hai mục này nằm cạnh nhau trong lưới Mục học ở Home:\n\n• Luyện nghe: ô “Luyện nghe” → chọn cấp N5–N1 ở lưới trên đầu trang → luyện Part 3 (149 hội thoại có MP3, chọn đáp án, xem giải thích), Shadowing theo hội thoại và Shadowing bằng video có phụ đề chạy.\n• Đọc hiểu: ô “Đọc hiểu” → chọn cấp → chọn dạng bài (Ngắn · Vừa · Tìm thông tin · Dài · Hiểu ý chính tùy cấp) → đọc bài, trả lời 2 câu, xem giải thích và từ vựng cuối bài.\n\nHỏi riêng “luyện nghe ở đâu” hoặc “đọc hiểu ở đâu” mình sẽ chỉ chi tiết từng mục.",
       actions:[{label:"Mở Luyện nghe", action:"listen"},{label:"Mở Đọc hiểu", action:"read"}] },
     { id:"vocab", label:"Học từ vựng ở đâu?",
-      keywords:["tu vung","hoc tu","tango","chuyen nganh","tokutei","pikachu","minna"],
-      answer:"Home → lưới Mục học → ô “Từ vựng”. Trong mục Từ vựng có 2 nhóm:\n\n• JLPT: chọn cấp N5–N1 → danh sách bài xếp theo đúng thứ tự bài Minna no Nihongo → danh sách từ của bài. Bấm vào 1 hàng từ để mở flashcard của từ đó — chỉ nút loa mới nghe cách đọc; nút “Flashcard” đỏ ở góc phải trên trang từ là để ôn flashcard riêng của bài đó. Trong mục này còn có game Pikachu nối cặp kana ↔ kanji (bản N5).\n• Chuyên ngành: 14 nhóm từ ngành (thi Tokutei) — bấm vào 1 nhóm để xem danh sách từ của ngành đó.",
+      keywords:["tu vung","hoc tu","tango","chuyen nganh","tokutei","minna"],
+      answer:"Home → lưới Mục học → ô “Từ vựng”. Trong mục Từ vựng có 2 nhóm:\n\n• JLPT: chọn cấp N5–N1 → danh sách bài xếp theo đúng thứ tự bài Minna no Nihongo → danh sách từ của bài. Bấm vào 1 hàng từ để mở flashcard của từ đó — chỉ nút loa mới nghe cách đọc; nút “Flashcard” đỏ ở góc phải trên trang từ là để ôn flashcard riêng của bài đó.\n• Chuyên ngành: 14 nhóm từ ngành (thi Tokutei) — bấm vào 1 nhóm để xem danh sách từ của ngành đó.",
       actions:[{label:"Mở Từ vựng", action:"vocab"}] },
     { id:"grammar", label:"Học ngữ pháp ở đâu?",
       keywords:["ngu phap","bunpo","tro tu","chia the","dong tu","mau ngu phap"],
@@ -28447,7 +27945,7 @@ function cjAccepts(q, formIdx, val){
       actions:[{label:"Mở Cài đặt", action:"settings"}] },
     { id:"start", label:"Mới học thì bắt đầu từ đâu?",
       keywords:["bat dau","moi hoc","nguoi moi","hoc tu dau","lo trinh hoc","xin chao","chao ban","hello"],
-      answer:"Chào bạn học! Nếu mới bắt đầu, đi theo đúng 3 bước này:\n\n1. Khai trình độ: Home → Mục học → ô “Lộ trình học” → chọn “Chưa biết” (hoặc cấp bạn đã đạt). App sẽ soạn lộ trình 30 ngày theo cấp đang học cho chặng của bạn: mỗi tuần theo nhịp Kanji → Từ vựng → Ngữ pháp → Nghe → Đọc hiểu → Ôn tập → Thi thử, ngày 29 là Tổng ôn, ngày 30 là Thi thử tổng kết — học xong ngày nào thì đánh dấu đã xong để mở khóa ngày tiếp theo.\n2. Bấm nút đỏ “Tiếp tục luyện tập” ở Home để học tiếp đúng bài đang dở.\n\nChưa biết chữ nào? Bắt đầu bằng “Bảng kana” ở hàng tiện ích đầu Home — thuộc Hiragana/Katakana trước rồi hãy vào Kanji.",
+      answer:"Chào bạn học! Nếu mới bắt đầu, đi theo đúng 3 bước này:\n\n1. Khai trình độ: Home → Mục học → ô “Lộ trình học” → chọn “Chưa biết” (hoặc cấp bạn đã đạt). App sẽ soạn lộ trình 30 ngày theo cấp đang học cho chặng của bạn: mỗi tuần theo nhịp Kanji → Từ vựng → Ngữ pháp → Nghe → Đọc hiểu → Ôn tập → Thi thử, ngày 29 là Tổng ôn, ngày 30 là Thi thử tổng kết — học xong ngày nào thì đánh dấu đã xong để mở khóa ngày tiếp theo.\n2. Bấm “Flashcard” ở hàng tiện ích đầu Home để vào Ôn tập (chọn cấp + bài, lật thẻ ôn kanji), hoặc chọn một mục trong lưới Mục học ở Home — Kanji, Từ vựng, Ngữ pháp… — để học tiếp.\n\nChưa biết chữ nào? Bắt đầu bằng “Bảng kana” ở hàng tiện ích đầu Home — thuộc Hiragana/Katakana trước rồi hãy vào Kanji.",
       actions:[{label:"Khai trình độ ngay", action:"path"},{label:"Mở Bảng kana", action:"kana"},{label:"Về Home", action:"home"}] },
     { id:"premium", label:"Gói miễn phí có gì? Premium là gì?",
       keywords:["goi mien phi","mien phi","premium","goi tra phi","nang cap","mua goi","gia goi","xem thu","vinh vien","120","170","quang cao"],
