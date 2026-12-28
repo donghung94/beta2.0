@@ -15081,8 +15081,9 @@ function renderPrivacyPage(){
      (createdAt giảm dần); doc cũ thiếu createdAt vẫn hiện, xếp cuối.
    Rules (deploy riêng): admin được đọc các collection trên và ghi CHỈ field
    premium của kanji_progress.
-   Không có Tặng Xu / Khóa tài khoản: bản mobile chỉ là dữ liệu mẫu local,
-   app chưa có cơ chế thật cho 2 việc đó. */
+   Tặng Xu: mục "Tặng Xu cho học viên" gọi callable adminGiftXu
+   (asia-northeast1, qua skCallable) — server kiểm tra quyền admin, cộng Xu
+   vĩnh viễn và chống tặng trùng theo requestId. Khóa tài khoản chưa có. */
 var SK_ADM = {students: [], orders: [], reports: [], feedback: [], chats: [], stats: null, visits: null, visitRange: "7", stuPage: 1};
 var SK_ADM_PAGE_SIZE = 10; /* so hoc vien moi trang danh sach admin */
 function skAdminTsMs(v){
@@ -15404,6 +15405,80 @@ function skAdminRevoke(uid){
   return db.collection("kanji_progress").doc(uid).set(
     {premium: null}, {merge: true});
 }
+/* --- Tặng Xu cho học viên (chỉ admin — trang này đã gate webIsAdmin) ---
+   Callable adminGiftXu (asia-northeast1) qua skCallable (nạp lười
+   firebase-functions-compat rồi gọi đúng dạng
+   firebase.app().functions("asia-northeast1").httpsCallable("adminGiftXu")).
+   Input: {uid hoặc email, amount nguyên dương ≤ 10.000, reason?, requestId}.
+   Output: số dư mới {permanent, dailyRemaining, ...} (đọc linh hoạt cả dạng
+   lồng balance/wallet). Chống tặng trùng: mỗi lượt tặng có requestId duy
+   nhất; nếu gọi lỗi mà admin bấm tặng lại ĐÚNG cùng học viên/số Xu/lý do thì
+   dùng lại requestId cũ để server không cộng trùng — đổi bất kỳ trường nào
+   hoặc tặng thành công xong thì lượt sau sinh requestId mới. Đang gọi thì
+   khóa nút + cờ giftBusy chống bấm đúp. */
+var SK_ADM_GIFT_MAX = 10000;
+function skAdminGiftRequestId(){
+  try{
+    if(window.crypto && typeof crypto.randomUUID === "function") return crypto.randomUUID();
+  }catch(e){}
+  return "gift-" + Date.now().toString(36) + "-" +
+    Math.random().toString(36).slice(2, 10) + Math.random().toString(36).slice(2, 10);
+}
+/* Đổ danh sách học viên hiện có vào ô chọn của mục Tặng Xu (giữ lựa chọn cũ
+   khi tải lại dữ liệu). Học viên chưa có tên/email thì hiện UID. */
+function skAdminRenderGiftStudents(){
+  var sel = document.getElementById("admGiftStudent");
+  if(!sel) return;
+  var cur = sel.value || "";
+  var h = '<option value="">— Chọn từ danh sách học viên —</option>';
+  (SK_ADM.students || []).forEach(function(st){
+    var label = (st.name || "Học viên") +
+      (st.email ? " · " + st.email : "") + " · " + st.uid;
+    h += '<option value="' + esc(st.uid) + '">' + esc(label) + "</option>";
+  });
+  sel.innerHTML = h;
+  if(cur) sel.value = cur;
+}
+function skAdminGiftFindStudent(uid, email){
+  var found = null;
+  (SK_ADM.students || []).forEach(function(st){
+    if(found) return;
+    if(uid && st.uid === uid) found = st;
+    else if(email && st.email && st.email.toLowerCase() === email.toLowerCase()) found = st;
+  });
+  return found;
+}
+function skAdminGiftErrorText(err){
+  var code = String((err && err.code) || "").replace(/^functions\//, "");
+  var serverMsg = String((err && err.message) || "").trim();
+  var generic = ["internal", "unknown", "unavailable", "deadline-exceeded",
+    "permission-denied", "unauthenticated", "not-found", "invalid-argument"];
+  var base =
+    code === "permission-denied" ? "Không có quyền tặng Xu — tài khoản này chưa được cấp quyền admin."
+    : code === "unauthenticated" ? "Phiên đăng nhập đã hết hạn — đăng nhập lại bằng tài khoản quản trị rồi thử lại."
+    : code === "not-found" ? "Không tìm thấy học viên này — kiểm tra lại email/UID rồi thử lại."
+    : code === "invalid-argument" ? "Thông tin tặng Xu chưa hợp lệ — kiểm tra lại học viên và số Xu (nguyên dương, tối đa 10.000)."
+    : (code === "unavailable" || code === "deadline-exceeded") ? "Không kết nối được máy chủ — kiểm tra mạng rồi bấm tặng lại (hệ thống dùng lại mã yêu cầu cũ nên không tặng trùng)."
+    : "Chưa tặng được Xu" + (code ? " (" + code + ")" : "") + " — bạn thử lại nhé (hệ thống dùng lại mã yêu cầu cũ nên không tặng trùng).";
+  if(serverMsg && generic.indexOf(serverMsg.toLowerCase()) < 0 && base.indexOf(serverMsg) < 0)
+    base += " Máy chủ báo: " + serverMsg;
+  return base;
+}
+function skAdminGiftBalanceText(data){
+  var d = (data && typeof data === "object") ? data : {};
+  var bal = (d.balance && typeof d.balance === "object") ? d.balance
+    : (d.wallet && typeof d.wallet === "object") ? d.wallet : d;
+  function num(v){ var n = Number(v); return (v != null && isFinite(n)) ? Math.floor(n) : null; }
+  var perm = num(bal.permanent != null ? bal.permanent : bal.permanentXu);
+  var daily = num(bal.dailyRemaining != null ? bal.dailyRemaining : bal.daily);
+  var total = num(bal.total);
+  if(total == null && perm != null && daily != null) total = perm + daily;
+  var parts = [];
+  if(perm != null) parts.push("Xu vĩnh viễn: " + perm.toLocaleString("vi-VN"));
+  if(daily != null) parts.push("Xu ngày còn lại: " + daily.toLocaleString("vi-VN"));
+  if(total != null) parts.push("Tổng: " + total.toLocaleString("vi-VN") + " Xu");
+  return parts.length ? " Số dư mới — " + parts.join(" · ") + "." : "";
+}
 function skAdminOrderRowHtml(o){
   var paid = o.status === "paid";
   return "<tr><td><b>" + esc(o.id) + "</b><br><span class=\"adm-uid\">" + esc(o.displayName || "") +
@@ -15435,7 +15510,7 @@ function skAdminStudentRowHtml(s){
     "<div>Ngày tạo: " + esc(skAdminFmtDate(s.createdAt)) + "</div></div>";
   return "<div class=\"adm-student\"><div class=\"adm-row\" data-adm-uid=\"" + esc(s.uid) + "\" role=\"button\" tabindex=\"0\" title=\"Bấm để xem email và chi tiết\"><div><b>" + esc(s.name || "—") + "</b> " + badge +
     "<div class=\"adm-uid\">" + (s.email ? esc(s.email) + "<br>" : "") + esc(s.uid) + "<br>Ngày tạo: " + esc(skAdminFmtDate(s.createdAt)) + "</div></div>" +
-    "<button class=\"btn sm ghost\" type=\"button\" data-adm-grant=\"" + esc(s.uid) + "\">Cấp Premium</button><button class=\"btn sm ghost\" type=\"button\" data-adm-msg=\"" + esc(s.uid) + "\">Nhắn tin</button></div>" + detail + "</div>";
+    "<button class=\"btn sm ghost\" type=\"button\" data-adm-grant=\"" + esc(s.uid) + "\">Cấp Premium</button><button class=\"btn sm ghost\" type=\"button\" data-adm-gift=\"" + esc(s.uid) + "\">Tặng Xu</button><button class=\"btn sm ghost\" type=\"button\" data-adm-msg=\"" + esc(s.uid) + "\">Nhắn tin</button></div>" + detail + "</div>";
 }
 /* ---- Phân trang danh sách học viên (10/trang, mới nhất trước) ---- */
 /* Sắp xếp học viên: mới nhất trước (createdAt giảm dần); doc cũ thiếu
@@ -15523,6 +15598,18 @@ function skAdminRenderStudents(){
       if(card) card.scrollIntoView({behavior: "smooth", block: "start"});
     });
   });
+  list.querySelectorAll("[data-adm-gift]").forEach(function(b){
+    b.addEventListener("click", function(){
+      var sel = document.getElementById("admGiftStudent");
+      if(sel) sel.value = b.getAttribute("data-adm-gift");
+      var manual = document.getElementById("admGiftTarget");
+      if(manual) manual.value = "";
+      var card = document.getElementById("admGiftCard");
+      if(card) card.scrollIntoView({behavior: "smooth", block: "start"});
+      var amt = document.getElementById("admGiftAmount");
+      if(amt) amt.focus();
+    });
+  });
   list.querySelectorAll("[data-adm-msg]").forEach(function(b){
     b.addEventListener("click", function(){
       var uid = b.getAttribute("data-adm-msg");
@@ -15545,7 +15632,7 @@ function skAdminRenderStudents(){
       r.setAttribute("aria-expanded", String(!d.hidden));
     }
     r.addEventListener("click", function(e){
-      if(e.target && e.target.closest && (e.target.closest("[data-adm-grant]") || e.target.closest("[data-adm-msg]"))) return;
+      if(e.target && e.target.closest && (e.target.closest("[data-adm-grant]") || e.target.closest("[data-adm-gift]") || e.target.closest("[data-adm-msg]"))) return;
       toggleDetail();
     });
     r.addEventListener("keydown", function(e){
@@ -15658,13 +15745,14 @@ function skAdminFill(){
       : '<tr><td colspan="5" class="adm-note">Chưa có đơn hàng nào.</td></tr>';
   }
   skAdminRenderStudents();
+  skAdminRenderGiftStudents();
   skAdminRenderReports();
   skAdminRenderFeedback();
   skAdminRenderChatInbox();
 }
 function skAdminRenderShell(){
   var h = '<div class="page-head"><div class="crumb"><a href="#/">Trang chủ</a> / <a href="#/caidat">Cài đặt</a> / Bảng điều khiển</div>' +
-    "<h1>Bảng điều khiển</h1><p>Thống kê học viên và doanh thu, đơn hàng và cấp Premium tay — chỉ tài khoản quản trị thấy trang này.</p></div>" +
+    "<h1>Bảng điều khiển</h1><p>Thống kê học viên và doanh thu, đơn hàng, cấp Premium tay và tặng Xu — chỉ tài khoản quản trị thấy trang này.</p></div>" +
     '<div style="max-width:960px;padding-bottom:36px">' +
     '<div id="admStats" class="stat-grid"></div>' +
     '<p class="adm-note" style="margin:10px 0 0">Tổng thành viên chỉ đếm tài khoản đã có dữ liệu học tập (doc kanji_progress) — tài khoản mới đăng ký chưa mở app học chưa được đếm.</p>' +
@@ -15689,6 +15777,14 @@ function skAdminRenderShell(){
     '<label class="auth-field">Gói<select id="admGrantPkg"><option value="lifetime_ads">Vĩnh viễn — có quảng cáo (120.000đ)</option><option value="lifetime_noads">Vĩnh viễn — không quảng cáo (170.000đ)</option></select></label>' +
     '<p id="admGrantMsg" style="font-size:13.5px;font-weight:700;min-height:20px;margin:12px 0 0"></p>' +
     '<button class="btn" id="admGrantBtn" type="button" style="margin-top:10px">Cấp Premium</button> <button class="btn ghost" id="admRevokeBtn" type="button" style="margin-top:10px">Thu hồi Premium</button></div>' +
+    '<h2 class="secttl">Tặng Xu cho học viên</h2>' +
+    '<div class="card" id="admGiftCard"><p class="adm-note" style="margin:0">Chọn học viên từ danh sách (hoặc bấm "Tặng Xu" ở từng dòng học viên bên dưới), hoặc nhập tay email/UID nếu học viên chưa có trong danh sách — ô nhập tay được ưu tiên khi có nội dung. Số Xu tặng là Xu vĩnh viễn, mỗi lượt tối đa 10.000 Xu. Bấm Tặng Xu sẽ hiện hộp xác nhận trước khi cộng.</p>' +
+    '<label class="auth-field">Học viên (chọn từ danh sách)<select id="admGiftStudent"><option value="">— Chọn từ danh sách học viên —</option></select></label>' +
+    '<label class="auth-field">Hoặc nhập email / UID<input id="admGiftTarget" type="text" autocomplete="off" placeholder="VD: hocvien@email.com hoặc UID"></label>' +
+    '<label class="auth-field">Số Xu tặng (1 – 10.000)<input id="admGiftAmount" type="number" inputmode="numeric" min="1" max="10000" step="1" autocomplete="off" placeholder="VD: 500"></label>' +
+    '<label class="auth-field">Lý do (không bắt buộc)<input id="admGiftReason" type="text" maxlength="200" autocomplete="off" placeholder="VD: Thưởng học chăm tháng 12"></label>' +
+    '<p id="admGiftMsg" style="font-size:13.5px;font-weight:700;min-height:20px;margin:12px 0 0"></p>' +
+    '<button class="btn" id="admGiftBtn" type="button" style="margin-top:10px">Tặng Xu</button></div>' +
     '<h2 class="secttl">Liên kết liên hệ</h2>' +
     '<div class="card" id="admSocialCard"><p class="adm-note" style="margin:0">Link Facebook, TikTok, Zalo và email hỗ trợ hiện ở cột Liên hệ dưới chân trang web (kênh nào để trống thì ẩn). Facebook và TikTok còn hiện nút ở header và dùng cho khung chat nhắn fanpage ở trang thanh toán.</p>' +
     '<label class="auth-field">URL Fanpage Facebook<input id="skAdmFbUrl" type="url" inputmode="url" autocomplete="off" placeholder="https://www.facebook.com/ten-trang"></label>' +
@@ -15779,6 +15875,88 @@ function skAdminRenderShell(){
           : "Chưa thu hồi được" + (code ? " (" + code + ")" : "") + " — bạn thử lại nhé.";
         grantMsg.style.color = "var(--bad)";
       }).then(function(){ revokeBtn.disabled = false; });
+    });
+  });
+  /* --- Tặng Xu cho học viên (chỉ admin mới tới được trang này) --- */
+  var giftBtn = document.getElementById("admGiftBtn");
+  var giftMsg = document.getElementById("admGiftMsg");
+  var giftNote = function(text, ok){
+    if(!giftMsg) return;
+    giftMsg.textContent = text;
+    giftMsg.style.color = ok ? "var(--ok)" : "var(--bad)";
+  };
+  if(giftBtn) giftBtn.addEventListener("click", function(){
+    if(SK_ADM.giftBusy) return;
+    var selEl = document.getElementById("admGiftStudent");
+    var manual = ((document.getElementById("admGiftTarget") || {}).value || "").trim();
+    var pickedUid = selEl ? (selEl.value || "") : "";
+    var uid = "", email = "";
+    if(manual){
+      if(manual.indexOf("@") >= 0) email = manual; else uid = manual;
+    }else if(pickedUid){
+      uid = pickedUid;
+    }
+    if(!uid && !email){
+      giftNote("Bạn chưa chọn học viên — chọn từ danh sách hoặc nhập email/UID.", false);
+      return;
+    }
+    if(email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+      giftNote("Email chưa đúng định dạng — bạn kiểm tra lại email học viên.", false);
+      return;
+    }
+    if(uid && /\s/.test(uid)){
+      giftNote("UID không được chứa khoảng trắng — bạn kiểm tra lại UID học viên.", false);
+      return;
+    }
+    var amtRaw = ((document.getElementById("admGiftAmount") || {}).value || "").trim();
+    if(!/^[0-9]+$/.test(amtRaw)){
+      giftNote("Số Xu phải là số nguyên dương (1 – 10.000) — bạn nhập lại nhé.", false);
+      return;
+    }
+    var amount = parseInt(amtRaw, 10);
+    if(!(amount >= 1 && amount <= SK_ADM_GIFT_MAX)){
+      giftNote("Số Xu phải từ 1 đến 10.000 mỗi lượt tặng — bạn nhập lại nhé.", false);
+      return;
+    }
+    var reason = ((document.getElementById("admGiftReason") || {}).value || "").trim().slice(0, 200);
+    var known = skAdminGiftFindStudent(uid, email);
+    var nameTxt = known && known.name ? known.name : "Chưa rõ tên";
+    var emailTxt = email || (known && known.email ? known.email : "Chưa có email trong danh sách");
+    var uidTxt = uid || (known ? known.uid : "Máy chủ tra theo email");
+    var confirmBody = "Tặng " + amount.toLocaleString("vi-VN") + " Xu vĩnh viễn cho học viên: " +
+      nameTxt + " · Email: " + emailTxt + " · UID: " + uidTxt +
+      " · Lý do: " + (reason || "(không ghi)") + "?";
+    showModal("Tặng Xu cho học viên", confirmBody, "Tặng " + amount.toLocaleString("vi-VN") + " Xu", "Hủy", function(){
+      if(SK_ADM.giftBusy) return;
+      /* requestId: giữ nguyên khi tặng lại đúng cùng nội dung sau lỗi. */
+      var key = (uid ? "uid:" + uid : "email:" + email.toLowerCase()) + "|" + amount + "|" + reason;
+      if(!SK_ADM.giftPending || SK_ADM.giftPending.key !== key)
+        SK_ADM.giftPending = {key: key, requestId: skAdminGiftRequestId()};
+      var requestId = SK_ADM.giftPending.requestId;
+      var payload = {amount: amount, requestId: requestId};
+      if(uid) payload.uid = uid; else payload.email = email;
+      if(reason) payload.reason = reason;
+      SK_ADM.giftBusy = true;
+      giftBtn.disabled = true;
+      giftNote("Đang tặng Xu…", true);
+      skCallable("adminGiftXu").then(function(fn){ return fn(payload); }).then(function(res){
+        var data = (res && res.data != null) ? res.data : res;
+        SK_ADM.giftPending = null;
+        var dup = !!(data && (data.duplicated || data.alreadyProcessed || data.idempotent));
+        giftNote("Đã tặng " + amount.toLocaleString("vi-VN") + " Xu cho " + nameTxt +
+          " (" + (email || uid) + ")." +
+          (dup ? " Lượt tặng này đã được ghi nhận trước đó nên không cộng trùng." : "") +
+          skAdminGiftBalanceText(data) + " Mã yêu cầu: " + requestId, true);
+        var amtEl = document.getElementById("admGiftAmount");
+        if(amtEl) amtEl.value = "";
+        var rsEl = document.getElementById("admGiftReason");
+        if(rsEl) rsEl.value = "";
+      }).catch(function(err){
+        giftNote(skAdminGiftErrorText(err) + " Mã yêu cầu: " + requestId, false);
+      }).then(function(){
+        SK_ADM.giftBusy = false;
+        giftBtn.disabled = false;
+      });
     });
   });
   /* --- Liên kết liên hệ (chỉ admin mới tới được trang này) --- */
@@ -15933,7 +16111,7 @@ function renderAdminDashboard(){
   document.body.classList.remove("plain");
   if(!webIsAdmin()){ location.replace("#/"); return; }
   $app.innerHTML = '<div class="page-head"><div class="crumb"><a href="#/">Trang chủ</a> / <a href="#/caidat">Cài đặt</a> / Bảng điều khiển</div>' +
-    "<h1>Bảng điều khiển</h1><p>Thống kê học viên và doanh thu, đơn hàng và cấp Premium tay — chỉ tài khoản quản trị thấy trang này.</p></div>" +
+    "<h1>Bảng điều khiển</h1><p>Thống kê học viên và doanh thu, đơn hàng, cấp Premium tay và tặng Xu — chỉ tài khoản quản trị thấy trang này.</p></div>" +
     '<div id="admBody" style="max-width:960px;padding-bottom:36px"><p class="adm-note">Đang tải dữ liệu…</p></div>';
   skAdminLoad().catch(function(err){
     if(!skRenderAlive(rTok)) return;
