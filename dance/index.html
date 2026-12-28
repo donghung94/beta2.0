@@ -1880,21 +1880,27 @@ function outfitVrmRef(id){
 function installOutfitClip(outfitId,clipId,clip){
   if(!three) return;
   three.dancers.forEach(function(d){
-    var wears=d.main?centerOutfitId===outfitId:outfitId==="mac-dinh";
+    var wears=d.main?centerOutfitId===outfitId
+      :(d.outfitId?d.outfitId===outfitId:outfitId==="mac-dinh");
     if(!wears||d.actions[clipId]) return;
     var a=d.mixer.clipAction(clip);
     a.setLoop(THREE.LoopRepeat,Infinity);
     d.actions[clipId]=a;
     var want=null;
-    if(finishActive&&finishClipId) want=finishClipId;
+    if(onStageIsOpponent(d)) want=ON_STAGE.oppDesiredClip||"idle";
+    else if(finishActive&&finishClipId) want=finishClipId;
     else if(mode==="playing"||mode==="paused"){
       want=(d.main&&(centerStanding||missActive))?"idle":currentDanceId;
     }else want="idle";
     if(want===clipId&&d.clipId!==clipId)
       switchClip(d,clipId,CROSSFADE,
-        {speed:clipId==="idle"?1:danceSpeed,force:true,
-         loopOnce:clipId==="breakdance"||
-           (finishActive&&clipId===finishClipId&&
+        {speed:onStageIsOpponent(d)?onStageOppSpeed()
+           :(clipId==="idle"?1:danceSpeed),force:true,
+         time:clipId==="stumble"?0:undefined,
+         loopOnce:clipId==="breakdance"||clipId==="stumble"||
+           (onStageIsOpponent(d)&&ON_STAGE.oppState==="finish"&&
+            !(typeof FINISH_LOOPS!=="undefined"&&FINISH_LOOPS[clipId]>1))||
+           (finishActive&&clipId===finishClipId&&!onStageIsOpponent(d)&&
             !(typeof FINISH_LOOPS!=="undefined"&&FINISH_LOOPS[clipId]>1))});
   });
 }
@@ -2278,6 +2284,7 @@ function disposeVrm(vrm){
 function pruneParsedOutfits(){
   Object.keys(parsedOutfits).forEach(function(id){
     if(id===centerOutfitId||id===wardrobe.equipped||id===viewingId) return;
+    if(id===ON_STAGE.oppOutfitId) return;   // bộ đối thủ đang mặc online
     if(id==="mac-dinh"&&sidesSharedAssets) return;
     disposeVrm(parsedOutfits[id]);
     delete parsedOutfits[id];
@@ -2371,7 +2378,7 @@ function swapCenterOutfit(id){
     dancer.toeR=hum?hum.getNormalizedBoneNode("rightToes"):null;
     dancer.hipsNode=hipsNode;
     applyAniso(vrm);
-    centerOutfitId=id;
+    centerOutfitId=id; dancer.outfitId=id;
     mainMats=null; mainSampleMat=null; collectMainMats();
     var cur=((mode==="playing"||mode==="paused")&&currentDanceId&&
       dancer.actions[currentDanceId])?currentDanceId:"idle";
@@ -3482,6 +3489,66 @@ function finishClipDur(id){
 var centerSpeed=1, mainMats=null, mainSampleMat=null;
 var clipDiags={};
 var dancerCount=3, fpsNow=0, dancersReadyAt=0;
+/* ===== Sân khấu online 2 người =====
+   Trận online: đúng 2 nhân vật (mình giữa-trái/trước + đối thủ bên
+   phải), bot còn lại ẩn hẳn; chơi đơn giữ nguyên 3 nhân vật.
+   ON_STAGE khai sớm để luật nhảy/đổi điệu/Finish loại đối thủ ra
+   khỏi nhóm của mình; phần đồng bộ nằm ở mục PHÒNG ONLINE cuối file
+   và móc vào qua các hook dưới đây. */
+var ON_STAGE={active:false,oppIdx:2,oppOutfitId:null,
+  oppState:"idle-wait",oppDesiredClip:"idle",oppJudgeSeq:-1};
+var onJudgmentHook=null;   // online gán: chấm điểm xong -> đồng bộ
+var onStateHook=null;      // online gán: đổi trạng thái/điệu không chấm
+var onDancerAddedHook=null;
+var onStageFrameHook=null; // online gán: chiếu nhãn tên/hạng mỗi khung
+function onStageOpponent(){
+  if(!three) return null;
+  for(var i=0;i<three.dancers.length;i++)
+    if(three.dancers[i].idx===ON_STAGE.oppIdx) return three.dancers[i];
+  return null;
+}
+function onStageIsOpponent(d){
+  return !!(ON_STAGE.active&&d&&!d.main&&d.idx===ON_STAGE.oppIdx);
+}
+function onStageOppSpeed(){
+  if(ON_STAGE.oppState==="miss-stumble") return STUMBLE_SPEED;
+  if(ON_STAGE.oppState==="finish")
+    return FINISH_SPEED[ON_STAGE.oppDesiredClip]||1;
+  if(ON_STAGE.oppState==="idle-wait") return 1;
+  return danceBaseSpeed();
+}
+/* Bố cục sân khấu: online = mình (-0,68; trước) + đối thủ (0,78),
+   bot thứ ba ẩn; tắt online = trả đúng vị trí/tỉ lệ/ẩn-hiện gốc. */
+function onStageLayout(){
+  if(!three) return;
+  var btn=$("dancerToggle");
+  if(ON_STAGE.active){
+    /* đối thủ chưa tải xong mà bot bên kia đã có: nhận luôn bot đó
+       làm đối thủ để đủ 2 người, không chờ bot phải */
+    if(!onStageOpponent()){
+      for(var i=0;i<three.dancers.length;i++)
+        if(!three.dancers[i].main){ ON_STAGE.oppIdx=three.dancers[i].idx; break; }
+    }
+    three.dancers.forEach(function(d){
+      if(d.main){
+        d.group.position.set(-.68,0,.16); d.group.scale.setScalar(1);
+        d.group.visible=true;
+      }else if(d.idx===ON_STAGE.oppIdx){
+        d.group.position.set(.78,0,-.14); d.group.scale.setScalar(.98);
+        d.group.visible=true;
+      }else d.group.visible=false;
+    });
+    if(btn) btn.style.display="none";
+  }else{
+    three.dancers.forEach(function(d){
+      var def=DANCER_DEFS[d.idx];
+      if(def){ d.group.position.set(def.x,0,def.z);
+        d.group.scale.setScalar(def.s); }
+      d.group.visible=d.main||(dancerCount===3&&!inLobby&&!inWardrobe);
+    });
+    if(btn) btn.style.display="";
+  }
+}
 var demoTime=0, lastNow=performance.now(), prevSongTime=0;
 var flashT=0, dimT=0, burstT=0;
 
@@ -4371,6 +4438,7 @@ function switchAllClips(id,fade,opts){
     danceElapsed=0;
   }
   three.dancers.forEach(function(d){
+    if(onStageIsOpponent(d)) return;   // đối thủ nhảy theo đồng bộ riêng
     if(d.main&&(opts.excludeCenter||missActive||centerStanding)) return;
     switchClip(d,id,fade,opts);
   });
@@ -4581,6 +4649,8 @@ function addDancer(vrm,idx){
   var box=new THREE.Box3().setFromObject(vrm.scene);
   var hum=vrm.humanoid;
   var dancer={group:group,vrm:vrm,mixer:mixer,actions:actions,action:null,clipId:null,
+    idx:idx,outfitId:idx===1?(centerOutfitId||"mac-dinh"):"mac-dinh",
+    defaultVrm:idx===1?null:vrm,
     phaseFrac:d.phaseFrac,main:idx===1,height:box.max.y-box.min.y,curSpeed:1,
     toeL:hum?hum.getNormalizedBoneNode("leftToes"):null,
     toeR:hum?hum.getNormalizedBoneNode("rightToes"):null,
@@ -4601,6 +4671,7 @@ function addDancer(vrm,idx){
   else if(actions.idle)
     switchClip(dancer,"idle",idx===1?0:CROSSFADE,{speed:1});
   applyDancerCount();
+  if(onDancerAddedHook) onDancerAddedHook(dancer);
   return dancer;
 }
 /* Tải 1 clip: hiện MB/% thật, mạng đứng yên 25 giây thì bỏ lượt này
@@ -4669,6 +4740,9 @@ function loadOneClip(cd,barFrom,barTo){
              định, ghép thêm ở nền; người giữa vừa đổi bộ lúc clip
              đang tải thì ghép cho bộ mới luôn */
           if(targetOutfit!=="mac-dinh") retargetClipFor("mac-dinh",cd);
+          if(ON_STAGE.oppOutfitId&&ON_STAGE.oppOutfitId!==targetOutfit&&
+             ON_STAGE.oppOutfitId!=="mac-dinh")
+            retargetClipFor(ON_STAGE.oppOutfitId,cd);
           if(centerOutfitId&&centerOutfitId!==targetOutfit)
             retargetClipFor(centerOutfitId,cd);
           // Điệu đã chọn còn chờ tải nền: clip về là crossfade ngay,
@@ -4907,7 +4981,7 @@ function loadDancers(){
 }
 function applyDancerCount(){
   if(!three) return;
-  three.dancers.forEach(function(d){ d.group.visible=d.main||(dancerCount===3&&!inLobby&&!inWardrobe); });
+  onStageLayout();
   var btn=$("dancerToggle");
   btn.textContent=dancerCount===3?"3 nhân vật":"1 nhân vật";
   btn.setAttribute("aria-pressed",dancerCount===1?"true":"false");
@@ -4975,6 +5049,7 @@ function finishMissStumble(){
   missActive=false; missElapsed=0; centerStanding=true; centerSpeed=1;
   var d=mainDancer();
   if(d) switchClip(d,"idle",CROSSFADE,{time:0,speed:1,force:true});
+  if(onStateHook) onStateHook();   // online: báo đối thủ mình đứng chờ
 }
 /* Trả lời đúng (mọi hạng đúng kể cả BAD): giữa nhảy lại ngay lúc
    chấm vào điệu mới cả nhóm vừa đổi, kể cả khi còn đang Stumbling. */
@@ -5004,6 +5079,7 @@ function startFinish(){
     finishDur=finishClipDur(finishClipId);
     var speed=FINISH_SPEED[finishClipId]||1;
     if(three) three.dancers.forEach(function(d){
+      if(onStageIsOpponent(d)) return;   // Finish của mình, đối thủ riêng
       switchClip(d,finishClipId,CROSSFADE,
         {time:0,speed:speed,force:true,
          loopOnce:!(FINISH_LOOPS[finishClipId]>1)});
@@ -5026,6 +5102,7 @@ function endFinish(){
   finishResumeAt=Math.ceil((t+.001)/BEAT)*BEAT;
   $("modeTag").textContent="FINISH xong"+(doneClip?" · "+clipLabel(doneClip):"")+
     " · ⚡0 · câu mới vào phách tới";
+  if(onStateHook) onStateHook();   // online: Finish xong, nhảy điệu mới
 }
 function setDanceState(state){
   danceState=state;
@@ -5057,6 +5134,7 @@ function updateDance(dt){
     if(danceElapsed>=loadedClips.breakdance.duration-CROSSFADE){
       danceElapsed=0;
       rotateDance(centerStanding||missActive,true);
+      if(onStateHook) onStateHook();   // online: đổi điệu sau Breakdance
     }
   }else if(mode==="playing"&&!finishActive){
     danceElapsed+=dt*danceSpeed;
@@ -5070,7 +5148,8 @@ function updateDance(dt){
   if(Math.abs(danceTarget-danceSpeed)<.002) danceSpeed=danceTarget;
   centerSpeed=missActive?STUMBLE_SPEED:(centerStanding?1:danceSpeed);
   if(three) three.dancers.forEach(function(d){
-    d.curSpeed=(d.main&&missActive)?STUMBLE_SPEED
+    d.curSpeed=onStageIsOpponent(d)?onStageOppSpeed()
+      :(d.main&&missActive)?STUMBLE_SPEED
       :(d.main&&centerStanding)?1
       :(finishActive&&finishClipId?(FINISH_SPEED[finishClipId]||1):danceSpeed);
     if(d.action) d.action.setEffectiveTimeScale(d.curSpeed);
@@ -5391,6 +5470,7 @@ function judgeAnswer(grade,chosen,frac,timeout,tapStamp){
           clipLabel(pendingDanceId||currentDanceId||"hiphop"));
   }
   showQuestionCard();
+  if(onJudgmentHook) onJudgmentHook(grade);   // online: gửi hạng/điệu/điểm
 }
 /* Cập nhật thẻ câu hỏi sau chấm (đáp án đúng tự hiện khi judged) */
 function showQuestionCardKeepAnswer(){
@@ -6038,6 +6118,7 @@ function lyricJudge(note,grade,tapStamp,dt){
   addScore(gained); setCombo(); updateEnergyUI();
   $("qMetaLeft").innerHTML="<b>⚡"+energy+" · "+jlpt+" · ghép từ</b>";
   vocabAfterJudge(note,grade);
+  if(onJudgmentHook) onJudgmentHook(grade);
 }
 function lyricMarkBrokenVisual(note){ note.broken=true; }
 /* Nốt dài: bấm trúng đầu -> dí giữ; trong lúc dí cứ 0,15s cộng
@@ -6069,6 +6150,7 @@ function lyricHoldHead(note,grade,tapStamp,dt){
   }
   addScore(gained); setCombo(); updateEnergyUI();
   $("qMetaLeft").innerHTML="<b>⚡"+energy+" · "+jlpt+" · ghép từ</b>";
+  if(onJudgmentHook) onJudgmentHook(note.grade);
 }
 function lyricHoldComplete(note){
   if(note.judged) return;
@@ -6094,6 +6176,7 @@ function lyricHoldComplete(note){
   addScore(gained); setCombo(); updateEnergyUI();
   $("qMetaLeft").innerHTML="<b>⚡"+energy+" · "+jlpt+" · ghép từ</b>";
   vocabAfterJudge(note,note.grade);
+  if(onJudgmentHook) onJudgmentHook(note.grade);
 }
 function lyricHoldBreak(note){
   if(note.judged) return;
@@ -6111,6 +6194,7 @@ function lyricHoldBreak(note){
   $("modeTag").textContent="🎤 "+selectedSong.title+" · combo x0 · ⚡"+energy;
   $("qMetaLeft").innerHTML="<b>⚡"+energy+" · "+jlpt+" · ghép từ</b>";
   vocabAfterJudge(note,"miss");
+  if(onJudgmentHook) onJudgmentHook("miss");
 }
 /* Ấn / nhả lane: chạm đa điểm (mỗi ngón một lane) + phím
    D F J K (kèm 1-4) đều tính trạng thái dí; lane chỉ coi là
@@ -6603,11 +6687,13 @@ function updateIntro(){
     setIntroText("Let's go!","go");
     danceState="dance"; danceTarget=danceBaseSpeed();
     switchAllClips("hiphop",CROSSFADE,{speed:danceSpeed,force:true});
+    if(onStateHook) onStateHook();   // online: bắt đầu nhảy Hip Hop
   }else if(phase==="done"){
     /* máy rất chậm có thể nhảy qua khung "go": vẫn bắt đầu nhảy */
     if(danceState==="idle"){
       danceState="dance"; danceTarget=danceBaseSpeed();
       switchAllClips("hiphop",CROSSFADE,{speed:danceSpeed,force:true});
+      if(onStateHook) onStateHook();
     }
     introActive=false;
     $("introOverlay").classList.remove("show");
@@ -6711,6 +6797,7 @@ function beginPlaying(){
      xuống rồi phình ra khi câu đầu hiện sau "Let's go!" */
   renderPlaceholderAnswers();
   $("ansGrid").style.display=gameMode==="lyric"?"none":"grid";
+  if(onStateHook) onStateHook();   // online: trạng thái mở màn
 }
 $("startBtn").addEventListener("click",enterGame);
 function stopToMenu(){
@@ -6959,6 +7046,7 @@ function frame(now){
     }
     three.camera.lookAt(0,inLobby?.84:(inGame?.84:.9)+wide*.12,0);
     three.renderer.render(three.scene,three.camera);
+    if(onStageFrameHook) onStageFrameHook();
   }
 
   // thanh thời gian 8 phách: vệt sáng chạy qua 4 vùng PERFECT/GREAT/COOL/BAD
@@ -7019,7 +7107,12 @@ var ON={transport:null,kind:null,code:null,meId:null,role:null,room:null,
   players:{},unsub:null,heartbeat:null,matchTimer:null,matchActive:false,
   finishing:false,seed:0,rng:null,pickCount:0,laneCount:0,lastSync:0,
   lastScore:-1,lastCombo:-1,appliedSettings:"",countdownIv:null,
-  resultTimer:null,oppLeftNoted:false,fbError:"",startedAt:0,busy:false};
+  resultTimer:null,oppLeftNoted:false,fbError:"",startedAt:0,busy:false,
+  myNick:"",oppNick:"",syncSeq:0,lastJudge:null,lastJudgeAt:0,
+  lastSentKey:"",lastSentState:"",lastSyncAt:0,lastAnyWriteAt:0,
+  syncWrites:0,heartbeatWrites:0,writeLog:[],syncPending:null,syncTimer:null,
+  oppOutfitWanted:null,oppOutfitLoading:null,oppOutfitApplied:null,
+  oppOutfitError:"",oppFreshCache:null,oppTimer:null};
 /* trạng thái kết nối online: idle -> connecting -> online | demo.
    connecting tối đa 3 giây (ON_CONN_TIMEOUT) rồi tự sang demo. */
 var ON_CONN_TIMEOUT=3000;
@@ -7265,6 +7358,29 @@ function onBuildUI(){
   "border-radius:14px;padding:10px 14px;font-size:14px;font-weight:700;"+
   "max-width:92vw;text-align:center;box-sizing:border-box}"+
   "#onNotice.show{display:block}";
+  st.textContent+=
+  ".onStageLabel{position:absolute;left:0;top:0;z-index:7;display:none;"+
+  "pointer-events:none;transform:translate(-50%,-100%);text-align:center}"+
+  ".onStageLabel.show{display:block}"+
+  ".onStageLabel .onNick{display:inline-block;background:rgba(10,16,40,.74);"+
+  "color:#fff;font-size:12px;font-weight:900;padding:3px 10px;"+
+  "border-radius:999px;border:1.5px solid rgba(255,255,255,.45);"+
+  "white-space:nowrap;max-width:150px;overflow:hidden;text-overflow:ellipsis}"+
+  "#onMyLabel .onNick{border-color:#2ee6a8}"+
+  "#onOppLabel .onNick{border-color:#ff8ac2}"+
+  ".onStageLabel .onJudge{font-size:25px;font-weight:900;font-style:italic;"+
+  "line-height:1.12;height:29px;opacity:0;letter-spacing:.01em;"+
+  "text-shadow:0 3px 0 rgba(10,16,40,.65),0 0 22px rgba(10,16,40,.55)}"+
+  ".onStageLabel .onJudge.perfect{color:#ffd23f}"+
+  ".onStageLabel .onJudge.great{color:#37c8ff}"+
+  ".onStageLabel .onJudge.cool{color:#4ade80}"+
+  ".onStageLabel .onJudge.bad{color:#fb923c}"+
+  ".onStageLabel .onJudge.miss{color:#ff3355}"+
+  ".onStageLabel .onJudge.finish{color:#ffd23f}"+
+  ".onStageLabel .onJudge.pop{animation:onJudgePop 1s ease-out forwards}"+
+  "@keyframes onJudgePop{0%{opacity:0;transform:scale(.5) translateY(10px)}"+
+  "18%{opacity:1;transform:scale(1.18)}32%{transform:scale(1)}"+
+  "75%{opacity:1}100%{opacity:0;transform:translateY(-14px)}}";
   document.head.appendChild(st);
   var sheet=document.createElement("div");
   sheet.id="onlineSheet"; sheet.setAttribute("role","dialog");
@@ -7284,6 +7400,14 @@ function onBuildUI(){
   var nt=document.createElement("div"); nt.id="onNotice";
   nt.setAttribute("aria-live","polite");
   document.body.appendChild(nt);
+  /* nhãn tên + hạng trên đầu 2 nhân vật online (trong sân khấu) */
+  var stageEl=document.getElementById("stage");
+  if(stageEl)["onMyLabel","onOppLabel"].forEach(function(id){
+    var lab=document.createElement("div");
+    lab.id=id; lab.className="onStageLabel";
+    lab.innerHTML='<div class="onJudge"></div><div class="onNick"></div>';
+    stageEl.appendChild(lab);
+  });
   onEl("onClose").addEventListener("click",function(){
     sheet.classList.remove("open"); });
   sheet.addEventListener("click",function(e){
@@ -7303,8 +7427,12 @@ function onNick(){
   return v;
 }
 function onMe(){
-  return {id:ON.meId,nick:onNick(),outfit:equippedOutfit().name,
+  ON.myNick=onNick();
+  return {id:ON.meId,nick:ON.myNick,outfit:equippedOutfit().name,
+    outfitId:wardrobe.equipped,
     role:ON.role,ready:ON.role==="host",score:0,combo:0,bestCombo:0,
+    danceClip:"idle",danceIdx:-1,judge:null,judgeAt:0,judgeSeq:ON.syncSeq,
+    state:"idle-wait",finishClip:null,
     finished:false,left:false,lastSeen:onNow()};
 }
 function onDemoBanner(){
@@ -7443,7 +7571,8 @@ function onPaintRoom(){
     cards+='<div class="onCard'+(p.id===ON.meId?" me":"")+'">'+
       '<div class="nm">'+(p.role==="host"?"👑 ":"")+onEsc(p.nick)+
       (p.id===ON.meId?" (bạn)":"")+'</div>'+
-      '<div class="of">👗 '+onEsc(p.outfit||"Bộ mặc định")+'</div>'+
+      '<div class="of">👗 '+onEsc(p.outfit||
+        (outfitById(p.outfitId)||{}).name||"Bộ mặc định")+'</div>'+
       '<div class="st">'+(p.left?"🚪 Đã rời phòng":stale?"📴 Mất kết nối":
         p.role==="host"?"Chủ phòng":p.ready?"✅ Sẵn sàng":"⏳ Chưa sẵn sàng")+
       '</div></div>';
@@ -7701,6 +7830,285 @@ function onPruneDemo(){
     dead.forEach(function(k){ localStorage.removeItem(k); });
   }catch(e){}
 }
+
+/* ---- sân khấu 2 người + đồng bộ điệu/hạng/trạng thái ----
+   Ghi players/{uid} CHỈ khi chấm điểm hoặc đổi điệu/trạng thái
+   (judgeAnswer/lyricJudge/hold, hết Stumbling, hết Finish, đổi điệu
+   sau Breakdance, mở màn) — không bao giờ ghi theo khung hình.
+   Gộp nhịp: hạng thường tối đa 1 ghi/700ms, MISS/Finish/đổi trạng
+   thái tối đa 1 ghi/350ms, ghi cuối cùng luôn được gửi (trailing).
+   Nhảy thường ~1 chấm/8 phách ≈ 15–20 ghi/phút; Beat Up chấm dày
+   hơn nhưng trần gộp ≈ 86–170 ghi/phút lý thuyết, thực tế theo số
+   kana chấm được (~40–80/phút). Heartbeat 5s chỉ ghi khi 4s qua
+   chưa có ghi đồng bộ nào. DEMO LOCAL dùng đúng các trường này qua
+   localStorage + BroadcastChannel. */
+var ON_SYNC_MIN_MS=700, ON_SYNC_URGENT_MS=350;
+function onStageOn(reset){
+  if(reset){
+    var opp=onOpponent();
+    ON_STAGE.oppJudgeSeq=opp&&typeof opp.judgeSeq==="number"?opp.judgeSeq:-1;
+    ON_STAGE.oppState="idle-wait"; ON_STAGE.oppDesiredClip="idle";
+    ["onMyLabel","onOppLabel"].forEach(function(id){
+      var el=onEl(id); if(el) el.querySelector(".onJudge").textContent=""; });
+  }
+  ON_STAGE.active=true;
+  onStageLayout();
+  onPaintStageLabels();
+  var o=onOpponent();
+  if(o) onApplyOpponent(o);
+  onProjectLabels();
+}
+function onStageOff(){
+  if(ON.oppTimer){ clearTimeout(ON.oppTimer); ON.oppTimer=null; }
+  ON_STAGE.active=false;
+  ON_STAGE.oppState="idle-wait"; ON_STAGE.oppDesiredClip="idle";
+  onRestoreOpponentOutfit();
+  onStageLayout();
+  onPaintStageLabels();
+}
+function onPaintStageLabels(){
+  var my=onEl("onMyLabel"),opp=onEl("onOppLabel");
+  if(!my||!opp) return;
+  my.classList.toggle("show",ON_STAGE.active);
+  opp.classList.toggle("show",ON_STAGE.active&&!!onStageOpponent());
+  if(ON_STAGE.active){
+    my.querySelector(".onNick").textContent=
+      (onMePlayer()&&onMePlayer().nick)||ON.myNick||"Bạn";
+    opp.querySelector(".onNick").textContent=ON.oppNick||"Đối thủ";
+  }
+}
+function onShowJudgeLabel(id,grade){
+  var el=onEl(id); if(!el) return;
+  var j=el.querySelector(".onJudge");
+  var labels={perfect:"PERFECT!",great:"GREAT",cool:"COOL",bad:"BAD",
+    miss:"MISS",finish:"FINISH!"};
+  j.textContent=labels[grade]||String(grade).toUpperCase();
+  j.className="onJudge "+grade;
+  void j.offsetWidth;
+  j.classList.add("pop");
+}
+var _onLabelV=null;
+function onProjectLabels(){
+  if(!ON_STAGE.active||!three) return;
+  var stage=document.getElementById("stage"); if(!stage) return;
+  var w=stage.clientWidth,h=stage.clientHeight; if(!w||!h) return;
+  if(!_onLabelV) _onLabelV=new THREE.Vector3();
+  [[mainDancer(),"onMyLabel"],[onStageOpponent(),"onOppLabel"]]
+  .forEach(function(pair){
+    var d=pair[0],el=onEl(pair[1]); if(!d||!el) return;
+    _onLabelV.set(d.group.position.x,
+      (d.height||1.6)*d.group.scale.y+.24,d.group.position.z);
+    _onLabelV.project(three.camera);
+    var x=(_onLabelV.x*.5+.5)*w, y=(-_onLabelV.y*.5+.5)*h;
+    el.style.left=Math.max(46,Math.min(w-46,x))+"px";
+    el.style.top=Math.max(66,Math.min(h-6,y))+"px";
+  });
+}
+function onMyDanceState(){
+  if(finishActive) return {state:"finish",
+    clip:finishClipId||currentDanceId||"idle",finishClip:finishClipId||null};
+  if(missActive) return {state:"miss-stumble",clip:"stumble",finishClip:null};
+  if(centerStanding||(mode!=="playing"&&mode!=="paused")||
+     (introActive&&introPhase!=="go"&&introPhase!=="done"&&gameMode!=="lyric"))
+    return {state:"idle-wait",clip:"idle",finishClip:null};
+  return {state:"dancing",clip:pendingDanceId||currentDanceId||"hiphop",
+    finishClip:null};
+}
+function onSendSync(patch,key){
+  if(ON.syncTimer){ clearTimeout(ON.syncTimer); ON.syncTimer=null; }
+  ON.syncPending=null;
+  patch.lastSeen=onNow();
+  ON.lastSentKey=key; ON.lastSentState=patch.state;
+  ON.lastSyncAt=onNow(); ON.lastAnyWriteAt=ON.lastSyncAt;
+  ON.syncWrites++;
+  ON.writeLog.push(ON.lastSyncAt);
+  if(ON.writeLog.length>240) ON.writeLog.shift();
+  if(ON.transport) ON.transport.updatePlayer(patch);
+}
+function onSyncState(grade){
+  if(!ON.transport||!ON.code||!ON.matchActive) return;
+  var st=onMyDanceState(),now=onNow();
+  if(grade){
+    ON.syncSeq++;
+    ON.lastJudge=String(grade).toUpperCase(); ON.lastJudgeAt=now;
+    onShowJudgeLabel("onMyLabel",grade);
+  }
+  var patch={score:score,combo:combo,bestCombo:bestCombo,
+    outfit:equippedOutfit().name,outfitId:wardrobe.equipped,
+    danceClip:st.clip,danceIdx:ALL_DANCES.indexOf(st.clip),
+    judge:ON.lastJudge||null,judgeAt:ON.lastJudgeAt||0,judgeSeq:ON.syncSeq,
+    state:st.state,finishClip:st.finishClip,lastSeen:now};
+  var key=[patch.state,patch.danceClip,patch.score,patch.combo,
+    patch.judgeSeq].join("|");
+  if(!grade&&key===ON.lastSentKey) return;   // hook trạng thái trùng
+  var urgent=grade==="miss"||st.state==="finish"||
+    st.state!==ON.lastSentState;
+  var wait=urgent?ON_SYNC_URGENT_MS:ON_SYNC_MIN_MS;
+  var since=now-ON.lastSyncAt;
+  if(since>=wait){ onSendSync(patch,key); return; }
+  ON.syncPending={patch:patch,key:key};
+  if(ON.syncTimer) clearTimeout(ON.syncTimer);
+  ON.syncTimer=setTimeout(function(){
+    ON.syncTimer=null;
+    if(ON.syncPending&&ON.transport){
+      var p=ON.syncPending; onSendSync(p.patch,p.key);
+    }
+  },wait-since);
+}
+/* ---- đối thủ: trang phục + điệu/hạng theo đồng bộ ---- */
+function onOppOutfitId(p){
+  if(p.outfitId&&outfitById(p.outfitId)) return p.outfitId;
+  for(var i=0;i<OUTFIT_CATALOG.length;i++)
+    if(OUTFIT_CATALOG[i].name===p.outfit) return OUTFIT_CATALOG[i].id;
+  return "mac-dinh";
+}
+function onSwapOpponentVrm(d,vrm,outfitId){
+  if(!d.defaultVrm&&d.outfitId==="mac-dinh") d.defaultVrm=d.vrm;
+  d.group.remove(d.vrm.scene);
+  d.group.add(vrm.scene);
+  d.vrm=vrm; d.outfitId=outfitId;
+  d.mixer=new THREE.AnimationMixer(vrm.scene);
+  d.actions={}; d.action=null; d.clipId=null;
+  var set=outfitClipSet(outfitId);
+  Object.keys(set).forEach(function(cid){
+    var a=d.mixer.clipAction(set[cid]);
+    a.setLoop(THREE.LoopRepeat,Infinity);
+    d.actions[cid]=a;
+  });
+  var box=new THREE.Box3().setFromObject(vrm.scene);
+  d.height=box.max.y-box.min.y;
+  var hum=vrm.humanoid;
+  d.toeL=hum?hum.getNormalizedBoneNode("leftToes"):null;
+  d.toeR=hum?hum.getNormalizedBoneNode("rightToes"):null;
+  d.hipsNode=hum?hum.getNormalizedBoneNode("hips"):null;
+  applyAniso(vrm);
+  queueOutfitClips(outfitId);   // ghép clip cho bộ đối thủ ở nền
+  if(ON_STAGE.active) onPlayOpponentClip(true);
+  else if(d.actions.idle)
+    switchClip(d,"idle",CROSSFADE,{speed:1,force:true});
+}
+function onRestoreOpponentOutfit(){
+  var d=onStageOpponent();
+  ON.oppOutfitApplied="mac-dinh";
+  ON_STAGE.oppOutfitId=null;
+  if(d&&d.outfitId!=="mac-dinh"&&d.defaultVrm)
+    onSwapOpponentVrm(d,d.defaultVrm,"mac-dinh");
+}
+function onLoadOpponentOutfit(id){
+  ON.oppOutfitWanted=id;
+  ON_STAGE.oppOutfitId=id==="mac-dinh"?null:id;
+  var d=onStageOpponent();
+  if(!d&&three){
+    for(var i=0;i<three.dancers.length;i++)
+      if(!three.dancers[i].main){ d=three.dancers[i]; break; }
+    if(d) ON_STAGE.oppIdx=d.idx;   // khóa bot này làm đối thủ
+  }
+  if(!d) return;   // nhân vật bên chưa tải: onDancerAddedHook gọi lại
+  if(d.outfitId===id){ ON.oppOutfitApplied=id; return; }
+  if(ON.oppOutfitLoading===id) return;
+  if(id==="mac-dinh"){ onRestoreOpponentOutfit(); return; }
+  ON.oppOutfitLoading=id; ON.oppOutfitError="";
+  var o=outfitById(id);
+  var p;
+  if(id!==centerOutfitId&&parsedOutfits[id])
+    p=Promise.resolve(parsedOutfits[id]);
+  else if(ON.oppFreshCache&&ON.oppFreshCache.id===id)
+    p=Promise.resolve(ON.oppFreshCache.vrm);
+  else p=fetchAssetBytes(outfitUrl(o),{size:o.sizeBytes,kind:"outfit",
+      validate:function(buf){ return magicIs(buf,0,"glTF"); }})
+    .then(function(res){ return parseWithTimeout(res.buffer,"trang phục đối thủ"); })
+    .then(function(vrm){
+      downscaleTextures(vrm);
+      if(id!==centerOutfitId&&!parsedOutfits[id]) parsedOutfits[id]=vrm;
+      else ON.oppFreshCache={id:id,vrm:vrm};   // trùng bộ với mình: bản riêng
+      return vrm;
+    });
+  p.then(function(vrm){
+    ON.oppOutfitLoading=null;
+    if(ON.oppOutfitWanted!==id) return;
+    var cur=onStageOpponent()||d;
+    onSwapOpponentVrm(cur,vrm,id);
+    ON.oppOutfitApplied=id;
+    onPaintStageLabels();
+  }).catch(function(err){
+    /* tải bộ đối thủ lỗi: giữ bộ mặc định, trận vẫn chơi bình thường */
+    ON.oppOutfitLoading=null;
+    ON.oppOutfitApplied="mac-dinh";
+    ON.oppOutfitError=String(err&&err.message||err);
+    console.warn("Không tải được trang phục đối thủ:",err);
+  });
+}
+function onPlayOpponentClip(restart){
+  var d=onStageOpponent(); if(!d||!ON_STAGE.active) return;
+  var clip=ON_STAGE.oppDesiredClip||"idle";
+  if(!d.actions[clip]){
+    var cd=clipDef(clip);
+    if(cd&&d.outfitId) retargetClipFor(d.outfitId,cd);
+    if(d.actions.idle&&d.clipId!=="idle"&&ON_STAGE.oppState!=="dancing")
+      switchClip(d,"idle",CROSSFADE,{speed:1,force:true});
+    return;   // clip ghép xong installOutfitClip tự chuyển sang
+  }
+  var loopOnce=clip==="stumble"||clip==="breakdance"||
+    (ON_STAGE.oppState==="finish"&&
+     DANCE_GROUPS.finish.indexOf(clip)>=0&&!(FINISH_LOOPS[clip]>1));
+  switchClip(d,clip,CROSSFADE,{speed:onStageOppSpeed(),
+    force:!!restart||d.clipId!==clip,
+    time:(clip==="stumble"||ON_STAGE.oppState==="finish")?0:undefined,
+    loopOnce:loopOnce});
+  if(ON.oppTimer){ clearTimeout(ON.oppTimer); ON.oppTimer=null; }
+  if(ON_STAGE.oppState==="miss-stumble"){
+    ON.oppTimer=setTimeout(function(){
+      if(ON_STAGE.active&&ON_STAGE.oppState==="miss-stumble"){
+        ON_STAGE.oppState="idle-wait"; ON_STAGE.oppDesiredClip="idle";
+        onPlayOpponentClip(true);
+      }
+    },Math.max(600,stumbleDur()*1000));
+  }else if(ON_STAGE.oppState==="finish"){
+    ON.oppTimer=setTimeout(function(){
+      if(ON_STAGE.active&&ON_STAGE.oppState==="finish"){
+        ON_STAGE.oppState="idle-wait"; ON_STAGE.oppDesiredClip="idle";
+        onPlayOpponentClip(true);
+      }
+    },Math.max(1400,finishClipDur(clip)*1000+500));
+  }
+}
+function onApplyOpponent(p){
+  if(!p) return;
+  ON.oppNick=p.nick||"Đối thủ";
+  onPaintStageLabels();
+  var oid=onOppOutfitId(p);
+  var d=onStageOpponent();
+  if(oid!==ON.oppOutfitWanted||(d&&d.outfitId!==oid&&
+     ON.oppOutfitLoading!==oid))
+    onLoadOpponentOutfit(oid);   // tải trước từ phòng chờ
+  if(!ON_STAGE.active) return;
+  var seq=typeof p.judgeSeq==="number"?p.judgeSeq:-1;
+  var newJudge=seq>ON_STAGE.oppJudgeSeq;
+  if(newJudge){
+    ON_STAGE.oppJudgeSeq=seq;
+    if(p.judge) onShowJudgeLabel("onOppLabel",String(p.judge).toLowerCase());
+  }
+  var state=p.state||"idle-wait";
+  var clip=state==="finish"?(p.finishClip||p.danceClip):p.danceClip;
+  if(state==="miss-stumble") clip="stumble";
+  if(state==="idle-wait") clip="idle";
+  if(!clip||!clipDef(clip)) clip="idle";
+  var changed=state!==ON_STAGE.oppState||clip!==ON_STAGE.oppDesiredClip;
+  ON_STAGE.oppState=state; ON_STAGE.oppDesiredClip=clip;
+  if(changed||(newJudge&&(state==="miss-stumble"||state==="finish")))
+    onPlayOpponentClip(newJudge);
+}
+onJudgmentHook=function(grade){ onSyncState(grade); };
+onStateHook=function(){ onSyncState(null); };
+onStageFrameHook=function(){ onProjectLabels(); };
+onDancerAddedHook=function(d){
+  if(d.main) return;
+  if(ON.oppOutfitWanted&&d.idx===ON_STAGE.oppIdx)
+    onLoadOpponentOutfit(ON.oppOutfitWanted);
+  if(ON_STAGE.active){
+    onStageLayout(); onPaintStageLabels(); onPlayOpponentClip(true);
+  }
+};
 /* ---- tạo / vào phòng ---- */
 var onBusyTimer=null;
 function onBusy(b,busyText){
@@ -7731,9 +8139,11 @@ function onEnterRoom(transport,code,role){
   ON.unsub=transport.subscribe(onRoomSnapshot);
   if(ON.heartbeat) clearInterval(ON.heartbeat);
   ON.heartbeat=setInterval(function(){
-    if(ON.transport&&ON.code)
-      ON.transport.updatePlayer({lastSeen:onNow(),
-        outfit:equippedOutfit().name});
+    if(!ON.transport||!ON.code) return;
+    if(onNow()-ON.lastAnyWriteAt<4000) return;
+    ON.heartbeatWrites++; ON.lastAnyWriteAt=onNow();
+    ON.transport.updatePlayer({lastSeen:onNow(),
+      outfit:equippedOutfit().name,outfitId:wardrobe.equipped});
   },5000);
   onPaintRoom();
 }
@@ -7754,13 +8164,14 @@ function onRoomSnapshot(room,players){
     ON.oppLeftNoted=true;
     onNotice("📴 "+opp.nick+" đã rời trận / mất kết nối. Bạn cứ nhảy tiếp!");
   }
+  if(opp) onApplyOpponent(opp);
   if(room.settings&&room.status==="waiting")
     onApplySettings(room.settings);
   if(room.status==="countdown"&&prevStatus!=="countdown"&&!ON.matchActive)
     onBeginCountdown(room);
   if(ON.matchActive) onPaintBoard();
   var sig=room.status+"|"+JSON.stringify(room.settings||{})+"|"+
-    onPlayerList().map(function(p){ return [p.id,p.nick,p.outfit,p.role,
+    onPlayerList().map(function(p){ return [p.id,p.nick,p.outfit,p.outfitId,p.role,
       p.ready,p.left].join(":"); }).join(",");
   if(onEl("onlineSheet").classList.contains("open")&&
      room.status==="waiting"&&!ON.matchActive&&sig!==ON.paintSig){
@@ -7878,8 +8289,15 @@ function onBeginCountdown(room){
   onApplySettings(room.settings);
   recentWords=[]; if(typeof vocabRecent!=="undefined") vocabRecent=[];
   if(typeof vocabLastLanes!=="undefined") vocabLastLanes=[];
+  ON.lastJudge=null; ON.lastJudgeAt=0; ON.lastSentKey="";
+  ON.lastSentState=""; ON.syncPending=null;
   ON.transport.updatePlayer({score:0,combo:0,bestCombo:0,finished:false,
-    left:false,ready:true,lastSeen:onNow()});
+    left:false,ready:true,lastSeen:onNow(),
+    outfit:equippedOutfit().name,outfitId:wardrobe.equipped,
+    danceClip:"idle",danceIdx:-1,judge:null,judgeAt:0,judgeSeq:ON.syncSeq,
+    state:"idle-wait",finishClip:null});
+  ON.lastAnyWriteAt=onNow();
+  onStageOn(true);   // đúng 2 nhân vật từ lúc đếm ngược
   onEl("onlineSheet").classList.remove("open");
   var ov=onEl("onlineOverlay"),box=onEl("onOvBox");
   ov.classList.add("show");
@@ -7901,6 +8319,7 @@ function onBeginCountdown(room){
 }
 function onStartMatch(room){
   ON.matchActive=true; ON.startedAt=room.startAt;
+  onStageOn(false);
   if(ON.role==="host")
     ON.transport.updateRoom({status:"playing",updatedAt:onNow()})
       .catch(function(){});
@@ -7927,18 +8346,16 @@ function onStartMatch(room){
       ON.matchActive=false;
       clearInterval(ON.matchTimer); ON.matchTimer=null;
       onEl("onlineBoard").classList.remove("show");
+      onStageOff();
       if(ON.transport) ON.transport.updatePlayer(
-        {left:true,finished:true,lastSeen:onNow()});
+        {left:true,finished:true,state:"idle-wait",danceClip:"idle",
+         lastSeen:onNow()});
       onNotice("Bạn đã rời trận.");
       return;
     }
     var now=onNow();
-    if((score!==ON.lastScore||combo!==ON.lastCombo)&&
-       now-ON.lastSync>650){
-      ON.lastSync=now; ON.lastScore=score; ON.lastCombo=combo;
-      ON.transport.updatePlayer({score:score,combo:combo,
-        bestCombo:bestCombo,lastSeen:now});
-    }
+    /* điểm/combo/điệu/hạng ghi theo chấm điểm (onSyncState),
+       không ghi định kỳ ở đây nữa */
     onPaintBoard();
     if(now>=room.endAt) onFinishMatch(room);
   },250);
@@ -7968,8 +8385,13 @@ function onFinishMatch(room){
   var finalScore=score,finalCombo=bestCombo;
   ON.myFinal={score:finalScore,bestCombo:finalCombo};
   ON.transport.updatePlayer({score:finalScore,combo:combo,
-    bestCombo:finalCombo,finished:true,lastSeen:onNow()});
+    bestCombo:finalCombo,finished:true,lastSeen:onNow(),
+    danceClip:"idle",danceIdx:-1,judge:ON.lastJudge||null,
+    judgeAt:ON.lastJudgeAt||0,judgeSeq:ON.syncSeq,
+    state:"idle-wait",finishClip:null});
+  ON.lastAnyWriteAt=onNow();
   onEl("onlineBoard").classList.remove("show");
+  onStageOff();   // về sảnh: trả bố cục/trang phục bot gốc
   if(mode==="playing"||mode==="paused") stopToMenu();
   var ov=onEl("onlineOverlay");
   ov.classList.add("show");
@@ -8025,7 +8447,9 @@ function onShowResult(timeout){
   onEl("onRematch").addEventListener("click",function(){
     onEl("onlineOverlay").classList.remove("show");
     ON.transport.updatePlayer({ready:ON.role==="host",finished:false,
-      score:0,combo:0,bestCombo:0,lastSeen:onNow()});
+      score:0,combo:0,bestCombo:0,lastSeen:onNow(),judge:null,judgeAt:0,
+      judgeSeq:ON.syncSeq,danceClip:"idle",danceIdx:-1,
+      state:"idle-wait",finishClip:null});
     if(ON.role==="host")
       ON.transport.updateRoom({status:"waiting",startAt:0,endAt:0,
         updatedAt:onNow()});
@@ -8042,6 +8466,11 @@ function onShowResult(timeout){
 }
 /* ---- rời phòng / dọn dẹp ---- */
 function onCleanupLocal(){
+  onStageOff();
+  if(ON.syncTimer){ clearTimeout(ON.syncTimer); ON.syncTimer=null; }
+  ON.syncPending=null; ON.oppOutfitWanted=null;
+  ON.oppOutfitLoading=null; ON.oppOutfitApplied=null;
+  ON_STAGE.oppOutfitId=null; ON.oppNick="";
   if(ON.unsub){ ON.unsub(); ON.unsub=null; }
   if(ON.heartbeat){ clearInterval(ON.heartbeat); ON.heartbeat=null; }
   if(ON.countdownIv){ clearInterval(ON.countdownIv); ON.countdownIv=null; }
@@ -8102,8 +8531,32 @@ function onInit(){
       status:ON.room?ON.room.status:null,
       settings:ON.room?ON.room.settings:null,
       players:onPlayerList().map(function(p){
-        return {nick:p.nick,outfit:p.outfit,role:p.role,ready:p.ready,
-          score:p.score,combo:p.combo,finished:p.finished,left:p.left}; }),
+        return {nick:p.nick,outfit:p.outfit,outfitId:p.outfitId||null,
+          role:p.role,ready:p.ready,score:p.score,combo:p.combo,
+          danceClip:p.danceClip||null,state:p.state||null,
+          judge:p.judge||null,judgeSeq:p.judgeSeq,
+          finished:p.finished,left:p.left}; }),
+      stage:{active:ON_STAGE.active,oppIdx:ON_STAGE.oppIdx,
+        visibleCount:three?three.dancers.filter(function(d){
+          return d.group.visible; }).length:0,
+        dancers:three?three.dancers.map(function(d){
+          return {idx:d.idx,main:d.main,visible:d.group.visible,
+            x:d.group.position.x,z:d.group.position.z,clip:d.clipId,
+            outfitId:d.outfitId||null}; }):[],
+        myLabel:onEl("onMyLabel")?onEl("onMyLabel").textContent:"",
+        oppLabel:onEl("onOppLabel")?onEl("onOppLabel").textContent:"",
+        myJudge:onEl("onMyLabel")?
+          onEl("onMyLabel").querySelector(".onJudge").textContent:"",
+        oppJudge:onEl("onOppLabel")?
+          onEl("onOppLabel").querySelector(".onJudge").textContent:"",
+        oppState:ON_STAGE.oppState,oppClip:ON_STAGE.oppDesiredClip,
+        oppOutfitWanted:ON.oppOutfitWanted,
+        oppOutfitApplied:ON.oppOutfitApplied,
+        oppOutfitError:ON.oppOutfitError},
+      sync:{writes:ON.syncWrites,heartbeatWrites:ON.heartbeatWrites,
+        seq:ON.syncSeq,lastJudge:ON.lastJudge,
+        writesLast60s:ON.writeLog.filter(function(t){
+          return onNow()-t<60000; }).length},
       matchActive:ON.matchActive,seed:ON.seed,
       myScore:score,myCombo:combo,
       question:turn?turn.word[0]:null,
