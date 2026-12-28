@@ -1517,12 +1517,6 @@ html[data-theme="toi"] .pthl{background:#5a3a14; color:#ffb066}
 .installvid h4{margin:0 0 8px; font-size:15px}
 .installvid p{font-size:13.5px; color:var(--muted); margin:8px 0 0}
 
-/* ===== Cộng đồng / phòng chat (xem trước) ===== */
-.chatmsg{display:flex; gap:10px; margin-bottom:14px}
-.chatmsg .c-av{flex:none; width:36px; height:36px; border-radius:50%; background:var(--blue-soft); color:var(--blue-dark); font-weight:800; display:flex; align-items:center; justify-content:center}
-.chatmsg .c-bub{background:var(--card2); border:1px solid var(--line); border-radius:4px 14px 14px 14px; padding:10px 14px; max-width:640px}
-.chatmsg .c-bub b{font-size:13.5px; color:var(--blue-dark)}
-.chatmsg .c-bub p{margin:3px 0 0; font-size:15px}
 
 /* ===== Shadowing trong trang hội thoại ===== */
 .sh-line{display:flex; gap:11px; padding:11px 0; border-bottom:1px solid var(--line); align-items:flex-start}
@@ -2389,8 +2383,7 @@ html[data-theme="toi"] body{background-image:
 </style>
 <style id="sk-home-redesign">
 /* ================= Nội dung Home PC theo BẢNG XEM TRƯỚC (user chốt 23:55 21/11) =================
-   - Home: lời chào tên thật → hàng 2 cột (Đếm ngược JLPT + chọn cấp | Nhiệm vụ
-     hôm nay n/5 thật từ doc sync missions) → thẻ đỏ Học tiếp (nhiệm vụ ngày hiện
+   - Home: lời chào tên thật → thẻ đỏ Học tiếp (bài học của ngày hiện
      tại của lộ trình 30 ngày, suy ra từ planDoneGet + nhịp tuần) → Lộ trình 30 ngày
      dạng lưới 10 cột → lưới 12 thẻ Mục học (link thật, KHÔNG thanh tiến độ vì app
      không có số liệu thật từng mục) → phía dưới giữ lại Tìm kiếm + Vẽ Kanji +
@@ -2410,7 +2403,7 @@ html[data-theme="toi"] body{background-image:
 .skp-greet{ padding:6px 2px 0; }
 .skp-greet h2{ font-size:24px; font-weight:800; margin:0 0 4px; }
 .skp-greet p{ margin:0; color:var(--muted); font-size:14px; font-weight:600; }
-/* Hàng 2 cột: đếm ngược + nhiệm vụ */
+/* Hàng 2 cột */
 .skp-row{ display:grid; grid-template-columns:1fr 1fr; gap:20px; margin-top:20px; }
 .skp-row .skh-card{ margin-top:0; }
 /* Đếm ngược JLPT trong thẻ trái */
@@ -2420,23 +2413,7 @@ html[data-theme="toi"] body{background-image:
 .skp-days span{ font-size:13px; font-weight:700; color:var(--muted); }
 .skp-count-top h3{ margin:0 0 4px; font-size:18px; }
 .skp-count-top p{ margin:0; font-size:14px; color:var(--muted); font-weight:600; }
-/* Nhiệm vụ hôm nay (thẻ phải) — chỉ HIỂN THỊ trạng thái thật, không chấm công ở web */
-.skp-mcount{ float:right; background:var(--red-soft); color:var(--red); border-radius:999px; padding:3px 12px; font-size:14px; }
-.skp-mrow{ display:flex; align-items:center; gap:12px; padding:10px 0; border-top:1px solid var(--line); }
-.skp-mrow:first-of-type{ border-top:0; }
-.skp-mcheck{ width:26px; height:26px; flex:none; border-radius:50%; border:1.5px solid var(--line); display:flex; align-items:center; justify-content:center; font-size:14px; color:var(--muted); }
-.skp-mrow.done .skp-mcheck{ background:var(--red); border-color:var(--red); color:#fff; }
-.skp-mmain{ flex:1; min-width:0; display:flex; flex-direction:column; }
-.skp-mmain b{ font-size:14.5px; }
-.skp-mmain span{ font-size:12.5px; color:var(--muted); }
-.skp-mrew{ text-align:right; flex:none; color:var(--red); }
-.skp-mrew b{ font-size:14px; display:block; }
-.skp-mrew span{ font-size:11px; font-weight:700; }
-.skp-mstate{ flex:none; font-size:12px; font-weight:700; color:var(--muted); min-width:64px; text-align:right; }
-.skp-mstate.done{ color:var(--red); }
-.skp-mstate.doing{ color:#d96a08; }
-.skp-mnote{ margin:12px 0 0; font-size:13px; color:var(--muted); }
-/* Thẻ đỏ Học tiếp (nhiệm vụ ngày hiện tại của lộ trình 30 ngày) */
+/* Thẻ đỏ Học tiếp (bài học của ngày hiện tại của lộ trình 30 ngày) */
 .skp-resume{ display:flex; align-items:center; gap:20px; flex-wrap:wrap; background:linear-gradient(120deg,#c0272d,#e05257); color:#fff; border-radius:18px; padding:22px 26px; box-shadow:var(--shadow); margin-top:20px; }
 .skp-resume h3{ margin:0 0 4px; font-size:19px; color:#fff; }
 .skp-resume p{ margin:0; font-size:14px; opacity:.94; }
@@ -2533,7 +2510,7 @@ body.sk-home-sidebar.sk-sb-collapsed #skSidebar .sk-logout{ justify-content:cent
      Kanji = totalKanji() tinh luc chay; Tu vung 10.608 = Minna 10.533 +
      bai mo dau 75; Ngu phap 375; Doc hieu 200 bai JLPT (+50 bai AI o
      #/dokkai, link tu #/doc); Nghe 149; Shadowing 190; De thi 46 =
-     45 Test 1-9 + De chuan N3; Lo trinh 30 ngay; Tokutei 1.056;
+     45 Test 1-9 + De chuan N3; Lo trinh 30 ngay; Chuyen nganh 1.056;
      On tap = countSavedWords() luc chay. */
 :root, html[data-theme="sang"]{
   --aio-bg:#FFF9EE; --aio-paper:#FFFEF9; --aio-paper2:#FFFDF4; --aio-ink:#2E2318;
@@ -2587,9 +2564,6 @@ body.sk-is-home{ background-color:var(--aio-bg, var(--bg)); }
 .aio-datebox small{ background:var(--aio-coral); color:#fff; font-size:9px; font-weight:800; letter-spacing:.06em; padding:2px 8px; border-radius:999px; }
 .aio-datebox b{ font-size:13px; margin-top:3px; color:var(--aio-ink); }
 .aio-datebox b strong{ font-size:16px; }
-.aio-mission-chip{ display:flex; align-items:center; gap:8px; padding:8px 14px; border-right:1px solid var(--aio-line); }
-.aio-mission-chip b{ font-size:13px; line-height:1.1; color:var(--aio-ink); }
-.aio-mission-chip span{ display:block; color:var(--aio-muted); font-weight:500; font-size:11px; }
 .aio-week{ display:flex; gap:4px; align-items:center; padding:8px 12px; flex:1; justify-content:center; }
 .aio-day{ display:flex; flex-direction:column; align-items:center; gap:2px; min-width:30px; }
 .aio-day label{ font-size:10px; font-weight:700; color:var(--aio-muted); }
@@ -2638,24 +2612,11 @@ body.sk-is-home{ background-color:var(--aio-bg, var(--bg)); }
 .aio-card.c-cream{ background:#F7EBCB; } .aio-card.c-cream .aio-bubble{ background:#F1DFA6; }
 .aio-card.c-sky{ background:#D2EAF8; } .aio-card.c-sky .aio-bubble{ background:#B9DDF3; }
 .aio-cards-more .aio-card{ min-height:150px; padding-top:22px; }
-/* --- Hang duoi: Ke hoach + Lo trinh --- */
-.aio-lower{ display:grid; grid-template-columns:1.95fr 1fr; gap:12px; margin-top:14px; align-items:start; }
+/* --- Hang duoi: Lo trinh --- */
+.aio-lower{ display:grid; grid-template-columns:1fr; gap:12px; margin-top:14px; align-items:start; }
 .aio-panel{ border-radius:22px; border:1px solid var(--aio-line); box-shadow:var(--aio-shadow); background:var(--aio-paper); padding:18px 16px 14px; }
-.aio-panel.aio-plan{ background:#F6E8C8; }
 .aio-panel-head{ display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:12px; }
 .aio-panel-head h3{ margin:0; font-size:16px; font-weight:900; color:var(--aio-ink); }
-.aio-badge-count{ width:46px; height:46px; border-radius:50%; background:var(--aio-paper); border:1.5px solid #D9C08A; display:grid; place-items:center; text-align:center; line-height:1; flex:none; }
-.aio-badge-count b{ font-size:14px; color:var(--aio-ink); }
-.aio-badge-count small{ font-size:9px; color:var(--aio-muted); font-weight:700; }
-.aio-mnote{ margin:12px 0 0; font-size:13px; color:var(--aio-muted); }
-/* Nhiem vu: giu class .skp-mrow cu (skpRenderMissions ve), chi doi vo. */
-.aio-plan .skp-mrow{ display:flex; align-items:center; gap:12px; background:var(--aio-paper); border:1.5px solid transparent; border-radius:14px; padding:11px 12px; min-height:52px; }
-.aio-plan .skp-mrow.done{ border-color:var(--aio-brown); }
-.aio-plan .skp-mcheck{ width:30px; height:30px; border-radius:9px; background:#FDE6C9; }
-.aio-plan .skp-mrow.done .skp-mcheck{ background:#2F9E44; border-color:#2F9E44; color:#fff; }
-.aio-plan .skp-mstate{ font-size:10px; font-weight:800; letter-spacing:.05em; color:#2F7D32; border:1.5px solid #8FD19A; padding:5px 9px; border-radius:999px; white-space:nowrap; min-width:0; }
-.aio-plan .skp-mstate.doing{ color:#d96a08; border-color:#F0C08A; }
-.aio-plan .skp-mrow:not(.done) .skp-mstate:not(.doing){ color:var(--aio-muted); border-color:var(--aio-line); }
 /* Lo trinh */
 .aio-road-head{ display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; }
 .aio-road-head h3{ margin:0; font-size:16px; font-weight:900; color:var(--aio-ink); }
@@ -2732,7 +2693,6 @@ body.sk-is-home{ background-color:var(--aio-bg, var(--bg)); }
   #skSidebar .sk-nav a[data-nav="canhan"] .vi{ background:#F7EBCB; }
   #skSidebar .sk-nav a[data-nav="daluu"] .vi{ background:#D2F0DD; }
   #skSidebar .sk-nav a[data-nav="xephang"] .vi{ background:#FFF0B8; }
-  #skSidebar .sk-nav a[data-nav="congdong"] .vi{ background:#D2EAF8; }
   #skSidebar .sk-nav a[data-nav="trondoi"] .vi{ background:#FFE3D9; }
   #skSidebar .sk-nav a[data-nav="caidat"] .vi{ background:#EDEBE8; }
   #skSidebar .sk-foot{ border-top:1px solid var(--aio-line, var(--line)); }
@@ -2743,7 +2703,7 @@ body.sk-is-home{ background-color:var(--aio-bg, var(--bg)); }
 @media (max-width:1180px){
   .aio-cards{ grid-template-columns:repeat(4,1fr); }
   .aio-cards-more{ grid-template-columns:repeat(3,1fr); }
-  .aio-lower{ grid-template-columns:1fr 1fr; }
+  .aio-lower{ grid-template-columns:1fr; }
 }
 @media (max-width:900px){
   .aio-hero h2{ font-size:21px; }
@@ -2753,7 +2713,7 @@ body.sk-is-home{ background-color:var(--aio-bg, var(--bg)); }
   .aio-lower{ grid-template-columns:1fr; }
   .aio-rank{ grid-template-columns:1fr; }
   .aio-strip{ gap:6px; padding:6px; }
-  .aio-datebox, .aio-mission-chip, .aio-countdown-chip{ border:0; }
+  .aio-datebox, .aio-countdown-chip{ border:0; }
   .aio-week{ order:4; flex-basis:100%; justify-content:space-between; padding:6px 4px; }
 }
 @media (max-width:380px){ .aio-cards, .aio-cards-more{ grid-template-columns:1fr 1fr; gap:8px; } .aio-card{ min-height:158px; } }
@@ -2808,7 +2768,6 @@ body.sk-is-home{ background-color:var(--aio-bg, var(--bg)); }
     <a href="#/canhan" data-nav="canhan"><span class="vi">👤</span><span class="lbl">Lộ trình cá nhân</span></a>
     <a href="#/daluu" data-nav="daluu"><span class="vi">🔖</span><span class="lbl">Mục đã lưu</span></a>
     <a href="#/xephang" data-nav="xephang"><span class="vi">🏆</span><span class="lbl">Xếp hạng</span></a>
-    <a href="#/congdong" data-nav="congdong"><span class="vi">👥</span><span class="lbl">Cộng đồng</span></a>
     <div class="sk-grp">Khác</div>
     <a href="#/trondoi" data-nav="trondoi" class="hot"><span class="vi">💎</span><span class="lbl">Nâng Premium</span></a>
     <a href="#/caidat" data-nav="caidat"><span class="vi">⚙️</span><span class="lbl">Cài đặt</span></a>
@@ -2830,7 +2789,6 @@ body.sk-is-home{ background-color:var(--aio-bg, var(--bg)); }
   <a href="#/daluu" data-nav="daluu"><span class="vi">🔖</span><span>Mục đã lưu</span></a>
   <a href="#/trondoi" data-nav="trondoi" class="hot"><span class="vi">💎</span><span>Nâng Premium</span></a>
   <a href="#/xephang" data-nav="xephang"><span class="vi">🏆</span><span>Xếp hạng</span></a>
-  <a href="#/congdong" data-nav="congdong"><span class="vi">👥</span><span>Cộng đồng</span></a>
   <a href="#/caidat" data-nav="caidat"><span class="vi">⚙️</span><span>Cài đặt</span></a>
 </aside>
 <div class="shell">
@@ -2930,7 +2888,6 @@ Bấm một chủ đề gợi ý bên dưới, hoặc tự gõ câu hỏi của 
         </div>
         <div>
           <h4>Liên hệ</h4>
-          <a href="#/congdong">Cộng đồng học viên</a>
           <a href="#/nangcap">Nâng Premium</a>
           <div id="skFooterContact" style="display:none"></div>
         </div>
@@ -4125,54 +4082,11 @@ function kanjiCell(e){
 var homeState = {lv: "N5", shown: 110, target: "N5", kcInit: false};
 
 
-/* ===== Home bảng xem trước: dữ liệu thật (không hardcode số minh họa) =====
-   - Lời chào: tên từ webCurrentUser()/rankMeData() (cùng cách lấy của thẻ user
-     sidebar); khách -> "bạn".
-   - Nhiệm vụ hôm nay: CHỈ ĐỌC doc sync missions (kanji_progress/{uid}/sync/missions,
-     envelope {v:1, data,...}) — cùng dữ liệu bản mobile dùng; web không chấm công,
-     không ghi gì. done{kanji,quiz,review,exam,rot} + quizProg/kanjiProg (map đếm
-     theo máy, cộng dồn, cap 10/12 — cùng công thức counterTotal của module sync).
-     Khách -> 0/5 + gợi ý đăng nhập; lỗi đọc -> "—/5" + ghi chú (không bịa 0/5).
-   - Học tiếp + lưới lộ trình: nhiệm vụ ngày hiện tại (done+1) của lộ trình 30 ngày,
-     suy ra từ planDoneGet + nhịp tuần của buildPlan30 (Kanji/Từ vựng/Ngữ pháp/Nghe/
-     Đọc hiểu/Ôn tập/Thi thử; ngày 29 Tổng ôn, ngày 30 Thi thử tổng kết). Tiêu đề
-     Kanji/Đọc hiểu tính khoảng thật từ dữ liệu đã tải (kanjiByLevel/readKinds tĩnh);
-     Từ vựng/Ngữ pháp/Nghe cần file lazy (không tải thêm ở Home) nên chỉ ghi tên kỹ
-     năng + tuần — vẫn đúng, không bịa khoảng. */
-function skpDayKey(d){
-  return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
-}
-var SKP_MISSION_KEYS = ["kanji", "quiz", "review", "exam", "rot"];
-/* Định nghĩa 4 nhiệm vụ cố định — y hệt bản mobile (tên + mô tả + thưởng EXP).
-   Tên nhiệm vụ Kanji chỉ lấy phần ổn định "Luyện tập Kanji" (bản mobile còn gắn
-   thêm "Bài 12 Gia đình" là nhãn tĩnh cũ, không copy theo). */
-var SKP_MISSION_DEFS = {
-  kanji: {title: "Luyện tập Kanji", sub: "Học 12 chữ Kanji", reward: 40},
-  quiz: {title: "Huấn luyện — Quiz nhanh", sub: "Trả lời đúng 10 câu", reward: 30},
-  review: {title: "Ôn thẻ đến hạn", sub: "Ôn thẻ sắp quên", reward: 35},
-  exam: {title: "Diễn tập — Thi thử", sub: "Làm 1 đề Test JLPT đầy đủ", reward: 60}
-};
-/* Nhiệm vụ luân phiên (rot): loại theo ngày — cùng công thức + thứ tự ROT_ORDER
-   của bản mobile nên web tính ra đúng loại của hôm nay mà không cần server. */
-var SKP_ROT_ORDER = ["listen", "read", "vocab", "grammar", "shadow"];
-var SKP_ROT_DEFS = {
-  listen: {title: "Trinh sát — Luyện nghe", sub: "Nghe và trả lời 1 hội thoại ở mục Luyện nghe"},
-  read: {title: "Giải mã — Đọc hiểu", sub: "Đọc và trả lời hết câu hỏi của 1 bài đọc"},
-  vocab: {title: "Trang bị — Từ vựng", sub: "Học hết bộ flashcard của 1 bài từ vựng"},
-  grammar: {title: "Chiến thuật — Ngữ pháp", sub: "Mở 1 mẫu ngữ pháp và bấm “Đã học”"},
-  shadow: {title: "Liên lạc — Shadowing", sub: "Ghi âm nhắc lại 1 câu mẫu shadowing"}
-};
-function skpRotKindFor(d){
-  var idx = Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86400000);
-  return SKP_ROT_ORDER[((idx % SKP_ROT_ORDER.length) + SKP_ROT_ORDER.length) % SKP_ROT_ORDER.length];
-}
-/* Cộng dồn map đếm theo máy, cap như counterTotal() của module sync. */
-function skpCounterTotal(cm, cap){
-  var bd = (cm && cm.byDevice) || {}, sum = 0, k;
-  for(k in bd) if(Object.prototype.hasOwnProperty.call(bd, k)) sum += Number((bd[k] && bd[k].n) || 0);
-  return Math.max(0, Math.min(cap, sum));
-}
-/* Nhiệm vụ của 1 ngày trong lộ trình 30 ngày — khớp buildPlan30 (cùng nhịp tuần,
+/* ===== Home: dữ liệu thật (không hardcode số minh họa) =====
+   - Lời chào: tên từ webCurrentUser()/rankMeData(); khách -> "bạn".
+   - Học tiếp + lưới lộ trình: bài học của ngày hiện tại (done+1) của lộ trình
+     30 ngày, suy ra từ planDoneGet + nhịp tuần của buildPlan30. */
+/* Bài học của 1 ngày trong lộ trình 30 ngày — khớp buildPlan30 (cùng nhịp tuần,
    cùng href; tiêu đề Kanji/Đọc hiểu tính khoảng thật, các kỹ năng khác ghi tuần). */
 var SKP_RHYTHM = ["kanji", "vocab", "grammar", "listen", "read", "review", "exam"];
 function skpDayInfo(lv, d){
@@ -4211,90 +4125,9 @@ function skpRefreshGreet(){
   var el = document.getElementById("skpGreetName");
   if(el) el.textContent = skpGreetName();
 }
-/* Vẽ thẻ Nhiệm vụ hôm nay từ payload doc missions (đã bóc envelope) + trạng thái.
-   status: "ok" (đọc được doc, kể cả doc chưa có -> 0/5) | "guest" | "error".
-   Hàm global để probe harness gọi trực tiếp với dữ liệu giả lập (không có
-   Firebase thật trong harness). */
-function skpRenderMissions(payload, status){
-  var countEl = document.getElementById("skpMissionCount");
-  var rowsEl = document.getElementById("skpMissionRows");
-  var noteEl = document.getElementById("skpMissionNote");
-  if(!countEl || !rowsEl) return;
-  var today = skpDayKey(new Date());
-  var done = {}, qProg = 0, kProg = 0, fresh = false;
-  if(status === "ok" && payload && payload.date === today){
-    fresh = true;
-    done = payload.done || {};
-    qProg = skpCounterTotal(payload.quizProg, 10);
-    kProg = skpCounterTotal(payload.kanjiProg, 12);
-  }
-  var n = 0;
-  SKP_MISSION_KEYS.forEach(function(k){ if(done[k]) n++; });
-  if(status === "error"){
-    countEl.textContent = "—/5";
-    if(noteEl) noteEl.textContent = "Chưa tải được nhiệm vụ — kiểm tra mạng rồi mở lại Trang chủ.";
-  } else if(status === "guest"){
-    countEl.textContent = "0/5";
-    if(noteEl) noteEl.textContent = "Đăng nhập để xem nhiệm vụ của bạn — nhiệm vụ hoàn thành trên app di động.";
-  } else {
-    countEl.textContent = n + "/5";
-    if(noteEl) noteEl.textContent = fresh
-      ? "Hoàn thành trên app di động để nhận EXP. Xong hết 5 nhiệm vụ hôm nay: +5 Xu vĩnh viễn."
-      : "Chưa có nhiệm vụ hôm nay — mở app di động để bắt đầu ngày mới.";
-  }
-  var rotKind = skpRotKindFor(new Date());
-  var rows = SKP_MISSION_KEYS.map(function(k){
-    var def = k === "rot"
-      ? {title: SKP_ROT_DEFS[rotKind].title, sub: SKP_ROT_DEFS[rotKind].sub, reward: 30}
-      : SKP_MISSION_DEFS[k];
-    var isDone = !!done[k];
-    var sub = def.sub, state = "Chưa làm";
-    if(isDone){ state = "Đã xong ✓"; }
-    else if(k === "quiz" && qProg > 0){ sub = "Đã đúng " + qProg + "/10"; state = "Đang làm"; }
-    else if(k === "kanji" && kProg > 0){ sub = "Đã xong " + kProg + "/12"; state = "Đang làm"; }
-    return '<div class="skp-mrow' + (isDone ? " done" : "") + '"><span class="skp-mcheck">' + (isDone ? "✓" : "○") + '</span>' +
-      '<span class="skp-mmain"><b>' + esc(def.title) + '</b><span>' + esc(sub) + '</span></span>' +
-      '<span class="skp-mrew"><b>+' + def.reward + '</b><span>EXP</span></span>' +
-      '<span class="skp-mstate' + (isDone ? " done" : (state === "Đang làm" ? " doing" : "")) + '">' + state + '</span></div>';
-  }).join("");
-  rowsEl.innerHTML = rows;
-  /* Xong hết nhiệm vụ hôm nay (5/5) -> nhận +5 Xu vĩnh viễn (server kiểm tra
-     lại + chống nhận trùng; lỗi đã nhận thì bỏ qua lặng — xem module Xu). */
-  if(status === "ok" && fresh && n >= 5 && typeof skClaimDailyMissionXu === "function"){
-    try{ skClaimDailyMissionXu(); }catch(e){}
-  }
-  /* Chip nhiệm vụ ở hero AIO (cùng số thật n/5; không có thì giữ "…"). */
-  var chip = document.getElementById("aioMissionChip");
-  if(chip){
-    if(status === "error") chip.innerHTML = "<b>🎯 —/5</b><span>Chưa tải được nhiệm vụ</span>";
-    else if(status === "guest") chip.innerHTML = "<b>🎯 0/5</b><span>Đăng nhập để xem nhiệm vụ</span>";
-    else chip.innerHTML = "<b>🎯 " + n + "/5</b><span>" + (n >= 5 ? "Đã xong nhiệm vụ hôm nay ✓" : "Nhiệm vụ hôm nay · làm trên app di động") + "</span>";
-  }
-}
-/* Tải trạng thái nhiệm vụ: CHỈ ĐỌC 1 lần doc sync missions của chính tài khoản
-   (rules cho phép chủ tài khoản đọc). Không listener, không ghi gì. */
-function skpLoadMissions(){
-  var box = document.getElementById("skpMissions");
-  if(!box) return;
-  var u = null;
-  try{ u = (typeof webCurrentUser === "function") ? webCurrentUser() : null; }catch(e){ u = null; }
-  if(!u || !u.uid){ skpRenderMissions(null, "guest"); return; }
-  var db = null;
-  try{ db = (typeof skDb === "function") ? skDb() : null; }catch(e){ db = null; }
-  if(!db){ skpRenderMissions(null, "error"); return; }
-  try{
-    db.collection("kanji_progress").doc(u.uid).collection("sync").doc("missions").get().then(function(snap){
-      var env = (snap && snap.exists) ? snap.data() : null;
-      var payload = (env && env.data) ? env.data : null;
-      skpRenderMissions(payload, "ok");
-    }, function(){ skpRenderMissions(null, "error"); });
-  }catch(e){ skpRenderMissions(null, "error"); }
-}
-
-/* ===== Dải cấp bậc AIO ở Home: 10 cấp quân đội + EXP + thắng Đấu trường =====
-   Số thật từ ví đồng bộ (skWebExp/skRankFromExp). Xu: web KHÔNG đọc số dư Xu
-   (skFetchWalletExp chỉ đọc tuvi/wins) nên KHÔNG hiện số Xu giả — chỉ ghi
-   "xem trên app". Hàm global để probe harness gọi trực tiếp. */
+/* ===== Dải cấp bậc AIO ở Home: 10 cấp quân đội + EXP =====
+   Số thật từ ví đồng bộ (skWebExp/skRankFromExp). Hàm global để probe
+   harness gọi trực tiếp. */
 function aioRankHTML(){
   var st = null;
   try{ st = (typeof skWebExp === "function") ? skWebExp() : null; }catch(e){ st = null; }
@@ -4316,12 +4149,9 @@ function aioRankHTML(){
   } else {
     var pct = r.next ? Math.floor(r.progress * 100) : 100;
     mid = '<div class="aio-exp-text"><b>' + skFmtExp(r.exp) + '</b> / ' + skFmtExp(r.next ? r.next.min : r.exp) + ' EXP — còn <b>' + skFmtExp(r.need) + ' EXP</b> nữa tới <b>' + (r.next ? r.next.name : "Tướng") + '</b></div>' +
-      '<div class="aio-expbar"><i style="width:' + pct + '%"></i></div>' +
-      '<div class="aio-exp-text">Hoàn thành nhiệm vụ hôm nay để nhận tối đa 195 EXP/ngày</div>';
+      '<div class="aio-expbar"><i style="width:' + pct + '%"></i></div>';
   }
-  var wins = (st && st.status === "known" && typeof st.wins === "number") ? st.wins : null;
   var side = '<div class="aio-rank-side">' +
-    '<div class="aio-xu"><b>' + (wins === null ? "—" : "⚔️ " + wins + " thắng") + '</b><small>Đấu trường</small></div>' +
     '<div class="aio-xu">' + (typeof skXuWalletHTML === "function" ? skXuWalletHTML("compact") : "<b>Xu</b>") + '</div>' +
     '</div>';
   return '<div><h3>🎖️ Cấp bậc quân đội</h3><div class="aio-ranks">' + chips + '</div></div>' +
@@ -4362,10 +4192,9 @@ function renderHome(){
   var nowD = new Date();
   var dateLine = wd[nowD.getDay()] + ", ngày " + nowD.getDate() + " tháng " + (nowD.getMonth() + 1) + " năm " + nowD.getFullYear();
   h += '<div class="skh-home aio-home">';
-  /* 1. Hero: lời chào + dải điểm danh tuần (chỉ dữ liệu thật).
-     Dải gồm: ô ngày (thật) · chip nhiệm vụ hôm nay n/5 (skpRenderMissions
-     điền; khách -> gợi ý đăng nhập) · lịch tuần T2–CN (lịch thật, chỉ tô
-     hôm nay — web KHÔNG có dữ liệu điểm danh từng ngày nên không tích ✓
+  /* 1. Hero: lời chào + dải lịch tuần (chỉ dữ liệu thật).
+     Dải gồm: ô ngày (thật) · lịch tuần T2–CN (lịch thật, chỉ đánh dấu
+     hôm nay — web không có dữ liệu điểm danh từng ngày nên không tích ✓
      ngày nào) · chip đếm ngược JLPT (tóm tắt; chi tiết ở panel bên dưới). */
   var aioWeek = (function(){
     var dow = nowD.getDay(); /* 0=CN */
@@ -4375,7 +4204,7 @@ function renderHome(){
     for(var i = 0; i < 7; i++){
       var dd = new Date(monday.getFullYear(), monday.getMonth(), monday.getDate() + i);
       var isToday = dd.getDate() === nowD.getDate() && dd.getMonth() === nowD.getMonth() && dd.getFullYear() === nowD.getFullYear();
-      out += '<div class="aio-day' + (isToday ? " today" : "") + '"><label>' + lbls[i] + '</label><span class="aio-dot">' + (isToday ? "✓" : "·") + '</span><small>' + dd.getDate() + '</small></div>';
+      out += '<div class="aio-day' + (isToday ? " today" : "") + '"><label>' + lbls[i] + '</label><span class="aio-dot">' + (isToday ? "●" : "·") + '</span><small>' + dd.getDate() + '</small></div>';
     }
     return out;
   })();
@@ -4383,12 +4212,11 @@ function renderHome(){
     '<h2>Chào <span id="skpGreetName">' + esc(skpGreetName()) + '</span>, học tiếp thôi!</h2><p>' + dateLine + '</p>' +
     '<div class="aio-strip">' +
     '<div class="aio-datebox"><small>THÁNG ' + (nowD.getMonth() + 1) + '</small><b><strong>' + nowD.getDate() + '</strong> ' + wd[nowD.getDay()] + '</b></div>' +
-    '<div class="aio-mission-chip" id="aioMissionChip"><b>🎯 …</b><span>Đang tải nhiệm vụ…</span></div>' +
     '<div class="aio-week" aria-label="Tuần này">' + aioWeek + '</div>' +
     (showCd ? '<div class="aio-countdown-chip">⏳ Còn <b>' + D + ' ngày</b><span>tới kỳ thi ' + fmtDate(examD) + '</span></div>' : '') +
     '</div></section>';
   h += skMonthExpiryNoteHTML();
-  /* 2. Thẻ Học tiếp (nhiệm vụ ngày hiện tại của lộ trình 30 ngày, thật). */
+  /* 2. Thẻ Học tiếp (bài học của ngày hiện tại của lộ trình 30 ngày, thật). */
   if(resumeDay){
     h += '<div class="aio-resume"><div><h3>Học tiếp: ' + esc(resumeDay.title) + '</h3>' +
       '<p>Lộ trình 30 ngày ' + planLv + ' · Ngày ' + resumeDay.day + '/30 · ' + PLAN_SKILL_NAMES[resumeDay.skill] + '</p></div>' +
@@ -4403,11 +4231,11 @@ function renderHome(){
      bài mở đầu 75 (tile cũ ghi 10.605 là số cũ, lệch 3). Đọc hiểu 200 bài
      JLPT (+50 bài AI ở #/dokkai, link từ #/doc). Đề thi 46 = 45 Test 1–9
      + Đề chuẩn N3. */
-  /* Mục Game: Lớp học + Đấu từ vựng (thay ô Đấu trường cũ). */
+  /* Mục Game: Lớp học + Đấu từ vựng + Sora Dance (trang game riêng). */
   h += '<div class="aio-sec-head"><h2>Game</h2><p>Vừa chơi vừa học.</p></div>';
   h += '<section class="aio-cards-more">' +
     aioCard("/classroom/", "c-mint", "HỌC CÙNG NHAU", "Lớp học", "Vào lớp trả lời trắc nghiệm cùng bạn học", "🏫") +
-    aioCard("/battle/", "c-peach", "ĐẤU TRƯỜNG", "Đấu từ vựng", "Ra chiêu bằng từ vựng, thắng cộng điểm", "⚔️") +
+    aioCard("/battle/", "c-peach", "ĐẤU TỪ VỰNG", "Đấu từ vựng", "Ra chiêu bằng từ vựng, thắng cộng điểm", "⚔️") +
     aioCard("/dance/", "c-lav", "NHẢY THEO NHỊP", "Sora Dance", "Ghép chữ theo phách · trắc nghiệm từ vựng N5/N4 theo bài học", "💃") +
     '</section>';
   h += '<div class="aio-sec-head"><h2>Hôm nay học gì?</h2><p>Mỗi ngày một chút, đều đặn là được.</p></div>';
@@ -4430,18 +4258,12 @@ function renderHome(){
   h += '<div class="aio-sec-head aio-sec-head-sm"><h2>Khám phá thêm</h2><p>Còn nhiều mục hay nữa.</p></div>';
   h += '<section class="aio-cards-more">' +
     aioCard("#/nghe", "c-sky", "149 HỘI THOẠI", "Luyện nghe", "Nghe hiểu JLPT · N5–N1, có lời thoại", "🎧") +
-    aioCard("#/tuvung/cn", "c-cream", "1.056 TỪ", "Tokutei", "Từ vựng chuyên ngành · 14 ngành", "🏗️") +
-    aioCard("#/xephang", "c-lav", "XẾP HẠNG", "Xếp hạng", "Bảng xếp hạng EXP · cấp quân đội", "🏆") +
+    aioCard("#/tuvung/cn", "c-cream", "1.056 TỪ", "Chuyên ngành", "Từ vựng chuyên ngành · 14 ngành", "🏗️") +
+    aioCard("#/xephang", "c-lav", "XẾP HẠNG", "Xếp hạng", "Giờ online cộng dồn · cấp quân đội", "🏆") +
     aioCard("#/daluu", "c-mint", countSavedWords().toLocaleString("vi-VN") + " TỪ ĐÃ LƯU", "Ôn tập", "Ôn thẻ đã lưu khi sắp quên", "🔖") +
-    aioCard("#/congdong", "c-blue", "CỘNG ĐỒNG", "Cộng đồng", "Cộng đồng học viên SoraKanji", "👥") +
     '</section>';
-  /* 4. Hàng dưới: Kế hoạch hôm nay (nhiệm vụ — giữ nguyên id cho
-     skpRenderMissions/bindHome) + Lộ trình 30 ngày (giữ nguyên lưới ngày
-     + Khai trình độ). */
+  /* 4. Hàng dưới: Lộ trình 30 ngày (giữ nguyên lưới ngày + Khai trình độ). */
   h += '<section class="aio-lower">';
-  h += '<div class="aio-panel aio-plan"><div class="aio-panel-head"><h3>📋 Kế hoạch hôm nay.</h3><div class="aio-badge-count"><div><b id="skpMissionCount">…</b><br><small>bài</small></div></div></div>' +
-    '<div id="skpMissions"><div id="skpMissionRows"></div>' +
-    '<p class="aio-mnote" id="skpMissionNote">Đang tải…</p></div></div>';
   h += '<div class="aio-panel aio-road"><div class="aio-road-head"><h3>🗺️ Lộ trình.</h3><a class="aio-open-link" href="#/canhan">Mở →</a></div>' +
     '<button type="button" class="skp-declare-btn' + (declaredLvW === 0 ? " hl" : "") + '" id="skpDeclareBtn">🎓 Khai trình độ</button>' +
     '<div class="skp-declare-panel" id="skpDeclarePanel"><div class="cd-lv" style="padding:0">' +
@@ -4486,7 +4308,7 @@ function renderHome(){
       '<div><h3>Kỳ thi ' + fmtDate(examD) + '</h3><p>Mục tiêu của bạn: <b>' + homeState.target + '</b></p></div></div>' +
       '<div class="cd-card" id="cdCard">' + cdCardHTML() + '</div></section>';
   }
-  /* 6. Cấp bậc quân đội + EXP + thắng Đấu trường (số thật từ ví đồng bộ). */
+  /* 6. Cấp bậc quân đội + EXP (số thật từ ví đồng bộ). */
   h += '<section class="aio-rank" id="aioRank">' + aioRankHTML() + '</section>';
   /* 7. Cài App (giữ nguyên id/hành vi). */
   h += '<button class="app-pill aio-app-pill" id="appPill" type="button">📱 Cài App SoraKanji</button>';
@@ -4575,14 +4397,12 @@ function bindHome(){
   if(pillBox) pillBox.addEventListener("click", function(){
     location.hash = "#/caidat";
   });
-  /* Nhiệm vụ hôm nay: tải trạng thái hoàn thành thật từ doc sync missions. */
-  skpLoadMissions();
   /* Dải cấp AIO: nếu đã đăng nhập mà EXP đang tải thì kích hoạt fetch ví
      (auth listener đã gọi 1 lần khi đăng nhập; gọi lại ở đây an toàn vì
      skFetchWalletExp tự chặn fetch trùng). */
   try{ if(typeof skFetchWalletExp === "function" && typeof skWebExp === "function" && skWebExp().status === "loading") skFetchWalletExp(); }catch(e){}
   try{ var _s0 = skWebExp(); window.aioLastRankSt = _s0.status; }catch(e){ window.aioLastRankSt = ""; }
-  /* Lưới lộ trình 30 ngày: ngày đang học -> tới thẳng nhiệm vụ của ngày đó;
+  /* Lưới lộ trình 30 ngày: ngày đang học -> tới thẳng bài học của ngày đó;
      ngày đã xong -> về trang Cá nhân xem lộ trình; ngày chưa mở -> không làm gì. */
   var pg = document.getElementById("skpPlanGrid");
   if(pg) pg.addEventListener("click", function(e){
@@ -4609,7 +4429,7 @@ function bindHome(){
   }
   /* Đăng nhập/đăng xuất ngay trên Home: auth listener của app không vẽ lại Home
      nên kiểm tra 2s/lần (cùng nhịp với thẻ user ở sidebar) để cập nhật lời chào
-     + nhiệm vụ khi tài khoản đổi; tự dọn khi rời Home. */
+     khi tài khoản đổi; tự dọn khi rời Home. */
   try{ if(window.skpAuthTimer) clearInterval(window.skpAuthTimer); }catch(e){}
   var skpLastUid = "";
   try{ var _u0 = webCurrentUser(); skpLastUid = (_u0 && _u0.uid) || ""; }catch(e){}
@@ -4622,7 +4442,7 @@ function bindHome(){
     var u = null;
     try{ u = webCurrentUser(); }catch(e){}
     var uid = (u && u.uid) || "";
-    if(uid !== skpLastUid){ skpLastUid = uid; skpRefreshGreet(); skpLoadMissions(); }
+    if(uid !== skpLastUid){ skpLastUid = uid; skpRefreshGreet(); }
     var st2 = null;
     try{ st2 = (typeof skWebExp === "function") ? skWebExp() : null; }catch(e){}
     var st2s = st2 ? st2.status : "";
@@ -5422,7 +5242,7 @@ function renderVocabHome(){
     if(!skRenderAlive(rTok)) return;
     var h = '<div class="page-head"><div class="crumb"><a href="#/">Trang chủ</a> / Từ vựng</div>' +
       "<h1>Từ vựng theo Minna no Nihongo</h1>" +
-      "<p>10.605 từ của 5 cấp N5–N1 kèm hình minh họa vẽ theo nghĩa của từng từ: N5–N2 xếp đúng thứ tự bài trong giáo trình Minna no Nihongo, N1 chia 24 nhóm ôn luyện. Riêng mục chuyên ngành có 1.056 từ của 14 ngành Tokutei.</p></div>" +
+      "<p>10.605 từ của 5 cấp N5–N1 kèm hình minh họa vẽ theo nghĩa của từng từ: N5–N2 xếp đúng thứ tự bài trong giáo trình Minna no Nihongo, N1 chia 24 nhóm ôn luyện. Riêng mục chuyên ngành có 1.056 từ của 14 ngành nghề.</p></div>" +
       '<div class="lesson-grid" style="padding:18px 0 38px">';
     ["N5", "N4", "N3", "N2", "N1"].forEach(function(lv){
       var lessons = vocabLessons(lv);
@@ -5434,7 +5254,7 @@ function renderVocabHome(){
       h += '<a class="lesson-card" href="#/tuvung/' + lv + '"><b>' + (lk ? "🔒 " : "") + lv + " — " + lessonCount + (lv === "N1" ? " nhóm</b>" : " bài</b>") +
         "<span>" + esc(VOCAB_BOOK[lv]) + " · " + total.toLocaleString("vi-VN") + " từ" + (lk ? " · Premium" : "") + "</span></a>";
     });
-    h += '<a class="lesson-card" href="#/tuvung/cn"><b>Chuyên ngành Tokutei</b>' +
+    h += '<a class="lesson-card" href="#/tuvung/cn"><b>Từ vựng chuyên ngành</b>' +
       "<span>14 ngành nghề · 1.056 từ</span></a></div>";
     $app.innerHTML = h;
   }).catch(function(){ if(!skRenderAlive(rTok)) return; $app.innerHTML = '<div class="empty-note" style="margin:30px 0">Không tải được dữ liệu từ vựng. Kiểm tra kết nối rồi tải lại trang.</div>'; });
@@ -6016,12 +5836,12 @@ function renderVocabLesson(lv, lessonKey){
 
 function renderSpecHome(){
   var rTok = skBeginRender();
-  document.title = "Từ vựng chuyên ngành Tokutei | SoraKanji";
+  document.title = "Từ vựng chuyên ngành | SoraKanji";
   $app.innerHTML = loadingHTML("Đang tải từ vựng chuyên ngành…");
   ensureSpec().then(function(){
     if(!skRenderAlive(rTok)) return;
     var h = '<div class="page-head"><div class="crumb"><a href="#/">Trang chủ</a> / <a href="#/tuvung">Từ vựng</a> / Chuyên ngành</div>' +
-      "<h1>Từ vựng chuyên ngành Tokutei</h1>" +
+      "<h1>Từ vựng chuyên ngành</h1>" +
       "<p>1.056 từ của 14 ngành kỹ năng đặc định, biên soạn từ giáo trình và tài liệu chính thức của từng ngành.</p></div>" +
       '<div class="lesson-grid" style="padding:18px 0 34px">';
     SPEC_FIELDS.forEach(function(f){
@@ -12331,15 +12151,14 @@ var REALM_LADDER = [ /* cao → thấp, cùng thang với bản mobile */
   {n: "Tân binh", k: "1", tv: "0 EXP · Cấp bậc khởi đầu"}
 ];
 var OFFICE_LADDER = [ /* cao → thấp, tính bằng Điểm đóng góp */
-  {n: "Đại sứ SoraKanji", k: "5", tv: "5.000 điểm · Đỉnh cao cộng đồng SoraKanji"},
-  {n: "Cố vấn", k: "4", tv: "2.000 điểm · Được giao nhiệm vụ cho thành viên"},
-  {n: "Cộng tác viên", k: "3", tv: "800 điểm · Vào được nhóm học riêng"},
-  {n: "Thành viên tích cực", k: "2", tv: "300 điểm · Mở nhiệm vụ cộng đồng cấp cao"},
+  {n: "Đại sứ SoraKanji", k: "5", tv: "5.000 điểm"},
+  {n: "Cố vấn", k: "4", tv: "2.000 điểm"},
+  {n: "Cộng tác viên", k: "3", tv: "800 điểm"},
+  {n: "Thành viên tích cực", k: "2", tv: "300 điểm"},
   {n: "Thành viên mới", k: "1", tv: "0 Điểm đóng góp · Hạng khởi đầu"}
 ];
 /* ===== Bảng xếp hạng học viên thật theo GIỜ ONLINE (USER QUYẾT 15/12/2026) =====
-   Xóa bot khỏi bảng xếp hạng web (bot phòng chat/đấu trường giữ nguyên —
-   web không có 2 thứ đó, chỉ có trợ lý Sora). Xếp theo giờ online cộng dồn
+   Bảng xếp hạng chỉ gồm học viên thật. Xếp theo giờ online cộng dồn
    KHÔNG reset, cùng collection/field/định dạng giờ với bản mobile:
    sk_leaderboard/{uid} = {name, avatar, onlineSec, exp, premium, updatedAt}.
    Tên + ảnh đại diện hiện công khai; TUYỆT ĐỐI không ghi/hiện email đầy đủ
@@ -12612,7 +12431,6 @@ function skFmtExp(n){ return Number(n || 0).toLocaleString("vi-VN"); }
 
 var SK_WEB_WALLET_KEY = "sk_web_wallet_exp";
 var skWalletExpMem = null; /* null = chưa biết EXP; số = EXP đã biết */
-var skWalletWinsMem = null; /* null = chưa biết số thắng; số = số trận thắng Đấu trường (M-01) */
 var skWalletExpErr = false; /* fetch lỗi + không có cache */
 var skWalletFetching = false;
 function skWebExpCacheRead(){
@@ -12621,38 +12439,34 @@ function skWebExpCacheRead(){
     if(!u) return null;
     var c = JSON.parse(localStorage.getItem(SK_WEB_WALLET_KEY) || "null");
     if(!c || c.uid !== u.uid || typeof c.exp !== "number") return null;
-    /* Cache cũ (trước M-01) không có wins -> null: tab đấu trí hiện "—"
-       cho tới khi fetch ví làm mới. */
-    return {exp: c.exp, wins: (typeof c.wins === "number" ? c.wins : null)};
+    return {exp: c.exp};
   }catch(e){ return null; }
 }
-function skWebExpCacheWrite(exp, wins){
+function skWebExpCacheWrite(exp){
   try{
     var u = webCurrentUser();
     if(!u) return;
-    localStorage.setItem(SK_WEB_WALLET_KEY, JSON.stringify({uid: u.uid, exp: exp, wins: (typeof wins === "number" ? wins : null), at: Date.now()}));
+    localStorage.setItem(SK_WEB_WALLET_KEY, JSON.stringify({uid: u.uid, exp: exp, at: Date.now()}));
   }catch(e){}
 }
 function skWebExpClear(){
-  skWalletExpMem = null; skWalletWinsMem = null; skWalletExpErr = false;
+  skWalletExpMem = null; skWalletExpErr = false;
   try{ localStorage.removeItem(SK_WEB_WALLET_KEY); }catch(e){}
 }
-/* Trạng thái EXP cho render: {status, exp, wins} — status: "loggedout" |
-   "loading" | "known" | "error". wins = số trận thắng Đấu trường (M-01),
-   null khi chưa biết (cache cũ / chưa fetch). */
+/* Trạng thái EXP cho render: {status, exp} — status: "loggedout" |
+   "loading" | "known" | "error". */
 function skWebExp(){
   var u = null;
   try{ u = webCurrentUser(); }catch(e){ u = null; }
-  if(!u) return {status: "loggedout", exp: 0, wins: null};
-  if(skWalletExpMem !== null) return {status: "known", exp: skWalletExpMem, wins: skWalletWinsMem};
+  if(!u) return {status: "loggedout", exp: 0};
+  if(skWalletExpMem !== null) return {status: "known", exp: skWalletExpMem};
   var c = skWebExpCacheRead();
-  if(c !== null){ skWalletExpMem = c.exp; skWalletWinsMem = c.wins; return {status: "known", exp: c.exp, wins: c.wins}; }
-  if(skWalletExpErr) return {status: "error", exp: 0, wins: null};
-  return {status: "loading", exp: 0, wins: null};
+  if(c !== null){ skWalletExpMem = c.exp; return {status: "known", exp: c.exp}; }
+  if(skWalletExpErr) return {status: "error", exp: 0};
+  return {status: "loading", exp: 0};
 }
-/* Đọc CHỈ ĐỌC tổng EXP (wallet.data.tuvi) + số trận thắng Đấu trường
-   (wallet.data.wins, M-01) của tài khoản đang đăng nhập. Không có doc
-   wallet -> EXP 0, thắng 0. Chỉ vẽ lại trang Xếp hạng khi EXP/thắng đổi
+/* Đọc CHỈ ĐỌC tổng EXP (wallet.data.tuvi) của tài khoản đang đăng nhập.
+   Không có doc wallet -> EXP 0. Chỉ vẽ lại trang Xếp hạng khi EXP đổi
    (hoặc lần đầu biết / lần đầu lỗi) nên không lặp render. */
 function skFetchWalletExp(){
   var u = null;
@@ -12669,22 +12483,19 @@ function skFetchWalletExp(){
     return;
   }
   skWalletFetching = true;
-  var prevKnown = (skWalletExpMem !== null), prevExp = skWalletExpMem, prevWins = skWalletWinsMem;
+  var prevKnown = (skWalletExpMem !== null), prevExp = skWalletExpMem;
   db.collection("kanji_progress").doc(u.uid).collection("sync").doc("wallet").get().then(function(snap){
     skWalletFetching = false;
     skWalletExpErr = false;
-    var exp = 0, wins = 0;
+    var exp = 0;
     if(snap && snap.exists){
       var d = (snap.data() || {}).data || {};
       exp = Math.floor(Number(d.tuvi) || 0);
       if(exp < 0) exp = 0;
-      wins = Math.floor(Number(d.wins) || 0);
-      if(wins < 0) wins = 0;
     }
     skWalletExpMem = exp;
-    skWalletWinsMem = wins;
-    skWebExpCacheWrite(exp, wins);
-    if((!prevKnown || prevExp !== exp || prevWins !== wins) && (location.hash || "#/") === "#/xephang"){ try{ renderRankPage(); }catch(e){} }
+    skWebExpCacheWrite(exp);
+    if((!prevKnown || prevExp !== exp) && (location.hash || "#/") === "#/xephang"){ try{ renderRankPage(); }catch(e){} }
   }).catch(function(){
     skWalletFetching = false;
     /* Lỗi mạng/quyền: giữ cache cũ nếu có, không thì báo lỗi để UI nói rõ. */
@@ -12794,7 +12605,7 @@ function renderRankPage(){
   var rk = st.status === "known" ? skRankFromExp(st.exp) : null;
   var h = '<div class="page-head"><div class="crumb"><a href="#/">Trang chủ</a> / Xếp hạng</div>' +
     "<h1>Xếp hạng</h1>" +
-    "<p>Xếp hạng theo giờ online cộng dồn của học viên thật — đăng nhập và học đều để leo bảng, tích EXP để thăng cấp từ Tân binh lên Tướng.</p></div>" +
+    "<p>Xếp hạng theo giờ online cộng dồn của học viên thật — đăng nhập và học đều để leo bảng. Cấp bậc quân đội tính theo tổng EXP trong tài khoản, từ Tân binh lên Tướng.</p></div>" +
     skRankCardHTML() +
     '<div id="rankBoard"></div>' +
     '<h2 class="secttl">Thang cấp bậc</h2>' +
@@ -12808,12 +12619,12 @@ function renderRankPage(){
         "</b><span>" + esc(r.tv) + "</span></span>" + badge + "</div>";
     }).join("") +
     '<h2 class="secttl">Hạng thành viên</h2>' +
-    '<p style="color:var(--muted);margin:0 0 12px;max-width:720px">Lên hạng bằng <b>Điểm đóng góp</b> — kiếm từ thắng Đấu trường và giúp bạn học trong phòng chat. Điểm này không mua được bằng tiền.</p>' +
+    '<p style="color:var(--muted);margin:0 0 12px;max-width:720px">Hạng thành viên tính theo <b>Điểm đóng góp</b> tích lũy trong tài khoản. Điểm này không mua được bằng tiền.</p>' +
     OFFICE_LADDER.map(function(r){
       return '<div class="realmrow"><span class="r-ic jp">' + esc(r.k) + '</span><span class="r-main"><b>' + esc(r.n) +
         "</b><span>" + esc(r.tv) + "</span></span></div>";
     }).join("") +
-    '<p style="padding-bottom:34px"><a class="btn" href="#/thi">Luyện thi để tích EXP</a></p>';
+    '<p style="padding-bottom:34px"><a class="btn" href="#/thi">Luyện thi JLPT</a></p>';
   $app.innerHTML = h;
   renderRankBoard();
   var rkLoginBtn = document.getElementById("rkLoginBtn");
@@ -12944,7 +12755,7 @@ function renderPersonalPage(){
     "</p></div>" +
     '<div class="plan30-head"><h2 class="secttl" style="margin:0">Lộ trình · ' + courseLv + '</h2>' +
     '<button type="button" class="btn ghost sm" id="planChangeLv">⇄ Đổi cấp</button></div>' +
-    '<p style="color:var(--muted);margin:8px 0 0;max-width:720px">Lộ trình 30 ngày của cấp ' + courseLv + ' — mỗi tuần một vòng Kanji · Từ vựng · Ngữ pháp · Nghe · Đọc hiểu · Ôn tập · Thi thử, nhiệm vụ chia đều từ đúng dữ liệu của cấp. Học xong một ngày, bấm vào nút ngày đó rồi chọn “Đánh dấu đã xong” để mở khóa ngày tiếp theo.</p>' +
+    '<p style="color:var(--muted);margin:8px 0 0;max-width:720px">Lộ trình 30 ngày của cấp ' + courseLv + ' — mỗi tuần một vòng Kanji · Từ vựng · Ngữ pháp · Nghe · Đọc hiểu · Ôn tập · Thi thử, nội dung chia đều từ đúng dữ liệu của cấp. Học xong một ngày, bấm vào nút ngày đó rồi chọn “Đánh dấu đã xong” để mở khóa ngày tiếp theo.</p>' +
     '<div id="plan30Wrap"></div>' +
     '<p style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap">' +
     '<a class="btn" href="#/kanji">Học Kanji ' + courseLv + '</a>' +
@@ -13414,11 +13225,10 @@ function skOrderPkgActivated(orderPkg, planPkg){
 /* ================= VÍ XU (tiền AI) + SLOT QUẢNG CÁO =================
    Xu cấp mỗi ngày, reset nếu không dùng: free 40, lifetime_ads 120,
    lifetime_noads 200 (Premium cũ còn hạn theo mức server trả về). Xu vĩnh
-   viễn: tặng khi nâng cấp +500/+1.000, xong hết nhiệm vụ hôm nay +5/ngày.
+   viễn: tặng khi nâng cấp +500/+1.000.
    Chi Xu: tạo bài đọc AI 20 Xu/bài; video không phụ đề 20 Xu/phút; video có
    phụ đề miễn Xu. Server trừ Xu + là nguồn sự thật (callable getXuWallet);
-   client chỉ hiển thị. Đấu trường không cược Xu (thắng nhận EXP); cửa hàng
-   đổi bằng EXP/điểm đóng góp, không dùng Xu. */
+   client chỉ hiển thị. */
 function skCallable(name){
   /* skAuth() khởi tạo Firebase app nếu chưa có (cùng config đăng nhập). */
   try{ if(typeof skAuth === "function") skAuth(); }catch(e){}
@@ -13509,33 +13319,6 @@ function skXuFetch(force){
     return SK_XU;
   });
 }
-/* Nhận +5 Xu vĩnh viễn khi nhiệm vụ hôm nay xong hết. Gọi một lần/ngày/tài
-   khoản phía client; server chống nhận trùng — lỗi (đã nhận, chưa đủ điều
-   kiện, mạng) đều bỏ qua lặng, không làm phiền người học. */
-var skXuMissionClaimKey = "";
-function skClaimDailyMissionXu(){
-  var u = null;
-  try{ u = skAuthUser(); }catch(e){ u = null; }
-  if(!u || !u.uid) return Promise.resolve(false);
-  var key = u.uid + "|" + new Date().toDateString();
-  if(skXuMissionClaimKey === key) return Promise.resolve(false);
-  try{
-    if(localStorage.getItem("sk_xu_mission_claimed") === key){
-      skXuMissionClaimKey = key;
-      return Promise.resolve(false);
-    }
-  }catch(e){}
-  skXuMissionClaimKey = key;
-  return skCallable("claimDailyMissionXu").then(function(fn){ return fn({}); }).then(function(){
-    try{ localStorage.setItem("sk_xu_mission_claimed", key); }catch(e){}
-    skXuFetch(true);
-    return true;
-  }).catch(function(){
-    /* Đã nhận rồi / server chưa sẵn sàng: ghi nhớ để không gọi lại hôm nay. */
-    try{ localStorage.setItem("sk_xu_mission_claimed", key); }catch(e){}
-    return false;
-  });
-}
 /* Thông báo hết Xu từ details {xuNeeded, dailyRemaining, permanent}. */
 function skXuInsufficientText(details, context){
   var d = details || {};
@@ -13549,14 +13332,14 @@ function skXuInsufficientText(details, context){
     h += " Hiện có: Xu hôm nay " + (daily == null ? "—" : daily.toLocaleString("vi-VN")) +
       " · Xu vĩnh viễn " + (perm == null ? "—" : perm.toLocaleString("vi-VN")) + ".";
   }
-  h += " Xu hôm nay được cấp lại vào ngày mai; xong hết nhiệm vụ hôm nay được +5 Xu vĩnh viễn.";
+  h += " Xu hôm nay được cấp lại vào ngày mai.";
   return h;
 }
 function skShowXuUpgradeModal(details, context){
   if(typeof showModal !== "function") return;
   var msg = skXuInsufficientText(details, context);
   if(SK_PREMIUM.active && SK_PREMIUM.pkg === "lifetime_noads"){
-    showModal("Không đủ Xu", msg + " Bạn đang dùng gói không quảng cáo (cấp 200 Xu/ngày) — chờ Xu cấp lại ngày mai hoặc hoàn thành nhiệm vụ để nhận thêm Xu vĩnh viễn.",
+    showModal("Không đủ Xu", msg + " Bạn đang dùng gói không quảng cáo (cấp 200 Xu/ngày) — chờ Xu cấp lại ngày mai nhé.",
       "Xem ví Xu", "Để sau", function(){ goHash("#/caidat"); });
     return;
   }
@@ -14106,7 +13889,7 @@ function freeStatusHTML(){
     "<li>Video Shadowing: 1 video đầu tiên mỗi mục xem full (5 video), các video còn lại xem thử 30 giây</li>" +
     "<li>Tự tạo bài từ link YouTube: video có phụ đề gốc miễn Xu, video không phụ đề 20 Xu/phút; tạo bài đọc AI 20 Xu/bài</li></ul></div>" +
     '<div class="card" style="margin:16px 0"><h3 style="margin-top:0">Gói Vĩnh viễn mở toàn bộ tính năng</h3>' +
-    "<p style=\"margin:0\">Cả hai gói đều mở toàn bộ N3–N1 ở mọi mục — lưới kanji theo cấp, từ vựng, ngữ pháp, đề thi, luyện nghe, đọc hiểu — xem full mọi video Shadowing, ôn thi Tokutei xây dựng 730 câu, trên cả web và app điện thoại, đồng bộ theo tài khoản, <b>mua 1 lần dùng mãi mãi</b>. Khác nhau chỉ ở quảng cáo và Xu: gói 120.000đ có quảng cáo, cấp 120 Xu/ngày, tặng 500 Xu vĩnh viễn; gói 170.000đ không quảng cáo, cấp 200 Xu/ngày, tặng 1.000 Xu vĩnh viễn. Đã mua gói 120.000đ rồi thì sau này nâng lên gói không quảng cáo chỉ trả thêm <b>50.000đ</b> (Xu mỗi ngày tăng 120 → 200, tặng thêm 500 Xu vĩnh viễn). Thanh toán bằng chuyển khoản ngân hàng, kích hoạt tự động thường vài phút, tối đa 24h.</p></div>";
+    "<p style=\"margin:0\">Cả hai gói đều mở toàn bộ N3–N1 ở mọi mục — lưới kanji theo cấp, từ vựng, ngữ pháp, đề thi, luyện nghe, đọc hiểu — xem full mọi video Shadowing, trên cả web và app điện thoại, đồng bộ theo tài khoản, <b>mua 1 lần dùng mãi mãi</b>. Khác nhau chỉ ở quảng cáo và Xu: gói 120.000đ có quảng cáo, cấp 120 Xu/ngày, tặng 500 Xu vĩnh viễn; gói 170.000đ không quảng cáo, cấp 200 Xu/ngày, tặng 1.000 Xu vĩnh viễn. Đã mua gói 120.000đ rồi thì sau này nâng lên gói không quảng cáo chỉ trả thêm <b>50.000đ</b> (Xu mỗi ngày tăng 120 → 200, tặng thêm 500 Xu vĩnh viễn). Thanh toán bằng chuyển khoản ngân hàng, kích hoạt tự động thường vài phút, tối đa 24h.</p></div>";
 }
 function renderTrondoiPage(){
   var rTok = skBeginRender();
@@ -14144,7 +13927,7 @@ function renderPremiumStatusView(notice){
   var upPkgs = skUpgradePackages();
   var h = '<div class="page-head"><div class="crumb"><a href="#/">Trang chủ</a> / Nâng cấp</div>' +
     "<h1>💎 Bạn đang dùng Premium</h1>" +
-    "<p>Toàn bộ nội dung N3–N1 và Tokutei xây dựng đã mở cho tài khoản của bạn.</p></div>" +
+    "<p>Toàn bộ nội dung N3–N1 đã mở cho tài khoản của bạn.</p></div>" +
     '<div style="max-width:860px;padding-bottom:36px">' +
     (notice ? '<div class="note-box" style="border-color:var(--ok);background:var(--ok-bg)">' + esc(notice) + "</div>" : "") +
     '<div class="card"><h3 style="margin-top:0">Gói của bạn</h3>' +
@@ -14158,7 +13941,7 @@ function renderPremiumStatusView(notice){
       : "Nâng lên gói Vĩnh viễn") + "</h2>" +
       '<p style="color:var(--muted);margin:0">' + (isAds
         ? "Bạn đã mua gói Vĩnh viễn có quảng cáo 120.000đ — nâng lên gói không quảng cáo chỉ trả thêm phần chênh lệch <b>50.000đ</b>: bỏ quảng cáo vĩnh viễn, Xu mỗi ngày tăng 120 → 200, tặng thêm 500 Xu vĩnh viễn."
-        : "Mua 1 lần, dùng mãi mãi, mở toàn bộ tính năng gồm Tokutei xây dựng. Xu vĩnh viễn tặng kèm cộng ngay khi kích hoạt.") + "</p>" +
+        : "Mua 1 lần, dùng mãi mãi, mở toàn bộ tính năng. Xu vĩnh viễn tặng kèm cộng ngay khi kích hoạt.") + "</p>" +
       '<div class="pkg-grid">' + upPkgs.map(function(p){ return pkgCardHTML(p); }).join("") + "</div>";
   }
   h += '<p style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px"><a class="btn" href="#/tuvung/N4">Học từ vựng N4</a>' +
@@ -14180,7 +13963,7 @@ function pkgCardHTML(pkg){
       "<li>Bỏ quảng cáo vĩnh viễn</li>" +
       "<li>Xu mỗi ngày tăng 120 → 200 Xu/ngày (reset mỗi ngày)</li>" +
       "<li>Tặng thêm 500 Xu vĩnh viễn khi kích hoạt (tổng tặng 1.000 Xu như mua thẳng gói 170.000đ)</li>" +
-      "<li>Giữ nguyên toàn bộ tính năng đã mở: N3–N1, Tokutei xây dựng 730 câu, xem full Shadowing</li>" +
+      "<li>Giữ nguyên toàn bộ tính năng đã mở: N3–N1, xem full Shadowing</li>" +
       "<li>Đồng bộ web và app điện thoại</li></ul>" +
       '<button class="btn" id="buyUpgradeNoads" type="button">Nâng cấp không quảng cáo +50.000đ</button></div>';
   }
@@ -14195,7 +13978,6 @@ function pkgCardHTML(pkg){
     "<li>Đề thi JLPT N3–N1 Test 1–9, chấm /180</li>" +
     "<li>Luyện nghe + xem full mọi video Shadowing</li>" +
     "<li>Đọc hiểu N3–N1</li>" +
-    "<li>Tokutei xây dựng 730 câu</li>" +
     (p.ads ? "<li>Có quảng cáo</li>" : "<li>Không quảng cáo</li>") +
     "<li>Cấp " + p.dailyXu + " Xu/ngày cho tính năng AI (reset mỗi ngày)</li>" +
     "<li>Tặng " + p.bonusXu.toLocaleString("vi-VN") + " Xu vĩnh viễn khi kích hoạt</li>" +
@@ -14206,7 +13988,7 @@ function pkgCardHTML(pkg){
 }
 var skSaleTimer = null; /* giữ biến cho route() dọn timer cũ; không còn sale */
 /* Bảng so sánh: Miễn phí / Vĩnh viễn có quảng cáo / Vĩnh viễn không quảng
-   cáo. Hai gói trả phí giống nhau mọi tính năng (gồm Tokutei), chỉ khác
+   cáo. Hai gói trả phí giống nhau mọi tính năng, chỉ khác
    quảng cáo + Xu cấp ngày + Xu tặng. Tính năng roadmap chưa có ghi "Sắp có". */
 function upgradeCompareHTML(){
   var tick = '<span class="cmp-tick">✓</span>';
@@ -14231,7 +14013,6 @@ function upgradeCompareHTML(){
     row("Luyện đề JLPT Test 1–9 × 5 cấp", val("N5–N4 + Test 1–2 N3/N2/N1"), tick, tick) +
     row("Video Shadowing xem full", val("1 video đầu mỗi mục"), tick, tick) +
     row("Đọc hiểu N3–N1", dash, tick, tick) +
-    row("Tokutei xây dựng 730 câu", dash, tick, tick) +
     row("Xu cấp mỗi ngày (reset nếu không dùng)", val("40 Xu/ngày"), val("120 Xu/ngày"), val("200 Xu/ngày")) +
     row("Xu vĩnh viễn tặng khi nâng cấp", dash, val("+500 Xu"), val("+1.000 Xu")) +
     row("Tạo bài đọc AI", val("20 Xu/bài (N5–N4)"), val("20 Xu/bài"), val("20 Xu/bài")) +
@@ -14246,9 +14027,9 @@ function upgradeCompareHTML(){
     '<td><button class="btn" id="buyLifetimeAdsT" type="button">Chọn gói có quảng cáo</button></td>' +
     '<td><button class="btn" id="buyLifetimeNoadsT" type="button">Chọn gói không quảng cáo</button></td></tr>' +
     "</tbody></table></div>" +
-    '<p class="cmp-note">Hai gói Vĩnh viễn có đầy đủ tính năng như nhau (gồm Tokutei xây dựng), chỉ khác quảng cáo và Xu. ' +
+    '<p class="cmp-note">Hai gói Vĩnh viễn có đầy đủ tính năng như nhau, chỉ khác quảng cáo và Xu. ' +
     "Xu là tiền dùng cho tính năng AI: Xu cấp ngày reset mỗi ngày, Xu vĩnh viễn giữ mãi; Xu không quy đổi thành tiền mặt. " +
-    "Xong hết nhiệm vụ hôm nay được +5 Xu vĩnh viễn. Các tính năng ghi “Sắp có” đang được phát triển.</p>";
+    "Các tính năng ghi “Sắp có” đang được phát triển.</p>";
   return h;
 }
 function skBindPkgButtons(){
@@ -14271,7 +14052,7 @@ function renderPackagesView(){
   var h = '<div class="page-head"><div class="crumb"><a href="#/">Trang chủ</a> / Nâng cấp</div>' +
     "<h1>Nâng cấp Premium — gói Vĩnh viễn</h1>" +
     "<p>Gói miễn phí mở toàn bộ nội dung <b>N5–N4</b> ở mọi mục (có quảng cáo, cấp 40 Xu/ngày). " +
-    "Hai gói <b>Vĩnh viễn</b> mở thêm <b>N3–N1</b> và <b>Tokutei xây dựng</b> — mua 1 lần, dùng mãi mãi trên cả web và app điện thoại, đồng bộ theo tài khoản.</p></div>" +
+    "Hai gói <b>Vĩnh viễn</b> mở thêm <b>N3–N1</b> — mua 1 lần, dùng mãi mãi trên cả web và app điện thoại, đồng bộ theo tài khoản.</p></div>" +
     '<div style="max-width:860px;padding-bottom:36px">' +
     skXuWalletHTML() +
     '<div class="pkg-grid">' +
@@ -14464,21 +14245,6 @@ function renderCheckoutView(o){
   });
   if(document.getElementById("recheckBtn")) skCheckoutPollStart();
   skRenderChatBox(o.code);
-}
-
-/* ================= CỘNG ĐỒNG ================= */
-function renderCongdongPage(){
-  var rTok = skBeginRender();
-  document.title = "Cộng đồng học viên | SoraKanji";
-  document.body.classList.remove("plain");
-  $app.innerHTML = '<div class="page-head"><div class="crumb"><a href="#/">Trang chủ</a> / Cộng đồng</div>' +
-    "<h1>Phòng chat học viên</h1>" +
-    "<p>Nơi các bạn học cùng nhau hỏi đáp kanji, ngữ pháp và kinh nghiệm thi JLPT.</p></div>" +
-    '<div style="max-width:760px;padding-bottom:36px">' +
-    '<div class="card" style="text-align:center;padding:34px 20px"><p style="margin:0;font-size:15.5px;color:var(--muted)">Chưa có tin nhắn nào — hãy là người đầu tiên trò chuyện.</p></div>' +
-    '<div class="card" style="margin-top:14px"><h3 style="margin-top:0">Tham gia phòng chat</h3>' +
-    "<p style=\"margin:0 0 8px\">Phòng chat chạy trong ứng dụng di động SoraKanji — cài app lên màn hình chính là vào được phòng chat cùng các học viên khác. Quy định của phòng: mỗi tin tối đa 500 ký tự, giãn cách 3 giây giữa hai lần gửi để chống spam.</p>" +
-    '<p style="margin:0"><a class="btn" href="#/caidat">Xem hướng dẫn cài app</a></p></div></div>';
 }
 
 /* ================= CÀI ĐẶT ================= */
@@ -14880,7 +14646,7 @@ function renderSettingsPage(){
     '<h2 class="secttl">Ví Xu</h2>' +
     '<div class="card">' + skXuWalletHTML() +
     '<p style="margin:6px 0 0;font-size:13.5px;color:var(--muted);line-height:1.65">Xu dùng cho tính năng AI: tạo bài đọc 20 Xu/bài, tạo bài từ video không phụ đề 20 Xu/phút (video có phụ đề miễn Xu). ' +
-    'Xong hết nhiệm vụ hôm nay được +5 Xu vĩnh viễn. <a href="#/nangcap">Xem gói Vĩnh viễn</a> để được cấp nhiều Xu mỗi ngày hơn.</p></div>' +
+    '<a href="#/nangcap">Xem gói Vĩnh viễn</a> để được cấp nhiều Xu mỗi ngày hơn.</p></div>' +
     '<h2 class="secttl">Tùy chọn</h2>' +
     '<button class="setrow" id="setSound"><span class="grow">Âm thanh &amp; giọng đọc<span class="sub">Tắt thì giọng đọc tiếng Nhật ở từ vựng, ví dụ và shadowing sẽ im</span></span>' +
     '<span class="switch' + (SET_SOUND ? " on" : "") + '" id="swSound"></span></button>' +
@@ -14967,8 +14733,8 @@ function renderTermsPage(){
     "<h2>3. Gói miễn phí và gói trả phí</h2>" +
     "<ul>" +
     "<li><b>Miễn phí:</b> toàn bộ nội dung cấp độ N5–N4 ở mọi mục, cùng các ngoại lệ miễn phí hiện có (chi tiết kanji N3–N1 tra cứu miễn phí; đề thi N3/N2/N1 mở Test 1–2; 1 video Shadowing đầu tiên mỗi mục xem full, các video còn lại xem thử 30 giây). Gói miễn phí có quảng cáo của bên thứ ba và được cấp 40 Xu mỗi ngày cho tính năng AI (xem mục 4).</li>" +
-    "<li><b>Gói Vĩnh viễn — có quảng cáo (120.000đ):</b> mở toàn bộ nội dung N3–N1 và Tokutei xây dựng không giới hạn thời gian, có quảng cáo của bên thứ ba, được cấp 120 Xu mỗi ngày và tặng 500 Xu vĩnh viễn khi kích hoạt.</li>" +
-    "<li><b>Gói Vĩnh viễn — không quảng cáo (170.000đ):</b> mở toàn bộ nội dung N3–N1 và Tokutei xây dựng không giới hạn thời gian, không quảng cáo, được cấp 200 Xu mỗi ngày và tặng 1.000 Xu vĩnh viễn khi kích hoạt.</li>" +
+    "<li><b>Gói Vĩnh viễn — có quảng cáo (120.000đ):</b> mở toàn bộ nội dung N3–N1 không giới hạn thời gian, có quảng cáo của bên thứ ba, được cấp 120 Xu mỗi ngày và tặng 500 Xu vĩnh viễn khi kích hoạt.</li>" +
+    "<li><b>Gói Vĩnh viễn — không quảng cáo (170.000đ):</b> mở toàn bộ nội dung N3–N1 không giới hạn thời gian, không quảng cáo, được cấp 200 Xu mỗi ngày và tặng 1.000 Xu vĩnh viễn khi kích hoạt.</li>" +
     "<li><b>Nâng cấp không quảng cáo (+50.000đ):</b> tài khoản đang dùng Gói Vĩnh viễn có quảng cáo (120.000đ) có thể nâng lên Gói Vĩnh viễn không quảng cáo bằng cách trả thêm phần chênh lệch 50.000đ. Sau khi kích hoạt: không còn quảng cáo, Xu cấp mỗi ngày tăng từ 120 lên 200 và được tặng thêm 500 Xu vĩnh viễn.</li>" +
     "<li><b>Premium mua trước 27/12/2026</b> (gói Tháng, 3 tháng, 6 tháng, Năm, Trọn đời): còn hạn thì vẫn mở toàn bộ tính năng và không có quảng cáo cho tới khi hết hạn (gói Trọn đời không hết hạn).</li>" +
     "</ul>" +
@@ -14978,9 +14744,8 @@ function renderTermsPage(){
     "<li><b>Quảng cáo:</b> gói miễn phí và Gói Vĩnh viễn có quảng cáo hiển thị quảng cáo của bên thứ ba (Google AdSense). Gói Vĩnh viễn không quảng cáo và Premium cũ còn hạn không hiển thị quảng cáo. Quảng cáo không hiển thị trong lúc làm bài thi hoặc đang phát video Shadowing.</li>" +
     "<li><b>Xu</b> là đơn vị dùng cho tính năng AI trong SoraKanji: tạo bài đọc AI tốn 20 Xu/bài; tạo bài từ video không có phụ đề tốn 20 Xu/phút; video có phụ đề gốc miễn Xu. Mức Xu có thể được điều chỉnh và sẽ hiển thị trước khi bạn sử dụng tính năng.</li>" +
     "<li><b>Xu cấp ngày</b> (miễn phí 40, gói 120.000đ là 120, gói 170.000đ là 200) được cấp lại mỗi ngày và <b>reset nếu không dùng hết</b> — phần chưa dùng không cộng dồn sang ngày hôm sau.</li>" +
-    "<li><b>Xu vĩnh viễn</b> (tặng khi nâng cấp, thưởng hoàn thành hết nhiệm vụ hôm nay +5 Xu/ngày) được giữ lâu dài trong tài khoản.</li>" +
+    "<li><b>Xu vĩnh viễn</b> (tặng khi nâng cấp) được giữ lâu dài trong tài khoản.</li>" +
     "<li>Xu <b>không quy đổi thành tiền mặt</b>, không chuyển nhượng giữa các tài khoản và không hoàn lại khi tài khoản bị chấm dứt do vi phạm điều khoản.</li>" +
-    "<li>Đấu trường không cược Xu; thắng trận nhận EXP. Vật phẩm/khung trong cửa hàng đổi bằng EXP hoặc điểm đóng góp, không dùng Xu.</li>" +
     "</ul>" +
 "<h2>5. Thanh toán và kích hoạt</h2>" +
     "<ul>" +
@@ -16135,7 +15900,7 @@ function renderAdminDashboard(){
 /* ================= ROUTER ================= */
 var NAV_MAP = {"": "home", kanji: "kanji", tuvung: "tango", nguphap: "bunpo", thi: "jlpt", shadowing: "shadowing",
   canhan: "canhan", daluu: "daluu", trondoi: "trondoi", trongam: "bunpo",
-  xephang: "xephang", congdong: "congdong", nangcap: "nangcap", caidat: "caidat"};
+  xephang: "xephang", nangcap: "nangcap", caidat: "caidat"};
 /* Trang bai video shadowing (#/nghe/video/...) van sang muc Shadowing o vNav;
    cac trang Luyen nghe khac (#/nghe, #/nghe/N5, #/nghe/N5/3) khong sang muc
    nao nhu truoc. Dung chung cho route() va syncNavToHash(). */
@@ -16274,7 +16039,6 @@ function route(){
   if(seg === "trondoi"){ renderTrondoiPage(); return; }
   if(seg === "trongam"){ renderTrongAmPage(); return; }
   if(seg === "xephang"){ renderRankPage(); return; }
-  if(seg === "congdong"){ renderCongdongPage(); return; }
   if(seg === "nangcap"){ renderNangcapPage(); return; }
   if(seg === "caidat"){ renderSettingsPage(); return; }
   if(seg === "dieukhoan"){ renderTermsPage(); return; }
@@ -16314,7 +16078,7 @@ document.addEventListener("click", function(e){
 /* ================= TRỢ LÝ SORA (kho hỏi-đáp của bản mobile, chỉnh lối đi cho bản web) ================= */
 var SORA_ROUTES = {
   exam: "#/thi", listen: "#/nghe", read: "#/doc", vocab: "#/tuvung", grammar: "#/nguphap",
-  kanji: "#/kanji", rank: "#/xephang", chat: "#/congdong", settings: "#/caidat",
+  kanji: "#/kanji", rank: "#/xephang", settings: "#/caidat",
   path: "#/canhan", home: "#/", search: "#/", draw: "#/", shadow: "#/nghe", flash: "#/tuvung",
   nangcap: "#/nangcap"
 };
@@ -16337,7 +16101,7 @@ var SORA_TOPICS = [
     actions:[{label:"Mở Luyện nghe", action:"listen"},{label:"Mở Đọc hiểu", action:"read"}] },
   { id:"vocab", label:"Học từ vựng ở đâu?",
     keywords:["tu vung","hoc tu","tango","chuyen nganh","tokutei","minna"],
-    answer:"Bấm cột dọc bên trái → “Sora Tango”. Trong mục Từ vựng có 2 nhóm:\n\n• JLPT: chọn cấp N5–N1 → danh sách bài xếp theo đúng thứ tự bài Minna no Nihongo (riêng N5 có thêm bài mở đầu “Số và đếm ngày tháng” 75 từ) → mở một bài là vào thẳng flashcard lớn để ôn từng từ, danh sách từ của bài nằm ngay dưới thẻ, tab chuyển bài ở cột phải.\n• Chuyên ngành: 14 nhóm từ ngành thi Tokutei (1.056 từ) — bấm vào 1 nhóm để học từ của ngành đó bằng cùng khung flashcard và danh sách từ.",
+    answer:"Bấm cột dọc bên trái → “Sora Tango”. Trong mục Từ vựng có 2 nhóm:\n\n• JLPT: chọn cấp N5–N1 → danh sách bài xếp theo đúng thứ tự bài Minna no Nihongo (riêng N5 có thêm bài mở đầu “Số và đếm ngày tháng” 75 từ) → mở một bài là vào thẳng flashcard lớn để ôn từng từ, danh sách từ của bài nằm ngay dưới thẻ, tab chuyển bài ở cột phải.\n• Chuyên ngành: 14 nhóm từ chuyên ngành (1.056 từ) — bấm vào 1 nhóm để học từ của ngành đó bằng cùng khung flashcard và danh sách từ.",
     actions:[{label:"Mở Từ vựng", action:"vocab"}] },
   { id:"grammar", label:"Học ngữ pháp ở đâu?",
     keywords:["ngu phap","bunpo","tro tu","chia the","dong tu","mau ngu phap"],
@@ -16363,30 +16127,30 @@ var SORA_TOPICS = [
     keywords:["flashcard","on tap","the ghi nho","da thuoc","chua thuoc","on the"],
     answer:"Ôn flashcard từ vựng: mở Sora Tango → chọn cấp → chọn bài (tab bài ở cột phải). Trang bài mở thẳng flashcard lớn ở trên: bấm vào thẻ hoặc phím Space để lật xem nghĩa và Hán Việt, mũi tên hai bên (hoặc phím ←/→) để qua thẻ, nút ✓/✕ (phím Z/X) để đánh dấu đã biết / chưa biết, chuyển Từ đơn / Ví dụ để xem câu ví dụ của từ (từ nào chưa có data câu ví dụ sẽ ghi rõ “Chưa có câu ví dụ”), ⇄ JP→VI để đổi chiều thẻ, nút ▶ để thẻ tự phát, trộn thẻ và toàn màn hình ở góc phải thanh điều khiển. Danh sách từ của cả bài nằm ngay dưới thẻ, bấm vào một từ để nhảy tới thẻ của từ đó.\n\nTừ bạn đã lưu — bấm ★ trên thẻ để đánh dấu yêu thích, hoặc phím C để thêm vào deck ôn — được gom hết ở tab “Mục đã lưu” ở cột dọc bên trái: vào đó để xem lại tất cả từ đã lưu ở mọi bài, nghe đọc từng từ, bấm vào từ để mở lại flashcard tại thẻ đó, hoặc bỏ lưu.\n\nShadowing (luyện nói đuổi): vào Luyện nghe → chọn cấp → mở 1 hội thoại → mục Shadowing ở cuối trang: nghe mẫu → ghi âm nhắc lại tối đa 30 giây → nghe lại so sánh.",
     actions:[{label:"Mở Từ vựng", action:"flash"},{label:"Mở Luyện nghe", action:"listen"}] },
-  { id:"path", label:"Lộ trình, nhiệm vụ, EXP là gì?",
-    keywords:["lo trinh","khai trinh do","nhiem vu","exp","cap bac","streak","thang cap","chinh tuyen"],
-    answer:"Lộ trình cá nhân nằm ở cột dọc bên trái → “Lộ trình cá nhân”:\n\n• Bấm “Khai trình độ”, chọn trình độ bạn đã đạt (Chưa khai / N5 / N4 / N3 / N2 / N1) — lộ trình bắt đầu từ chặng tương ứng với trình độ đã khai (chưa khai → chặng 1, đã khai N5 → chặng 2, N4 → chặng 3, N3 → chặng 4, N2 → chặng 5, N1 → chặng 6) với lộ trình 30 ngày của cấp đang học: mỗi tuần một vòng Kanji → Từ vựng → Ngữ pháp → Nghe → Đọc hiểu → Ôn tập → Thi thử, ngày 29 tổng ôn, ngày 30 thi thử tổng kết; học xong một ngày thì bấm “Đánh dấu đã xong” trong panel của ngày đó để mở khóa ngày tiếp theo.\n• Ở trang chủ, thẻ “Đếm ngược JLPT” tính theo cấp mục tiêu bạn chọn: lộ trình ôn Học mới 60% / Luyện đề 25% / Tổng ôn 15% và gợi ý “Hôm nay nên học” theo số liệu thật của cấp đó.\n• Cấp bậc quân đội tính theo tổng EXP của bạn (Tân binh → Tướng, mốc 0 → 80.000 EXP) — xem thẻ “Cấp bậc của bạn” ở tab “Xếp hạng”. EXP đồng bộ từ ứng dụng di động (nhiệm vụ, Đấu trường, luyện thi trên app). Nhiệm vụ hôm nay và streak là tính năng của ứng dụng di động.\n\nChuông thông báo ở thanh trên cùng cũng nhắc bạn 3 việc: còn bao nhiêu ngày tới kỳ thi JLPT, bạn đang ở ngày nào của lộ trình 30 ngày (hôm nay đã đánh dấu xong chưa) và có bao nhiêu từ đang chờ ôn tập trong Mục đã lưu.",
+  { id:"path", label:"Lộ trình, EXP là gì?",
+    keywords:["lo trinh","khai trinh do","exp","cap bac","thang cap","chinh tuyen"],
+    answer:"Lộ trình cá nhân nằm ở cột dọc bên trái → “Lộ trình cá nhân”:\n\n• Bấm “Khai trình độ”, chọn trình độ bạn đã đạt (Chưa khai / N5 / N4 / N3 / N2 / N1) — lộ trình bắt đầu từ chặng tương ứng với trình độ đã khai (chưa khai → chặng 1, đã khai N5 → chặng 2, N4 → chặng 3, N3 → chặng 4, N2 → chặng 5, N1 → chặng 6) với lộ trình 30 ngày của cấp đang học: mỗi tuần một vòng Kanji → Từ vựng → Ngữ pháp → Nghe → Đọc hiểu → Ôn tập → Thi thử, ngày 29 tổng ôn, ngày 30 thi thử tổng kết; học xong một ngày thì bấm “Đánh dấu đã xong” trong panel của ngày đó để mở khóa ngày tiếp theo.\n• Ở trang chủ, thẻ “Đếm ngược JLPT” tính theo cấp mục tiêu bạn chọn: lộ trình ôn Học mới 60% / Luyện đề 25% / Tổng ôn 15% và gợi ý “Hôm nay nên học” theo số liệu thật của cấp đó.\n• Cấp bậc quân đội tính theo tổng EXP của bạn (Tân binh → Tướng, mốc 0 → 80.000 EXP) — xem thẻ “Cấp bậc của bạn” ở tab “Xếp hạng”. EXP trong tài khoản được đồng bộ giữa web và app.\n\nChuông thông báo ở thanh trên cùng cũng nhắc bạn 3 việc: còn bao nhiêu ngày tới kỳ thi JLPT, bạn đang ở ngày nào của lộ trình 30 ngày (hôm nay đã đánh dấu xong chưa) và có bao nhiêu từ đang chờ ôn tập trong Mục đã lưu.",
     actions:[{label:"Khai trình độ", action:"path"},{label:"Xem Xếp hạng", action:"rank"}] },
-  { id:"duel", label:"Đấu trường đấu thế nào?",
-    keywords:["dau truong","dau lech gio","thi dau","doi thu"],
-    answer:"Đấu trường hiện là tính năng của ứng dụng di động SoraKanji: đấu lệch giờ 10 câu (15 giây/câu) với bạn học cùng cấp bậc, thắng trận được cộng EXP, mỗi ngày 3 lượt đấu. Đấu trường không cược Xu và không trừ Xu.\n\nTrên bản web, EXP của bạn đồng bộ từ ứng dụng di động; bản web hiện chưa cộng EXP khi luyện thi. Xem cấp bậc theo EXP ở tab Xếp hạng.",
-    actions:[{label:"Mở Luyện thi", action:"exam"},{label:"Xem Xếp hạng", action:"rank"}] },
-  { id:"shop", label:"Xu, điểm đóng góp, Cửa hàng là gì?",
-    keywords:["xu","diem dong gop","cua hang","mua do","khung avatar","hang thanh vien"],
-    answer:"• Xu là tiền dùng cho tính năng AI: tạo bài đọc AI 20 Xu/bài, tạo bài từ video không phụ đề 20 Xu/phút (video có phụ đề miễn Xu). Mỗi ngày bạn được cấp Xu (miễn phí 40, gói Vĩnh viễn có quảng cáo 120, gói không quảng cáo 200) — Xu cấp ngày reset nếu không dùng hết. Xu vĩnh viễn (tặng khi nâng cấp +500/+1.000, xong hết nhiệm vụ hôm nay +5/ngày) giữ mãi. Xu không quy đổi thành tiền mặt. Xem ví Xu ở tab Cài đặt hoặc Lộ trình cá nhân.\n• Cửa hàng đổi vật phẩm/khung bằng EXP hoặc Điểm đóng góp, không dùng Xu.\n• Điểm đóng góp: không mua được bằng tiền, chỉ kiếm bằng đóng góp thật (giúp bạn học trong phòng chat…) — tích đủ điểm thì lên hạng thành viên (Thành viên mới → Thành viên tích cực → Cộng tác viên → Cố vấn → Đại sứ SoraKanji).\n\nThang hạng thành viên đầy đủ xem ở tab Xếp hạng trên bản web này.",
+  { id:"duel", label:"Game Đấu từ vựng chơi thế nào?",
+    keywords:["dau truong","dau tu vung","game dau","thi dau","doi thu"],
+    answer:"Trên bản web có 3 game riêng ở mục Game trên trang chủ:\n\n• Đấu từ vựng: ra chiêu bằng từ vựng, thắng cộng điểm trong game.\n• Lớp học: vào lớp trả lời trắc nghiệm cùng bạn học.\n• Sora Dance: ghép chữ theo phách, trắc nghiệm từ vựng N5/N4 theo bài học.\n\nBấm thẻ game tương ứng ở trang chủ để chơi. Cấp bậc theo EXP xem ở tab Xếp hạng.",
+    actions:[{label:"Về trang chủ", action:"home"},{label:"Xem Xếp hạng", action:"rank"}] },
+  { id:"shop", label:"Xu, điểm đóng góp là gì?",
+    keywords:["xu","diem dong gop","hang thanh vien"],
+    answer:"• Xu là tiền dùng cho tính năng AI: tạo bài đọc AI 20 Xu/bài, tạo bài từ video không phụ đề 20 Xu/phút (video có phụ đề miễn Xu). Mỗi ngày bạn được cấp Xu (miễn phí 40, gói Vĩnh viễn có quảng cáo 120, gói không quảng cáo 200) — Xu cấp ngày reset nếu không dùng hết. Xu vĩnh viễn (tặng khi nâng cấp +500/+1.000) giữ mãi. Xu không quy đổi thành tiền mặt. Xem ví Xu ở tab Cài đặt hoặc Lộ trình cá nhân.\n• Điểm đóng góp: không mua được bằng tiền — tích đủ điểm thì lên hạng thành viên (Thành viên mới → Thành viên tích cực → Cộng tác viên → Cố vấn → Đại sứ SoraKanji).\n\nThang hạng thành viên đầy đủ xem ở tab Xếp hạng trên bản web này.",
     actions:[{label:"Xem Xếp hạng", action:"rank"},{label:"Mở Lộ trình cá nhân", action:"path"}] },
   { id:"rank", label:"Xếp hạng xem ở đâu?",
     keywords:["xep hang","bang xep hang","top tuan","hang cua toi"],
-    answer:"Bấm tab “Xếp hạng” ở cột dọc bên trái (icon cúp).\n\nTrang này có: bảng bạn học dẫn đầu tuần này, thang 10 cấp bậc từ Tân binh lên Tướng kèm mốc EXP của từng cấp bậc, và thang hạng thành viên tính bằng Điểm đóng góp — cả hai thang đều xếp từ cao xuống thấp.",
+    answer:"Bấm tab “Xếp hạng” ở cột dọc bên trái (icon cúp).\n\nTrang này có: bảng xếp hạng theo giờ online cộng dồn của học viên thật, thang 10 cấp bậc từ Tân binh lên Tướng kèm mốc EXP của từng cấp bậc, và thang hạng thành viên tính bằng Điểm đóng góp — cả hai thang đều xếp từ cao xuống thấp.",
     actions:[{label:"Mở Xếp hạng", action:"rank"}] },
-  { id:"fun", label:"Đấu trường, xếp hạng, Xu ở đâu?",
-    keywords:["dau truong xep hang xu"],
-    answer:"• Xếp hạng: tab “Xếp hạng” ở cột dọc bên trái — bảng top tuần, thang cấp bậc Tân binh → Tướng và thang hạng thành viên.\n• Đấu trường là tính năng của ứng dụng di động SoraKanji (đấu lệch giờ 10 câu, thắng nhận EXP, không cược Xu). Ví Xu xem ngay trên web ở tab Cài đặt hoặc Lộ trình cá nhân.\n\nHỏi riêng từng mục (vd: “Xu là gì”) mình sẽ giải thích kỹ hơn.",
+  { id:"fun", label:"Game, xếp hạng, Xu ở đâu?",
+    keywords:["game xep hang xu"],
+    answer:"• Game: mục Game trên trang chủ — Lớp học, Đấu từ vựng và Sora Dance.\n• Xếp hạng: tab “Xếp hạng” ở cột dọc bên trái — bảng giờ online cộng dồn, thang cấp bậc Tân binh → Tướng và thang hạng thành viên.\n• Ví Xu xem ngay trên web ở tab Cài đặt hoặc Lộ trình cá nhân.\n\nHỏi riêng từng mục (vd: “Xu là gì”) mình sẽ giải thích kỹ hơn.",
     actions:[{label:"Mở Xếp hạng", action:"rank"}] },
-  { id:"chat", label:"Phòng chat dùng thế nào?",
-    keywords:["phong chat","chat voi","hoi dap","nhan tin","cong dong"],
-    answer:"Bấm tab “Cộng đồng” ở cột dọc bên trái để xem phòng chat học viên — nơi các bạn học hỏi đáp kanji, ngữ pháp và kinh nghiệm thi JLPT.\n\nPhòng chat chạy trong ứng dụng di động SoraKanji: cài app lên màn hình chính (xem hướng dẫn ở tab Cài đặt) là vào chat được. Quy định của phòng: mỗi tin tối đa 500 ký tự và giãn cách 3 giây giữa 2 lần gửi để chống spam.",
-    actions:[{label:"Mở Cộng đồng", action:"chat"},{label:"Xem hướng dẫn cài app", action:"settings"}] },
+  { id:"chat", label:"Nhắn admin / báo lỗi thế nào?",
+    keywords:["phong chat","chat voi","hoi dap","nhan tin","cong dong","nhan admin","bao loi"],
+    answer:"SoraKanji không có phòng trò chuyện chung giữa học viên. Cần hỗ trợ, bạn nhắn tin riêng 1:1 cho admin bằng nút nổi “Nhắn admin” ở góc màn hình (đăng nhập trước khi nhắn).\n\nThấy nội dung sai, bấm nút 🚩 Báo lỗi ngay tại chữ/mẫu/câu hỏi đó — khung nhắn admin sẽ mở sẵn kèm ngữ cảnh để bạn gửi.",
+    actions:[{label:"Mở Cài đặt", action:"settings"}] },
   { id:"install", label:"Cài app lên màn hình chính, học offline được không?",
     keywords:["cai app","man hinh chinh","pwa","offline","khong co mang","mat mang","tai goi","cai dat app"],
     answer:"Cài lên màn hình chính: bấm nút “Android” hoặc “App Store” ở thanh trên cùng (bản trên cửa hàng ứng dụng đang chuẩn bị ra mắt, nên nút này mở hướng dẫn cài bản web PWA), hoặc mở tab “Cài đặt” ở cột dọc bên trái — trong đó có trạng thái hiển thị/kết nối và video hướng dẫn cài từng bước cho iPhone và Android.\n• Android (Chrome): menu ⋮ → “Cài ứng dụng / Thêm vào Màn hình chính”.\n• iPhone (Safari): nút Chia sẻ → “Thêm vào Màn hình chính”.\nSau đó mở SoraKanji từ icon chibi ngoài màn hình chính để học toàn màn hình.\n\nVề offline, nói thật để bạn khỏi hiểu lầm: bản web hiện cần mạng để tải dữ liệu bài học và file nghe. Học offline hoàn toàn theo từng gói cấp/đề sẽ có ở bản phát hành chính thức.",
@@ -16405,7 +16169,7 @@ var SORA_TOPICS = [
     actions:[{label:"Khai trình độ ngay", action:"path"},{label:"Về trang chủ", action:"home"}] },
   { id:"premium", label:"Gói miễn phí mở những gì, Premium khác gì?",
     keywords:["mien phi","goi free","premium","nang cap","mua goi","gia goi","tra phi","120","170","quang cao","vinh vien"],
-    answer:"Gói miễn phí mở toàn bộ nội dung N5–N4 ở mọi mục, có quảng cáo và được cấp 40 Xu/ngày cho tính năng AI. Riêng chi tiết kanji N3–N1 tra cứu miễn phí, đề thi N3/N2/N1 mở Test 1–2, video Shadowing 1 video đầu mỗi mục xem full (5 video) và các video còn lại xem thử 30 giây.\n\nChỉ có 2 gói Vĩnh viễn, mua 1 lần dùng mãi mãi, đều mở toàn bộ N3–N1, xem full mọi video Shadowing và Tokutei xây dựng, trên cả web và app điện thoại:\n• 120.000đ — có quảng cáo, cấp 120 Xu/ngày, tặng 500 Xu vĩnh viễn.\n• 170.000đ — không quảng cáo, cấp 200 Xu/ngày, tặng 1.000 Xu vĩnh viễn.\nĐã mua gói 120.000đ thì nâng lên gói không quảng cáo chỉ trả thêm 50.000đ (Xu mỗi ngày 120 → 200, tặng thêm 500 Xu vĩnh viễn) — nút nâng cấp ở trang Nâng cấp sau khi đăng nhập.\nXu dùng cho AI: tạo bài đọc 20 Xu/bài, video không phụ đề 20 Xu/phút, video có phụ đề miễn Xu; Xu cấp ngày reset nếu không dùng hết. Thanh toán bằng chuyển khoản ngân hàng, kích hoạt tự động thường vài phút, tối đa 24 giờ.",
+    answer:"Gói miễn phí mở toàn bộ nội dung N5–N4 ở mọi mục, có quảng cáo và được cấp 40 Xu/ngày cho tính năng AI. Riêng chi tiết kanji N3–N1 tra cứu miễn phí, đề thi N3/N2/N1 mở Test 1–2, video Shadowing 1 video đầu mỗi mục xem full (5 video) và các video còn lại xem thử 30 giây.\n\nChỉ có 2 gói Vĩnh viễn, mua 1 lần dùng mãi mãi, đều mở toàn bộ N3–N1, xem full mọi video Shadowing, trên cả web và app điện thoại:\n• 120.000đ — có quảng cáo, cấp 120 Xu/ngày, tặng 500 Xu vĩnh viễn.\n• 170.000đ — không quảng cáo, cấp 200 Xu/ngày, tặng 1.000 Xu vĩnh viễn.\nĐã mua gói 120.000đ thì nâng lên gói không quảng cáo chỉ trả thêm 50.000đ (Xu mỗi ngày 120 → 200, tặng thêm 500 Xu vĩnh viễn) — nút nâng cấp ở trang Nâng cấp sau khi đăng nhập.\nXu dùng cho AI: tạo bài đọc 20 Xu/bài, video không phụ đề 20 Xu/phút, video có phụ đề miễn Xu; Xu cấp ngày reset nếu không dùng hết. Thanh toán bằng chuyển khoản ngân hàng, kích hoạt tự động thường vài phút, tối đa 24 giờ.",
     actions:[{label:"Xem gói Vĩnh viễn", action:"nangcap"}] }
 ];
 var SORA_FALLBACK = {
@@ -16415,7 +16179,7 @@ var SORA_FALLBACK = {
 var SORA_CHIPS = [
   ["start", "Bắt đầu từ đâu?"], ["learn", "Học từ vựng / ngữ pháp / kanji"], ["exam", "Luyện thi JLPT"],
   ["listenread", "Luyện nghe & đọc hiểu"], ["write", "Luyện viết, vẽ kanji"], ["flash", "Flashcard & Shadowing"],
-  ["fun", "Đấu trường, xếp hạng, Xu"], ["install", "Cài app & học offline"], ["search", "Tìm kiếm & tra cứu"]
+  ["fun", "Game, xếp hạng, Xu"], ["install", "Cài app & học offline"], ["search", "Tìm kiếm & tra cứu"]
 ];
 function soraNorm(s){
   return (s || "").toLowerCase().replace(/đ/g, "d").normalize("NFD")
@@ -18396,7 +18160,7 @@ function initSkSync(){
       rzT = setTimeout(sync, 150);
     });
     window.addEventListener("focus", refreshUserCard);
-    /* EXP có thể đổi khi đang ở Home (làm nhiệm vụ, đồng bộ ví) — làm mới thẻ
+    /* EXP có thể đổi khi đang ở Home (đồng bộ ví) — làm mới thẻ
        định kỳ; chỉ ghi DOM khi nội dung thật sự đổi nên không nháy/không phá focus. */
     setInterval(refreshUserCard, 2000);
     sync();
@@ -18600,7 +18364,7 @@ var KANA_WY = [
    quay lại là hiện ngay khi không còn điều kiện cản.
    Module độc lập, chỉ đọc hash/trạng thái sẵn có (webCurrentUser, EX,
    sv2Player, modalRoot), không sửa logic học/thi/giá/Xu/quảng cáo.
-   Game/Đấu trường trên web là trang riêng (/battle/, /classroom/,
+   Game trên web là trang riêng (/battle/, /classroom/,
    /dance/) ngoài file này nên không nằm trong phạm vi đếm của module. */
 (function(){
   var NEED_MS = 300000; /* 5 phút cộng dồn */
@@ -18631,13 +18395,13 @@ var KANA_WY = [
        KANJI_DB (chữ N3+ không đếm; không tra được thì đếm).
      - tuvung/nguphap/nghe/doc/thi: trang mục (chưa chọn cấp) đếm;
        cấp N5/N4 đếm; cấp N3+ không đếm (đã có tường Premium/login).
-       tuvung/cn (Tokutei miễn phí), nguphap/trotu, nguphap/chia-the đếm.
+       tuvung/cn (chuyên ngành miễn phí), nguphap/trotu, nguphap/chia-the đếm.
      - shadowing (#/shadowing, #/nghe/video/<id>, #/nghe/all/...): catalog
        web không phân cấp theo route nên đếm toàn bộ mục; video Premium
        hết xem thử sẽ mở bảng Premium (điều kiện hoãn) nên không chồng.
      - dokkai: thư viện (không ?lv hoặc ?lv=N5|N4) và bài dk-n5-/dk-n4- đếm.
      - kana/trongam/chuyenam/daluu (ôn thẻ đã lưu): đếm.
-     - Còn lại (Trang chủ, nangcap/trondoi giá, caidat, congdong, xephang,
+     - Còn lại (Trang chủ, nangcap/trondoi giá, caidat, xephang,
        canhan, dieukhoan, chinhsach, admin): không đếm. */
   function lpApplicable(){
     var h = lpParseHash(), segs = h.segs, seg = segs[0] || "";
@@ -18740,7 +18504,7 @@ var KANA_WY = [
       '<li>Lưu tiến độ học và đồng bộ giữa các máy</li>' +
       '<li>Nhận 40 Xu AI mỗi ngày để dùng các tính năng AI</li>' +
       '<li>Lên bảng xếp hạng giờ online cùng các học viên khác</li>' +
-      '<li>Đấu với người thật trong Đấu trường trên app SoraKanji</li>' +
+      '<li>Nhắn tin riêng cho admin khi cần hỗ trợ hoặc báo lỗi</li>' +
       '</ul>' +
       '<p style="margin-bottom:16px;font-size:13px">Không đăng nhập vẫn học tiếp toàn bộ N5–N4 miễn phí như bình thường.</p>' +
       '<div class="row"><button class="btn ghost sm" id="skLpLater" type="button">Để sau</button>' +
