@@ -1,7 +1,6 @@
 <!doctype html>
 <html lang="vi">
 <head>
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5364008559266473" crossorigin="anonymous"></script>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="dark" />
@@ -654,7 +653,7 @@
   .seg button.sel{background:linear-gradient(180deg,var(--red2),var(--red));border-color:#ffb3c0;
     color:#fff;box-shadow:0 4px 14px rgba(200,16,46,.45);}
   .seg button:active{transform:scale(.97);}
-  /* Danh sách chọn bài nhạc: 31 bài chia nhóm Nhạc Tết / Có lời / Không lời,
+  /* Danh sách chọn bài nhạc: 34 bài chia nhóm Nhạc Tết / Có lời / Không lời,
      lưới 2 cột trong khung cuộn (thấy ~3 hàng), tên bài + phong cách · BPM */
   .songscroll{flex:1;min-width:0;max-height:160px;overflow-y:auto;overscroll-behavior:contain;
     padding-right:2px;scrollbar-width:thin;scrollbar-color:#3a4470 transparent;}
@@ -1655,8 +1654,8 @@
    dùng thương mại gồm game, không bắt buộc ghi credit, được chỉnh
    sửa/fade; không phân phối file nhạc độc lập hay để dễ trích xuất
    nên mỗi bài nhúng base64 trong assets/track-<id>.js, chỉ tải bài
-   đang chọn. 31 bài: 4 bài Nhạc Tết (group:"tet", BPM/offset đo
-   sẵn: 140/.418, 137/.023, 140/.418, 99/.116, 80/.603) + 12 bài có
+   đang chọn. 34 bài: 4 bài Nhạc Tết (group:"tet", BPM/offset đo
+   sẵn: 140/.418, 137/.023, 140/.418, 99/.116, 80/.603) + 15 bài có
    lời + 15 bài không lời, menu chia 3 nhóm Nhạc Tết / Có lời /
    Không lời. BPM đo bằng onset comb nguyên BPM + autocorrelation (đối
    chiếu BPM công bố ở you again 129, Groovy High 140, chiptune 136,
@@ -1664,7 +1663,7 @@
    file (giây). Stranger lưới phách nửa nhịp 92 (nhịp đôi 184 cũng
    khớp, lấy 92 cho câu hỏi 5,22s dễ chơi). 1 câu = 8 phách theo BPM
    bài: 90->5,33s, 120->4,00s, 132->3,64s, 140->3,43s, 160->3,00s.
-   File AAC 112kbps 48kHz loudnorm -14 LUFS TP=-1 đồng đều 31 bài. */
+   File AAC 112kbps 48kHz loudnorm -14 LUFS TP=-1 đồng đều 34 bài. */
 var SONGS=[
   {id:"cinderella",        title:"Cinderella",          artist:"",         style:"City pop",     vocal:true,  bpm:132, offset:.421, size:3587113},
   {id:"manatsu-no-fanfare",title:"真夏のファンファーレ", artist:"",         style:"Pop",          vocal:true,  bpm:132, offset:.085, size:4458425},
@@ -1678,6 +1677,9 @@ var SONGS=[
   {id:"ride-on-the-wind",title:"Ride On The Wind",artist:"田中芳典",style:"Acoustic pop",vocal:true,bpm:120,offset:0.451,size:3293079},
   {id:"sorairo-melody",title:"そらいろメロディ",artist:"table_1",style:"Pop",vocal:true,bpm:116,offset:0.117,size:3262446},
   {id:"otsukisama-no-dance",title:"お月様のダンス",artist:"table_1",style:"Pop",vocal:true,bpm:105,offset:0.410,size:3555010},
+  {id:"nope",title:"NOPE",artist:"Yuli Audio Craft",style:"Dark pop · lời Anh",vocal:true,bpm:135,offset:0.140,size:3307761},
+  {id:"lazuli",title:"Lazuli",artist:"SHUNTA",style:"Future house · lời Anh",vocal:true,bpm:128,offset:0.042,size:2309530},
+  {id:"wth",title:"WTH",artist:"Keyta",style:"R&B/Hiphop · rap Anh",vocal:true,bpm:90,offset:0.349,size:1648057},
   {id:"connection",        title:"Connection",          artist:"MFP",      style:"Hip hop",      vocal:false, bpm:90,  offset:.027, size:3170921},
   {id:"passion-red-flamenco",title:"Passion Red Flamenco",artist:"shimtone",style:"Latin",       vocal:false, bpm:116, offset:.053, size:2508299},
   {id:"merrily-pop",       title:"Merrily POP",         artist:"shimtone", style:"Pop",          vocal:false, bpm:130, offset:.031, size:1957722},
