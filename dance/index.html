@@ -1096,6 +1096,89 @@
     #lyricWord .chip.cur{animation-duration:.01s;}
   }
 
+  /* ===== Bạn bè: mã kết bạn, lời mời, danh sách online,
+     mời vào phòng. Firestore dance_profiles +
+     dance_friend_requests + dance_invites, chặn quyền thì
+     DEMO LOCAL giữa các tab cùng trình duyệt. ===== */
+  #navFriends{position:relative;}
+  #navFriendsBadge{position:absolute;top:2px;right:calc(50% - 24px);
+    min-width:18px;height:18px;border-radius:999px;display:none;
+    place-items:center;background:#ff2d55;color:#fff;font-size:11px;
+    font-weight:900;padding:0 5px;box-shadow:0 2px 8px rgba(0,0,0,.45);}
+  #friendsSheet{position:fixed;inset:0;z-index:60;display:none;
+    background:linear-gradient(180deg,rgba(24,6,54,.78),rgba(14,5,38,.94) 42%,rgba(8,3,26,.97)),
+      url(assets/lobby-backdrop.webp) center 18%/cover no-repeat #140736;}
+  #friendsSheet.open{display:block;}
+  #frBack{flex:none;border:1.5px solid rgba(251,207,232,.75);cursor:pointer;
+    background:rgba(30,10,64,.72);color:#fff;font:inherit;font-weight:900;
+    min-height:42px;border-radius:999px;padding:8px 16px;font-size:14px;
+    box-shadow:0 0 14px rgba(255,45,149,.35),inset 0 1px 0 rgba(255,255,255,.4);}
+  #frRefresh{margin-left:auto;flex:none;width:42px;height:42px;border-radius:50%;
+    border:1.5px solid rgba(255,210,63,.65);cursor:pointer;color:#ffd23f;
+    background:rgba(20,6,46,.78);font:inherit;font-size:19px;font-weight:900;}
+  .frMyCard{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-bottom:10px;
+    background:rgba(20,6,46,.68);border:1.5px solid rgba(255,210,63,.55);
+    border-radius:16px;padding:11px 13px;}
+  .frMyCard .who{flex:1;min-width:0;}
+  .frMyCard .nm{font-size:15.5px;font-weight:900;line-height:1.35;}
+  .frMyCard .sub{font-size:11.5px;font-weight:700;color:#c9b8ff;margin-top:1px;}
+  #frMyCode{font-size:18px;font-weight:900;letter-spacing:.14em;color:#ffd23f;
+    font-variant-numeric:tabular-nums;}
+  #frCopyBtn{flex:none;min-height:40px;border-radius:999px;cursor:pointer;
+    border:0;font:inherit;font-size:13px;font-weight:900;color:#fff;
+    padding:6px 14px;background:linear-gradient(90deg,#ff4d8d,#ff8a3d);}
+  .frAddRow{display:flex;gap:7px;align-items:center;margin-bottom:6px;
+    background:rgba(20,6,46,.66);border:1.5px solid rgba(192,132,252,.4);
+    border-radius:16px;padding:9px 11px;}
+  .frAddRow label{flex:none;font-size:11px;font-weight:900;
+    letter-spacing:.1em;color:#ffb9d6;}
+  #frCodeIn{flex:1;min-width:0;min-height:40px;border-radius:11px;
+    border:1.5px solid rgba(255,255,255,.3);background:rgba(8,3,26,.72);
+    color:#fff;font:inherit;font-size:16px;font-weight:900;padding:6px 11px;
+    text-transform:uppercase;letter-spacing:.12em;}
+  #frAddBtn{flex:none;min-height:40px;border-radius:999px;cursor:pointer;
+    border:0;font:inherit;font-size:13.5px;font-weight:900;color:#fff;
+    padding:6px 15px;background:linear-gradient(90deg,#7c3aed,#ff2d95);}
+  #frMsg{display:none;font-size:13px;font-weight:800;color:#a7f3d0;
+    margin:4px 2px 8px;line-height:1.45;}
+  .frSec{font-size:12px;font-weight:900;letter-spacing:.12em;
+    color:#ffb9d6;margin:13px 2px 7px;}
+  .frRow{display:flex;align-items:center;gap:10px;border-radius:16px;
+    padding:9px 13px;background:rgba(20,6,46,.68);
+    border:1.5px solid rgba(192,132,252,.34);margin-bottom:7px;}
+  .frRow.req{border-color:#ffd23f;background:rgba(58,42,4,.55);}
+  .frAva{flex:none;width:34px;text-align:center;font-size:19px;}
+  .frRow .who{flex:1;min-width:0;}
+  .frRow .nm{font-size:15.5px;font-weight:900;white-space:nowrap;
+    overflow:hidden;text-overflow:ellipsis;}
+  .frRow .sub{font-size:11.5px;font-weight:700;color:#c9b8ff;
+    line-height:1.4;margin-top:1px;}
+  .frActs{flex:none;display:flex;flex-direction:column;gap:5px;}
+  .frBtn{min-height:34px;border-radius:999px;cursor:pointer;font:inherit;
+    font-size:12.5px;font-weight:900;color:#fff;padding:5px 12px;
+    border:1.5px solid rgba(192,132,252,.5);
+    background:rgba(30,10,64,.72);white-space:nowrap;}
+  .frBtn.ok{border:0;background:linear-gradient(90deg,#059669,#2ee6a8);
+    color:#04241a;}
+  .frBtn.invite{border:0;background:linear-gradient(90deg,#ff4d8d,#ff8a3d);}
+  .frBtn.danger{color:#fda4af;border-color:rgba(253,164,175,.45);}
+  .frBtn:disabled{opacity:.45;cursor:default;}
+  .frBtn:active{transform:scale(.96);}
+  #frInviteBanner{position:fixed;left:50%;transform:translate(-50%,-140%);
+    top:calc(10px + env(safe-area-inset-top,0px));z-index:200;
+    width:min(94vw,480px);display:flex;align-items:center;gap:8px;
+    background:linear-gradient(90deg,rgba(58,20,110,.96),rgba(110,20,80,.96));
+    border:1.5px solid #ffd23f;border-radius:16px;padding:10px 12px;
+    box-shadow:0 10px 34px rgba(0,0,0,.55);transition:transform .3s ease;
+    color:#fff;font-size:14px;font-weight:800;line-height:1.4;}
+  #frInviteBanner.show{transform:translate(-50%,0);}
+  #frInviteBanner .frInvText{flex:1;min-width:0;}
+  #frInviteBanner button{flex:none;min-height:38px;border-radius:999px;
+    cursor:pointer;border:0;font:inherit;font-size:13px;font-weight:900;
+    color:#fff;padding:6px 13px;
+    background:linear-gradient(90deg,#059669,#2ee6a8);color:#04241a;}
+  #frInviteBanner button.ghost{background:rgba(255,255,255,.14);
+    color:#fff;border:1.5px solid rgba(255,255,255,.4);}
   /* ===== Xếp hạng: bảng top 10 từ Firestore dance_scores
      (1 doc/uid, best riêng Beat Up + Nhảy thường), Firebase bị
      chặn thì DEMO LOCAL từ điểm lưu trên máy. ===== */
@@ -1519,7 +1602,7 @@
     <button class="active" aria-current="page"><span class="nIcon">🏠</span>Sảnh</button>
     <button id="navSongs"><span class="nIcon">💿</span>Bài hát</button>
     <button id="navShop" aria-haspopup="dialog" aria-label="Cửa hàng, mở tủ đồ trang phục"><span class="nIcon">👜</span>Cửa hàng</button>
-    <button disabled aria-disabled="true"><span class="nIcon">👥</span>Bạn bè<span class="soonTag">Sắp có</span></button>
+    <button id="navFriends" aria-haspopup="dialog" aria-label="Bạn bè, kết bạn và mời vào phòng"><span class="nIcon">👥</span>Bạn bè<span id="navFriendsBadge"></span></button>
     <button id="navRank" aria-haspopup="dialog" aria-label="Xếp hạng, mở bảng top 10"><span class="nIcon">🏆</span>Xếp hạng</button>
   </nav>
   <button id="modeBtn" aria-haspopup="dialog" aria-label="Chế độ chơi, mở màn chọn Beat Up hoặc Nhảy thường, cấp độ và bài học">
@@ -1685,6 +1768,36 @@
         phá kỷ lục của chính mình, sau ván solo hoặc trận online.</p>
     </div>
   </div>
+  <div id="friendsSheet" role="dialog" aria-modal="true" aria-label="Bạn bè">
+    <div class="rankInner">
+      <div class="rankTop">
+        <button id="frBack" aria-label="Quay lại sảnh">‹ Sảnh</button>
+        <div class="rankTitle">👥 Bạn bè<small>KẾT BẠN · MỜI VÀO PHÒNG</small></div>
+        <button id="frRefresh" aria-label="Làm mới danh sách bạn bè">↻</button>
+      </div>
+      <p class="rankSource" id="frSource">Đang kết nối bạn bè…</p>
+      <div class="frMyCard">
+        <span class="who">
+          <div class="nm" id="frMyNick">Người chơi</div>
+          <div class="sub">MÃ BẠN BÈ CỦA BẠN — gửi cho bạn bè để kết bạn</div>
+        </span>
+        <span id="frMyCode">------</span>
+        <button id="frCopyBtn">Sao chép</button>
+      </div>
+      <div class="frAddRow">
+        <label for="frCodeIn">THÊM BẠN</label>
+        <input id="frCodeIn" maxlength="8" autocomplete="off"
+          placeholder="Nhập mã bạn bè">
+        <button id="frAddBtn">Kết bạn</button>
+      </div>
+      <p id="frMsg" aria-live="polite"></p>
+      <div id="frList"></div>
+      <p class="rankNote">Bạn bè thấy biệt danh, trang phục đang mặc và
+        trạng thái online của nhau. Đang ở trong phòng online thì bấm
+        📩 Mời để rủ bạn vào đúng phòng đó.</p>
+    </div>
+  </div>
+  <div id="frInviteBanner" role="alert"></div>
   <div id="shopToast" aria-live="polite"></div>
 
   <div class="controls">
@@ -7923,6 +8036,7 @@ function onPaintRoom(){
     list.length+'/'+ON_MAX_PLAYERS+' người · '+ready.length+' sẵn sàng</div>'+
     '<div class="onCodeBig">'+onEsc(ON.code)+'</div>'+
     '<div class="onPlayers">'+cards+'</div>'+hostUI+action+
+    '<button class="onBtn alt" id="onInviteFriends">👥 Mời bạn bè vào phòng '+onEsc(ON.code)+'</button>'+
     '<button class="onBtn ghost" id="onLeave">'+
     (ON.role==="host"?"🗑 Rời phòng (xóa phòng)":"🚪 Rời phòng")+'</button>';
   if(ON.role==="host"&&waiting){
@@ -7941,6 +8055,8 @@ function onPaintRoom(){
     });
   }
   onEl("onLeave").addEventListener("click",function(){ onLeave(true); });
+  var invB=onEl("onInviteFriends");
+  if(invB) invB.addEventListener("click",function(){ openFriends(); });
 }
 function onHostSettingsChange(){
   var s={mode:onEl("onSetMode").value,jlpt:onEl("onSetJlpt").value,
@@ -9645,6 +9761,507 @@ $("rankNickSave").addEventListener("click",function(){
 document.addEventListener("keydown",function(e){
   if(e.key==="Escape") closeRank();
 });
+/* ================= BẠN BÈ =================
+   Firestore:
+   - dance_profiles/{uid}: {nick,outfit,outfitId,code,lastSeen,
+     updatedAt} — code là mã bạn bè ngắn 6 ký tự suy từ uid,
+     lastSeen cập nhật nhịp tim 30 giây khi trang đang mở.
+   - dance_friend_requests/{fromUid_toUid}: {from,to,fromNick,
+     fromOutfit,status:pending|accepted,createdAt[,acceptedAt]}
+     Danh sách bạn = các doc accepted có mình ở một đầu; xóa
+     bạn = xóa doc, từ chối/hủy = xóa doc pending.
+   - dance_invites/{fromUid_toUid_room}: {from,to,fromNick,
+     roomCode,status:pending|accepted|declined,createdAt,
+     expiresAt} — người nhận thấy banner, bấm Vào là join phòng.
+   Firebase bị chặn quyền (rules chưa mở 3 collection trên)
+   hoặc quá hạn thì rơi xuống DEMO LOCAL: dữ liệu lưu
+   localStorage dùng chung các tab cùng trình duyệt
+   (BroadcastChannel + storage event), ghi rõ nhãn.
+   Thêm ?frdemo=2 vào URL để tab đó đóng vai người thứ hai
+   khi thử demo. */
+var FR={source:"",uid:null,code:"",fb:null,loading:false,
+  friends:[],incoming:[],outgoing:[],invites:[],unsubs:[],
+  heartbeat:null,started:false,msg:"",dismissed:{}};
+var FR_DEMO_KEY="soraDanceFriendsDemo.v1";
+function frCodeOf(uid){
+  var s=String(uid||"").replace(/[^A-Za-z0-9]/g,"").toUpperCase();
+  if(s.length<6) s=(s+"SORADANCE").slice(0,6);
+  return s.slice(0,4)+s.slice(-2);
+}
+function frNick(){
+  var v="";
+  try{ v=(localStorage.getItem("soraDanceNick")||"").trim().slice(0,16); }
+  catch(e){}
+  return v||"Người chơi";
+}
+function frProfile(){
+  return {nick:frNick(),outfit:equippedOutfit().name,
+    outfitId:wardrobe.equipped,code:FR.code,
+    lastSeen:Date.now(),updatedAt:Date.now()};
+}
+function frAgo(ts){
+  var d=Date.now()-(ts||0);
+  if(d<90000) return {online:true,text:"🟢 Đang online"};
+  var m=Math.floor(d/60000);
+  if(m<60) return {online:false,text:"⚪ "+m+" phút trước"};
+  var h=Math.floor(m/60);
+  if(h<24) return {online:false,text:"⚪ "+h+" giờ trước"};
+  return {online:false,text:"⚪ "+Math.floor(h/24)+" ngày trước"};
+}
+function frTimeout(p,ms){ return lbTimeout(p,ms); }
+/* ---- DEMO LOCAL ---- */
+function frDemoUid(){
+  var m=/[?&]frdemo=([A-Za-z0-9_-]+)/.exec(location.search||"");
+  if(m) return "demo-"+m[1];
+  var u=null;
+  try{ u=localStorage.getItem("soraDanceDemoUid"); }catch(e){}
+  if(!u){ u="demo-"+Math.random().toString(36).slice(2,10);
+    try{ localStorage.setItem("soraDanceDemoUid",u); }catch(e){} }
+  return u;
+}
+function frDemoRead(){
+  var d=null;
+  try{ d=JSON.parse(localStorage.getItem(FR_DEMO_KEY)||"null"); }catch(e){}
+  if(!d||typeof d!=="object") d={};
+  d.profiles=d.profiles||{}; d.requests=d.requests||{};
+  d.invites=d.invites||{};
+  return d;
+}
+function frDemoWrite(d){
+  try{ localStorage.setItem(FR_DEMO_KEY,JSON.stringify(d)); }catch(e){}
+  if(FR.bc) try{ FR.bc.postMessage({t:Date.now()}); }catch(e){}
+}
+function frDemoLoad(){
+  var d=frDemoRead(),me=FR.uid;
+  d.profiles[me]=frProfile(); frDemoWrite(d);
+  FR.friends=[]; FR.incoming=[]; FR.outgoing=[]; FR.invites=[];
+  Object.keys(d.requests).forEach(function(id){
+    var r=d.requests[id]; r.id=id;
+    if(r.status==="accepted"&&(r.from===me||r.to===me)){
+      var other=r.from===me?r.to:r.from;
+      var p=d.profiles[other]||{nick:r.from===me?"Người chơi":r.fromNick,
+        outfit:r.fromOutfit||"",lastSeen:0};
+      FR.friends.push({uid:other,reqId:id,nick:p.nick,
+        outfit:p.outfit,lastSeen:p.lastSeen});
+    }else if(r.status==="pending"&&r.to===me) FR.incoming.push(r);
+    else if(r.status==="pending"&&r.from===me){
+      var tp=d.profiles[r.to]||{};
+      r.toNick=tp.nick||"Người chơi"; r.toOutfit=tp.outfit||"";
+      FR.outgoing.push(r);
+    }
+  });
+  Object.keys(d.invites).forEach(function(id){
+    var v=d.invites[id]; v.id=id;
+    if(v.to===me&&v.status==="pending"&&Date.now()<(v.expiresAt||0))
+      FR.invites.push(v);
+  });
+  frPaint(); frBanner(); frBadge();
+}
+/* ---- ONLINE ---- */
+function frLoadFriendsOnline(){
+  var db=FR.fb.db,me=FR.uid;
+  var accepted={};
+  function collect(qs){
+    qs.forEach(function(doc){
+      var r=doc.data()||{};
+      if(r.status==="accepted") accepted[doc.id]=r;
+    });
+  }
+  return Promise.all([
+    frTimeout(db.collection("dance_friend_requests")
+      .where("from","==",me).get(),8000).then(collect),
+    frTimeout(db.collection("dance_friend_requests")
+      .where("to","==",me).get(),8000).then(collect)
+  ]).then(function(){
+    var jobs=Object.keys(accepted).map(function(id){
+      var r=accepted[id],other=r.from===me?r.to:r.from;
+      return db.collection("dance_profiles").doc(other).get()
+        .then(function(d){
+          var p=d.exists?(d.data()||{}):{};
+          return {uid:other,reqId:id,
+            nick:p.nick||(r.from===me?"Người chơi":r.fromNick),
+            outfit:p.outfit||r.fromOutfit||"",
+            lastSeen:p.lastSeen||0};
+        }).catch(function(){
+          return {uid:other,reqId:id,nick:"Người chơi",
+            outfit:"",lastSeen:0}; });
+    });
+    return Promise.all(jobs);
+  }).then(function(list){
+    FR.friends=list.sort(function(a,b){
+      return (b.lastSeen||0)-(a.lastSeen||0); });
+    frPaint();
+  });
+}
+function frStartOnline(fb){
+  FR.fb=fb; FR.uid=fb.uid; FR.code=frCodeOf(fb.uid);
+  FR.source="online";
+  var db=fb.db,me=fb.uid;
+  return frTimeout(db.collection("dance_profiles").doc(me)
+      .set(frProfile(),{merge:true}),8000)
+    .then(function(){
+      function onErr(){ frStartDemo(); }
+      FR.unsubs.push(db.collection("dance_friend_requests")
+        .where("to","==",me).onSnapshot(function(qs){
+          FR.incoming=[];
+          qs.forEach(function(doc){
+            var r=doc.data()||{}; r.id=doc.id;
+            if(r.status==="pending") FR.incoming.push(r);
+          });
+          frPaint(); frBadge(); frLoadFriendsOnline();
+        },onErr));
+      FR.unsubs.push(db.collection("dance_friend_requests")
+        .where("from","==",me).onSnapshot(function(qs){
+          FR.outgoing=[];
+          var jobs=[];
+          qs.forEach(function(doc){
+            var r=doc.data()||{}; r.id=doc.id;
+            if(r.status==="pending"){
+              FR.outgoing.push(r);
+              jobs.push(db.collection("dance_profiles").doc(r.to).get()
+                .then(function(d){
+                  var p=d.exists?(d.data()||{}):{};
+                  r.toNick=p.nick||"Người chơi";
+                  r.toOutfit=p.outfit||"";
+                }).catch(function(){}));
+            }
+          });
+          Promise.all(jobs).then(function(){ frPaint(); });
+          frPaint(); frLoadFriendsOnline();
+        },onErr));
+      FR.unsubs.push(db.collection("dance_invites")
+        .where("to","==",me).onSnapshot(function(qs){
+          FR.invites=[];
+          qs.forEach(function(doc){
+            var v=doc.data()||{}; v.id=doc.id;
+            if(v.status==="pending"&&Date.now()<(v.expiresAt||0))
+              FR.invites.push(v);
+          });
+          frBanner(); frBadge();
+        },onErr));
+      if(FR.heartbeat) clearInterval(FR.heartbeat);
+      FR.heartbeat=setInterval(function(){
+        db.collection("dance_profiles").doc(me)
+          .set(frProfile(),{merge:true}).catch(function(){});
+      },30000);
+      frPaint(); frBadge();
+      return frLoadFriendsOnline();
+    });
+}
+function frStartDemo(){
+  if(FR.source==="demo") { frDemoLoad(); return; }
+  FR.unsubs.forEach(function(u){ try{ u(); }catch(e){} });
+  FR.unsubs=[];
+  if(FR.heartbeat) clearInterval(FR.heartbeat);
+  FR.source="demo"; FR.fb=null;
+  FR.uid=frDemoUid(); FR.code=frCodeOf(FR.uid);
+  if(!FR.bc&&typeof BroadcastChannel!=="undefined"){
+    try{ FR.bc=new BroadcastChannel("sora-dance-friends-demo"); }
+    catch(e){}
+    if(FR.bc) FR.bc.addEventListener("message",function(){
+      if(FR.source==="demo") frDemoLoad(); });
+    window.addEventListener("storage",function(e){
+      if(e.key===FR_DEMO_KEY&&FR.source==="demo") frDemoLoad(); });
+  }
+  if(FR.heartbeat) clearInterval(FR.heartbeat);
+  FR.heartbeat=setInterval(function(){
+    if(FR.source==="demo") frDemoLoad();
+  },30000);
+  frDemoLoad();
+}
+function frInit(){
+  if(FR.started) return;
+  FR.started=true; FR.loading=true;
+  frTimeout(onFirebase(),10000)
+    .then(function(fb){ return frStartOnline(fb); })
+    .then(function(){ FR.loading=false; frPaint(); })
+    .catch(function(){ FR.loading=false; frStartDemo(); });
+}
+/* ---- hành động ---- */
+function frMsg(m){ FR.msg=m||""; frPaint(); }
+function frAddByCode(raw){
+  var code=String(raw||"").trim().toUpperCase();
+  if(code.length<4){ frMsg("Nhập mã bạn bè nhé, ví dụ "+(FR.code||"ABC123")+"."); return; }
+  if(code===FR.code){ frMsg("Đó là mã của chính bạn 😄 Gửi mã này cho bạn bè nhé."); return; }
+  frMsg("⏳ Đang tìm bạn với mã "+code+"…");
+  function found(targetUid,targetNick){
+    if(!targetUid){ frMsg("Không tìm thấy ai với mã "+code+". Kiểm tra lại mã nhé."); return; }
+    if(targetUid===FR.uid){ frMsg("Đó là mã của chính bạn 😄"); return; }
+    var already=FR.friends.some(function(f){ return f.uid===targetUid; });
+    if(already){ frMsg((targetNick||"Bạn ấy")+" đã là bạn của bạn rồi."); return; }
+    var sent=FR.outgoing.some(function(r){ return r.to===targetUid; });
+    if(sent){ frMsg("Đã gửi lời mời rồi, chờ bạn ấy đồng ý nhé."); return; }
+    var incoming=FR.incoming.filter(function(r){
+      return r.from===targetUid; })[0];
+    if(incoming){ frAccept(incoming.id); return; }
+    var req={from:FR.uid,to:targetUid,fromNick:frNick(),
+      fromOutfit:equippedOutfit().name,status:"pending",
+      createdAt:Date.now()};
+    var id=FR.uid+"_"+targetUid;
+    if(FR.source==="online"){
+      FR.fb.db.collection("dance_friend_requests").doc(id).set(req)
+        .then(function(){ frMsg("✅ Đã gửi lời mời kết bạn tới "+
+          (targetNick||"bạn ấy")+"."); })
+        .catch(function(){ frMsg("Gửi lời mời chưa được, thử lại nhé."); });
+    }else{
+      var d=frDemoRead(); d.requests[id]=req; frDemoWrite(d);
+      frDemoLoad();
+      frMsg("✅ Đã gửi lời mời kết bạn tới "+(targetNick||"bạn ấy")+
+        " (DEMO LOCAL).");
+    }
+  }
+  if(FR.source==="online"){
+    FR.fb.db.collection("dance_profiles").where("code","==",code)
+      .limit(5).get().then(function(qs){
+        var hit=null;
+        qs.forEach(function(doc){
+          if(!hit&&doc.id!==FR.uid)
+            hit={uid:doc.id,nick:(doc.data()||{}).nick};
+        });
+        found(hit&&hit.uid,hit&&hit.nick);
+      }).catch(function(){ frMsg("Tìm bạn chưa được, thử lại nhé."); });
+  }else{
+    var d=frDemoRead(),hit=null;
+    Object.keys(d.profiles).forEach(function(uid){
+      var p=d.profiles[uid];
+      if(!hit&&uid!==FR.uid&&p.code===code)
+        hit={uid:uid,nick:p.nick};
+    });
+    found(hit&&hit.uid,hit&&hit.nick);
+  }
+}
+function frAccept(reqId){
+  if(FR.source==="online"){
+    FR.fb.db.collection("dance_friend_requests").doc(reqId)
+      .update({status:"accepted",acceptedAt:Date.now()})
+      .then(function(){ frMsg("🎉 Đã kết bạn!"); frLoadFriendsOnline(); })
+      .catch(function(){ frMsg("Đồng ý chưa được, thử lại nhé."); });
+  }else{
+    var d=frDemoRead();
+    if(d.requests[reqId]){
+      d.requests[reqId].status="accepted";
+      d.requests[reqId].acceptedAt=Date.now();
+      frDemoWrite(d);
+    }
+    frDemoLoad(); frMsg("🎉 Đã kết bạn!");
+  }
+}
+function frDeleteReq(reqId,msg){
+  if(FR.source==="online"){
+    FR.fb.db.collection("dance_friend_requests").doc(reqId).delete()
+      .then(function(){ frMsg(msg||""); frLoadFriendsOnline(); })
+      .catch(function(){ frMsg("Chưa làm được, thử lại nhé."); });
+  }else{
+    var d=frDemoRead(); delete d.requests[reqId]; frDemoWrite(d);
+    frDemoLoad(); frMsg(msg||"");
+  }
+}
+function frInvite(friendUid,friendNick){
+  if(!ON.code){
+    frMsg("Vào một phòng online trước rồi mới mời bạn vào phòng đó được nhé.");
+    return;
+  }
+  var inv={from:FR.uid,to:friendUid,fromNick:frNick(),
+    roomCode:ON.code,status:"pending",createdAt:Date.now(),
+    expiresAt:Date.now()+10*60*1000};
+  var id=FR.uid+"_"+friendUid+"_"+ON.code;
+  if(FR.source==="online"){
+    FR.fb.db.collection("dance_invites").doc(id).set(inv)
+      .then(function(){ frMsg("📩 Đã mời "+friendNick+
+        " vào phòng "+ON.code+"."); })
+      .catch(function(){ frMsg("Gửi lời mời vào phòng chưa được."); });
+  }else{
+    var d=frDemoRead(); d.invites[id]=inv; frDemoWrite(d);
+    frMsg("📩 Đã mời "+friendNick+" vào phòng "+ON.code+
+      " (DEMO LOCAL).");
+  }
+}
+function frJoinRoom(code){
+  closeFriends();
+  onEl("onlineSheet").classList.add("open");
+  if(ON.code){ onPaintRoom(); return; }
+  var tries=0;
+  (function wait(){
+    if(ON_CONN.state==="online"||ON_CONN.state==="demo"){
+      onPaintEntry(""); onJoin(code,""); return;
+    }
+    onProbeConn();
+    if(++tries<40) setTimeout(wait,250);
+    else { onPaintEntry(""); onJoin(code,""); }
+  })();
+}
+function frInviteAnswer(inv,accept){
+  FR.dismissed[inv.id]=true;
+  function done(){ if(accept) frJoinRoom(inv.roomCode); }
+  if(FR.source==="online"){
+    FR.fb.db.collection("dance_invites").doc(inv.id)
+      .update({status:accept?"accepted":"declined"})
+      .then(done).catch(done);
+  }else{
+    var d=frDemoRead();
+    if(d.invites[inv.id])
+      d.invites[inv.id].status=accept?"accepted":"declined";
+    frDemoWrite(d); frDemoLoad(); done();
+  }
+  frBanner(); frBadge();
+}
+/* ---- giao diện ---- */
+function frBadge(){
+  var b=$("navFriendsBadge"); if(!b) return;
+  var n=FR.incoming.length+FR.invites.filter(function(v){
+    return !FR.dismissed[v.id]; }).length;
+  b.textContent=n>9?"9+":String(n);
+  b.style.display=n?"grid":"none";
+}
+function frBanner(){
+  var box=$("frInviteBanner"); if(!box) return;
+  var inv=FR.invites.filter(function(v){
+    return !FR.dismissed[v.id]&&Date.now()<(v.expiresAt||0); })[0];
+  if(!inv){ box.classList.remove("show"); box.innerHTML=""; return; }
+  box.innerHTML='<span class="frInvText">📩 <b>'+
+    escHtml(inv.fromNick||"Bạn bè")+'</b> mời bạn vào phòng <b>'+
+    escHtml(inv.roomCode)+'</b></span>'+
+    '<button id="frInvJoin">Vào phòng</button>'+
+    '<button id="frInvNo" class="ghost">Bỏ qua</button>';
+  box.classList.add("show");
+  $("frInvJoin").addEventListener("click",function(){
+    frInviteAnswer(inv,true); });
+  $("frInvNo").addEventListener("click",function(){
+    frInviteAnswer(inv,false); });
+}
+function frRow(f){
+  var st=frAgo(f.lastSeen);
+  var inviteBtn=ON.code
+    ?'<button class="frBtn invite" data-fr-invite="'+escHtml(f.uid)+
+      '" data-fr-nick="'+escHtml(f.nick||"")+'">📩 Mời vào phòng '+
+      escHtml(ON.code)+'</button>'
+    :'<button class="frBtn invite" disabled title="Vào phòng online trước">📩 Mời</button>';
+  return '<div class="frRow"><span class="frAva">'+
+    (st.online?"🟢":"⚪")+'</span><span class="who"><div class="nm">'+
+    escHtml(f.nick||"Người chơi")+'</div><div class="sub">'+
+    escHtml((f.outfit?"👗 "+f.outfit+" · ":"")+st.text)+
+    '</div></span><span class="frActs">'+inviteBtn+
+    '<button class="frBtn danger" data-fr-remove="'+escHtml(f.reqId)+
+    '">Xóa bạn</button></span></div>';
+}
+function frPaint(){
+  var sheet=$("friendsSheet");
+  if(!sheet||!sheet.classList.contains("open")) return;
+  var src=$("frSource");
+  if(FR.loading||!FR.source){
+    src.className="rankSource";
+    src.textContent="⏳ Đang kết nối bạn bè…";
+  }else if(FR.source==="online"){
+    src.className="rankSource";
+    src.textContent="🌐 Bạn bè online · mã của bạn gửi cho bạn bè để kết bạn";
+  }else{
+    src.className="rankSource demo";
+    src.textContent="⚠ DEMO LOCAL — Firebase chưa mở quyền bạn bè, "+
+      "danh sách này chỉ chơi được giữa các tab cùng trình duyệt "+
+      "(tab thứ hai thêm ?frdemo=2 vào URL).";
+  }
+  $("frMyCode").textContent=FR.code||"------";
+  $("frMyNick").textContent=frNick()+" · 👗 "+equippedOutfit().name;
+  var msg=$("frMsg");
+  msg.textContent=FR.msg||"";
+  msg.style.display=FR.msg?"block":"none";
+  var html="";
+  if(FR.incoming.length){
+    html+='<div class="frSec">📬 LỜI MỜI KẾT BẠN ('+
+      FR.incoming.length+')</div>'+FR.incoming.map(function(r){
+      return '<div class="frRow req"><span class="frAva">👋</span>'+
+        '<span class="who"><div class="nm">'+
+        escHtml(r.fromNick||"Người chơi")+'</div><div class="sub">'+
+        escHtml(r.fromOutfit?"👗 "+r.fromOutfit:"")+
+        '</div></span><span class="frActs">'+
+        '<button class="frBtn ok" data-fr-accept="'+escHtml(r.id)+
+        '">Đồng ý</button>'+
+        '<button class="frBtn danger" data-fr-decline="'+escHtml(r.id)+
+        '">Từ chối</button></span></div>';
+    }).join("");
+  }
+  html+='<div class="frSec">👥 BẠN BÈ ('+FR.friends.length+')</div>';
+  html+=FR.friends.length?FR.friends.map(frRow).join("")
+    :'<div class="rankEmpty">Chưa có bạn nào.<br>'+
+     'Gửi mã <b>'+escHtml(FR.code||"------")+'</b> cho bạn bè, '+
+     'hoặc nhập mã của bạn ấy ở trên để kết bạn!</div>';
+  if(FR.outgoing.length){
+    html+='<div class="frSec">⏳ ĐANG CHỜ ĐỒNG Ý ('+
+      FR.outgoing.length+')</div>'+FR.outgoing.map(function(r){
+      return '<div class="frRow"><span class="frAva">⏳</span>'+
+        '<span class="who"><div class="nm">'+
+        escHtml(r.toNick||"Người chơi")+'</div><div class="sub">'+
+        escHtml(r.toOutfit?"👗 "+r.toOutfit+" · ":"")+
+        'đã gửi lời mời</div></span><span class="frActs">'+
+        '<button class="frBtn danger" data-fr-cancel="'+escHtml(r.id)+
+        '">Hủy</button></span></div>';
+    }).join("");
+  }
+  if(!ON.code)
+    html+='<p class="rankNote">Muốn mời bạn vào phòng: tạo/vào một '+
+      'phòng online trước, rồi quay lại đây bấm 📩 Mời.</p>';
+  var list=$("frList");
+  list.innerHTML=html;
+  list.querySelectorAll("[data-fr-accept]").forEach(function(b){
+    b.addEventListener("click",function(){
+      frAccept(b.getAttribute("data-fr-accept")); }); });
+  list.querySelectorAll("[data-fr-decline]").forEach(function(b){
+    b.addEventListener("click",function(){
+      frDeleteReq(b.getAttribute("data-fr-decline"),
+        "Đã từ chối lời mời."); }); });
+  list.querySelectorAll("[data-fr-cancel]").forEach(function(b){
+    b.addEventListener("click",function(){
+      frDeleteReq(b.getAttribute("data-fr-cancel"),
+        "Đã hủy lời mời."); }); });
+  list.querySelectorAll("[data-fr-remove]").forEach(function(b){
+    b.addEventListener("click",function(){
+      frDeleteReq(b.getAttribute("data-fr-remove"),
+        "Đã xóa khỏi danh sách bạn bè."); }); });
+  list.querySelectorAll("[data-fr-invite]").forEach(function(b){
+    b.addEventListener("click",function(){
+      frInvite(b.getAttribute("data-fr-invite"),
+        b.getAttribute("data-fr-nick")||"bạn ấy"); }); });
+}
+function openFriends(){
+  $("friendsSheet").classList.add("open");
+  FR.msg="";
+  frInit();
+  if(FR.source==="online"){
+    FR.fb.db.collection("dance_profiles").doc(FR.uid)
+      .set(frProfile(),{merge:true}).catch(function(){});
+    frLoadFriendsOnline();
+  }else if(FR.source==="demo") frDemoLoad();
+  frPaint();
+  $("frBack").focus();
+}
+function closeFriends(){ $("friendsSheet").classList.remove("open"); }
+$("navFriends").addEventListener("click",openFriends);
+$("frBack").addEventListener("click",closeFriends);
+$("frRefresh").addEventListener("click",function(){
+  FR.msg="";
+  if(FR.source==="online") frLoadFriendsOnline();
+  else if(FR.source==="demo") frDemoLoad();
+  else frInit();
+  frPaint();
+});
+$("frAddBtn").addEventListener("click",function(){
+  frAddByCode($("frCodeIn").value);
+});
+$("frCodeIn").addEventListener("keydown",function(e){
+  if(e.key==="Enter") frAddByCode($("frCodeIn").value);
+});
+$("frCopyBtn").addEventListener("click",function(){
+  var code=FR.code||"";
+  function done(){ frMsg("📋 Đã sao chép mã "+code+", gửi cho bạn bè nhé!"); }
+  if(navigator.clipboard&&navigator.clipboard.writeText)
+    navigator.clipboard.writeText(code).then(done,function(){
+      frMsg("Mã của bạn: "+code); });
+  else frMsg("Mã của bạn: "+code);
+});
+document.addEventListener("keydown",function(e){
+  if(e.key==="Escape") closeFriends();
+});
+frInit();
 window.__soraDance={
   state:function(){ return {mode:mode,energy:energy,
     nextIsFinish:nextIsFinish,score:score,combo:combo,
@@ -9836,6 +10453,7 @@ window.__soraDance={
     rawSongTime:(mode==="playing"||mode==="paused")?songTime():0}; },
   start:startGame, pressAnswer:pressAnswer, stopToMenu:stopToMenu,
   lb:{submit:lbSubmit,open:openRank,load:lbLoad,state:function(){return LB;}},
+  fr:{open:openFriends,add:frAddByCode,state:function(){return FR;}},
   _vocabUnits:function(r){ return vocabUnits(r); },
   _lyricPress:function(lane){ lyricPress(lane,performance.now()); },
   /* kiểm thử đáp án nhiễu: sinh câu mẫu không đụng câu đang chơi */
