@@ -2646,17 +2646,18 @@ body.sk-is-home{ background-color:var(--aio-bg, var(--bg)); }
 .aio-countdown .cd-ph.now{ border-color:var(--aio-brown); }
 .aio-countdown .cd-ph.now b{ color:var(--aio-brown); }
 /* Dai cap quan doi */
-.aio-rank{ margin-top:12px; background:var(--aio-paper); border:1px solid var(--aio-line); border-radius:22px; padding:16px 18px; box-shadow:var(--aio-shadow); display:grid; grid-template-columns:1.2fr 1fr auto; gap:18px; align-items:center; }
-.aio-rank h3{ margin:0 0 8px; font-size:14px; font-weight:900; color:var(--aio-ink); }
-.aio-ranks{ display:flex; flex-wrap:wrap; gap:6px; }
-.aio-rank-chip{ font-size:11px; font-weight:700; padding:6px 9px; border-radius:999px; background:#FFF6DE; border:1px solid #EDE0B8; color:#7A6A52; }
-.aio-rank-chip.on{ background:var(--aio-chip-on-bg); color:var(--aio-chip-on-ink); border-color:var(--aio-chip-on-bg); }
-.aio-expbar{ height:9px; background:#F1E8D0; border-radius:999px; overflow:hidden; margin:8px 0 6px; }
+.aio-rank{ margin-top:12px; background:var(--aio-paper); border:1px solid var(--aio-line); border-radius:22px; padding:18px 20px; box-shadow:var(--aio-shadow); display:block; }
+.aio-rank h3{ margin:0 0 4px; font-size:16px; font-weight:900; color:var(--aio-ink); }
+.aio-ranks{ display:grid; grid-template-columns:repeat(auto-fit,minmax(98px,1fr)); gap:6px; margin-top:12px; }
+.aio-rank-chip{ font-size:12px; font-weight:700; padding:8px 6px; border-radius:999px; background:#FFF6DE; border:1px solid #EDE0B8; color:#7A6A52; text-align:center; white-space:nowrap; }
+.aio-rank-chip.done{ background:#E7F6EC; border-color:#BFE3CC; color:#2F7D4F; }
+.aio-rank-chip.on{ background:var(--aio-chip-on-bg); color:var(--aio-chip-on-ink); border-color:var(--aio-chip-on-bg); font-weight:900; box-shadow:0 2px 8px rgba(0,0,0,.14); }
+.aio-expbar{ height:11px; background:#F1E8D0; border-radius:999px; overflow:hidden; margin:10px 0 2px; }
 .aio-expbar i{ display:block; height:100%; background:linear-gradient(90deg,#FF8A3D,#FF6B4A); border-radius:999px; }
-.aio-exp-text{ font-size:12px; color:var(--aio-muted); font-weight:600; }
+.aio-exp-text{ font-size:13.5px; line-height:1.55; color:var(--aio-muted); font-weight:600; }
 .aio-exp-text b{ color:var(--aio-ink); }
-.aio-rank-side{ display:flex; flex-direction:column; gap:8px; }
-.aio-xu{ text-align:center; background:var(--aio-paper2); border:1px dashed var(--aio-line); border-radius:16px; padding:10px 18px; }
+.aio-rank-side{ margin-top:14px; }
+.aio-xu{ text-align:left; background:var(--aio-paper2); border:1px dashed var(--aio-line); border-radius:16px; padding:12px 16px; }
 .aio-xu b{ font-size:18px; color:#B7791F; }
 .aio-xu small{ display:block; color:var(--aio-muted); font-weight:700; font-size:11px; margin-top:2px; }
 .aio-xu a{ color:var(--aio-brown); font-weight:700; }
@@ -2711,7 +2712,6 @@ body.sk-is-home{ background-color:var(--aio-bg, var(--bg)); }
   .aio-cards{ grid-template-columns:repeat(2,1fr); }
   .aio-cards-more{ grid-template-columns:repeat(2,1fr); }
   .aio-lower{ grid-template-columns:1fr; }
-  .aio-rank{ grid-template-columns:1fr; }
   .aio-strip{ gap:6px; padding:6px; }
   .aio-datebox, .aio-countdown-chip{ border:0; }
   .aio-week{ order:4; flex-basis:100%; justify-content:space-between; padding:6px 4px; }
@@ -4137,7 +4137,7 @@ function aioRankHTML(){
   }
   var names = ["Tân binh", "Binh nhì", "Binh nhất", "Hạ sĩ", "Trung sĩ", "Thượng sĩ", "Thiếu úy", "Trung úy", "Thượng úy", "Tướng"];
   var chips = names.map(function(n, i){
-    return '<span class="aio-rank-chip' + (i === curIdx ? " on" : "") + '">' + n + '</span>';
+    return '<span class="aio-rank-chip' + (i === curIdx ? " on" : (curIdx > -1 && i < curIdx ? " done" : "")) + '">' + (curIdx > -1 && i < curIdx ? "✓ " : "") + n + '</span>';
   }).join("");
   var mid = "";
   if(!st || st.status === "loggedout"){
@@ -4154,8 +4154,7 @@ function aioRankHTML(){
   var side = '<div class="aio-rank-side">' +
     '<div class="aio-xu">' + (typeof skXuWalletHTML === "function" ? skXuWalletHTML("compact") : "<b>Xu</b>") + '</div>' +
     '</div>';
-  return '<div><h3>🎖️ Cấp bậc quân đội</h3><div class="aio-ranks">' + chips + '</div></div>' +
-    '<div>' + mid + '</div>' + side;
+  return '<div><h3>🎖️ Cấp bậc quân đội</h3>' + mid + '<div class="aio-ranks">' + chips + '</div></div>' + side;
 }
 function aioRefreshRank(){
   var el = document.getElementById("aioRank");
