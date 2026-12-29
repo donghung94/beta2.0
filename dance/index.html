@@ -1096,6 +1096,76 @@
     #lyricWord .chip.cur{animation-duration:.01s;}
   }
 
+  /* ===== Xếp hạng: bảng top 10 từ Firestore dance_scores
+     (1 doc/uid, best riêng Beat Up + Nhảy thường), Firebase bị
+     chặn thì DEMO LOCAL từ điểm lưu trên máy. ===== */
+  #rankSheet{position:fixed;inset:0;z-index:60;display:none;
+    background:linear-gradient(180deg,rgba(24,6,54,.78),rgba(14,5,38,.94) 42%,rgba(8,3,26,.97)),
+      url(assets/lobby-backdrop.webp) center 18%/cover no-repeat #140736;}
+  #rankSheet.open{display:block;}
+  .rankInner{height:100%;overflow-y:auto;overscroll-behavior:contain;
+    max-width:540px;margin:0 auto;
+    padding:calc(10px + env(safe-area-inset-top,0px)) 14px
+      calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    scrollbar-width:thin;scrollbar-color:#a855f7 transparent;}
+  .rankTop{display:flex;align-items:center;gap:10px;margin-bottom:10px;}
+  #rankBack{flex:none;border:1.5px solid rgba(251,207,232,.75);cursor:pointer;
+    background:rgba(30,10,64,.72);color:#fff;font:inherit;font-weight:900;
+    min-height:42px;border-radius:999px;padding:8px 16px;font-size:14px;
+    box-shadow:0 0 14px rgba(255,45,149,.35),inset 0 1px 0 rgba(255,255,255,.4);}
+  #rankBack:active{transform:scale(.96);}
+  .rankTitle{font-size:24px;font-weight:900;font-style:italic;line-height:1;
+    text-shadow:0 3px 12px rgba(255,45,149,.6);}
+  .rankTitle small{display:block;font-size:9.5px;font-style:normal;font-weight:900;
+    letter-spacing:.22em;color:#fbcfe8;margin-top:3px;}
+  #rankRefresh{margin-left:auto;flex:none;width:42px;height:42px;border-radius:50%;
+    border:1.5px solid rgba(255,210,63,.65);cursor:pointer;color:#ffd23f;
+    background:rgba(20,6,46,.78);font:inherit;font-size:19px;font-weight:900;}
+  #rankRefresh:active{transform:scale(.94);}
+  .rankTabs{display:flex;gap:7px;margin-bottom:9px;}
+  .rankTab{flex:1;min-height:42px;border-radius:999px;cursor:pointer;font:inherit;
+    font-size:14px;font-weight:900;color:#e9d5ff;
+    background:rgba(30,10,64,.66);border:1.5px solid rgba(192,132,252,.45);}
+  .rankTab.sel{color:#0b1030;border-color:#ffe27a;
+    background:linear-gradient(90deg,#ffb300,#ffd23f);
+    box-shadow:0 0 14px rgba(255,210,63,.45);}
+  .rankSource{font-size:12px;font-weight:800;color:#cdd8ff;margin:0 2px 9px;
+    line-height:1.45;}
+  .rankSource.demo{color:#ffd166;}
+  .rankNickRow{display:flex;gap:7px;align-items:center;margin-bottom:11px;
+    background:rgba(20,6,46,.66);border:1.5px solid rgba(192,132,252,.4);
+    border-radius:16px;padding:9px 11px;}
+  .rankNickRow label{flex:none;font-size:11px;font-weight:900;
+    letter-spacing:.1em;color:#ffb9d6;}
+  #rankNickIn{flex:1;min-width:0;min-height:40px;border-radius:11px;
+    border:1.5px solid rgba(255,255,255,.3);background:rgba(8,3,26,.72);
+    color:#fff;font:inherit;font-size:15px;font-weight:800;padding:6px 11px;}
+  #rankNickSave{flex:none;min-height:40px;border-radius:999px;cursor:pointer;
+    border:0;font:inherit;font-size:13.5px;font-weight:900;color:#fff;
+    padding:6px 15px;background:linear-gradient(90deg,#ff4d8d,#ff8a3d);}
+  .rankList{display:flex;flex-direction:column;gap:7px;}
+  .rankRow{display:flex;align-items:center;gap:10px;border-radius:16px;
+    padding:9px 13px;background:rgba(20,6,46,.68);
+    border:1.5px solid rgba(192,132,252,.34);}
+  .rankRow.me{border-color:#2ee6a8;background:rgba(10,46,38,.72);
+    box-shadow:0 0 14px rgba(46,230,168,.35);}
+  .rankRow.top1{border-color:#ffd23f;background:rgba(58,42,4,.66);}
+  .rankRow .rk{flex:none;width:38px;text-align:center;font-size:19px;
+    font-weight:900;font-variant-numeric:tabular-nums;}
+  .rankRow .who{flex:1;min-width:0;}
+  .rankRow .nm{font-size:15.5px;font-weight:900;white-space:nowrap;
+    overflow:hidden;text-overflow:ellipsis;}
+  .rankRow .sub{font-size:11.5px;font-weight:700;color:#c9b8ff;
+    line-height:1.4;margin-top:1px;}
+  .rankRow .sc{flex:none;text-align:right;font-size:18px;font-weight:900;
+    color:#ffd23f;font-variant-numeric:tabular-nums;}
+  .rankRow .sc small{display:block;font-size:10px;font-weight:800;
+    color:#ffb9d6;letter-spacing:.06em;}
+  .rankEmpty{text-align:center;color:#cdd8ff;font-weight:800;font-size:14px;
+    line-height:1.6;padding:34px 16px;background:rgba(20,6,46,.55);
+    border:1.5px dashed rgba(192,132,252,.45);border-radius:16px;}
+  .rankNote{font-size:11.5px;color:#b9a8e8;font-weight:700;line-height:1.55;
+    margin-top:11px;text-align:center;}
   /* ===== Tủ đồ / Cửa hàng: màn riêng mở từ tab Cửa hàng ở sảnh.
      Nhân vật xem trước dính cố định phía trên (dùng chung sân khấu
      3D với sảnh/game), cuộn danh sách bộ đồ bên dưới vẫn thấy,
@@ -1450,7 +1520,7 @@
     <button id="navSongs"><span class="nIcon">💿</span>Bài hát</button>
     <button id="navShop" aria-haspopup="dialog" aria-label="Cửa hàng, mở tủ đồ trang phục"><span class="nIcon">👜</span>Cửa hàng</button>
     <button disabled aria-disabled="true"><span class="nIcon">👥</span>Bạn bè<span class="soonTag">Sắp có</span></button>
-    <button disabled aria-disabled="true"><span class="nIcon">🏆</span>Xếp hạng<span class="soonTag">Sắp có</span></button>
+    <button id="navRank" aria-haspopup="dialog" aria-label="Xếp hạng, mở bảng top 10"><span class="nIcon">🏆</span>Xếp hạng</button>
   </nav>
   <button id="modeBtn" aria-haspopup="dialog" aria-label="Chế độ chơi, mở màn chọn Beat Up hoặc Nhảy thường, cấp độ và bài học">
     <span class="mIcon" aria-hidden="true">🎮</span>
@@ -1589,6 +1659,30 @@
       <p id="adCountTxt" aria-live="polite">Đang phát quảng cáo mẫu…</p>
       <div class="adBar"><i id="adBarFill"></i></div>
       <button id="adClaimBtn" disabled>Nhận +30 xu</button>
+    </div>
+  </div>
+  <div id="rankSheet" role="dialog" aria-modal="true" aria-label="Bảng xếp hạng">
+    <div class="rankInner">
+      <div class="rankTop">
+        <button id="rankBack" aria-label="Quay lại sảnh">‹ Sảnh</button>
+        <div class="rankTitle">🏆 Xếp hạng<small>TOP 10 NGƯỜI CHƠI</small></div>
+        <button id="rankRefresh" aria-label="Làm mới bảng xếp hạng">↻</button>
+      </div>
+      <div class="rankTabs" role="tablist" aria-label="Chọn bảng xếp hạng">
+        <button class="rankTab sel" data-rank-tab="all" role="tab" aria-selected="true">Tất cả</button>
+        <button class="rankTab" data-rank-tab="beatup" role="tab" aria-selected="false">Beat Up</button>
+        <button class="rankTab" data-rank-tab="quiz" role="tab" aria-selected="false">Nhảy thường</button>
+      </div>
+      <p class="rankSource" id="rankSource">Đang tải bảng xếp hạng…</p>
+      <div class="rankNickRow">
+        <label for="rankNickIn">BIỆT DANH</label>
+        <input id="rankNickIn" maxlength="16" autocomplete="off"
+          placeholder="Tên hiện trên bảng xếp hạng">
+        <button id="rankNickSave">Lưu</button>
+      </div>
+      <div class="rankList" id="rankList"></div>
+      <p class="rankNote">Điểm cao nhất của mỗi chế độ tự gửi lên bảng khi
+        phá kỷ lục của chính mình, sau ván solo hoặc trận online.</p>
     </div>
   </div>
   <div id="shopToast" aria-live="polite"></div>
@@ -6860,6 +6954,7 @@ function beginPlaying(){
     musicGain.gain.value=MUSIC_LEVEL; }
   if(sfxGain) sfxGain.gain.value=muted?0:SFX_LEVEL;
   resetSession();
+  lbSessionStart();
   scoreEl.textContent="0"; setCombo(); updateEnergyUI();
   qIndex=-1; turn=null; prevSongTime=0;
   /* Mở màn: nhân vật Idle nhún chờ suốt Chuẩn bị + đếm ngược,
@@ -6906,6 +7001,7 @@ function beginPlaying(){
 $("startBtn").addEventListener("click",enterGame);
 function stopToMenu(){
   if(mode!=="playing"&&mode!=="paused") return;
+  lbSoloEnd();
   mode="ready";
   teardownLyric();
   cancelIntroSounds();   // về sảnh giữa mở màn: hủy beep/giọng hô đã hẹn
@@ -8961,6 +9057,7 @@ function onFinishMatch(room){
   if(ON.matchTimer){ clearInterval(ON.matchTimer); ON.matchTimer=null; }
   var finalScore=score,finalCombo=bestCombo;
   ON.myFinal={score:finalScore,bestCombo:finalCombo};
+  lbOnlineEnd(room,finalScore,finalCombo);
   ON.transport.updatePlayer({score:finalScore,combo:combo,
     bestCombo:finalCombo,finished:true,lastSeen:onNow(),
     danceClip:"idle",danceIdx:-1,judge:ON.lastJudge||null,
@@ -9251,6 +9348,298 @@ function onInit(){
 onInit();
 
 /* móc kiểm thử nội bộ */
+/* ================= XẾP HẠNG (bảng top 10) =================
+   Firestore dance_scores/{uid}: 1 doc duy nhất cho mỗi người
+   (đăng nhập ẩn danh, dùng chung Firebase với phòng online),
+   giữ kỷ lục riêng từng chế độ + kỷ lục chung:
+   {nick, outfit, outfitId, updatedAt,
+    best:{score,combo,mode,level,date,durationSec},
+    beatup:{...}, quiz:{...}}
+   Sau ván solo (bấm Về sảnh) hoặc hết trận online, điểm chỉ gửi
+   khi phá kỷ lục của chính mình ở chế độ đó (lưu localStorage)
+   và không vượt trần điểm hợp lý theo thời lượng ván (chống
+   spam/gian lận cơ bản; rules phía Firestore kiểm lại trần này).
+   Bảng Tất cả / Beat Up / Nhảy thường: orderBy 1 trường
+   (best.score / beatup.score / quiz.score) nên không cần tạo
+   composite index. Firebase bị chặn quyền (rules chưa mở
+   dance_scores) hoặc quá hạn 3,5 giây thì rơi xuống DEMO LOCAL:
+   bảng lưu trên máy, gieo từ điểm cao nhất đã có + các kỷ lục
+   mới, ghi rõ nhãn như phòng online. */
+var LB={tab:"all",rows:[],uid:null,source:"",loading:false,
+  session:null,lastSubmit:null,ownOutside:null,backfillTried:false};
+var LB_BEST_KEY="soraDanceLbBest.v1",LB_DEMO_KEY="soraDanceLbDemo.v1";
+function lbModeKey(mode){ return mode==="lyric"||mode==="beatup"?"beatup":"quiz"; }
+function lbModeLabel(k){ return k==="beatup"?"Beat Up":k==="quiz"?"Nhảy thường":""; }
+function lbCap(modeKey,durationSec){
+  var d=Math.max(5,Math.min(3600,Math.round(durationSec||0)));
+  return modeKey==="beatup"?1500*d+5000:700*d+3000;
+}
+function lbNick(){
+  var v="";
+  try{ v=(localStorage.getItem("soraDanceNick")||"").trim().slice(0,16); }catch(e){}
+  return v||"Người chơi";
+}
+function lbBestLocal(){
+  try{
+    var b=JSON.parse(localStorage.getItem(LB_BEST_KEY)||"null");
+    if(b&&(b.beatup||b.quiz)) return b;
+  }catch(e){}
+  return {beatup:null,quiz:null};
+}
+function lbSaveBestLocal(b){
+  try{ localStorage.setItem(LB_BEST_KEY,JSON.stringify(b)); }catch(e){}
+}
+function lbDemoRows(){
+  var rows=[];
+  try{ rows=JSON.parse(localStorage.getItem(LB_DEMO_KEY)||"[]"); }catch(e){}
+  if(!Array.isArray(rows)) rows=[];
+  /* gieo từ điểm cao nhất sẵn có trên máy (chưa rõ chế độ nên
+     chỉ hiện ở bảng Tất cả) */
+  if(!rows.length&&typeof bestScore!=="undefined"&&bestScore>0){
+    rows=[{uid:"me",nick:lbNick(),
+      outfit:equippedOutfit().name,outfitId:wardrobe.equipped,
+      best:{score:bestScore,combo:bestComboRecord||0,mode:"",
+        level:jlpt,date:Date.now(),durationSec:0},
+      beatup:null,quiz:null}];
+    lbSaveDemoRows(rows);
+  }
+  return rows;
+}
+function lbSaveDemoRows(rows){
+  try{ localStorage.setItem(LB_DEMO_KEY,JSON.stringify(rows.slice(0,50))); }catch(e){}
+}
+function lbMergeEntry(doc,modeKey,entry){
+  var cur=doc[modeKey];
+  if(!cur||entry.score>cur.score) doc[modeKey]=entry;
+  var cands=[doc.beatup,doc.quiz].filter(function(e){ return e&&e.score>0; });
+  if(cands.length)
+    doc.best=cands.sort(function(a,b){ return b.score-a.score; })[0];
+  return doc;
+}
+function lbDemoSubmit(modeKey,entry){
+  var rows=lbDemoRows(),mine=null;
+  rows.forEach(function(r){ if(r.uid==="me") mine=r; });
+  if(!mine){
+    mine={uid:"me",nick:lbNick(),outfit:equippedOutfit().name,
+      outfitId:wardrobe.equipped,best:null,beatup:null,quiz:null};
+    rows.push(mine);
+  }
+  mine.nick=lbNick(); mine.outfit=equippedOutfit().name;
+  mine.outfitId=wardrobe.equipped;
+  lbMergeEntry(mine,modeKey,entry);
+  lbSaveDemoRows(rows);
+}
+function lbTimeout(p,ms){
+  return Promise.race([p,new Promise(function(_,rej){
+    setTimeout(function(){ rej(new Error("timeout")); },ms); })]);
+}
+/* Gửi kỷ lục: chỉ khi phá kỷ lục local của chế độ (hoặc force khi
+   bù gửi lúc mở bảng mà doc online chưa có). Trả true nếu đã nhận
+   gửi (online hoặc demo), false nếu bỏ qua. */
+function lbSubmit(r,force){
+  var modeKey=lbModeKey(r.mode);
+  var sc=Math.floor(r.score||0);
+  var dur=Math.max(5,Math.min(3600,Math.round(r.durationSec||0)));
+  if(!(sc>0)){ LB.lastSubmit={ok:false,reason:"zero"}; return false; }
+  if(sc>lbCap(modeKey,dur)){
+    LB.lastSubmit={ok:false,reason:"cap",score:sc,cap:lbCap(modeKey,dur)};
+    return false;
+  }
+  var best=lbBestLocal(),cur=best[modeKey];
+  if(!force&&cur&&sc<=cur.score){
+    LB.lastSubmit={ok:false,reason:"not-best",score:sc,best:cur.score};
+    return false;
+  }
+  var entry={score:sc,combo:Math.max(0,Math.floor(r.combo||0)),
+    mode:modeKey,level:validJlpt(r.level),date:Date.now(),durationSec:dur};
+  if(!cur||sc>cur.score){ best[modeKey]=entry; lbSaveBestLocal(best); }
+  lbDemoSubmit(modeKey,entry);   // luôn giữ bản trên máy làm dự phòng
+  LB.lastSubmit={ok:true,source:"pending",score:sc,mode:modeKey};
+  lbTimeout(onFirebase(),3500).then(function(fb){
+    LB.uid=fb.uid;
+    var ref=fb.db.collection("dance_scores").doc(fb.uid);
+    return lbTimeout(fb.db.runTransaction(function(tx){
+      return tx.get(ref).then(function(d){
+        var doc=d.exists?(d.data()||{}):{};
+        doc.nick=lbNick(); doc.outfit=equippedOutfit().name;
+        doc.outfitId=wardrobe.equipped; doc.updatedAt=Date.now();
+        lbMergeEntry(doc,modeKey,entry);
+        tx.set(ref,doc);
+      });
+    }),3500);
+  }).then(function(){
+    LB.lastSubmit={ok:true,source:"online",score:sc,mode:modeKey};
+  }).catch(function(){
+    LB.lastSubmit={ok:true,source:"demo",score:sc,mode:modeKey};
+  });
+  return true;
+}
+function lbSessionStart(){
+  LB.session={t:Date.now(),mode:gameMode,level:jlpt};
+}
+function lbSoloEnd(){
+  /* hết trận online đã gửi ở lbOnlineEnd (stopToMenu được gọi
+     ngay sau đó), tránh gửi trùng */
+  if(typeof ON!=="undefined"&&ON.finishing) return;
+  if(!LB.session) return;
+  var s=LB.session; LB.session=null;
+  lbSubmit({score:score,combo:bestCombo,mode:s.mode,level:s.level,
+    durationSec:(Date.now()-s.t)/1000});
+}
+function lbOnlineEnd(room,finalScore,finalCombo){
+  LB.session=null;
+  var s=(room&&room.settings)||{};
+  lbSubmit({score:finalScore,combo:finalCombo,
+    mode:s.mode||gameMode,level:s.jlpt||jlpt,
+    durationSec:s.duration||90});
+}
+function lbEntryOf(doc,tab){
+  return tab==="all"?doc.best:doc[tab];
+}
+function lbPaint(){
+  var list=$("rankList"),src=$("rankSource");
+  [].forEach.call(document.querySelectorAll("[data-rank-tab]"),function(b){
+    var on=b.getAttribute("data-rank-tab")===LB.tab;
+    b.classList.toggle("sel",on);
+    b.setAttribute("aria-selected",on?"true":"false");
+  });
+  if(LB.loading){
+    src.className="rankSource"; src.textContent="Đang tải bảng xếp hạng…";
+    list.innerHTML='<div class="rankEmpty">⏳ Đang tải…</div>';
+    return;
+  }
+  if(LB.source==="online"){
+    src.className="rankSource";
+    src.textContent="🌐 Bảng online · top 10 · điểm cao nhất mỗi người";
+  }else{
+    src.className="rankSource demo";
+    src.textContent="⚠ DEMO LOCAL — Firebase chưa mở quyền dance_scores, "+
+      "bảng này chỉ gồm điểm lưu trên máy này.";
+  }
+  var medals=["🥇","🥈","🥉"];
+  function rowHtml(r,i,rankLabel){
+    var e=lbEntryOf(r,LB.tab)||{};
+    var me=(LB.uid&&r.uid===LB.uid)||r.uid==="me";
+    var d=e.date?new Date(e.date):null;
+    var dateStr=d?(" · "+d.getDate()+"/"+(d.getMonth()+1)+"/"+d.getFullYear()):"";
+    var sub=[r.outfit?"👗 "+r.outfit:"",
+      lbModeLabel(e.mode),e.level||"",
+      e.combo?"Combo x"+e.combo:""].filter(Boolean).join(" · ")+dateStr;
+    return '<div class="rankRow'+(me?" me":"")+(i===0?" top1":"")+'">'+
+      '<span class="rk">'+rankLabel+'</span>'+
+      '<span class="who"><div class="nm">'+escHtml(r.nick||"Người chơi")+
+      (me?" (bạn)":"")+'</div><div class="sub">'+escHtml(sub)+'</div></span>'+
+      '<span class="sc">'+(e.score||0).toLocaleString("vi-VN")+
+      '<small>ĐIỂM</small></span></div>';
+  }
+  if(!LB.rows.length){
+    list.innerHTML='<div class="rankEmpty">Chưa có điểm nào ở bảng này.<br>'+
+      'Nhảy một ván phá kỷ lục là tên bạn lên bảng ngay!</div>';
+    return;
+  }
+  var html=LB.rows.map(function(r,i){
+    return rowHtml(r,i,medals[i]||String(i+1));
+  }).join("");
+  if(LB.ownOutside)
+    html+='<div class="rankEmpty" style="padding:8px">··· bạn đang ngoài top 10 ···</div>'+
+      rowHtml(LB.ownOutside,99,"Bạn");
+  list.innerHTML=html;
+}
+function lbLoad(){
+  LB.loading=true; LB.ownOutside=null; lbPaint();
+  var field=LB.tab==="all"?"best.score":LB.tab+".score";
+  lbTimeout(onFirebase(),3500).then(function(fb){
+    LB.uid=fb.uid;
+    return lbTimeout(fb.db.collection("dance_scores")
+      .orderBy(field,"desc").limit(10).get(),3500)
+      .then(function(qs){
+        var rows=[];
+        qs.forEach(function(d){
+          var r=d.data()||{}; r.uid=d.id;
+          if(lbEntryOf(r,LB.tab)) rows.push(r);
+        });
+        return {fb:fb,rows:rows};
+      });
+  }).then(function(out){
+    LB.source="online"; LB.rows=out.rows; LB.loading=false;
+    var mine=out.rows.some(function(r){ return r.uid===LB.uid; });
+    if(!mine){
+      /* chưa có mặt trên bảng online mà máy đã có kỷ lục: bù gửi
+         1 lần rồi tải lại; nếu đã có doc nhưng ngoài top 10 thì
+         ghim dòng của mình ở cuối */
+      var best=lbBestLocal();
+      var entry=LB.tab==="all"
+        ?[best.beatup,best.quiz].filter(Boolean)
+          .sort(function(a,b){ return b.score-a.score; })[0]
+        :best[LB.tab];
+      lbTimeout(out.fb.db.collection("dance_scores").doc(LB.uid).get(),3500)
+        .then(function(d){
+          var hasEntry=d.exists&&lbEntryOf(d.data()||{},LB.tab);
+          if(hasEntry){
+            var r=d.data()||{}; r.uid=d.id;
+            LB.ownOutside=r; lbPaint();
+          }else if(entry&&!LB.backfillTried){
+            LB.backfillTried=true;
+            lbSubmit({score:entry.score,combo:entry.combo,mode:entry.mode,
+              level:entry.level,durationSec:entry.durationSec},true);
+            setTimeout(function(){
+              if($("rankSheet").classList.contains("open")) lbLoad();
+            },1600);
+          }
+        }).catch(function(){});
+    }
+    lbPaint();
+  }).catch(function(){
+    LB.source="demo"; LB.loading=false;
+    var demoSorted=lbDemoRows().filter(function(r){ return lbEntryOf(r,LB.tab); })
+      .sort(function(a,b){
+        return lbEntryOf(b,LB.tab).score-lbEntryOf(a,LB.tab).score;
+      });
+    LB.rows=demoSorted.slice(0,10);
+    if(!LB.rows.some(function(r){ return r.uid==="me"; })){
+      var demoMine=demoSorted.filter(function(r){ return r.uid==="me"; })[0];
+      if(demoMine) LB.ownOutside=demoMine;
+    }
+    lbPaint();
+  });
+}
+function openRank(){
+  $("rankSheet").classList.add("open");
+  var inp=$("rankNickIn");
+  var saved="";
+  try{ saved=(localStorage.getItem("soraDanceNick")||"").trim(); }catch(e){}
+  inp.value=saved;
+  lbLoad();
+  $("rankBack").focus();
+}
+function closeRank(){ $("rankSheet").classList.remove("open"); }
+$("navRank").addEventListener("click",openRank);
+$("rankBack").addEventListener("click",closeRank);
+$("rankRefresh").addEventListener("click",lbLoad);
+[].forEach.call(document.querySelectorAll("[data-rank-tab]"),function(b){
+  b.addEventListener("click",function(){
+    LB.tab=b.getAttribute("data-rank-tab"); lbLoad();
+  });
+});
+$("rankNickSave").addEventListener("click",function(){
+  var v=$("rankNickIn").value.trim().slice(0,16);
+  try{ localStorage.setItem("soraDanceNick",v); }catch(e){}
+  var rows=lbDemoRows();
+  rows.forEach(function(r){ if(r.uid==="me") r.nick=lbNick(); });
+  lbSaveDemoRows(rows);
+  if(LB.uid){
+    onFirebase().then(function(fb){
+      var ref=fb.db.collection("dance_scores").doc(fb.uid);
+      return ref.get().then(function(d){
+        if(d.exists) return ref.update({nick:lbNick(),updatedAt:Date.now()});
+      });
+    }).catch(function(){});
+  }
+  lbLoad();
+});
+document.addEventListener("keydown",function(e){
+  if(e.key==="Escape") closeRank();
+});
 window.__soraDance={
   state:function(){ return {mode:mode,energy:energy,
     nextIsFinish:nextIsFinish,score:score,combo:combo,
@@ -9441,6 +9830,7 @@ window.__soraDance={
     songTime:(mode==="playing"||mode==="paused")?qTime():0,
     rawSongTime:(mode==="playing"||mode==="paused")?songTime():0}; },
   start:startGame, pressAnswer:pressAnswer, stopToMenu:stopToMenu,
+  lb:{submit:lbSubmit,open:openRank,load:lbLoad,state:function(){return LB;}},
   _vocabUnits:function(r){ return vocabUnits(r); },
   _lyricPress:function(lane){ lyricPress(lane,performance.now()); },
   /* kiểm thử đáp án nhiễu: sinh câu mẫu không đụng câu đang chơi */
