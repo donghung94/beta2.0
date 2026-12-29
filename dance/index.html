@@ -7310,7 +7310,7 @@ setTimeout(function(){
    Kết nối dò ngay khi mở bảng phòng với hạn cứng 3 giây: quá hạn
    (auth/Firestore treo, permission-denied, mất mạng) là bật nút
    DEMO LOCAL luôn. Tạo/vào phòng online cũng đua hạn 3 giây. */
-var ON_FB_CONFIG={"apiKey": "<redacted>", "authDomain": "donghung-3208d.firebaseapp.com", "projectId": "donghung-3208d", "storageBucket": "donghung-3208d.firebasestorage.app", "messagingSenderId": "753379492663", "appId": "1:753379492663:web:baff34f2c0bac00e02d0b2"};
+var ON_FB_CONFIG={"apiKey": "AIzaSyALblbqW_VrZh2r7sPJ8Q6XT2fGbk0dsFg", "authDomain": "donghung-3208d.firebaseapp.com", "projectId": "donghung-3208d", "storageBucket": "donghung-3208d.firebasestorage.app", "messagingSenderId": "753379492663", "appId": "1:753379492663:web:baff34f2c0bac00e02d0b2"};
 var ON_MAX_PLAYERS=6;
 var ON={transport:null,kind:null,code:null,meId:null,role:null,room:null,
   players:{},lastKnown:{},slots:{},participants:[],unsub:null,
@@ -9548,10 +9548,10 @@ function lbPaint(){
 function lbLoad(){
   LB.loading=true; LB.ownOutside=null; lbPaint();
   var field=LB.tab==="all"?"best.score":LB.tab+".score";
-  lbTimeout(onFirebase(),3500).then(function(fb){
+  lbTimeout(onFirebase(),10000).then(function(fb){
     LB.uid=fb.uid;
     return lbTimeout(fb.db.collection("dance_scores")
-      .orderBy(field,"desc").limit(10).get(),3500)
+      .orderBy(field,"desc").limit(10).get(),8000)
       .then(function(qs){
         var rows=[];
         qs.forEach(function(d){
@@ -9572,6 +9572,11 @@ function lbLoad(){
         ?[best.beatup,best.quiz].filter(Boolean)
           .sort(function(a,b){ return b.score-a.score; })[0]
         :best[LB.tab];
+      if(!entry&&LB.tab==="all"){
+        var seed=lbDemoRows().filter(function(r){ return r.uid==="me"&&r.best; })[0];
+        if(seed) entry={score:seed.best.score,combo:seed.best.combo||0,
+          mode:"beatup",level:seed.best.level||jlpt,durationSec:90};
+      }
       lbTimeout(out.fb.db.collection("dance_scores").doc(LB.uid).get(),3500)
         .then(function(d){
           var hasEntry=d.exists&&lbEntryOf(d.data()||{},LB.tab);
