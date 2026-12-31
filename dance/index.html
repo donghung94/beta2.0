@@ -1857,6 +1857,43 @@
 <script>
 (function(){
 "use strict";
+/* ===== Cờ tính năng (2026-12-31, anh ra lệnh tắt quảng cáo + tắt online
+   vì rủi ro pháp lý game ở Việt Nam). Đặt lại true để bật lại; code
+   quảng cáo/online/bạn bè/bảng xếp hạng giữ nguyên bên dưới.
+   Marker: SORA_DANCE_ADS_OFF_ONLINE_OFF_20261231 ===== */
+var ADS_ENABLED=false;
+var ONLINE_ENABLED=false;
+function applyFeatureFlags(){
+  function hide(el){ if(el) el.style.display="none"; }
+  if(!ADS_ENABLED){
+    hide(document.getElementById("lobbyAdBtn"));
+    hide(document.querySelector(".adRow"));
+    hide(document.getElementById("adScrim"));
+    var rr=document.querySelector(".rewardRow");
+    if(rr) rr.style.gridTemplateColumns="1fr";
+    var rp=document.querySelector(".rewardPanel");
+    if(rp) rp.setAttribute("aria-label","Điểm danh kiếm xu");
+    var sn=document.querySelector(".shopNote");
+    if(sn) sn.innerHTML=sn.innerHTML.replace(
+      "cộng điểm danh hằng ngày và xem\n        quảng cáo ở mục trên",
+      "cộng điểm danh hằng ngày");
+  }
+  if(!ONLINE_ENABLED){
+    hide(document.getElementById("navFriends"));
+    hide(document.getElementById("navRank"));
+    hide(document.getElementById("onlineRoomList"));
+    hide(document.getElementById("onlineRoomNote"));
+    hide(document.getElementById("rankSheet"));
+    hide(document.getElementById("friendsSheet"));
+    hide(document.querySelector(".bigBtn.create"));
+    hide(document.querySelector(".bigBtn.quick"));
+    var nav=document.getElementById("lobbyNav");
+    if(nav) nav.style.gridTemplateColumns="repeat(3,1fr)";
+    var ar=document.querySelector(".actionRow");
+    if(ar) ar.style.gridTemplateColumns="1fr";
+  }
+}
+applyFeatureFlags();
 /* Nhạc thật royalty-free từ OpenTracks (DOVA-SYNDROME): giấy phép cho
    dùng thương mại gồm game, không bắt buộc ghi credit, được chỉnh
    sửa/fade; không phân phối file nhạc độc lập hay để dễ trích xuất
@@ -2376,6 +2413,7 @@ function claimCheckin(){
    đóng sớm thì không cộng xu. */
 var adPlaying=false, adRewardReady=false, adTimer=null, adEndsAt=0;
 function openRewardedAd(){
+  if(!ADS_ENABLED) return false;
   if(adPlaying) return false;
   var as=adState();
   if(as.remaining<=0){
@@ -2439,6 +2477,7 @@ function closeRewardedAd(){
   return true;
 }
 function claimAdReward(){
+  if(!ADS_ENABLED) return false;
   if(!adPlaying||!adRewardReady) return false;
   var as=adState();
   if(as.remaining<=0){ closeRewardedAd(); paintRewards(); return false; }
@@ -2743,7 +2782,7 @@ function openBuy(id){
   err.style.display=ok?"none":"";
   err.textContent=ok?"":"Chưa đủ xu — còn thiếu "+
     (-after).toLocaleString("vi-VN")+
-    " xu. Kiếm thêm bằng cách nhảy đúng (+1), Finish (+10), điểm danh hằng ngày hoặc xem quảng cáo ở mục Kiếm xu miễn phí.";
+    " xu. Kiếm thêm bằng cách nhảy đúng (+1), Finish (+10)"+(ADS_ENABLED?", điểm danh hằng ngày hoặc xem quảng cáo ở mục Kiếm xu miễn phí":", điểm danh hằng ngày")+".";
   $("buyConfirm").disabled=!ok;
   $("buyScrim").classList.add("on");
   $("buyConfirm").focus();
@@ -8079,6 +8118,7 @@ function onLoadScript(src){
 }
 var onFbPromise=null;
 function onFirebase(){
+  if(!ONLINE_ENABLED) return Promise.reject(new Error("online disabled"));
   if(onFbPromise) return onFbPromise;
   var base="https://www.gstatic.com/firebasejs/10.12.2/";
   onFbPromise=onLoadScript(base+"firebase-app-compat.js")
@@ -9352,6 +9392,7 @@ function onOpenJoinRoom(code){
     ci=onEl("onCodeIn"); if(ci) ci.value=code; }
 }
 function onRefreshLobbyRooms(){
+  if(!ONLINE_ENABLED) return;
   if(ON_LOBBY.loading) return;
   ON_LOBBY.loading=true;
   var done=function(rooms){ ON_LOBBY.loading=false;
@@ -9361,6 +9402,7 @@ function onRefreshLobbyRooms(){
     .catch(function(){ onDemoTransport().listRooms().then(done); });
 }
 function onInit(){
+  if(!ONLINE_ENABLED) return;
   onBuildUI(); onPruneDemo();
   onPaintLobbyRooms(); onRefreshLobbyRooms();
   setInterval(function(){ if(inLobby&&!ON.code) onRefreshLobbyRooms(); },20000);
@@ -9569,6 +9611,7 @@ function lbSubmit(r,force){
   var entry={score:sc,combo:Math.max(0,Math.floor(r.combo||0)),
     mode:modeKey,level:validJlpt(r.level),date:Date.now(),durationSec:dur};
   if(!cur||sc>cur.score){ best[modeKey]=entry; lbSaveBestLocal(best); }
+  if(!ONLINE_ENABLED){ LB.lastSubmit={ok:true,source:"local",score:sc,mode:modeKey}; return true; }
   lbDemoSubmit(modeKey,entry);   // luôn giữ bản trên máy làm dự phòng
   LB.lastSubmit={ok:true,source:"pending",score:sc,mode:modeKey};
   lbTimeout(onFirebase(),3500).then(function(fb){
@@ -9662,6 +9705,7 @@ function lbPaint(){
   list.innerHTML=html;
 }
 function lbLoad(){
+  if(!ONLINE_ENABLED) return;
   LB.loading=true; LB.ownOutside=null; lbPaint();
   var field=LB.tab==="all"?"best.score":LB.tab+".score";
   lbTimeout(onFirebase(),10000).then(function(fb){
@@ -9725,6 +9769,7 @@ function lbLoad(){
   });
 }
 function openRank(){
+  if(!ONLINE_ENABLED) return;
   $("rankSheet").classList.add("open");
   var inp=$("rankNickIn");
   var saved="";
@@ -9970,6 +10015,7 @@ function frStartDemo(){
   frDemoLoad();
 }
 function frInit(){
+  if(!ONLINE_ENABLED) return;
   if(FR.started) return;
   FR.started=true; FR.loading=true;
   frTimeout(onFirebase(),10000)
@@ -10223,6 +10269,7 @@ function frPaint(){
         b.getAttribute("data-fr-nick")||"bạn ấy"); }); });
 }
 function openFriends(){
+  if(!ONLINE_ENABLED) return;
   $("friendsSheet").classList.add("open");
   FR.msg="";
   frInit();
